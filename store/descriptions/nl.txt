@@ -1,0 +1,11 @@
+Met Foldsby kun je je bladwijzers in Chrome ordenen en terugvinden.
+
+Druk zoals gewoonlijk op Ctrl+D of op ⌘D op een Mac. Op ondersteunde sites waarvoor je Foldsby toegang hebt gegeven, zie je alleen een suggestie als één map duidelijk het beste past. Je ziet op de pagina ook waarom, bijvoorbeeld omdat je daar al andere pagina’s van die site hebt opgeslagen.
+
+Verplaats de bladwijzer naar de voorgestelde map, laat hem staan of kies een andere beschikbare map. Foldsby leert op dit apparaat van je correcties. Je kunt de laatste verplaatsing in Foldsby ongedaan maken.
+
+De eerste keer vraagt Foldsby toestemming om je bladwijzergegevens te gebruiken. Je kunt mappen hernoemen, verplaatsen en lokale zoekwoorden toevoegen die ook voor submappen gelden.
+
+Zoek op titel, notitie, site, map of URL. Bekijk mogelijke duplicaten en vergelijk de links voordat je iets verwijdert.
+
+Foldsby werkt lokaal, ook offline en zonder account. Afhankelijk van je instellingen kan Chrome je bladwijzers los van Foldsby synchroniseren.

@@ -574,5 +574,128 @@
   },
   "recorder_settings_error_title": {
     "message": "Impossibile caricare le impostazioni"
+  },
+  "welcome_title": {
+    "message": "Organizza i tuoi preferiti con Foldsby"
+  },
+  "welcome_library": {
+    "message": "Foldsby legge i titoli, gli URL, le cartelle e le date di salvataggio dei tuoi preferiti per effettuare ricerche nella raccolta e suggerirti le cartelle più adatte. Impara dalle cartelle che scegli e dalle tue correzioni."
+  },
+  "welcome_card": {
+    "message": "Quando salvi un preferito, Foldsby controlla l’URL della scheda attiva per mostrarti un suggerimento sulla pagina corrispondente. Puoi disattivare i suggerimenti nella raccolta."
+  },
+  "welcome_local": {
+    "message": "Le note e le tue preferenze di archiviazione rimangono su questo dispositivo. Foldsby non invia dati ad alcun server. Chrome può sincronizzare i preferiti separatamente."
+  },
+  "welcome_accept": {
+    "message": "Accetta e apri la raccolta"
+  },
+  "welcome_later": {
+    "message": "Non ora"
+  },
+  "welcome_failed": {
+    "message": "Impossibile salvare o leggere la tua scelta. Riprova."
+  },
+  "folders_title": {
+    "message": "Cartelle e ricerca"
+  },
+  "folders_intro": {
+    "message": "Rinomina o sposta le cartelle e aggiungi parole chiave per ritrovare i preferiti."
+  },
+  "folders_filter": {
+    "message": "Filtra cartelle"
+  },
+  "folders_name": {
+    "message": "Nome della cartella"
+  },
+  "folders_parent": {
+    "message": "Cartella superiore"
+  },
+  "folders_context": {
+    "message": "Contesto di ricerca"
+  },
+  "folders_help": {
+    "message": "Aggiungi argomenti o sinonimi. Queste parole aiutano a trovare anche i preferiti nelle sottocartelle e restano su questo dispositivo."
+  },
+  "folders_example": {
+    "message": "ad es. escursioni, Italia, itinerari estivi"
+  },
+  "folders_style": {
+    "message": "Rinomina in blocco"
+  },
+  "folders_spaces": {
+    "message": "Sistema gli spazi"
+  },
+  "folders_case": {
+    "message": "Iniziali maiuscole"
+  },
+  "folders_lower": {
+    "message": "Minuscole"
+  },
+  "folders_preview": {
+    "message": "Verifica le modifiche"
+  },
+  "folders_apply": {
+    "message": "Applica modifiche"
+  },
+  "folders_back": {
+    "message": "Torna alla modifica"
+  },
+  "folders_discard": {
+    "message": "Scarta modifiche"
+  },
+  "folders_leave": {
+    "message": "Scartare le modifiche non salvate?"
+  },
+  "folders_keep": {
+    "message": "Mantieni modifiche"
+  },
+  "folders_done": {
+    "message": "Modifiche applicate. Puoi annullarle finché non chiudi queste impostazioni."
+  },
+  "folders_undone": {
+    "message": "Modifiche annullate"
+  },
+  "folders_empty": {
+    "message": "Per iniziare, crea una cartella in Chrome. Le cartelle predefinite e quelle gestite sono protette."
+  },
+  "folders_none": {
+    "message": "Nessuna cartella corrispondente"
+  },
+  "folders_invalid": {
+    "message": "Inserisci un nome da 1 a 60 caratteri."
+  },
+  "folders_conflict": {
+    "message": "Due cartelle avrebbero lo stesso nome nella stessa posizione. Scegli nomi diversi."
+  },
+  "folders_cycle": {
+    "message": "Non puoi spostare una cartella al suo interno o in una delle sue sottocartelle."
+  },
+  "folders_stale": {
+    "message": "Le cartelle o le loro impostazioni sono cambiate. Riapri le impostazioni e verifica la versione più recente."
+  },
+  "folders_pending": {
+    "message": "Prima conferma o annulla nella raccolta l’ultimo spostamento di un preferito."
+  },
+  "folders_failed": {
+    "message": "Impossibile completare le modifiche. Controlla le cartelle e riprova."
+  },
+  "folders_partial": {
+    "message": "Non è stato possibile annullare alcune modifiche. Controlla lo stato attuale delle cartelle in Chrome."
+  },
+  "folders_warning": {
+    "message": "I nomi e le posizioni cambiano in Chrome e potrebbero essere sincronizzati con altri dispositivi. Il contesto di ricerca resta su questo dispositivo."
+  },
+  "folders_bulk_help": {
+    "message": "Si applica alle cartelle filtrate. Verifica le modifiche prima di salvare."
+  },
+  "folders_remove_context": {
+    "message": "Rimuovi contesto"
+  },
+  "folders_clear": {
+    "message": "Azzera modifiche"
+  },
+  "folders_preferences": {
+    "message": "Preferenze"
   }
 }

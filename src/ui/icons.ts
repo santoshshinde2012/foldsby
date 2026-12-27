@@ -14,6 +14,7 @@ export const ICON_STROKE = {
   linejoin: "round",
 } as const;
 export const ICON_SHAPES = {
+  settings: [{ p: "M4 7h6m4 0h6M4 17h10m4 0h2" }, { c: [12, 7, 2] }, { c: [16, 17, 2] }],
   rewrite: [{ p: "M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" }, { p: "m15 5 4 4" }],
   sparkle: [
     {

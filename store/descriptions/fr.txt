@@ -1,0 +1,11 @@
+Classez vos favoris dans Chrome et retrouvez facilement les pages enregistrées.
+
+Utilisez Ctrl+D ou ⌘D sur Mac, comme d’habitude. Sur les sites compatibles auxquels vous avez autorisé l’accès, Foldsby ne propose un dossier que si le choix est clair et explique pourquoi sur la page.
+
+Vous pouvez déplacer le favori, le laisser à sa place ou choisir un autre dossier disponible. Foldsby apprend de vos corrections sur cet appareil. Vous pouvez annuler le dernier déplacement effectué avec l’extension.
+
+Au premier lancement, Foldsby vous demande l’autorisation d’utiliser les données de vos favoris. Renommez ou déplacez vos dossiers et ajoutez des mots-clés locaux qui s’appliquent aussi aux sous-dossiers.
+
+Recherchez un favori par titre, note, site, dossier ou URL. Examinez les doublons possibles et comparez les liens avant de les supprimer.
+
+Foldsby fonctionne en local, même hors ligne, sans compte. Selon vos réglages, Chrome peut synchroniser vos favoris entre vos appareils indépendamment de Foldsby.

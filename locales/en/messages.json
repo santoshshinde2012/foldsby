@@ -558,5 +558,128 @@
   },
   "recorder_settings_error_title": {
     "message": "Couldn’t load settings"
+  },
+  "welcome_title": {
+    "message": "Organize your bookmarks with Foldsby"
+  },
+  "welcome_library": {
+    "message": "Foldsby reads your bookmark titles, URLs, folders and save dates to search your library and suggest folders. It learns from folder choices and corrections."
+  },
+  "welcome_card": {
+    "message": "After a save, Foldsby checks the active tab’s URL to show a suggestion on the matching page. You can turn off suggestions in the library."
+  },
+  "welcome_local": {
+    "message": "Your notes and filing preferences stay on this device. Foldsby sends no data to a server. Chrome may sync bookmarks separately."
+  },
+  "welcome_accept": {
+    "message": "Agree and open library"
+  },
+  "welcome_later": {
+    "message": "Not now"
+  },
+  "welcome_failed": {
+    "message": "Couldn’t save or read your choice. Please try again."
+  },
+  "folders_title": {
+    "message": "Folders & search"
+  },
+  "folders_intro": {
+    "message": "Rename or move folders and add keywords to help you find bookmarks."
+  },
+  "folders_filter": {
+    "message": "Filter folders"
+  },
+  "folders_name": {
+    "message": "Folder name"
+  },
+  "folders_parent": {
+    "message": "Parent folder"
+  },
+  "folders_context": {
+    "message": "Search context"
+  },
+  "folders_help": {
+    "message": "Add topics or synonyms. These words also match bookmarks in subfolders and stay on this device."
+  },
+  "folders_example": {
+    "message": "e.g. hiking, Italy, summer routes"
+  },
+  "folders_style": {
+    "message": "Bulk rename"
+  },
+  "folders_spaces": {
+    "message": "Clean up spacing"
+  },
+  "folders_case": {
+    "message": "Capitalize words"
+  },
+  "folders_lower": {
+    "message": "Lowercase"
+  },
+  "folders_preview": {
+    "message": "Review changes"
+  },
+  "folders_apply": {
+    "message": "Apply changes"
+  },
+  "folders_back": {
+    "message": "Back to editing"
+  },
+  "folders_discard": {
+    "message": "Discard changes"
+  },
+  "folders_leave": {
+    "message": "Discard unsaved changes?"
+  },
+  "folders_keep": {
+    "message": "Keep changes"
+  },
+  "folders_done": {
+    "message": "Changes applied. You can undo them until you close these settings."
+  },
+  "folders_undone": {
+    "message": "Changes undone"
+  },
+  "folders_empty": {
+    "message": "Create a folder in Chrome to get started. Built-in and managed folders are protected."
+  },
+  "folders_none": {
+    "message": "No matching folders"
+  },
+  "folders_invalid": {
+    "message": "Use a nonempty name of up to 60 characters."
+  },
+  "folders_conflict": {
+    "message": "Two folders would share a name in the same location. Choose different names."
+  },
+  "folders_cycle": {
+    "message": "A folder cannot move into itself or a subfolder."
+  },
+  "folders_stale": {
+    "message": "The folders or their settings changed. Reopen Settings and review the latest version."
+  },
+  "folders_pending": {
+    "message": "Finish or undo your previous bookmark move in the library first."
+  },
+  "folders_failed": {
+    "message": "Could not complete the changes. Review your folders and try again."
+  },
+  "folders_partial": {
+    "message": "Some changes could not be reversed. Check the current folders in Chrome."
+  },
+  "folders_warning": {
+    "message": "Names and locations change in Chrome and may sync to other devices. Search context stays local."
+  },
+  "folders_bulk_help": {
+    "message": "Applies to the filtered folders. Review before saving."
+  },
+  "folders_remove_context": {
+    "message": "Remove context"
+  },
+  "folders_clear": {
+    "message": "Clear edits"
+  },
+  "folders_preferences": {
+    "message": "Preferences"
   }
 }

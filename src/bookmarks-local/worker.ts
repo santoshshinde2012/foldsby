@@ -1,3 +1,4 @@
+import { CONSENT_KEY, hasConsent } from "./consent";
 import { getFilingRulesForRecovery } from "../lib/bookmarks/db";
 import { getManagerData } from "../lib/bookmarks/manager";
 import { learnChoice } from "./suggestions/learning";
@@ -22,11 +23,25 @@ const open = () => {
 };
 chrome.action.onClicked.addListener(open);
 chrome.runtime.onConnect.addListener(connectPageReview);
+// The first-run page is also the normal library entry point. Closing it
+// leaves Foldsby dormant until the user opens it again from the toolbar.
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === "install") open();
+  if (reason === "update") handleWelcome();
+});
+
+function handleWelcome() {
+  void hasConsent()
+    .then((allowed) => {
+      if (!allowed) open();
+    })
+    .catch((error: unknown) => console.error("[CONSENT_READ_FAILED]", error));
+}
 
 function handle(operation: () => Promise<void>) {
-  void withSaveLock(operation).catch((error: unknown) =>
-    console.error("[BOOKMARKS_SUGGEST_FAILED]", error),
-  );
+  void withSaveLock(async () => {
+    if (await hasConsent()) await operation();
+  }).catch((error: unknown) => console.error("[BOOKMARKS_SUGGEST_FAILED]", error));
 }
 
 let importing = false;
@@ -41,11 +56,12 @@ chrome.bookmarks.onImportEnded.addListener(() => {
 
 chrome.bookmarks.onCreated.addListener((_id, node) => {
   if (importing) return;
-  const saved = fromCreation(node, Date.now());
-  if (!saved) return;
   const request = ++revision;
+  const when = Date.now();
   handle(async () => {
     if (request !== revision || !(await suggestionsEnabled())) return;
+    const saved = fromCreation(node, when);
+    if (!saved) return;
     const [tree, rules] = await Promise.all([getManagerData(), getFilingRulesForRecovery()]);
     if (request === revision) await rememberSave(propose(saved, tree, rules));
   });
@@ -92,6 +108,17 @@ chrome.bookmarks.onRemoved.addListener((id) =>
 const CARD_DELAY_MS = 600;
 let cardTimer: ReturnType<typeof setTimeout> | undefined;
 chrome.storage.local.onChanged.addListener((changes) => {
+  if (changes[CONSENT_KEY] && changes[CONSENT_KEY].newValue !== true) {
+    revision++;
+    clearTimeout(cardTimer);
+    closePageReview();
+    // This cleanup must run even when processing new saves is forbidden.
+    void withSaveLock(async () => {
+      await rememberSave(null);
+      await updateToolbar(null);
+    }).catch((error: unknown) => console.error("[CONSENT_RESET_FAILED]", error));
+    return;
+  }
   if (changes[ENABLED_KEY] || changes[POPUPS_KEY])
     handle(async () => {
       const enabled = await suggestionsEnabled();

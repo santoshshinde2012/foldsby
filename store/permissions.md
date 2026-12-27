@@ -1,0 +1,50 @@
+# Chrome Web Store privacy fields
+
+Each quoted field below is ready to paste. The explanations correspond to
+the manifest in version 1.0.7. Foldsby uses no optional permissions.
+
+## Single purpose
+
+> Help people organize and find their existing Chrome bookmarks by suggesting folders, reviewing duplicates and searching their library on this device.
+
+## bookmarks
+
+> Foldsby reads the bookmark tree after consent to search titles, URLs, folders and save dates, detect duplicates, and recommend folders. It listens for saves and changes so suggestions stay current and can learn from filing corrections. It uses Chrome’s bookmark API to apply user-approved moves, folder reorganizations, renames, bookmark deletions and Undo.
+
+## storage
+
+> Local storage keeps setup consent, suggestion settings and encrypted notes, folder keywords and filing preferences across browser restarts. Session storage holds the latest eligible save, temporary identifiers to prevent duplicate learning, and the recovery information needed to undo a move. Foldsby does not use chrome.storage.sync.
+
+## scripting
+
+> Foldsby injects a packaged, temporary suggestion card into the matching active page after an eligible new bookmark is created. The card allows the user to review a destination, choose a different folder or undo a move without opening the toolbar. It runs in an isolated world in the top frame, leaves focus in Chrome and does not read article text or website form fields.
+
+## Host permissions
+
+Applies to both `http://*/*` and `https://*/*`.
+
+> Users can bookmark a page on any HTTP or HTTPS site. Chrome’s own bookmark shortcut and star do not grant activeTab access to an extension. Foldsby needs site access to compare the active tab’s address with the new bookmark and display the card only on the matching eligible page. It does not run a persistent site script or fetch saved pages. Users can limit site access or disable cards and still review suggestions from the toolbar.
+
+## Remote code
+
+Select **No**.
+
+> All executable code, ranking logic, translations and styles are bundled in the extension. Foldsby does not download scripts, models, remote configuration or executable content. Its extension pages block outbound connections through their content security policy.
+
+## Data use
+
+Foldsby handles user data locally. On the form asking which data is **collected or used**, disclose **Web history** for bookmark URLs, titles, save dates and the active address comparison. This describes the data category even though the extension has no Chrome history permission. The policy also covers user-authored notes, folder keywords, search terms, filing decisions and card interactions. Foldsby does not record page clicks, scrolling, keystrokes or general browsing behavior. It does not scrape website content or access personal communications.
+
+Read the dashboard’s current definitions before certifying. If a field asks only about data **transmitted off the device by the extension**, Foldsby sends none. Do not omit the local handling described in the policy. The package has no identity, authentication, health, financial, location, analytics or advertising feature.
+
+The implementation supports the following developer declarations. The account holder should verify these commitments for the publisher before submitting.
+
+- No sale or transfer of user data to third parties.
+- No use or transfer for purposes unrelated to organizing and finding bookmarks.
+- No use or transfer for creditworthiness or lending decisions.
+
+## Public privacy policy URL
+
+<https://github.com/santoshshinde2012/foldsby/blob/main/docs/privacy.md>
+
+The public project homepage links directly to the policy. Keep it in sync with the product, including Chrome Sync, local encryption, retention and deletion. See the [privacy form instructions](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy), [user data FAQ](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), [Limited Use policy](https://developer.chrome.com/docs/webstore/program-policies/limited-use) and [activeTab documentation](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab).

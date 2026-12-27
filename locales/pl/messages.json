@@ -590,5 +590,128 @@
   },
   "recorder_settings_error_title": {
     "message": "Nie udało się wczytać ustawień"
+  },
+  "welcome_title": {
+    "message": "Uporządkuj zakładki z Foldsby"
+  },
+  "welcome_library": {
+    "message": "Foldsby odczytuje tytuły, adresy URL, foldery i daty zapisania zakładek, aby przeszukiwać bibliotekę i proponować foldery. Uczy się na podstawie tego, które foldery wybierasz i jak zmieniasz miejsce zapisu."
+  },
+  "welcome_card": {
+    "message": "Po zapisaniu zakładki Foldsby sprawdza adres URL aktywnej karty, aby wyświetlić sugestię na właściwej stronie. Sugestie możesz wyłączyć w bibliotece."
+  },
+  "welcome_local": {
+    "message": "Twoje notatki i preferencje dotyczące porządkowania zakładek pozostają na tym urządzeniu. Foldsby nie wysyła żadnych danych na serwer. Chrome może niezależnie synchronizować zakładki."
+  },
+  "welcome_accept": {
+    "message": "Zgadzam się, otwórz bibliotekę"
+  },
+  "welcome_later": {
+    "message": "Nie teraz"
+  },
+  "welcome_failed": {
+    "message": "Nie udało się zapisać lub odczytać twojego wyboru. Spróbuj ponownie."
+  },
+  "folders_title": {
+    "message": "Foldery i wyszukiwanie"
+  },
+  "folders_intro": {
+    "message": "Zmieniaj nazwy folderów, przenoś je i dodawaj słowa kluczowe, aby łatwiej znajdować zakładki."
+  },
+  "folders_filter": {
+    "message": "Filtruj foldery"
+  },
+  "folders_name": {
+    "message": "Nazwa folderu"
+  },
+  "folders_parent": {
+    "message": "Folder nadrzędny"
+  },
+  "folders_context": {
+    "message": "Kontekst wyszukiwania"
+  },
+  "folders_help": {
+    "message": "Dodaj tematy lub synonimy. Te słowa pomogą też znaleźć zakładki w podfolderach i pozostaną na tym urządzeniu."
+  },
+  "folders_example": {
+    "message": "np. wędrówki, Włochy, letnie szlaki"
+  },
+  "folders_style": {
+    "message": "Zbiorcza zmiana nazw"
+  },
+  "folders_spaces": {
+    "message": "Uporządkuj odstępy"
+  },
+  "folders_case": {
+    "message": "Każde słowo wielką literą"
+  },
+  "folders_lower": {
+    "message": "Małe litery"
+  },
+  "folders_preview": {
+    "message": "Sprawdź zmiany"
+  },
+  "folders_apply": {
+    "message": "Zastosuj zmiany"
+  },
+  "folders_back": {
+    "message": "Wróć do edycji"
+  },
+  "folders_discard": {
+    "message": "Odrzuć zmiany"
+  },
+  "folders_leave": {
+    "message": "Odrzucić niezapisane zmiany?"
+  },
+  "folders_keep": {
+    "message": "Zachowaj zmiany"
+  },
+  "folders_done": {
+    "message": "Zmiany zostały zastosowane. Możesz je cofnąć do czasu zamknięcia tych ustawień."
+  },
+  "folders_undone": {
+    "message": "Cofnięto zmiany"
+  },
+  "folders_empty": {
+    "message": "Na początek utwórz folder w Chrome. Foldery wbudowane i zarządzane są chronione."
+  },
+  "folders_none": {
+    "message": "Brak pasujących folderów"
+  },
+  "folders_invalid": {
+    "message": "Podaj nazwę zawierającą od 1 do 60 znaków."
+  },
+  "folders_conflict": {
+    "message": "Dwa foldery w tym samym miejscu miałyby tę samą nazwę. Wybierz różne nazwy."
+  },
+  "folders_cycle": {
+    "message": "Nie można przenieść folderu do niego samego ani do jednego z jego podfolderów."
+  },
+  "folders_stale": {
+    "message": "Foldery lub ich ustawienia uległy zmianie. Otwórz ustawienia ponownie i sprawdź aktualny stan."
+  },
+  "folders_pending": {
+    "message": "Najpierw potwierdź lub cofnij ostatnie przeniesienie zakładki w bibliotece."
+  },
+  "folders_failed": {
+    "message": "Nie udało się wprowadzić wszystkich zmian. Sprawdź foldery i spróbuj ponownie."
+  },
+  "folders_partial": {
+    "message": "Nie udało się cofnąć niektórych zmian. Sprawdź aktualny stan folderów w Chrome."
+  },
+  "folders_warning": {
+    "message": "Nazwy i położenie folderów zmienią się w Chrome i mogą zostać zsynchronizowane z innymi urządzeniami. Kontekst wyszukiwania pozostanie na tym urządzeniu."
+  },
+  "folders_bulk_help": {
+    "message": "Dotyczy folderów widocznych po filtrowaniu. Sprawdź zmiany przed zapisaniem."
+  },
+  "folders_remove_context": {
+    "message": "Usuń kontekst"
+  },
+  "folders_clear": {
+    "message": "Wyczyść zmiany"
+  },
+  "folders_preferences": {
+    "message": "Preferencje"
   }
 }

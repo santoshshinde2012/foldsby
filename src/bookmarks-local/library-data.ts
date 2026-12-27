@@ -4,29 +4,42 @@ import {
   getBookmarkKnowledgeReview,
   type BookmarkKnowledgeReviewItem,
 } from "../lib/bookmarks/knowledge";
+import { inheritedContexts, readContexts } from "../lib/bookmarks/folder-context";
 import { BOOKMARK_DATA_KEYS } from "../lib/bookmarks/data-keys";
 import { readPendingMove } from "./moves";
 import type { TidyUndo } from "../lib/bookmarks/tidy";
 
 export interface LibraryData extends ManagerData {
   paused: BookmarkKnowledgeReviewItem[];
+  contexts: ReadonlyMap<string, string>;
 }
 
-async function loadLibrary(): Promise<LibraryData> {
+export async function loadLibrary(): Promise<LibraryData> {
   const data = await getManagerData();
-  const notes = await getBookmarkKnowledgeReview(data.bookmarks);
+  const [notes, contexts] = await Promise.all([
+    getBookmarkKnowledgeReview(data.bookmarks),
+    readContexts(data.folders),
+  ]);
+  const inherited = inheritedContexts(data.folders, contexts);
   const live = new Map(notes.filter((n) => n.status === "live").map((n) => [n.bookmarkId, n.note]));
   return {
     folders: data.folders,
+    contexts,
     bookmarks: data.bookmarks.map((bookmark) => {
       const note = live.get(bookmark.id);
-      return note ? { ...bookmark, note } : bookmark;
+      const folderContext = inherited.get(bookmark.parentId);
+      if (!note && !folderContext) return bookmark;
+      return {
+        ...bookmark,
+        ...(note ? { note } : {}),
+        ...(folderContext ? { folderContext } : {}),
+      };
     }),
     paused: notes.filter((n) => n.status !== "live"),
   };
 }
 
-// Tree and note events can overlap. A slow older read cannot restore a stale
+// Tree and local edit events can overlap. A slow older read cannot restore a stale
 // proposal, or attach a note to the URL that replaced its reviewed bookmark.
 export function useLibrary() {
   const [data, setData] = useState<LibraryData | null>(null);
@@ -48,7 +61,7 @@ export function useLibrary() {
   useEffect(() => {
     const unsubscribe = onBookmarkTreeChanged(refresh);
     const changed = (changes: Record<string, chrome.storage.StorageChange>) => {
-      if (changes[BOOKMARK_DATA_KEYS.knowledge] || changes[BOOKMARK_DATA_KEYS.rules]) refresh();
+      if (Object.values(BOOKMARK_DATA_KEYS).some((key) => changes[key])) refresh();
     };
     chrome.storage.local.onChanged.addListener(changed);
     refresh();

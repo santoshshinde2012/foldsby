@@ -1,0 +1,11 @@
+W którym folderze jest ten artykuł? Foldsby pomaga wybrać miejsce na nową zakładkę w Chrome i odnaleźć stronę, gdy znów będzie potrzebna.
+
+Naciśnij jak zwykle Ctrl+D lub ⌘D na Macu. W obsługiwanych witrynach, do których Foldsby ma przyznany dostęp, podpowiedź pojawi się na stronie tylko wtedy, gdy jeden folder wyraźnie pasuje najlepiej. Zobaczysz też uzasadnienie, na przykład informację, że w tym folderze są już inne strony z tej witryny.
+
+Możesz przenieść zakładkę do proponowanego folderu, zostawić ją na miejscu lub wybrać inny dostępny folder. Foldsby uczy się na podstawie twoich poprawek na tym urządzeniu. Ostatnie przeniesienie zakładki w Foldsby możesz cofnąć.
+
+Przy pierwszym uruchomieniu Foldsby prosi o zgodę na korzystanie z danych zakładek. Zmieniaj nazwy folderów, przenoś je i dodawaj lokalne słowa kluczowe, które obejmują też podfoldery.
+
+Szukaj po tytule, notatce, witrynie, folderze lub adresie URL. Przejrzyj możliwe duplikaty i porównaj adresy przed usunięciem zakładek.
+
+Foldsby działa lokalnie, także bez internetu i bez konta. W zależności od ustawień Chrome może niezależnie synchronizować zakładki między urządzeniami.

@@ -542,5 +542,128 @@
   },
   "recorder_settings_error_title": {
     "message": "無法載入設定"
+  },
+  "welcome_title": {
+    "message": "用 Foldsby 整理書籤"
+  },
+  "welcome_library": {
+    "message": "Foldsby 會讀取書籤的標題、網址、所在資料夾和儲存日期，以便搜尋書籤庫並推薦資料夾。Foldsby 會根據您選擇或變更的儲存位置，學習您的偏好。"
+  },
+  "welcome_card": {
+    "message": "儲存書籤後，Foldsby 會檢查目前分頁的網址，只有在網址與您儲存的網頁相符時才會顯示建議。您可以在書籤庫中關閉建議。"
+  },
+  "welcome_local": {
+    "message": "您的筆記和書籤分類偏好會保留在這部裝置上。Foldsby 不會將任何資料傳送到伺服器。Chrome 可能會另外同步書籤。"
+  },
+  "welcome_accept": {
+    "message": "同意並開啟書籤庫"
+  },
+  "welcome_later": {
+    "message": "暫時不要"
+  },
+  "welcome_failed": {
+    "message": "無法儲存或讀取您的選擇，請再試一次。"
+  },
+  "folders_title": {
+    "message": "資料夾與搜尋"
+  },
+  "folders_intro": {
+    "message": "重新命名或移動資料夾，並新增關鍵字，方便日後尋找書籤。"
+  },
+  "folders_filter": {
+    "message": "篩選資料夾"
+  },
+  "folders_name": {
+    "message": "資料夾名稱"
+  },
+  "folders_parent": {
+    "message": "上層資料夾"
+  },
+  "folders_context": {
+    "message": "搜尋關鍵字"
+  },
+  "folders_help": {
+    "message": "新增主題或同義詞。這些詞也能用來搜尋子資料夾中的書籤，而且只會儲存在這部裝置上。"
+  },
+  "folders_example": {
+    "message": "例如健行、義大利、夏季路線"
+  },
+  "folders_style": {
+    "message": "批次重新命名"
+  },
+  "folders_spaces": {
+    "message": "清除多餘空格"
+  },
+  "folders_case": {
+    "message": "每個單字的首字母大寫"
+  },
+  "folders_lower": {
+    "message": "全部小寫"
+  },
+  "folders_preview": {
+    "message": "檢查變更"
+  },
+  "folders_apply": {
+    "message": "套用變更"
+  },
+  "folders_back": {
+    "message": "返回編輯"
+  },
+  "folders_discard": {
+    "message": "捨棄變更"
+  },
+  "folders_leave": {
+    "message": "要捨棄尚未儲存的變更嗎？"
+  },
+  "folders_keep": {
+    "message": "保留變更"
+  },
+  "folders_done": {
+    "message": "已套用變更。關閉這個設定畫面前，您可以復原這些變更。"
+  },
+  "folders_undone": {
+    "message": "已復原變更"
+  },
+  "folders_empty": {
+    "message": "請先在 Chrome 中建立資料夾。內建和由機構管理的資料夾均受到保護。"
+  },
+  "folders_none": {
+    "message": "沒有符合條件的資料夾"
+  },
+  "folders_invalid": {
+    "message": "請輸入 1 到 60 個字元的名稱。"
+  },
+  "folders_conflict": {
+    "message": "變更後，同一個位置會有兩個同名的資料夾。請使用不同的名稱。"
+  },
+  "folders_cycle": {
+    "message": "無法將資料夾移到其本身或其子資料夾中。"
+  },
+  "folders_stale": {
+    "message": "資料夾或相關設定已變更。請重新開啟設定，查看最新內容。"
+  },
+  "folders_pending": {
+    "message": "請先在書籤庫中確認或復原上一次移動書籤的操作。"
+  },
+  "folders_failed": {
+    "message": "無法完成變更。請檢查資料夾後再試一次。"
+  },
+  "folders_partial": {
+    "message": "部分變更無法復原。請檢查 Chrome 中資料夾的目前狀態。"
+  },
+  "folders_warning": {
+    "message": "名稱和位置會在 Chrome 中變更，也可能同步到其他裝置。搜尋關鍵字只會保留在這部裝置上。"
+  },
+  "folders_bulk_help": {
+    "message": "適用於篩選出的資料夾。儲存前請先檢查變更。"
+  },
+  "folders_remove_context": {
+    "message": "移除關鍵字"
+  },
+  "folders_clear": {
+    "message": "清除編輯內容"
+  },
+  "folders_preferences": {
+    "message": "偏好設定"
   }
 }

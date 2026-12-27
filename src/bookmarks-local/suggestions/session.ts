@@ -1,3 +1,4 @@
+import { hasConsent } from "../consent";
 import { z } from "zod";
 import type { ManagerData } from "../../lib/bookmarks/manager";
 import { canFileIn } from "../moves";
@@ -39,7 +40,7 @@ async function readSwitch(key: string): Promise<boolean> {
   return value === undefined || z.boolean().parse(value);
 }
 
-export const suggestionsEnabled = () => readSwitch(ENABLED_KEY);
+export const suggestionsEnabled = async () => (await hasConsent()) && readSwitch(ENABLED_KEY);
 export const popupsEnabled = () => readSwitch(POPUPS_KEY);
 
 export async function recentSave(): Promise<RecentSave | null> {

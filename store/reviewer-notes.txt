@@ -1,0 +1,8 @@
+No account, password, API key or paid access is needed. Use a fresh test profile because edits affect real Chrome bookmarks.
+
+1. Choose Agree and open library. Allow site access. Create Travel, Inbox and Reading list folders in Chrome.
+2. Save two distinct pages from one public HTTPS site to Travel. Save an unrelated page to Inbox last so Chrome will offer Inbox next. Open a third unbookmarked page from the first site.
+3. Press Ctrl+D or Command+D. Leave the native editor open. If Chrome saves to Inbox, a Foldsby card should suggest Travel. The card does not take focus. Clicking it can close the native editor normally. Click Move here, then Undo. Suggestions are intentionally quiet for an existing bookmark, a weak match or an already correct folder.
+4. Try another new URL. Use Choose another folder and confirm a destination. Disable in-page cards in Settings > Preferences to try the toolbar badge.
+5. In Settings select Travel, add the keywords “summer routes”, review and apply. Keep the changes. Search for those words. Try a folder rename and Undo before closing Settings.
+6. Search, ranking and editing work offline. Repeat with a public HTTPS page loaded before disconnecting. Chrome internal pages, the Web Store and private hosts cannot demonstrate the card.

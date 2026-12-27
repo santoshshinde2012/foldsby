@@ -574,5 +574,128 @@
   },
   "recorder_settings_error_title": {
     "message": "Não foi possível carregar as definições"
+  },
+  "welcome_title": {
+    "message": "Organize os seus marcadores com o Foldsby"
+  },
+  "welcome_library": {
+    "message": "O Foldsby lê os títulos, os URLs, as pastas e as datas em que guardou os marcadores para pesquisar na biblioteca e sugerir pastas. Aprende com as pastas que escolhe e com as suas correções."
+  },
+  "welcome_card": {
+    "message": "Depois de guardar um marcador, o Foldsby verifica o URL do separador ativo para apresentar uma sugestão na página correspondente. Pode desativar as sugestões na biblioteca."
+  },
+  "welcome_local": {
+    "message": "As suas notas e preferências de organização ficam neste dispositivo. O Foldsby não envia dados para nenhum servidor. O Chrome pode sincronizar os marcadores separadamente."
+  },
+  "welcome_accept": {
+    "message": "Concordar e abrir a biblioteca"
+  },
+  "welcome_later": {
+    "message": "Agora não"
+  },
+  "welcome_failed": {
+    "message": "Não foi possível guardar ou ler a sua escolha. Tente novamente."
+  },
+  "folders_title": {
+    "message": "Pastas e pesquisa"
+  },
+  "folders_intro": {
+    "message": "Mude o nome ou a localização das pastas e adicione palavras-chave para encontrar os seus marcadores."
+  },
+  "folders_filter": {
+    "message": "Filtrar pastas"
+  },
+  "folders_name": {
+    "message": "Nome da pasta"
+  },
+  "folders_parent": {
+    "message": "Pasta de nível superior"
+  },
+  "folders_context": {
+    "message": "Contexto de pesquisa"
+  },
+  "folders_help": {
+    "message": "Adicione temas ou sinónimos. Estas palavras também ajudam a encontrar marcadores nas subpastas e ficam apenas neste dispositivo."
+  },
+  "folders_example": {
+    "message": "por exemplo, caminhadas, Itália, percursos de verão"
+  },
+  "folders_style": {
+    "message": "Mudar nomes em lote"
+  },
+  "folders_spaces": {
+    "message": "Ajustar espaços"
+  },
+  "folders_case": {
+    "message": "Iniciais maiúsculas"
+  },
+  "folders_lower": {
+    "message": "Minúsculas"
+  },
+  "folders_preview": {
+    "message": "Rever alterações"
+  },
+  "folders_apply": {
+    "message": "Aplicar alterações"
+  },
+  "folders_back": {
+    "message": "Voltar à edição"
+  },
+  "folders_discard": {
+    "message": "Descartar alterações"
+  },
+  "folders_leave": {
+    "message": "Descartar as alterações não guardadas?"
+  },
+  "folders_keep": {
+    "message": "Manter alterações"
+  },
+  "folders_done": {
+    "message": "Alterações aplicadas. Pode anulá-las até fechar estas definições."
+  },
+  "folders_undone": {
+    "message": "Alterações anuladas"
+  },
+  "folders_empty": {
+    "message": "Crie uma pasta no Chrome para começar. As pastas predefinidas e as geridas estão protegidas."
+  },
+  "folders_none": {
+    "message": "Nenhuma pasta correspondente"
+  },
+  "folders_invalid": {
+    "message": "Introduza um nome com 1 a 60 carateres."
+  },
+  "folders_conflict": {
+    "message": "Duas pastas ficariam com o mesmo nome na mesma localização. Escolha nomes diferentes."
+  },
+  "folders_cycle": {
+    "message": "Não pode mover uma pasta para dentro de si própria nem para uma das suas subpastas."
+  },
+  "folders_stale": {
+    "message": "As pastas ou as respetivas definições foram alteradas. Volte a abrir as definições e reveja a versão mais recente."
+  },
+  "folders_pending": {
+    "message": "Primeiro, confirme ou anule na biblioteca a última mudança de pasta de um marcador."
+  },
+  "folders_failed": {
+    "message": "Não foi possível concluir as alterações. Verifique as pastas e tente novamente."
+  },
+  "folders_partial": {
+    "message": "Não foi possível anular algumas alterações. Verifique o estado atual das pastas no Chrome."
+  },
+  "folders_warning": {
+    "message": "Os nomes e as localizações mudam no Chrome e podem ser sincronizados com outros dispositivos. O contexto de pesquisa fica apenas neste dispositivo."
+  },
+  "folders_bulk_help": {
+    "message": "Aplica-se às pastas filtradas. Reveja as alterações antes de guardar."
+  },
+  "folders_remove_context": {
+    "message": "Remover contexto"
+  },
+  "folders_clear": {
+    "message": "Limpar edições"
+  },
+  "folders_preferences": {
+    "message": "Preferências"
   }
 }

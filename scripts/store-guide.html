@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Foldsby • Store submission</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font: 16px/1.55 system-ui;
+        color: #212126;
+        background: #faf9f8;
+        margin: 0;
+      }
+      main {
+        max-width: 980px;
+        margin: auto;
+        padding: 40px 24px 120px;
+      }
+      header,
+      section,
+      figure {
+        margin: 0 0 32px;
+      }
+      header,
+      aside,
+      .bar,
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header {
+        font-size: 21px;
+        font-weight: 650;
+        letter-spacing: -0.5px;
+      }
+      header img {
+        width: 48px;
+        border-radius: 14px;
+        background: #211e2e;
+        padding: 4px;
+      }
+      header small {
+        font-size: 14px;
+        font-weight: 500;
+        color: #625f6a;
+        margin-left: auto;
+      }
+      h1 {
+        font-size: clamp(27px, 4vw, 46px);
+        line-height: 1.08;
+        letter-spacing: -0.05em;
+        margin: 12px 0 20px;
+      }
+      h2 {
+        letter-spacing: -0.03em;
+        margin: 36px 0 12px;
+      }
+      p {
+        max-width: 76ch;
+        color: #565461;
+      }
+      a {
+        color: #5238b2;
+        text-underline-offset: 3px;
+      }
+      nav {
+        gap: 22px;
+        font-size: 14px;
+      }
+      section {
+        background: white;
+        border: 1px solid #e6e3df;
+        padding: 20px 24px;
+        border-radius: 18px;
+      }
+      textarea,
+      select,
+      button {
+        font: inherit;
+        color: inherit;
+        border: 1px solid #dedbe0;
+        border-radius: 10px;
+        background: white;
+        padding: 9px 12px;
+      }
+      textarea {
+        width: 100%;
+        font-size: 15px;
+        line-height: 1.65;
+        resize: vertical;
+        margin: 10px 0;
+        background: #fcfbfb;
+      }
+      button,
+      .download {
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 8px 14px;
+        text-decoration: none;
+        border-radius: 10px;
+      }
+      .download {
+        background: #ff805e;
+        color: #15131d;
+        display: inline-block;
+      }
+      button:hover {
+        border-color: #7b6cff;
+      }
+      .bar button {
+        margin-left: auto;
+      }
+      .bar {
+        margin-top: 15px;
+      }
+      .bar:first-child {
+        margin-top: 0;
+      }
+      #images {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(226px, 1fr));
+        gap: 16px;
+      }
+      #images img {
+        width: 100%;
+        display: block;
+        border-radius: 10px;
+        border: 1px solid #dedbe0;
+      }
+      figure {
+        margin: 0;
+      }
+      figcaption {
+        font-size: 13px;
+        padding: 6px 0;
+      }
+      select {
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body data-listing="FOLDSBY_LISTING_DATA">
+    <main>
+      <header><img src="icons/icon-128.png" alt="" /> Foldsby <small id="ver"></small></header>
+      <h1>Chrome Web Store submission</h1>
+      <p>
+        Upload only the extension ZIP. The screenshots, descriptions and privacy answers belong in
+        the listing. This guide runs offline and never submits anything.
+      </p>
+      <aside>
+        <a class="download" id="zip">Extension ZIP</a
+        ><a href="https://chrome.google.com/webstore/devconsole" target="_blank" rel="noreferrer"
+          >Open developer dashboard ↗</a
+        >
+      </aside>
+      <hr style="border: 0; border-top: 1px solid #dedbe0; margin: 26px 0" />
+      <nav>
+        <a href="#listing">Listing</a><a href="#media">Artwork</a><a href="#permissions">Privacy</a
+        ><a href="#review">Reviewer notes</a><a href="store/README.md">Checklist</a>
+      </nav>
+      <h2 id="listing">01 &nbsp; Store listing</h2>
+      <p><strong id="title"></strong><br /><span id="summary"></span></p>
+      <p>Suggested category <strong>Workflow &amp; Planning</strong> · English default · Free</p>
+      <section id="description"></section>
+      <h2 id="media">02 &nbsp; Artwork</h2>
+      <p>Select any thumbnail to open its full-size upload file.</p>
+      <div id="images"></div>
+      <h2 id="permissions">03 &nbsp; Privacy and permissions</h2>
+      <p>
+        Select <strong>No</strong> for remote code. Review the
+        <a href="store/permissions.md">data declarations</a> and the
+        <a href="docs/privacy.md">privacy policy</a> before certifying.
+      </p>
+      <section id="privacy"></section>
+      <h2 id="review">04 &nbsp; Reviewer notes</h2>
+      <section id="testing"></section>
+      <p>
+        Verify the publisher account, region availability and data use declarations. Use the
+        dashboard preview to check all fields before submitting for review.
+      </p>
+    </main>
+    <script>
+      const data = JSON.parse(document.body.dataset.listing);
+      const el = (id) => document.getElementById(id);
+      const add = (parent, tag, txt = "") => {
+        const child = document.createElement(tag);
+        child.textContent = txt;
+        parent.append(child);
+        return child;
+      };
+      el("ver").textContent = "Version " + data.version;
+      el("zip").href = data.installer;
+      el("zip").textContent = data.installer;
+      el("title").textContent = data.title;
+      el("summary").textContent = data.summary;
+      function field(parent, label, value, rows) {
+        const bar = add(el(parent), "div");
+        bar.className = "bar";
+        add(bar, "strong", label);
+        const control = add(bar, "button", "Copy");
+        const box = add(el(parent), "textarea");
+        box.readOnly = true;
+        box.value = value;
+        box.rows = rows;
+        box.setAttribute("aria-label", label);
+        box.dir = "auto";
+        control.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(box.value);
+            control.textContent = "Copied";
+          } catch {
+            box.select();
+            control.textContent = "Press Ctrl/Cmd+C";
+          }
+          setTimeout(() => (control.textContent = "Copy"), 1700);
+        };
+        return { box, bar, control };
+      }
+      const desc = field("description", "Detailed description", data.descriptions.en, 12);
+      const languages = add(desc.bar, "select");
+      languages.setAttribute("aria-label", "Language");
+      desc.bar.insertBefore(languages, desc.control);
+      const names = new Intl.DisplayNames(["en"], { type: "language" });
+      for (const code of Object.keys(data.descriptions)) {
+        const opt = add(languages, "option", names.of(code.replace("_", "-")));
+        opt.value = code;
+      }
+      languages.value = "en";
+      languages.onchange = () => {
+        desc.box.value = data.descriptions[languages.value];
+        desc.box.scrollTop = 0;
+      };
+      function picture(src, label) {
+        const figure = add(el("images"), "figure");
+        const a = add(figure, "a");
+        a.href = src;
+        const img = add(a, "img");
+        img.src = src;
+        img.alt = label;
+        add(figure, "figcaption", label);
+      }
+      for (const file of data.shots)
+        picture(
+          "store/screenshots/" + file,
+          file.replace(".png", "").replaceAll("-", " ") + " · 1280 × 800",
+        );
+      picture("store/promos/small.png", "Small promo · 440 × 280");
+      picture("store/promos/marquee.png", "Marquee · 1400 × 560");
+      const repo = "https://github.com/santoshshinde2012/foldsby";
+      field("description", "Homepage", repo, 1);
+      field("description", "Support", repo + "/issues", 1);
+      field("privacy", "Privacy policy URL", repo + "/blob/main/docs/privacy.md", 2);
+      for (const [label, value] of data.fields)
+        field("privacy", label, value, Math.ceil(value.length / 100) + 1);
+      field("testing", "Optional testing instructions", data.review, 10);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+Foldsby suggests a folder when you save a bookmark in Chrome. It looks at the pages you’ve already saved and learns from the folders you choose.
+
+Save the way you already do
+
+Press Ctrl+D or ⌘D on a Mac, or use the star in Chrome. When there’s a clear match, Foldsby shows a small card on the page and explains the suggestion. Move the bookmark, pick another folder, keep it where it is or dismiss the card. Chrome’s own bookmark editor keeps focus until you interact with the page.
+
+Suggestions work on eligible HTTP and HTTPS pages where you allow site access. Use the toolbar to review a suggestion you missed. You can turn off in-page cards or switch off suggestions and learning from new saves in Settings.
+
+Give your folders some context
+
+Open Settings to rename folders, move a whole branch or clean up several names together. Review the affected paths before applying changes to Chrome. You can undo the batch while its confirmation is open.
+
+Add keywords such as “weekend routes” to a Travel folder. Searching for those words now finds pages in Travel and its subfolders, even when those words never appear in the page title.
+
+Find something you saved
+
+Search titles, sites, URLs, folders and personal notes. Explore related bookmarks, review suggested folders for older saves and compare possible duplicates before deciding what to delete.
+
+Your data stays in your browser
+
+Foldsby asks before reading your bookmark library. It uses bookmark titles, URLs, folders and dates to find matches, and checks the active page address after a save to show the card on the right page. Notes, folder keywords and learned preferences are encrypted locally. No account, analytics or remote service is required. Search and folder suggestions work offline.
+
+Chrome can sync your bookmarks independently. Opening a link visits its destination.

@@ -558,5 +558,128 @@
   },
   "recorder_settings_error_title": {
     "message": "Einstellungen nicht geladen"
+  },
+  "welcome_title": {
+    "message": "Organisieren Sie Ihre Lesezeichen mit Foldsby"
+  },
+  "welcome_library": {
+    "message": "Foldsby liest Titel, URLs und Ordner Ihrer Lesezeichen sowie das jeweilige Speicherdatum, um Ihre Bibliothek zu durchsuchen und Ordner vorzuschlagen. Dabei lernt Foldsby aus Ihrer Ordnerauswahl und Ihren Korrekturen."
+  },
+  "welcome_card": {
+    "message": "Nach dem Speichern prüft Foldsby die URL des aktiven Tabs, um einen Vorschlag auf der passenden Seite anzuzeigen. Sie können die Vorschläge in der Bibliothek deaktivieren."
+  },
+  "welcome_local": {
+    "message": "Ihre Notizen und Ihre bevorzugte Ordnerzuordnung bleiben auf diesem Gerät. Foldsby sendet keine Daten an einen Server. Chrome kann Lesezeichen unabhängig davon synchronisieren."
+  },
+  "welcome_accept": {
+    "message": "Zustimmen und Bibliothek öffnen"
+  },
+  "welcome_later": {
+    "message": "Jetzt nicht"
+  },
+  "welcome_failed": {
+    "message": "Ihre Auswahl konnte nicht gespeichert oder gelesen werden. Bitte versuchen Sie es erneut."
+  },
+  "folders_title": {
+    "message": "Ordner und Suche"
+  },
+  "folders_intro": {
+    "message": "Benennen Sie Ordner um oder verschieben Sie sie. Mit Suchbegriffen finden Sie Ihre Lesezeichen leichter."
+  },
+  "folders_filter": {
+    "message": "Ordner filtern"
+  },
+  "folders_name": {
+    "message": "Ordnername"
+  },
+  "folders_parent": {
+    "message": "Übergeordneter Ordner"
+  },
+  "folders_context": {
+    "message": "Suchkontext"
+  },
+  "folders_help": {
+    "message": "Fügen Sie Themen oder Synonyme hinzu. Damit finden Sie auch Lesezeichen in Unterordnern. Die Begriffe bleiben auf diesem Gerät."
+  },
+  "folders_example": {
+    "message": "z. B. Wandern, Italien, Sommerrouten"
+  },
+  "folders_style": {
+    "message": "Mehrere Ordner umbenennen"
+  },
+  "folders_spaces": {
+    "message": "Leerzeichen bereinigen"
+  },
+  "folders_case": {
+    "message": "Wortanfänge großschreiben"
+  },
+  "folders_lower": {
+    "message": "Kleinschreibung"
+  },
+  "folders_preview": {
+    "message": "Änderungen prüfen"
+  },
+  "folders_apply": {
+    "message": "Änderungen anwenden"
+  },
+  "folders_back": {
+    "message": "Zurück zur Bearbeitung"
+  },
+  "folders_discard": {
+    "message": "Änderungen verwerfen"
+  },
+  "folders_leave": {
+    "message": "Ungespeicherte Änderungen verwerfen?"
+  },
+  "folders_keep": {
+    "message": "Änderungen behalten"
+  },
+  "folders_done": {
+    "message": "Änderungen angewendet. Sie können sie rückgängig machen, bis Sie diese Einstellungen schließen."
+  },
+  "folders_undone": {
+    "message": "Änderungen rückgängig gemacht"
+  },
+  "folders_empty": {
+    "message": "Erstellen Sie zuerst einen Ordner in Chrome. Integrierte und verwaltete Ordner sind geschützt."
+  },
+  "folders_none": {
+    "message": "Keine passenden Ordner"
+  },
+  "folders_invalid": {
+    "message": "Geben Sie einen Namen mit 1 bis 60 Zeichen ein."
+  },
+  "folders_conflict": {
+    "message": "Zwei Ordner hätten am selben Ort denselben Namen. Wählen Sie unterschiedliche Namen."
+  },
+  "folders_cycle": {
+    "message": "Ein Ordner lässt sich weder in sich selbst noch in einen seiner Unterordner verschieben."
+  },
+  "folders_stale": {
+    "message": "Die Ordner oder ihre Einstellungen haben sich geändert. Öffnen Sie die Einstellungen erneut und prüfen Sie den aktuellen Stand."
+  },
+  "folders_pending": {
+    "message": "Bestätigen Sie zuerst in der Bibliothek die letzte Verschiebung eines Lesezeichens oder machen Sie sie rückgängig."
+  },
+  "folders_failed": {
+    "message": "Die Änderungen konnten nicht abgeschlossen werden. Prüfen Sie Ihre Ordner und versuchen Sie es erneut."
+  },
+  "folders_partial": {
+    "message": "Einige Änderungen ließen sich nicht rückgängig machen. Prüfen Sie die aktuellen Ordner in Chrome."
+  },
+  "folders_warning": {
+    "message": "Namen und Speicherorte ändern sich in Chrome und können mit anderen Geräten synchronisiert werden. Der Suchkontext bleibt lokal."
+  },
+  "folders_bulk_help": {
+    "message": "Gilt für die gefilterten Ordner. Prüfen Sie die Änderungen vor dem Speichern."
+  },
+  "folders_remove_context": {
+    "message": "Kontext entfernen"
+  },
+  "folders_clear": {
+    "message": "Eingaben zurücksetzen"
+  },
+  "folders_preferences": {
+    "message": "Voreinstellungen"
   }
 }

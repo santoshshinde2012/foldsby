@@ -118,8 +118,11 @@ export const test = base.extend<{ library: Page; site: Page }>({
       if (message.text().startsWith(marker)) workerViolations.push(message.text());
     });
     await worker.evaluate(watchLocalOnly, marker);
-    const page = await context.newPage();
-    await page.goto(new URL("src/bookmarks-local/index.html", worker.url()).href);
+    const entry = new URL("src/bookmarks-local/index.html", worker.url()).href;
+    const page =
+      context.pages().find((tab) => tab.url() === entry) ??
+      (await context.waitForEvent("page", { predicate: (tab) => tab.url() === entry }));
+    await page.getByRole("button", { name: "Agree and open library" }).click();
     await expect(page.getByRole("searchbox", { name: "Search bookmarks" })).toBeVisible();
     await use(page);
     expect(workerViolations).toEqual([]);

@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 import { test, expect } from "./fixtures";
+import { readStoredRules } from "./stored-rules";
 
 async function seed(page: Page) {
   const ids = await page.evaluate(async () => {
@@ -36,13 +37,7 @@ test("folder proposal needs approval and Undo restores the original folder and r
   const ids = await seed(library);
   const parent = () =>
     library.evaluate(async (id) => (await chrome.bookmarks.get(id))[0]?.parentId, ids.first);
-  const ruleCount = () =>
-    library.evaluate(async () => {
-      const rules = (await chrome.storage.local.get("bookmarks.rules"))["bookmarks.rules"];
-      if (rules === undefined) return 0;
-      if (!Array.isArray(rules)) throw new Error("Invalid stored filing rules");
-      return rules.length;
-    });
+  const ruleCount = async () => (await readStoredRules(library)).length;
   await button(library, "Review filing").click();
   const article = row(library, "React hooks guide");
   await article.getByRole("button", { name: "Review move" }).click();

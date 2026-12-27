@@ -574,5 +574,128 @@
   },
   "recorder_settings_error_title": {
     "message": "No se ha podido cargar la configuración"
+  },
+  "welcome_title": {
+    "message": "Organiza tus marcadores con Foldsby"
+  },
+  "welcome_library": {
+    "message": "Foldsby lee los títulos, las URL, las carpetas y las fechas de guardado de tus marcadores para buscar en tu biblioteca y sugerirte carpetas. Aprende de las carpetas que eliges y de tus correcciones."
+  },
+  "welcome_card": {
+    "message": "Al guardar un marcador, Foldsby comprueba la URL de la pestaña activa para mostrarte una sugerencia en la página correspondiente. Puedes desactivar las sugerencias en la biblioteca."
+  },
+  "welcome_local": {
+    "message": "Tus notas y preferencias de organización se quedan en este dispositivo. Foldsby no envía datos a ningún servidor. Chrome puede sincronizar tus marcadores por separado."
+  },
+  "welcome_accept": {
+    "message": "Aceptar y abrir la biblioteca"
+  },
+  "welcome_later": {
+    "message": "Ahora no"
+  },
+  "welcome_failed": {
+    "message": "No se ha podido guardar o leer tu elección. Vuelve a intentarlo."
+  },
+  "folders_title": {
+    "message": "Carpetas y búsqueda"
+  },
+  "folders_intro": {
+    "message": "Cambia el nombre o la ubicación de las carpetas y añade palabras clave para encontrar tus marcadores."
+  },
+  "folders_filter": {
+    "message": "Filtrar carpetas"
+  },
+  "folders_name": {
+    "message": "Nombre de la carpeta"
+  },
+  "folders_parent": {
+    "message": "Carpeta superior"
+  },
+  "folders_context": {
+    "message": "Contexto de búsqueda"
+  },
+  "folders_help": {
+    "message": "Añade temas o sinónimos. Estas palabras también sirven para encontrar marcadores en subcarpetas y se guardan solo en este dispositivo."
+  },
+  "folders_example": {
+    "message": "p. ej., senderismo, Italia, rutas de verano"
+  },
+  "folders_style": {
+    "message": "Renombrar en bloque"
+  },
+  "folders_spaces": {
+    "message": "Corregir espacios"
+  },
+  "folders_case": {
+    "message": "Inicial de cada palabra en mayúscula"
+  },
+  "folders_lower": {
+    "message": "Minúsculas"
+  },
+  "folders_preview": {
+    "message": "Revisar cambios"
+  },
+  "folders_apply": {
+    "message": "Aplicar cambios"
+  },
+  "folders_back": {
+    "message": "Volver a editar"
+  },
+  "folders_discard": {
+    "message": "Descartar cambios"
+  },
+  "folders_leave": {
+    "message": "¿Descartar los cambios sin guardar?"
+  },
+  "folders_keep": {
+    "message": "Conservar cambios"
+  },
+  "folders_done": {
+    "message": "Cambios aplicados. Puedes deshacerlos hasta que cierres esta configuración."
+  },
+  "folders_undone": {
+    "message": "Cambios deshechos"
+  },
+  "folders_empty": {
+    "message": "Crea una carpeta en Chrome para empezar. Las carpetas predeterminadas y las administradas están protegidas."
+  },
+  "folders_none": {
+    "message": "Ninguna carpeta coincide"
+  },
+  "folders_invalid": {
+    "message": "Escribe un nombre de entre 1 y 60 caracteres."
+  },
+  "folders_conflict": {
+    "message": "Dos carpetas tendrían el mismo nombre en la misma ubicación. Elige nombres distintos."
+  },
+  "folders_cycle": {
+    "message": "No puedes mover una carpeta a sí misma ni a una de sus subcarpetas."
+  },
+  "folders_stale": {
+    "message": "Las carpetas o su configuración han cambiado. Vuelve a abrir Configuración y revisa la versión más reciente."
+  },
+  "folders_pending": {
+    "message": "Primero, confirma o deshaz en la biblioteca el último cambio de carpeta de un marcador."
+  },
+  "folders_failed": {
+    "message": "No se han podido completar los cambios. Revisa tus carpetas y vuelve a intentarlo."
+  },
+  "folders_partial": {
+    "message": "No se han podido deshacer algunos cambios. Comprueba cómo han quedado las carpetas en Chrome."
+  },
+  "folders_warning": {
+    "message": "Los nombres y las ubicaciones cambian en Chrome y pueden sincronizarse con otros dispositivos. El contexto de búsqueda se queda en este dispositivo."
+  },
+  "folders_bulk_help": {
+    "message": "Se aplica a las carpetas filtradas. Revisa los cambios antes de guardar."
+  },
+  "folders_remove_context": {
+    "message": "Quitar contexto"
+  },
+  "folders_clear": {
+    "message": "Borrar cambios"
+  },
+  "folders_preferences": {
+    "message": "Preferencias"
   }
 }

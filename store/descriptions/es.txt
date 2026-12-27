@@ -1,0 +1,11 @@
+Organiza tus marcadores de Chrome y encuentra enseguida aquel artículo que guardaste.
+
+Pulsa Ctrl+D o ⌘D en Mac, como siempre. En los sitios compatibles a los que hayas dado acceso a Foldsby, verás una sugerencia en la propia página solo si hay una carpeta que destaca claramente. También verás el motivo, por ejemplo, que ya guardaste allí varias páginas del mismo sitio.
+
+Puedes mover el marcador a esa carpeta, dejarlo donde está o elegir otra carpeta disponible. Foldsby aprende de tus correcciones en este dispositivo. Puedes deshacer el último traslado realizado con la extensión.
+
+Al empezar, Foldsby pide tu permiso para usar los datos de tus marcadores. Puedes renombrar y mover carpetas y añadir palabras clave locales que también se aplican a las subcarpetas.
+
+Busca por título, nota, sitio, carpeta o URL. Revisa los posibles duplicados y compara los enlaces antes de borrar nada.
+
+Foldsby funciona en tu dispositivo, sin conexión ni cuenta. Chrome puede sincronizar tus marcadores por separado según tu configuración.

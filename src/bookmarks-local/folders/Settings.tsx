@@ -1,0 +1,277 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Icon } from "../../components/icons";
+import { Button, IconButton } from "../../components/ui/Button";
+import { t } from "../../i18n";
+import type { LibraryData } from "../library-data";
+import { Preferences } from "../suggestions/Preferences";
+import { FolderEditor } from "./FolderEditor";
+import { applyBatch, undoBatch, type AppliedBatch } from "./changes";
+import { editsFor, type Draft } from "./drafts";
+import { planFolders } from "./refactor";
+
+function message(code: unknown) {
+  switch (code) {
+    case "cycle":
+      return t("folders_cycle");
+    case "invalid":
+      return t("folders_invalid");
+    case "conflict":
+      return t("folders_conflict");
+    case "protected":
+    case "stale":
+      return t("folders_stale");
+    case "pending":
+      return t("folders_pending");
+    case "rollback-incomplete":
+      return t("folders_partial");
+    default:
+      return t("folders_failed");
+  }
+}
+
+type Page = "edit" | "review" | "saved" | "undone" | "discard";
+
+export function Settings({
+  data,
+  initial,
+  onChange,
+  onClose,
+}: {
+  data: LibraryData;
+  initial: string | null;
+  onChange: () => void;
+  onClose: () => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [snapshot] = useState(data);
+  const [drafts, setDrafts] = useState<ReadonlyMap<string, Draft>>(() => new Map());
+  const [page, setPage] = useState<Page>("edit");
+  const [preferences, setPreferences] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [receipt, setReceipt] = useState<AppliedBatch>();
+  const { edits, keywords } = useMemo(
+    () => editsFor(snapshot.folders, snapshot.contexts, drafts),
+    [snapshot, drafts],
+  );
+  const plan = useMemo(() => planFolders(snapshot.folders, edits), [snapshot, edits]);
+  const dirty = edits.length > 0 || keywords.size > 0;
+  const final = page === "saved" || page === "undone";
+  const preview = useMemo(() => {
+    const paths = new Map(plan.changes.map((change) => [change.id, change]));
+    return snapshot.folders
+      .filter((f) => paths.has(f.id) || keywords.has(f.id))
+      .map((f) => ({ folder: f, change: paths.get(f.id) }));
+  }, [snapshot, keywords, plan]);
+  useEffect(() => {
+    const el = dialog.current!;
+    el.showModal();
+    return () => el.close();
+  }, []);
+  function update(rows: Draft[]) {
+    setError("");
+    setDrafts((current) => {
+      const next = new Map(current);
+      for (const row of rows) next.set(row.id, row);
+      return next;
+    });
+  }
+  function close() {
+    if (busy) return;
+    if (!dirty || final) onClose();
+    else if (page === "discard") setPage("edit");
+    else {
+      setPreferences(false);
+      setPage("discard");
+    }
+  }
+  async function perform() {
+    if (busy || plan.error || !dirty) return;
+    setError("");
+    setBusy(true);
+    try {
+      if (receipt) {
+        await undoBatch(receipt);
+        setPage("undone");
+      } else {
+        setReceipt(
+          await applyBatch({
+            snapshot: snapshot.folders,
+            edits,
+            contexts: snapshot.contexts,
+            keywords,
+          }),
+        );
+        setPage("saved");
+      }
+    } catch (reason) {
+      setError(
+        message(reason && typeof reason === "object" && "code" in reason ? reason.code : null),
+      );
+    } finally {
+      setBusy(false);
+      onChange();
+    }
+  }
+  const heading = preferences
+    ? t("folders_preferences")
+    : page === "discard"
+      ? t("folders_leave")
+      : page === "review"
+        ? t("folders_preview")
+        : t("folders_title");
+  return (
+    <dialog
+      ref={dialog}
+      className="m-auto w-full max-w-4xl overflow-hidden rounded-2xl border border-line bg-canvas p-0 text-ink shadow-float backdrop:bg-ink/30"
+      aria-label={t("popup_tile_settings_title")}
+      onCancel={(event) => {
+        event.preventDefault();
+        close();
+      }}
+    >
+      <div className="flex max-h-[90vh] flex-col">
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 md:px-7">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-segment-on text-segment-on-ink">
+              <Icon name={preferences ? "settings" : "folder"} />
+            </span>
+            <div>
+              <h2 className="text-title font-semibold tracking-tight">{heading}</h2>
+              {page === "edit" && !preferences && (
+                <p className="mt-0.5 text-caption text-muted">{t("folders_intro")}</p>
+              )}
+            </div>
+          </div>
+          {page === "edit" && (
+            <Button variant="ghost" size="sm" onClick={() => setPreferences(!preferences)}>
+              {t(preferences ? "folders_title" : "folders_preferences")}
+            </Button>
+          )}
+          <IconButton
+            size="sm"
+            aria-label={t("options_bookmarks_close_button")}
+            disabled={busy}
+            onClick={close}
+          >
+            <Icon name="x" />
+          </IconButton>
+        </header>
+        {preferences ? (
+          <div className="mx-auto w-full max-w-xl overflow-auto px-6 py-8">
+            <Preferences />
+          </div>
+        ) : page === "edit" ? (
+          <FolderEditor data={snapshot} drafts={drafts} update={update} initial={initial} />
+        ) : page === "discard" ? null : (
+          <div className="min-h-0 overflow-y-auto px-6 py-5 text-body">
+            <p role="status" className="mb-4 rounded-xl bg-surface p-3 text-lead font-medium">
+              {t(
+                page === "saved"
+                  ? "folders_done"
+                  : page === "undone"
+                    ? "folders_undone"
+                    : "folders_warning",
+              )}
+            </p>
+            {page !== "undone" && (
+              <ul className="divide-y divide-line">
+                {preview.map(({ folder, change }) => (
+                  <li key={folder.id} className="space-y-1 break-words py-3">
+                    {change && (
+                      <div dir="auto" className="text-caption text-muted">
+                        {change.before}
+                      </div>
+                    )}
+                    <div className="flex items-center gap-2 font-medium">
+                      <Icon name="folder" className="shrink-0 text-link" />
+                      <span dir="auto">{change?.after ?? folder.path}</span>
+                    </div>
+                    {keywords.has(folder.id) && (
+                      <div className="text-muted">
+                        <span className="font-medium">{t("folders_context")}</span>
+                        {snapshot.contexts.has(folder.id) && (
+                          <del className="ms-2" dir="auto">
+                            {snapshot.contexts.get(folder.id)}
+                          </del>
+                        )}
+                        <span dir="auto" className="ms-2 text-ink">
+                          {keywords.get(folder.id) || t("folders_remove_context")}
+                        </span>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+        {(error || (!preferences && page === "edit" && plan.error)) && (
+          <p role="alert" className="mx-5 mb-3 rounded-xl bg-warn-soft p-3 text-body text-warn-ink">
+            {error || message(plan.error)}
+          </p>
+        )}
+        <footer className="flex flex-wrap items-center justify-end gap-2 border-t border-line px-5 py-4 md:px-7">
+          {preferences ? (
+            <Button onClick={() => setPreferences(false)}>{t("folders_back")}</Button>
+          ) : page === "edit" ? (
+            <>
+              {dirty && (
+                <Button
+                  variant="ghost"
+                  onClick={() => {
+                    setError("");
+                    setDrafts(new Map());
+                  }}
+                >
+                  {t("folders_clear")}
+                </Button>
+              )}
+              <Button
+                variant="primary"
+                disabled={!dirty || !!plan.error}
+                onClick={() => setPage("review")}
+              >
+                {t("folders_preview")}
+                {preview.length ? " · " + preview.length : ""}
+              </Button>
+            </>
+          ) : page === "discard" ? (
+            <>
+              <Button onClick={() => setPage("edit")}>{t("folders_back")}</Button>
+              <Button variant="danger" onClick={onClose}>
+                {t("folders_discard")}
+              </Button>
+            </>
+          ) : page === "review" ? (
+            <>
+              <Button
+                disabled={busy}
+                onClick={() => {
+                  setError("");
+                  setPage("edit");
+                }}
+              >
+                {t("folders_back")}
+              </Button>
+              <Button variant="primary" disabled={busy} onClick={() => void perform()}>
+                {t(busy ? "common_working" : "folders_apply")}
+              </Button>
+            </>
+          ) : (
+            <>
+              {page === "saved" && (
+                <Button disabled={busy} onClick={() => void perform()}>
+                  {t("bookmarks_toast_undo")}
+                </Button>
+              )}
+              <Button variant="primary" disabled={busy} onClick={onClose}>
+                {t(page === "saved" ? "folders_keep" : "options_bookmarks_close_button")}
+              </Button>
+            </>
+          )}
+        </footer>
+      </div>
+    </dialog>
+  );
+}

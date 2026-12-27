@@ -542,5 +542,128 @@
   },
   "recorder_settings_error_title": {
     "message": "无法加载设置"
+  },
+  "welcome_title": {
+    "message": "用 Foldsby 整理书签"
+  },
+  "welcome_library": {
+    "message": "Foldsby 会读取书签的标题、网址、所在文件夹和保存日期，以便搜索书签库并推荐文件夹。它会根据您对保存位置的选择和更改来学习您的偏好。"
+  },
+  "welcome_card": {
+    "message": "保存书签后，Foldsby 会检查当前标签页的网址，仅在网址与所保存的网页一致时显示建议。您可以在书签库中关闭建议。"
+  },
+  "welcome_local": {
+    "message": "您的备注和书签归类偏好保留在本机。Foldsby 不会向任何服务器发送数据。Chrome 可能会单独同步书签。"
+  },
+  "welcome_accept": {
+    "message": "同意并打开书签库"
+  },
+  "welcome_later": {
+    "message": "暂不启用"
+  },
+  "welcome_failed": {
+    "message": "无法保存或读取您的选择，请重试。"
+  },
+  "folders_title": {
+    "message": "文件夹与搜索"
+  },
+  "folders_intro": {
+    "message": "重命名或移动文件夹，添加关键词，方便查找书签。"
+  },
+  "folders_filter": {
+    "message": "筛选文件夹"
+  },
+  "folders_name": {
+    "message": "文件夹名称"
+  },
+  "folders_parent": {
+    "message": "上级文件夹"
+  },
+  "folders_context": {
+    "message": "搜索关键词"
+  },
+  "folders_help": {
+    "message": "添加主题或同义词。这些词也能用于查找子文件夹中的书签，并且只保存在本机。"
+  },
+  "folders_example": {
+    "message": "例如徒步、意大利、夏季路线"
+  },
+  "folders_style": {
+    "message": "批量重命名"
+  },
+  "folders_spaces": {
+    "message": "清理多余空格"
+  },
+  "folders_case": {
+    "message": "单词首字母大写"
+  },
+  "folders_lower": {
+    "message": "全部小写"
+  },
+  "folders_preview": {
+    "message": "检查更改"
+  },
+  "folders_apply": {
+    "message": "应用更改"
+  },
+  "folders_back": {
+    "message": "返回编辑"
+  },
+  "folders_discard": {
+    "message": "放弃更改"
+  },
+  "folders_leave": {
+    "message": "要放弃未保存的更改吗？"
+  },
+  "folders_keep": {
+    "message": "保留更改"
+  },
+  "folders_done": {
+    "message": "更改已应用。关闭此设置页面前，您可以撤消这些更改。"
+  },
+  "folders_undone": {
+    "message": "已撤消更改"
+  },
+  "folders_empty": {
+    "message": "请先在 Chrome 中创建文件夹。内置文件夹和受管理的文件夹受保护。"
+  },
+  "folders_none": {
+    "message": "没有匹配的文件夹"
+  },
+  "folders_invalid": {
+    "message": "请输入 1 至 60 个字符的名称。"
+  },
+  "folders_conflict": {
+    "message": "更改后，同一位置会有两个同名文件夹。请使用不同的名称。"
+  },
+  "folders_cycle": {
+    "message": "不能将文件夹移入其自身或其子文件夹。"
+  },
+  "folders_stale": {
+    "message": "文件夹或其设置已更改。请重新打开设置，查看最新内容。"
+  },
+  "folders_pending": {
+    "message": "请先在书签库中确认或撤消上一次移动书签的操作。"
+  },
+  "folders_failed": {
+    "message": "未能完成更改。请检查文件夹后重试。"
+  },
+  "folders_partial": {
+    "message": "部分更改无法撤消。请检查 Chrome 中文件夹的当前状态。"
+  },
+  "folders_warning": {
+    "message": "名称和位置会在 Chrome 中更改，并可能同步到其他设备。搜索关键词仅保存在本机。"
+  },
+  "folders_bulk_help": {
+    "message": "适用于筛选出的文件夹。请在保存前检查更改。"
+  },
+  "folders_remove_context": {
+    "message": "移除关键词"
+  },
+  "folders_clear": {
+    "message": "清除编辑内容"
+  },
+  "folders_preferences": {
+    "message": "偏好设置"
   }
 }

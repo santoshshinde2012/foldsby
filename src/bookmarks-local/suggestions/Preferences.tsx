@@ -4,20 +4,25 @@ import { FOCUS } from "../../bookmarks/components";
 import { ENABLED_KEY, POPUPS_KEY, popupsEnabled, suggestionsEnabled } from "./session";
 
 export function Preferences(): JSX.Element {
-  const [active, setActive] = useState(false);
+  const [active, setActive] = useState<boolean>();
   const [popups, setPopups] = useState(false);
   const [blocked, setBlocked] = useState(false);
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState("");
   useEffect(() => {
+    let generation = 0;
     const read = () => {
+      const current = ++generation;
       void Promise.all([suggestionsEnabled(), popupsEnabled()]).then(
         ([enabled, cards]) => {
+          if (current !== generation) return;
           setActive(enabled);
           setPopups(cards);
           setBusy(false);
         },
-        () => setError(t("recorder_settings_error_title")),
+        () => {
+          if (current === generation) setError(t("recorder_settings_error_title"));
+        },
       );
     };
     const onStorage = (changes: Record<string, chrome.storage.StorageChange>) => {
@@ -35,11 +40,20 @@ export function Preferences(): JSX.Element {
     readAccess();
     read();
     return () => {
+      generation++;
       chrome.storage.local.onChanged.removeListener(onStorage);
       chrome.permissions.onAdded.removeListener(readAccess);
       chrome.permissions.onRemoved.removeListener(readAccess);
     };
   }, []);
+  // Until storage resolves, an unchecked control would incorrectly imply
+  // that suggestions are already off.
+  if (active === undefined)
+    return (
+      <p role={error ? "alert" : "status"} className="text-body">
+        {error || t("common_working")}
+      </p>
+    );
   const toggle = async (cards: boolean) => {
     setBusy(true);
     setError("");
@@ -57,7 +71,7 @@ export function Preferences(): JSX.Element {
     }
   };
   return (
-    <div className="space-y-2 text-caption text-muted">
+    <div className="space-y-3 text-body text-muted">
       <label className="flex items-center justify-between gap-2 font-medium text-ink">
         {t("bookmarks_save_active")}
         <input

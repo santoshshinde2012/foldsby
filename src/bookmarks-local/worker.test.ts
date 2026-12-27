@@ -76,13 +76,15 @@ function port(name: string, overrides: Partial<typeof sender>) {
   };
 }
 
-async function start() {
+async function start(consented = true) {
   vi.resetModules();
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
   const error = vi.spyOn(console, "error").mockImplementation(() => {});
   const locks = lockQueue();
   vi.stubGlobal("navigator", { locks });
   const local = storage();
+  if (consented) local.data.set("foldsby.consent.v1", true);
+  const onInstalled = event<[{ reason: string }]>();
   const session = storage();
   const action = {
     onClicked: event(),
@@ -138,7 +140,7 @@ async function start() {
   const browser = {
     action,
     bookmarks,
-    runtime: { id: sender.id, getURL: (path: string) => base + path, onConnect },
+    runtime: { id: sender.id, getURL: (path: string) => base + path, onConnect, onInstalled },
     tabs: { create, query },
     permissions: { onRemoved },
     scripting: { executeScript },
@@ -186,6 +188,7 @@ async function start() {
   return {
     action,
     bookmarks,
+    onInstalled,
     onConnect,
     onRemoved,
     executeScript,
@@ -218,7 +221,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-it("registers the cold worker before any native read and opens the packaged manager only on click", async () => {
+it("registers the cold worker before any native read and opens the packaged manager from the toolbar", async () => {
   const {
     action,
     bookmarks,
@@ -698,4 +701,46 @@ it("protects the previous Undo until the user explicitly replaces it on a subseq
   expect(latest.disconnect).toHaveBeenCalledOnce();
   expect(bookmarks.move).toHaveBeenCalledOnce();
   expect(second.parentId).toBe("1");
+});
+
+it("requests consent on install and ignores new saves until the user agrees", async () => {
+  const { onInstalled, create, save, bookmarks, session, local, executeScript, settle } =
+    await start(false);
+  onInstalled.fire({ reason: "install" });
+  await settle();
+  expect(create).toHaveBeenCalledExactlyOnceWith({ url: base + LIBRARY_PATH });
+  save();
+  await settle();
+  expect(bookmarks.getTree).not.toHaveBeenCalled();
+  expect(session.set).not.toHaveBeenCalled();
+  expect(executeScript).not.toHaveBeenCalled();
+  await local.set({ "foldsby.consent.v1": true });
+  onInstalled.fire({ reason: "update" });
+  save();
+  await settle();
+  expect(create).toHaveBeenCalledOnce();
+  expect(bookmarks.getTree).toHaveBeenCalled();
+  expect(executeScript).toHaveBeenCalledOnce();
+});
+it("keeps all bookmark processing off when the consent value is invalid", async () => {
+  const { local, save, settle, bookmarks, session } = await start();
+  local.data.set("foldsby.consent.v1", "yes");
+  save();
+  await settle();
+  expect(bookmarks.getTree).not.toHaveBeenCalled();
+  expect(session.set).not.toHaveBeenCalled();
+});
+
+it("invalidates an outstanding card when the local consent choice is cleared", async () => {
+  const { local, save, settle, connect, bookmarks, session, action } = await start();
+  save();
+  await settle();
+  const view = connect();
+  await local.remove("foldsby.consent.v1");
+  view.onMessage.fire({ kind: "move", id: "2" });
+  await settle();
+  expect(view.disconnect).toHaveBeenCalledOnce();
+  expect(bookmarks.move).not.toHaveBeenCalled();
+  expect(session.data.has(SAVE_KEY)).toBe(false);
+  expect(action.setBadgeText).toHaveBeenLastCalledWith({ text: "" });
 });

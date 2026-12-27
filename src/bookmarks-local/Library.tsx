@@ -21,7 +21,8 @@ import { useMoveReview } from "./useMoveReview";
 import { Results, Search, type ResultGroup } from "./Results";
 import { useDuplicateReview, useFilingReview } from "./review";
 import { SUGGESTION_SAMPLE_SIZE, suggestedSearches } from "./suggestions";
-import { Preferences } from "./suggestions/Preferences";
+import { Settings } from "./folders/Settings";
+import { editable } from "./folders/refactor";
 import { SaveReview } from "./suggestions/SaveReview";
 import { SavePopup } from "./suggestions/SavePopup";
 
@@ -103,7 +104,7 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
   const [query, setQuery] = useState("");
   const [scopeId, setScopeId] = useState<string | null>(null);
   const [pages, setPages] = useState(1);
-  const [showPreferences, setShowPreferences] = useState(false);
+  const [settings, setSettings] = useState(false);
   const [target, setTarget] = useState<ReviewTarget | null>(null);
   const { recovery, canMove, onChange, pendingId, feedback } = useMoveReview(data, refresh);
   const results = useRef<HTMLDivElement>(null);
@@ -219,17 +220,15 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
         <div className="space-y-3 border-t border-line px-2 pt-4">
           <button
             type="button"
-            aria-expanded={showPreferences}
-            aria-controls="save-preferences"
-            className={`rounded text-body font-medium text-muted md:hidden ${FOCUS}`}
-            onClick={() => setShowPreferences(!showPreferences)}
+            aria-haspopup="dialog"
+            className={`flex w-full items-center gap-2.5 rounded-xl border border-line bg-canvas px-3 py-2.5 text-body font-medium hover:border-line-strong ${FOCUS}`}
+            onClick={() => setSettings(true)}
           >
+            <Icon name="settings" />
             {t("popup_tile_settings_title")}
+            <Icon name="chevron-right" className="ms-auto text-muted" />
           </button>
-          <div id="save-preferences" className={showPreferences ? "block" : "hidden md:block"}>
-            <Preferences />
-          </div>
-          <div className="hidden space-y-3 md:block">
+          <div className="space-y-3">
             <div className="flex items-center gap-2 text-caption text-muted">
               <Icon name="shield" className="shrink-0" />
               {t("bookmarks_local_privacy")}
@@ -332,6 +331,20 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
               <Icon name="x" />
             </IconButton>
           </div>
+        )}
+        {folder && editable(folder) && (
+          <button
+            type="button"
+            className={`mb-4 flex w-full items-center gap-2 rounded-xl border border-line bg-raised px-3 py-2 text-start text-caption text-muted hover:border-line-strong ${FOCUS}`}
+            onClick={() => setSettings(true)}
+          >
+            <Icon name="sparkles" className="shrink-0 text-link" />
+            <span className="font-medium text-ink">{t("folders_context")}</span>
+            <span dir="auto" className="min-w-0 flex-1 truncate">
+              {data.contexts.get(folder.id) || t("folders_example")}
+            </span>
+            <Icon name="rewrite" className="shrink-0" />
+          </button>
         )}
         {range && (
           <p className="mb-3 rounded-lg bg-raised p-2 text-caption text-muted">
@@ -442,6 +455,14 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
           )}
         </div>
       </main>
+      {settings && (
+        <Settings
+          data={data}
+          initial={scopeId}
+          onClose={() => setSettings(false)}
+          onChange={onChange}
+        />
+      )}
       {target && (
         <BookmarkDialog
           target={target}

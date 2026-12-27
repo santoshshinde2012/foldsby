@@ -25,8 +25,8 @@ import {
 //   scoreBookmark ─────  AND over the required terms, boosts for everything else
 //
 // Matching model: every required token must hit somewhere (title / host /
-// folder / url / user's note) — AND semantics, so "react hooks" doesn't surface a generic
-// React page. Each hit is weighted by field (title > note > host > folder > url) with a
+// folder / url / note / folder context) — AND semantics, so "react hooks" doesn't surface a generic
+// React page. Each hit is weighted by field (title > note > host > folder > url > context) with a
 // word-boundary/prefix bonus; the date range, the soft terms and a gentle
 // recency nudge then order the survivors. Nothing but a required token can
 // exclude a bookmark, which is the rule that keeps a mis-read date from hiding
@@ -52,6 +52,8 @@ export interface ManagerBookmark {
   folderPath: string;
   /** Optional user-authored reason or excerpt, stored only for opted-in sources. */
   note?: string;
+  /** Searchable descriptions from this folder and its ancestors. */
+  folderContext?: string;
   /** chrome.bookmarks dateAdded (ms epoch); 0 when unknown. */
   dateAdded: number;
 }
@@ -77,7 +79,7 @@ export const QUERY_LIMITS = {
   MAX_AGO_UNITS: 120,
 } as const;
 
-const WEIGHT = { title: 6, note: 5, host: 4, folder: 2, url: 1 } as const;
+const WEIGHT = { title: 6, note: 5, host: 4, folder: 2, url: 1, context: 0.5 } as const;
 
 /** A hit on another name for the same thing, versus the word itself. */
 const ALTERNATE_WEIGHT = 2;
@@ -1169,6 +1171,11 @@ export function scoreBookmark(
   const folder = bm.folderPath.toLowerCase();
   const url = bm.url.toLowerCase();
   const note = bm.note?.toLowerCase() ?? "";
+  const context = bm.folderContext?.toLowerCase().normalize("NFC") ?? "";
+  // A shared description can supply a missing term, but should not inflate
+  // the score of every bookmark that already matches the word directly.
+  const contextHit = (term: string) =>
+    context ? WEIGHT.context * scoreField(context, term.normalize("NFC"), 1) : 0;
 
   const anyField = (term: string, weight: number): number =>
     scoreField(title, term, weight) +
@@ -1192,6 +1199,12 @@ export function scoreBookmark(
       continue;
     }
 
+    const inherited = contextHit(token);
+    if (inherited) {
+      score += inherited;
+      continue;
+    }
+
     // The literal word is nowhere. Before excluding the bookmark, try the other
     // names for the same thing.
     //
@@ -1212,7 +1225,7 @@ export function scoreBookmark(
     for (const alt of alternatesFor(token)) {
       // Alternates score strictly below a literal hit, so a page that really
       // says "javascript" always outranks one that only says "es6".
-      best = Math.max(best, anyField(alt, ALTERNATE_WEIGHT));
+      best = Math.max(best, anyField(alt, ALTERNATE_WEIGHT) || contextHit(alt));
     }
     if (best === 0) {
       // No name for this token lands anywhere. Smart search may still vouch

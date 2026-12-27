@@ -4,6 +4,16 @@
 
 ### Added
 
+- Settings lets you rename or move folders, preview naming changes across a filtered set and undo the batch while the confirmation stays open.
+- Search includes local folder keywords and passes them down to subfolders.
+- A welcome screen asks for agreement before Foldsby reads the bookmark library. Settings → Preferences controls save suggestions and page cards.
+- Notes, filing rules and folder keywords use local authenticated encryption. Existing notes and rules migrate on their first successful read.
+- The Web Store materials include screenshots, promotional graphics, localized descriptions, reviewer instructions and a privacy policy.
+
+## [1.0.6]
+
+### Added
+
 - Foldsby suggests a folder when you save a new bookmark in Chrome. The
   in-page card explains the match and lets you move the bookmark, choose a
   different folder, keep the original location or dismiss the suggestion.

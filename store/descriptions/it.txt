@@ -1,0 +1,11 @@
+Organizza i preferiti di Chrome e ritrova le pagine che hai salvato.
+
+Premi Ctrl+D o ⌘D su Mac, come sempre. Sui siti compatibili a cui hai consentito l’accesso, Foldsby ti suggerisce una cartella direttamente nella pagina solo quando è chiaramente la più adatta. Ti spiega anche perché, ad esempio se ci hai già salvato altre pagine dello stesso sito.
+
+Puoi spostare il preferito nella cartella suggerita, lasciarlo dov’è o scegliere un’altra cartella disponibile. Foldsby impara dalle tue correzioni su questo dispositivo. Puoi annullare l’ultimo spostamento effettuato con l’estensione.
+
+Al primo avvio Foldsby ti chiede il consenso per usare i dati dei preferiti. Puoi rinominare e spostare le cartelle e aggiungere parole chiave locali valide anche per le sottocartelle.
+
+Cerca per titolo, nota, sito, cartella o URL. Esamina i possibili duplicati e confronta i link prima di eliminarli.
+
+Foldsby funziona in locale, anche offline, senza bisogno di un account. In base alle tue impostazioni, Chrome può sincronizzare i preferiti tra i tuoi dispositivi indipendentemente da Foldsby.

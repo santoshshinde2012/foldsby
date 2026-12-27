@@ -1,0 +1,11 @@
+Foldsby hilft Ihnen, Ihre Chrome-Lesezeichen zu sortieren und später wiederzufinden.
+
+Setzen Sie Ihr Lesezeichen in Chrome wie gewohnt mit Strg+D (Ctrl+D) oder auf dem Mac mit ⌘D. Auf unterstützten Websites, für die Sie den Zugriff erlaubt haben, erscheint ein Vorschlag direkt auf der Seite. Foldsby meldet sich nur, wenn ein Ordner eindeutig am besten passt, und erklärt Ihnen den Grund.
+
+Sie können das Lesezeichen dorthin verschieben, am bisherigen Ort lassen oder einen anderen verfügbaren Ordner auswählen. Foldsby lernt auf diesem Gerät aus Ihren Korrekturen. Die letzte Verschiebung in Foldsby können Sie rückgängig machen.
+
+Beim ersten Start bittet Foldsby um Ihre Zustimmung zur Nutzung Ihrer Lesezeichendaten. Sie können Ordner umbenennen, verschieben und lokale Suchbegriffe vergeben, die auch für Unterordner gelten.
+
+Durchsuchen Sie Titel, Notizen, Websites, Ordner und URLs. Prüfen Sie mögliche Duplikate und vergleichen Sie die Links vor dem Löschen.
+
+Foldsby arbeitet lokal und funktioniert auch offline, ganz ohne Konto. Je nach Einstellung synchronisiert Chrome Ihre Lesezeichen unabhängig davon auf Ihren Geräten.

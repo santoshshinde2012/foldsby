@@ -1,4 +1,5 @@
 import { BOOKMARK_DATA_KEYS } from "./data-keys";
+import { readCollection, writeCollection } from "./private-collections";
 import { getManagerData } from "./manager";
 import type { ManagerBookmark } from "./search";
 
@@ -97,8 +98,7 @@ function parseRecords(raw: unknown): BookmarkKnowledgeRecord[] {
 /** A failed read is an error, never an empty store to write over. */
 async function readStoredRecords(): Promise<BookmarkKnowledgeRecord[]> {
   try {
-    const stored = await chrome.storage.local.get(BOOKMARK_DATA_KEYS.knowledge);
-    return parseRecords(stored[BOOKMARK_DATA_KEYS.knowledge]);
+    return await readCollection(BOOKMARK_DATA_KEYS.knowledge, parseRecords);
   } catch {
     throw new BookmarkKnowledgeError("storage", "Could not read bookmark references");
   }
@@ -110,7 +110,7 @@ export async function getBookmarkKnowledgeReview(
   snapshot?: readonly ManagerBookmark[],
 ): Promise<BookmarkKnowledgeReviewItem[]> {
   const [records, bookmarks] = await Promise.all([
-    readStoredRecords(),
+    serialize(readStoredRecords),
     snapshot ?? getManagerData().then((data) => data.bookmarks),
   ]);
   const liveById = new Map(bookmarks.map((bookmark) => [bookmark.id, bookmark]));
@@ -190,8 +190,7 @@ export async function setBookmarkKnowledge(
       const next = records.filter(
         (record) => record.bookmarkId !== bookmarkId || record.url !== url,
       );
-      if (next.length !== records.length)
-        await chrome.storage.local.set({ [BOOKMARK_DATA_KEYS.knowledge]: next });
+      if (next.length !== records.length) await writeCollection(BOOKMARK_DATA_KEYS.knowledge, next);
       return;
     }
 
@@ -215,7 +214,7 @@ export async function setBookmarkKnowledge(
       }
       next[index] = record;
     }
-    await chrome.storage.local.set({ [BOOKMARK_DATA_KEYS.knowledge]: next });
+    await writeCollection(BOOKMARK_DATA_KEYS.knowledge, next);
   });
 }
 
@@ -254,6 +253,6 @@ export async function reapproveBookmarkKnowledge(
     }
     const next = [...records];
     next[index] = { bookmarkId, url: currentUrl, note };
-    await chrome.storage.local.set({ [BOOKMARK_DATA_KEYS.knowledge]: next });
+    await writeCollection(BOOKMARK_DATA_KEYS.knowledge, next);
   });
 }

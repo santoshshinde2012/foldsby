@@ -14,7 +14,8 @@
   <a href="#try-it">Try it</a> ·
   <a href="docs/privacy.md">Privacy</a> ·
   <a href="docs/architecture.md">Architecture</a> ·
-  <a href="CHANGELOG.md">Changelog</a>
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="store/">Store materials</a>
 </p>
 
 Press <kbd>Ctrl</kbd> + <kbd>D</kbd> or <kbd>⌘</kbd> + <kbd>D</kbd> as usual.
@@ -38,7 +39,9 @@ pnpm build
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
 2. Choose **Load unpacked** and select the **`dist/`** folder inside `foldsby`.
-3. Pin **Foldsby · Smart Bookmarks** to open the library from the toolbar.
+3. Read the welcome screen. Choose **Agree and open library** to enable Foldsby.
+   **Not now** closes setup. You can return from the toolbar.
+4. Pin **Foldsby · Smart Bookmarks** to open the library from the toolbar.
 
 For an in-page card, allow site access on the pages where you want suggestions.
 You can restrict access in Chrome and still review suggestions from the toolbar.
@@ -61,9 +64,30 @@ That option appears when there’s another eligible destination.
 | **Undo**                  | Restore the bookmark’s previous position and reverse what Foldsby learned from the move.                       |
 
 Missed the card? Click the **1** on the toolbar icon to review the latest
-suggestion. Turn off **Show in-page suggestions** for toolbar and library
+suggestion. In **Settings → Preferences**, turn off **Show in-page suggestions** for toolbar and library
 review only. Turn off **Suggest folders on save** to stop both new-save
 suggestions and learning from Chrome’s folder changes.
+
+## Organize folders and improve search
+
+![Editing the search context for a folder](store/screenshots/02-folder-context.png)
+
+Open **Settings → Folders & search**. Select any editable folder, change its
+name or parent, or add up to 300 characters of keywords. Try adding
+`weekend routes` to **Travel**. That search now includes bookmarks in
+**Travel / Italy**, even if their titles never use those words. Clearing the
+field removes the keywords. Keywords follow the folder when you move it.
+
+**Bulk rename** applies to all matching folders, including matches beyond
+the first screen. Filter first to narrow the selection. Clean up spacing,
+capitalize words or switch to lowercase. Capitalizing also turns underscores
+into spaces. The preview shows changes to nested paths before you approve.
+
+**Apply changes** updates real Chrome folders and may sync through Chrome.
+Built-in and managed folders are protected. Foldsby checks for cycles, new
+sibling name conflicts and outdated previews. You can undo the batch while
+the confirmation remains open. If another edit intervenes, Foldsby may
+decline to undo it. Folder operations never delete or merge folders.
 
 ## Rediscover your bookmarks
 
@@ -87,7 +111,8 @@ that window. Confirm **Keep move** when you’re done.
 
 ## How it stays local
 
-Foldsby ranks matches from bookmark data and your choices. It needs no account,
+Foldsby ranks matches from bookmark data and your choices. It stores notes,
+search context and filing preferences encrypted in this browser profile. It needs no account,
 server, API key or model download. Opening a link visits its destination.
 Chrome can independently sync bookmarks and edits across devices. For a
 device-only library, turn off bookmark sync in Chrome.
@@ -120,3 +145,6 @@ dialog, focus and filing behavior in a temporary profile.
 Foldsby uses the Typeglass icon and its local bookmark matching engine.
 The build includes its own source, design tokens and language catalogs.
 It runs independently of the Typeglass writing extension.
+
+To prepare the upload and separate listing kit, see the [store guide](store/).
+The packaging step uses Python 3.10 or newer and only the standard library.

@@ -19,6 +19,41 @@ flowchart LR
     Journal --> Rules[Local filing rules]
 ```
 
+## Setup and storage
+
+The worker installs its listeners synchronously. On first install it opens
+the bundled [welcome view](../src/bookmarks-local/Welcome.tsx). Both the library
+and worker require an explicit local agreement. Clearing that value closes any
+active suggestion. A user who defers setup can return through the toolbar.
+
+Notes, filing rules and folder context use a common
+[encrypted collection adapter](../src/lib/bookmarks/private-collections.ts).
+The extension generates one non-extractable AES-GCM key in IndexedDB and a
+fresh IV for every write. The collection name is authenticated with each
+record. Concurrent first writes use a single committed key. Reads validate
+storage and never substitute a new key for an unavailable one. Existing arrays
+are migrated on first use under the corresponding collection lock. Encryption
+does not secure an unlocked profile against someone using the extension.
+
+## Folder organization
+
+The [folder editor](../src/bookmarks-local/folders/FolderEditor.tsx) works on
+drafts. The [planner](../src/bookmarks-local/folders/refactor-plan.ts)
+checks a snapshot and computes new paths for edited folders and descendants.
+The [Chrome adapter](../src/bookmarks-local/folders/refactor.ts) validates the
+live tree and captures inverse operations with the original sibling indexes.
+The [batch coordinator](../src/bookmarks-local/folders/changes.ts) serializes
+approval with save decisions, carries unambiguous learned destinations across
+renames and drops affected ambiguous rules. It attempts compensating writes
+on failure and reports incomplete rollback. Chrome provides no transaction
+over a sequence of native writes. The folder receipt is in memory only and
+does not survive closing the dialog or an interrupted browser session.
+
+[Folder context](../src/lib/bookmarks/folder-context.ts) uses stable native
+IDs. The parent-first projection computes inherited keywords once per tree
+refresh. Search scores these separately from personal notes. Keywords do not
+change the behavior of the notes filter or the native save ranker.
+
 ## Ranking
 
 [The ranker](../src/bookmarks-local/suggestions/rank.ts) takes a bookmark,

@@ -7,43 +7,19 @@ import {
   type FilingRuleScope,
 } from "@/shared";
 import { BOOKMARK_DATA_KEYS } from "./data-keys";
+import { readCollection, writeCollection } from "./private-collections";
 
 const RULES_KEY = BOOKMARK_DATA_KEYS.rules;
-// ---- storage helpers -------------------------------------------------------
 
-/** The outcome of one storage read. `{ ok: false }` means the read THREW; it is
- *  deliberately a different value from a successful read of a key that isn't
- *  there, because the two must lead to different decisions. */
-type Read<T> = { ok: true; value: T | undefined } | { ok: false };
-
-async function readKey<T>(key: string): Promise<Read<T>> {
+// Recovery reads must never mistake an unavailable ledger for an empty one.
+async function readRules(): Promise<FilingRule[]> {
   try {
-    const r = await chrome.storage.local.get(key);
-    return { ok: true, value: r?.[key] as T | undefined };
+    return await readCollection(RULES_KEY, parseRules);
   } catch {
-    return { ok: false };
+    throw new BookmarkStoreReadError(RULES_KEY);
   }
 }
 
-async function writeKey(key: string, value: unknown): Promise<void> {
-  await chrome.storage.local.set({ [key]: value });
-}
-
-/**
- * Thrown when a read-modify-write gave up because its read failed.
- *
- * What the user saw: one transient `chrome.storage` error — the worker being
- * torn down mid-call, a quota blip — and their entire learned folder log was
- * gone. The old `readKey(key, fallback)` returned the fallback on failure, the
- * caller merged its one increment into that empty array, and wrote it back. The
- * code looked right because "degrade, never crash the caller" is right for a
- * reader; it is data loss for a writer.
- *
- * Every mutation now refuses to write when it could not read, and says so. The
- * callers in `background/` all swallow this (a lost increment is not worth a
- * toast); it is an error rather than a silent no-op so that they *can* tell
- * "not written" from "written", and so a test can assert the refusal.
- */
 export class BookmarkStoreReadError extends Error {
   constructor(key: string) {
     super(`bookmarks store: read of "${key}" failed; refusing to overwrite it`);
@@ -63,40 +39,30 @@ function serialize<T>(fn: () => Promise<T>): Promise<T> {
   return run;
 }
 
-async function mutateRows<T>(
-  key: string,
-  parse: (raw: unknown) => T[],
-  identity: (row: T) => string,
-  cap: (rows: T[]) => T[],
-  apply: (rows: T[]) => T[] | null,
-): Promise<void> {
+async function mutateRules(apply: (rows: FilingRule[]) => FilingRule[] | null): Promise<void> {
   await serialize(async () => {
-    const base = await readKey<unknown>(key);
-    if (!base.ok) throw new BookmarkStoreReadError(key);
-    const before = parse(base.value);
+    const before = await readRules();
     // Snapshotted BEFORE `apply`, which is free to mutate the array in place:
     // this is the set of identities we are answerable for. Anything outside it
     // in the fresh read is another context's work, and is not ours to drop.
-    const seen = new Set(before.map(identity));
+    const seen = new Set(before.map(ruleIdentity));
     const next = apply(before);
     if (next === null) return;
 
-    const fresh = await readKey<unknown>(key);
-    if (!fresh.ok) throw new BookmarkStoreReadError(key);
-    const freshRows = parse(fresh.value);
-    const live = new Set(freshRows.map(identity));
+    const freshRows = await readRules();
+    const live = new Set(freshRows.map(ruleIdentity));
     // Gone from the fresh read but present in the first one: the other context
     // deleted it while we worked. Ours is a stale copy, not a row to restore.
     const kept = next.filter((r) => {
-      const id = identity(r);
+      const id = ruleIdentity(r);
       return live.has(id) || !seen.has(id);
     });
-    const mine = new Set(kept.map(identity));
+    const mine = new Set(kept.map(ruleIdentity));
     const foreign = freshRows.filter((r) => {
-      const id = identity(r);
+      const id = ruleIdentity(r);
       return !seen.has(id) && !mine.has(id);
     });
-    await writeKey(key, cap([...kept, ...foreign]));
+    await writeCollection(RULES_KEY, prune([...kept, ...foreign]));
   });
 }
 
@@ -146,15 +112,10 @@ export function namesFolder(stored: string, folder: string): boolean {
   return normalizeFolderName(stored) === normalizeFolderName(capFolderName(folder));
 }
 
-/** Rows that don't parse are dropped, not repaired: a ledger holding a rule we
- *  cannot read is a ledger that would apply a rule we cannot read. */
+/** Validate every row before migrating or merging. One invalid row must
+ *  never cause a partial ledger to replace the original collection. */
 function parseRules(raw: unknown): FilingRule[] {
-  const out: FilingRule[] = [];
-  for (const row of Array.isArray(raw) ? raw : []) {
-    const parsed = FilingRuleSchema.safeParse(row);
-    if (parsed.success) out.push(parsed.data);
-  }
-  return withoutShadowedHostInferences(out);
+  return withoutShadowedHostInferences(FilingRuleSchema.array().parse(raw));
 }
 
 /**
@@ -229,10 +190,6 @@ function prune(input: FilingRule[]): FilingRule[] {
   const live = rows.filter(isRuleLive).sort(byRecency);
   const dead = rows.filter((r) => !isRuleLive(r)).sort(byRecency);
   return [...live, ...dead].slice(0, BOOKMARK_LIMITS.MAX_FILING_RULES);
-}
-
-async function mutateRules(fn: (rows: FilingRule[]) => FilingRule[] | null): Promise<void> {
-  await mutateRows(RULES_KEY, parseRules, ruleIdentity, prune, fn);
 }
 
 /**
@@ -368,9 +325,8 @@ function learnedRules(
 
 /** Recovery reads must not mistake an unavailable ledger for an empty one. */
 export async function getFilingRulesForRecovery(): Promise<FilingRule[]> {
-  const read = await readKey<unknown>(RULES_KEY);
-  if (!read.ok) throw new BookmarkStoreReadError(RULES_KEY);
-  return parseRules(read.value);
+  // A first read of legacy data can migrate it. Share the writer's lock.
+  return serialize(readRules);
 }
 
 export interface FilingLearningChange {
@@ -462,7 +418,7 @@ export interface RuleRestore {
  * Here the write is scoped to the keys named, and `when` is asked about each
  * one against the row as it stands INSIDE the serialized write, so the
  * decision and the write read the same ledger. Every other row is carried
- * over exactly as `mutateRows` finds it, including rows the other context adds
+ * over exactly as `mutateRules` finds it, including rows the other context adds
  * mid-write. Resolves to the entries that were applied, so a caller can do the
  * bookkeeping that depends on which ones were (folder counts, say).
  */

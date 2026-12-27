@@ -1,5 +1,12 @@
 import type { Page } from "@playwright/test";
 import { test, expect } from "./fixtures";
+import { readStoredRules as rules } from "./stored-rules";
+
+async function openPreferences(library: Page) {
+  await library.getByRole("button", { name: "Settings", exact: true }).click();
+  await library.getByRole("button", { name: "Preferences", exact: true }).click();
+  await expect(library.getByRole("switch", { name: "Suggest folders on save" })).toBeEnabled();
+}
 
 async function prepare(library: Page) {
   return library.evaluate(async () => {
@@ -36,10 +43,6 @@ const create = (page: Page, parentId: string, slug: string) =>
 const badge = (page: Page) => page.evaluate(() => chrome.action.getBadgeText({}));
 const parent = (page: Page, id: string) =>
   page.evaluate(async (id) => (await chrome.bookmarks.get(id))[0]?.parentId, id);
-const rules = (page: Page) =>
-  page.evaluate(
-    async () => (await chrome.storage.local.get("bookmarks.rules"))["bookmarks.rules"] ?? [],
-  );
 const card = (page: Page) => page.getByRole("region", { name: "Suggested folder" });
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 
@@ -227,6 +230,7 @@ test("muting in-page suggestions clears the card and preserves toolbar review ac
   site,
 }) => {
   const { inbox } = await prepare(library);
+  await openPreferences(library);
   const toggle = library.getByRole("switch", { name: "Show in-page suggestions" });
   await expect(toggle).toBeChecked();
   await site.bringToFront();
@@ -236,6 +240,7 @@ test("muting in-page suggestions clears the card and preserves toolbar review ac
   await expect(site.locator(host)).toHaveCount(0);
   expect(await badge(library)).toBe("1");
   await library.reload();
+  await openPreferences(library);
   await expect(toggle).toBeEnabled();
   await expect(toggle).not.toBeChecked();
   await expect(library.getByRole("switch", { name: "Suggest folders on save" })).toBeChecked();
@@ -321,9 +326,15 @@ test("a native folder correction overrides the next suggestion, dismissing is ne
   await expect(card(library)).toHaveCount(0);
   expect(await parent(library, next)).toBe(inbox);
   expect(await rules(library)).toEqual(learned);
-  await library.getByRole("switch", { name: "Suggest folders on save" }).uncheck();
+  await openPreferences(library);
+  const active = library.getByRole("switch", { name: "Suggest folders on save" });
+  await expect(active).toBeChecked();
+  await active.uncheck();
+  await expect(active).toBeEnabled();
   await library.reload();
+  await openPreferences(library);
   await expect(library.getByRole("switch", { name: "Suggest folders on save" })).not.toBeChecked();
+  await library.keyboard.press("Escape");
   const off = await create(library, inbox, "disabled");
   await library.evaluate(({ id, parentId }) => chrome.bookmarks.move(id, { parentId }), {
     id: off,

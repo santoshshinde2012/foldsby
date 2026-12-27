@@ -558,5 +558,128 @@
   },
   "recorder_settings_error_title": {
     "message": "Kan instellingen niet laden"
+  },
+  "welcome_title": {
+    "message": "Orden je bladwijzers met Foldsby"
+  },
+  "welcome_library": {
+    "message": "Foldsby leest de titels, URL’s en mappen van je bladwijzers en de datums waarop je ze hebt opgeslagen. Zo kan Foldsby je bibliotheek doorzoeken en mappen voorstellen. Foldsby leert van je mapkeuzes en correcties."
+  },
+  "welcome_card": {
+    "message": "Nadat je een bladwijzer hebt opgeslagen, controleert Foldsby de URL van het actieve tabblad om een suggestie op de juiste pagina te tonen. Je kunt suggesties uitschakelen in de bibliotheek."
+  },
+  "welcome_local": {
+    "message": "Je notities en voorkeuren voor het indelen van bladwijzers blijven op dit apparaat. Foldsby stuurt geen gegevens naar een server. Chrome kan je bladwijzers afzonderlijk synchroniseren."
+  },
+  "welcome_accept": {
+    "message": "Akkoord en bibliotheek openen"
+  },
+  "welcome_later": {
+    "message": "Niet nu"
+  },
+  "welcome_failed": {
+    "message": "Je keuze kon niet worden opgeslagen of gelezen. Probeer het opnieuw."
+  },
+  "folders_title": {
+    "message": "Mappen en zoeken"
+  },
+  "folders_intro": {
+    "message": "Geef mappen een andere naam, verplaats ze en voeg zoekwoorden toe om je bladwijzers makkelijker te vinden."
+  },
+  "folders_filter": {
+    "message": "Mappen filteren"
+  },
+  "folders_name": {
+    "message": "Mapnaam"
+  },
+  "folders_parent": {
+    "message": "Bovenliggende map"
+  },
+  "folders_context": {
+    "message": "Zoekcontext"
+  },
+  "folders_help": {
+    "message": "Voeg onderwerpen of synoniemen toe. Hiermee vind je ook bladwijzers in submappen. Deze woorden blijven op dit apparaat."
+  },
+  "folders_example": {
+    "message": "bijv. wandelen, Italië, zomerroutes"
+  },
+  "folders_style": {
+    "message": "Meerdere mappen hernoemen"
+  },
+  "folders_spaces": {
+    "message": "Spaties opschonen"
+  },
+  "folders_case": {
+    "message": "Elk woord met een hoofdletter"
+  },
+  "folders_lower": {
+    "message": "Kleine letters"
+  },
+  "folders_preview": {
+    "message": "Wijzigingen controleren"
+  },
+  "folders_apply": {
+    "message": "Wijzigingen toepassen"
+  },
+  "folders_back": {
+    "message": "Terug naar bewerken"
+  },
+  "folders_discard": {
+    "message": "Wijzigingen verwerpen"
+  },
+  "folders_leave": {
+    "message": "Niet-opgeslagen wijzigingen verwerpen?"
+  },
+  "folders_keep": {
+    "message": "Wijzigingen behouden"
+  },
+  "folders_done": {
+    "message": "Wijzigingen toegepast. Je kunt ze ongedaan maken totdat je deze instellingen sluit."
+  },
+  "folders_undone": {
+    "message": "Wijzigingen ongedaan gemaakt"
+  },
+  "folders_empty": {
+    "message": "Maak eerst een map in Chrome. Ingebouwde en beheerde mappen zijn beveiligd."
+  },
+  "folders_none": {
+    "message": "Geen overeenkomende mappen"
+  },
+  "folders_invalid": {
+    "message": "Vul een naam van 1 tot 60 tekens in."
+  },
+  "folders_conflict": {
+    "message": "Twee mappen op dezelfde plek zouden dezelfde naam krijgen. Kies verschillende namen."
+  },
+  "folders_cycle": {
+    "message": "Je kunt een map niet naar zichzelf of naar een van de eigen submappen verplaatsen."
+  },
+  "folders_stale": {
+    "message": "De mappen of hun instellingen zijn gewijzigd. Open de instellingen opnieuw en controleer de huidige versie."
+  },
+  "folders_pending": {
+    "message": "Bevestig eerst in de bibliotheek de laatste verplaatsing van een bladwijzer of maak die ongedaan."
+  },
+  "folders_failed": {
+    "message": "Niet alle wijzigingen konden worden uitgevoerd. Controleer je mappen en probeer het opnieuw."
+  },
+  "folders_partial": {
+    "message": "Sommige wijzigingen konden niet ongedaan worden gemaakt. Controleer de huidige mappen in Chrome."
+  },
+  "folders_warning": {
+    "message": "Namen en locaties veranderen in Chrome en kunnen met andere apparaten worden gesynchroniseerd. De zoekcontext blijft op dit apparaat."
+  },
+  "folders_bulk_help": {
+    "message": "Geldt voor de gefilterde mappen. Controleer de wijzigingen voordat je ze opslaat."
+  },
+  "folders_remove_context": {
+    "message": "Context verwijderen"
+  },
+  "folders_clear": {
+    "message": "Bewerkingen wissen"
+  },
+  "folders_preferences": {
+    "message": "Voorkeuren"
   }
 }

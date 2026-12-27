@@ -574,5 +574,128 @@
   },
   "recorder_settings_error_title": {
     "message": "Impossible de charger les paramètres"
+  },
+  "welcome_title": {
+    "message": "Organisez vos favoris avec Foldsby"
+  },
+  "welcome_library": {
+    "message": "Foldsby lit les titres, les URL, les dossiers et les dates d’enregistrement de vos favoris pour effectuer des recherches dans votre bibliothèque et vous suggérer des dossiers. Il apprend de vos choix de dossiers et de vos corrections."
+  },
+  "welcome_card": {
+    "message": "Après l’ajout d’un favori, Foldsby vérifie l’URL de l’onglet actif pour afficher une suggestion sur la page correspondante. Vous pouvez désactiver les suggestions dans la bibliothèque."
+  },
+  "welcome_local": {
+    "message": "Vos notes et vos préférences de classement restent sur cet appareil. Foldsby n’envoie aucune donnée à un serveur. Chrome peut synchroniser vos favoris séparément."
+  },
+  "welcome_accept": {
+    "message": "Accepter et ouvrir la bibliothèque"
+  },
+  "welcome_later": {
+    "message": "Pas maintenant"
+  },
+  "welcome_failed": {
+    "message": "Impossible d’enregistrer ou de lire votre choix. Veuillez réessayer."
+  },
+  "folders_title": {
+    "message": "Dossiers et recherche"
+  },
+  "folders_intro": {
+    "message": "Renommez ou déplacez des dossiers et ajoutez des mots-clés pour retrouver vos favoris."
+  },
+  "folders_filter": {
+    "message": "Filtrer les dossiers"
+  },
+  "folders_name": {
+    "message": "Nom du dossier"
+  },
+  "folders_parent": {
+    "message": "Dossier parent"
+  },
+  "folders_context": {
+    "message": "Contexte de recherche"
+  },
+  "folders_help": {
+    "message": "Ajoutez des thèmes ou des synonymes. Ces mots permettent aussi de retrouver les favoris des sous-dossiers et restent sur cet appareil."
+  },
+  "folders_example": {
+    "message": "p. ex. randonnée, Italie, itinéraires d’été"
+  },
+  "folders_style": {
+    "message": "Renommer par lot"
+  },
+  "folders_spaces": {
+    "message": "Corriger les espaces"
+  },
+  "folders_case": {
+    "message": "Mettre une majuscule à chaque mot"
+  },
+  "folders_lower": {
+    "message": "Minuscules"
+  },
+  "folders_preview": {
+    "message": "Vérifier les modifications"
+  },
+  "folders_apply": {
+    "message": "Appliquer les modifications"
+  },
+  "folders_back": {
+    "message": "Revenir à la modification"
+  },
+  "folders_discard": {
+    "message": "Abandonner les modifications"
+  },
+  "folders_leave": {
+    "message": "Abandonner les modifications non enregistrées ?"
+  },
+  "folders_keep": {
+    "message": "Conserver les modifications"
+  },
+  "folders_done": {
+    "message": "Modifications appliquées. Vous pouvez les annuler tant que ces paramètres restent ouverts."
+  },
+  "folders_undone": {
+    "message": "Modifications annulées"
+  },
+  "folders_empty": {
+    "message": "Créez un dossier dans Chrome pour commencer. Les dossiers intégrés et ceux gérés par votre organisation sont protégés."
+  },
+  "folders_none": {
+    "message": "Aucun dossier correspondant"
+  },
+  "folders_invalid": {
+    "message": "Saisissez un nom de 1 à 60 caractères."
+  },
+  "folders_conflict": {
+    "message": "Deux dossiers porteraient le même nom au même endroit. Choisissez des noms différents."
+  },
+  "folders_cycle": {
+    "message": "Impossible de déplacer un dossier dans lui-même ou dans l’un de ses sous-dossiers."
+  },
+  "folders_stale": {
+    "message": "Les dossiers ou leurs paramètres ont changé. Rouvrez les paramètres et vérifiez la version actuelle."
+  },
+  "folders_pending": {
+    "message": "Dans la bibliothèque, confirmez ou annulez d’abord le dernier déplacement de favori."
+  },
+  "folders_failed": {
+    "message": "Impossible de terminer les modifications. Vérifiez vos dossiers et réessayez."
+  },
+  "folders_partial": {
+    "message": "Certaines modifications n’ont pas pu être annulées. Vérifiez l’état actuel des dossiers dans Chrome."
+  },
+  "folders_warning": {
+    "message": "Les noms et les emplacements changent dans Chrome et peuvent être synchronisés sur d’autres appareils. Le contexte de recherche reste sur cet appareil."
+  },
+  "folders_bulk_help": {
+    "message": "S’applique aux dossiers filtrés. Vérifiez les modifications avant d’enregistrer."
+  },
+  "folders_remove_context": {
+    "message": "Supprimer le contexte"
+  },
+  "folders_clear": {
+    "message": "Effacer les modifications"
+  },
+  "folders_preferences": {
+    "message": "Préférences"
   }
 }

@@ -1,0 +1,11 @@
+Organize seus favoritos do Chrome e encontre artigos salvos com o Foldsby.
+
+Use Ctrl+D ou ⌘D no Mac, como de costume. Nos sites compatíveis aos quais você deu acesso, o Foldsby só sugere uma pasta se ela for claramente a melhor opção. O motivo aparece na própria página.
+
+Mova o favorito para a pasta sugerida, deixe onde está ou escolha outra pasta disponível. O Foldsby aprende com suas correções neste dispositivo. Você pode desfazer a última mudança de pasta feita pelo Foldsby.
+
+No primeiro uso, o Foldsby pede permissão para usar os dados dos favoritos. Renomeie e mova pastas ou adicione palavras-chave locais que também valem para as subpastas.
+
+Pesquise por título, nota, site, pasta ou URL. Revise possíveis duplicatas e compare os links antes de excluir qualquer favorito.
+
+O Foldsby funciona localmente, mesmo offline, sem exigir uma conta. Conforme suas configurações, o Chrome pode sincronizar seus favoritos separadamente.

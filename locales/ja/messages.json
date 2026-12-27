@@ -542,5 +542,128 @@
   },
   "recorder_settings_error_title": {
     "message": "設定を読み込めませんでした"
+  },
+  "welcome_title": {
+    "message": "Foldsby でブックマークを整理しましょう"
+  },
+  "welcome_library": {
+    "message": "Foldsby は、ライブラリの検索やフォルダの提案のために、ブックマークのタイトル、URL、保存先フォルダ、保存日を読み取ります。フォルダの選択や変更から、保存先の好みを学習します。"
+  },
+  "welcome_card": {
+    "message": "ブックマークの保存後、Foldsby はアクティブなタブの URL を確認し、保存したページと一致するときに提案を表示します。提案はライブラリでオフにできます。"
+  },
+  "welcome_local": {
+    "message": "メモや保存先の設定はこのデバイスにのみ保存されます。Foldsby がサーバーにデータを送信することはありません。Chrome が別途ブックマークを同期する場合があります。"
+  },
+  "welcome_accept": {
+    "message": "同意してライブラリを開く"
+  },
+  "welcome_later": {
+    "message": "今はしない"
+  },
+  "welcome_failed": {
+    "message": "選択内容の保存または読み取りができませんでした。もう一度お試しください。"
+  },
+  "folders_title": {
+    "message": "フォルダと検索"
+  },
+  "folders_intro": {
+    "message": "フォルダの名前や場所を変更したり、ブックマークを探しやすくするキーワードを追加したりできます。"
+  },
+  "folders_filter": {
+    "message": "フォルダを絞り込む"
+  },
+  "folders_name": {
+    "message": "フォルダ名"
+  },
+  "folders_parent": {
+    "message": "親フォルダ"
+  },
+  "folders_context": {
+    "message": "検索用キーワード"
+  },
+  "folders_help": {
+    "message": "トピックや類義語を追加してください。サブフォルダ内のブックマークもこれらの言葉で検索できます。キーワードはこのデバイスにのみ保存されます。"
+  },
+  "folders_example": {
+    "message": "ハイキング、イタリア、夏のコース など"
+  },
+  "folders_style": {
+    "message": "名前を一括変更"
+  },
+  "folders_spaces": {
+    "message": "空白を整理"
+  },
+  "folders_case": {
+    "message": "各単語の先頭を大文字に"
+  },
+  "folders_lower": {
+    "message": "小文字に変換"
+  },
+  "folders_preview": {
+    "message": "変更内容を確認"
+  },
+  "folders_apply": {
+    "message": "変更を適用"
+  },
+  "folders_back": {
+    "message": "編集に戻る"
+  },
+  "folders_discard": {
+    "message": "変更を破棄"
+  },
+  "folders_leave": {
+    "message": "保存していない変更を破棄しますか？"
+  },
+  "folders_keep": {
+    "message": "変更を保持"
+  },
+  "folders_done": {
+    "message": "変更を適用しました。この設定画面を閉じるまでは元に戻せます。"
+  },
+  "folders_undone": {
+    "message": "変更を元に戻しました"
+  },
+  "folders_empty": {
+    "message": "まず Chrome でフォルダを作成してください。標準のフォルダと組織が管理するフォルダは保護されています。"
+  },
+  "folders_none": {
+    "message": "条件に合うフォルダはありません"
+  },
+  "folders_invalid": {
+    "message": "名前を 1～60 文字で入力してください。"
+  },
+  "folders_conflict": {
+    "message": "同じ場所に同名のフォルダが 2 つできます。別々の名前を付けてください。"
+  },
+  "folders_cycle": {
+    "message": "フォルダをそのフォルダ自体や配下のサブフォルダに移動することはできません。"
+  },
+  "folders_stale": {
+    "message": "フォルダまたはその設定が変更されました。設定を開き直し、最新の内容を確認してください。"
+  },
+  "folders_pending": {
+    "message": "先にライブラリで前回のブックマークの移動を確定するか、元に戻してください。"
+  },
+  "folders_failed": {
+    "message": "変更を完了できませんでした。フォルダを確認してからもう一度お試しください。"
+  },
+  "folders_partial": {
+    "message": "一部の変更を元に戻せませんでした。Chrome で現在のフォルダの状態を確認してください。"
+  },
+  "folders_warning": {
+    "message": "Chrome 上で名前と場所が変わり、ほかのデバイスにも同期される場合があります。検索用キーワードはこのデバイスにのみ保存されます。"
+  },
+  "folders_bulk_help": {
+    "message": "絞り込み結果のフォルダに適用されます。保存前に変更内容を確認してください。"
+  },
+  "folders_remove_context": {
+    "message": "キーワードを削除"
+  },
+  "folders_clear": {
+    "message": "編集内容をクリア"
+  },
+  "folders_preferences": {
+    "message": "環境設定"
   }
 }
