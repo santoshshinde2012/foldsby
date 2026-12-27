@@ -1,0 +1,626 @@
+{
+  "bookmarks_all_bookmarks": {
+    "message": "كل الإشارات المرجعية"
+  },
+  "bookmarks_assistant_cap": {
+    "message": "تظهر أول $count$ نتيجة. ضيّق النطاق لرؤية المزيد.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_copies": {
+    "message": "النسخ المحفوظة: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_duplicate_hint": {
+    "message": "تتشارك النسخ رابطًا موحّدًا؛ تُتجاهل معاملات التتبع وبعض اختلافات الروابط. راجع الروابط والمجلدات الأصلية قبل الحذف."
+  },
+  "bookmarks_assistant_duplicates": {
+    "message": "مراجعة التكرارات"
+  },
+  "bookmarks_assistant_empty": {
+    "message": "لا توجد اقتراحات. جرّب نطاقًا آخر أو كلمات أقل."
+  },
+  "bookmarks_assistant_failed": {
+    "message": "تعذرت قراءة سياق الإشارات المرجعية المحلي. حاول مجددًا."
+  },
+  "bookmarks_assistant_filing": {
+    "message": "مراجعة التصنيف"
+  },
+  "bookmarks_assistant_filing_hint": {
+    "message": "هذه اقتراحات للتصنيف. راجع مسار المجلد الكامل قبل النقل."
+  },
+  "bookmarks_assistant_find": {
+    "message": "البحث عن إشارات مرجعية"
+  },
+  "bookmarks_assistant_heuristic": {
+    "message": "اقتراح استدلالي"
+  },
+  "bookmarks_assistant_learned": {
+    "message": "بناءً على قاعدة متعلّمة"
+  },
+  "bookmarks_assistant_partial": {
+    "message": "مراجعة جزئية: تم فحص $examined$ من $total$ إشارة؛ قد تكون مجلدات الوجهة محدودة أيضًا. ضيّق النطاق.",
+    "placeholders": {
+      "examined": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_assistant_review_move": {
+    "message": "مراجعة النقل"
+  },
+  "bookmarks_assistant_scope": {
+    "message": "نطاق المجلدات"
+  },
+  "bookmarks_assistant_title": {
+    "message": "مساعد الإشارات المرجعية المحلي"
+  },
+  "bookmarks_clear_folder_filter_label": {
+    "message": "مسح عامل تصفية المجلد: $folder$",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_date_chip_tooltip": {
+    "message": "تُرتَّب النتائج بحسب قربها من هذه الفترة، دون أن تقتصر عليها."
+  },
+  "bookmarks_delete": {
+    "message": "حذف"
+  },
+  "bookmarks_delete_confirm": {
+    "message": "حذف نهائي"
+  },
+  "bookmarks_delete_confirm_label": {
+    "message": "هل تريد حذف «$title$»؟",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_delete_confirm_prompt": {
+    "message": "هل تحذفها؟"
+  },
+  "bookmarks_delete_keep": {
+    "message": "إبقاء"
+  },
+  "bookmarks_empty_folder_title": {
+    "message": "لا يوجد شيء في «$folder$» بعد",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_no_match_title": {
+    "message": "لا توجد إشارات مرجعية تطابق «$query$»",
+    "placeholders": {
+      "query": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_show_all": {
+    "message": "عرض كل الإشارات المرجعية"
+  },
+  "bookmarks_empty_title": {
+    "message": "لا توجد إشارات مرجعية هنا بعد"
+  },
+  "bookmarks_error_body": {
+    "message": "لم يسلّم Chrome شجرة الإشارات المرجعية. إشاراتك المرجعية سليمة، فالمشكلة بين الإضافة والمتصفح، وعادةً ما تنجح المحاولة الثانية."
+  },
+  "bookmarks_error_retry": {
+    "message": "إعادة المحاولة"
+  },
+  "bookmarks_error_title": {
+    "message": "تعذّرت قراءة إشاراتك المرجعية"
+  },
+  "bookmarks_folders_nav_label": {
+    "message": "المجلدات"
+  },
+  "bookmarks_header_status_few": {
+    "message": "المحفوظة: $count$ · على هذا الجهاز",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_header_status_many": {
+    "message": "المحفوظة: $count$ · على هذا الجهاز",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_header_status_one": {
+    "message": "المحفوظة: $count$ · على هذا الجهاز",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_header_status_other": {
+    "message": "المحفوظة: $count$ · على هذا الجهاز",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_header_status_two": {
+    "message": "المحفوظة: $count$ · على هذا الجهاز",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_header_status_zero": {
+    "message": "المحفوظة: $count$ · على هذا الجهاز",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_local_brand": {
+    "message": "Foldsby"
+  },
+  "bookmarks_local_description": {
+    "message": "اعثر على إشاراتك المرجعية وتلقَّ اقتراحات للمجلدات عند الحفظ. يتعلم Foldsby من اختياراتك محليًا ويعمل دون إنترنت."
+  },
+  "bookmarks_local_empty": {
+    "message": "اضغط على Ctrl/⌘+D في أي صفحة لحفظ أول إشارة مرجعية."
+  },
+  "bookmarks_local_failed": {
+    "message": "تعذر حفظ الملاحظة. حاول مرة أخرى."
+  },
+  "bookmarks_local_keep": {
+    "message": "تثبيت النقل"
+  },
+  "bookmarks_local_learn": {
+    "message": "تساعد عمليات النقل في تحسين الاقتراحات على هذا الجهاز."
+  },
+  "bookmarks_local_more": {
+    "message": "عرض المزيد"
+  },
+  "bookmarks_local_no_related": {
+    "message": "لا توجد إشارات مرجعية ذات صلة بعد."
+  },
+  "bookmarks_local_note_limit": {
+    "message": "يمكنك الاحتفاظ بـ 200 ملاحظة. احذف واحدة لإضافة ملاحظة جديدة."
+  },
+  "bookmarks_local_notes": {
+    "message": "مع ملاحظات"
+  },
+  "bookmarks_local_privacy": {
+    "message": "البحث والتنظيم دون اتصال"
+  },
+  "bookmarks_local_related": {
+    "message": "إشارات مرجعية ذات صلة"
+  },
+  "bookmarks_local_save": {
+    "message": "حفظ التغييرات"
+  },
+  "bookmarks_local_suggestions": {
+    "message": "عمليات بحث مقترحة"
+  },
+  "bookmarks_local_title": {
+    "message": "Foldsby · إشارات مرجعية ذكية"
+  },
+  "bookmarks_move": {
+    "message": "نقل إلى مجلد"
+  },
+  "bookmarks_move_dialog_label": {
+    "message": "نقل إلى مجلد"
+  },
+  "bookmarks_recent": {
+    "message": "الأحدث"
+  },
+  "bookmarks_related_showing": {
+    "message": "يُعرض $shown$ من أصل $total$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_rename": {
+    "message": "إعادة تسمية"
+  },
+  "bookmarks_rename_input_label": {
+    "message": "اسم الإشارة المرجعية"
+  },
+  "bookmarks_results_count_few": {
+    "message": "$count$ نتائج",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_results_count_many": {
+    "message": "$count$ نتيجة",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_results_count_one": {
+    "message": "نتيجة واحدة",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_results_count_other": {
+    "message": "$count$ نتيجة",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_results_count_two": {
+    "message": "نتيجتان",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_results_count_zero": {
+    "message": "$count$ نتيجة",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_accept": {
+    "message": "نقل إلى هنا"
+  },
+  "bookmarks_save_active": {
+    "message": "اقتراح مجلدات عند الحفظ"
+  },
+  "bookmarks_save_alert_help": {
+    "message": "تظهر بطاقة صغيرة على الصفحة التي أضفتها للتو إلى الإشارات المرجعية. يلزم السماح بالوصول إلى الموقع."
+  },
+  "bookmarks_save_alerts": {
+    "message": "عرض الاقتراحات داخل الصفحة"
+  },
+  "bookmarks_save_alternate": {
+    "message": "اختيار مجلد آخر"
+  },
+  "bookmarks_save_apply_failed": {
+    "message": "تعذّر نقل هذه الإشارة المرجعية. راجعها في المكتبة."
+  },
+  "bookmarks_save_empty": {
+    "message": "لا توجد اقتراحات مجلدات لمراجعتها."
+  },
+  "bookmarks_save_enable_failed": {
+    "message": "اسمح بالوصول إلى المواقع في Chrome لعرض الاقتراحات على الصفحات المحفوظة."
+  },
+  "bookmarks_save_heading": {
+    "message": "المجلد المقترح"
+  },
+  "bookmarks_save_keep": {
+    "message": "الإبقاء هنا"
+  },
+  "bookmarks_save_learned": {
+    "message": "بناءً على اختياراتك السابقة."
+  },
+  "bookmarks_save_library": {
+    "message": "فتح المكتبة"
+  },
+  "bookmarks_save_local": {
+    "message": "تُقترح المجلدات على هذا الجهاز. لن تُنقل أي إشارة مرجعية إلا بعد موافقتك."
+  },
+  "bookmarks_save_moved": {
+    "message": "تم النقل إلى «$folder$»",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_mute_help": {
+    "message": "التعلّم من المجلدات التي تختارها للإشارات المرجعية الجديدة."
+  },
+  "bookmarks_save_name": {
+    "message": "اسم المجلد يطابق هذه الصفحة."
+  },
+  "bookmarks_save_replace_undo": {
+    "message": "تثبيت النقل السابق وإتاحة التراجع عن هذا النقل فقط."
+  },
+  "bookmarks_save_site": {
+    "message": "سبق أن حفظت هنا صفحات أخرى من موقع $site$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_skip": {
+    "message": "تجاهل الاقتراح"
+  },
+  "bookmarks_save_status": {
+    "message": "تم الحفظ في «$folder$»",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_topic": {
+    "message": "تذكر إشارات مرجعية أخرى هنا «$topic$».",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_search_hint": {
+    "message": "↓ للتصفح · Enter للفتح"
+  },
+  "bookmarks_search_label": {
+    "message": "البحث في الإشارات المرجعية"
+  },
+  "bookmarks_search_placeholder": {
+    "message": "البحث في الإشارات المرجعية…"
+  },
+  "bookmarks_source_add": {
+    "message": "إضافة مصدر للرد"
+  },
+  "bookmarks_source_badge": {
+    "message": "مصدر للرد"
+  },
+  "bookmarks_source_edit": {
+    "message": "تعديل مصدر الرد"
+  },
+  "bookmarks_source_note_label": {
+    "message": "سبب حفظ هذا الرابط (اختياري)"
+  },
+  "bookmarks_source_note_placeholder": {
+    "message": "أضف ملاحظة قصيرة تذكّرك بأهمية هذا الرابط…"
+  },
+  "bookmarks_source_review_approve": {
+    "message": "الموافقة على العنوان الجديد"
+  },
+  "bookmarks_source_review_badge": {
+    "message": "مراجعة الملاحظة"
+  },
+  "bookmarks_source_review_changed": {
+    "message": "تغيّر عنوان URL للإشارة المرجعية"
+  },
+  "bookmarks_source_review_current_url": {
+    "message": "عنوان URL الحالي"
+  },
+  "bookmarks_source_review_deleted": {
+    "message": "حُذفت الإشارة المرجعية"
+  },
+  "bookmarks_source_review_heading": {
+    "message": "ملاحظات محفوظة تحتاج إلى مراجعة"
+  },
+  "bookmarks_source_review_reapprove": {
+    "message": "مراجعة العنوان الجديد"
+  },
+  "bookmarks_source_review_remove": {
+    "message": "إزالة الملاحظة المحفوظة"
+  },
+  "bookmarks_source_review_saved_url": {
+    "message": "عنوان URL المحفوظ"
+  },
+  "bookmarks_source_switch_failed": {
+    "message": "تعذّر تغيير الإشارات المرجعية الذكية. حاول مرة أخرى."
+  },
+  "bookmarks_toast_delete_failed": {
+    "message": "تعذّر حذف هذه الإشارة المرجعية."
+  },
+  "bookmarks_toast_deleted": {
+    "message": "تم الحذف"
+  },
+  "bookmarks_toast_move_failed": {
+    "message": "تعذّر نقل هذه الإشارة المرجعية."
+  },
+  "bookmarks_toast_move_undone": {
+    "message": "تم التراجع عن النقل"
+  },
+  "bookmarks_toast_moved_to": {
+    "message": "تم النقل إلى «$folder$»",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_toast_refresh_failed": {
+    "message": "تعذّر التحديث، لذا تُعرض آخر إشارات مرجعية تمت قراءتها."
+  },
+  "bookmarks_toast_rename_failed": {
+    "message": "تعذّرت إعادة تسمية هذه الإشارة المرجعية."
+  },
+  "bookmarks_toast_renamed": {
+    "message": "تمت إعادة التسمية"
+  },
+  "bookmarks_toast_undo": {
+    "message": "تراجع"
+  },
+  "bookmarks_toast_undo_failed": {
+    "message": "تعذّر التراجع عن هذا النقل."
+  },
+  "bookmarks_undo_recovery_pending": {
+    "message": "التراجع غير مكتمل. أعد المحاولة قبل نقل إشارة أخرى."
+  },
+  "common_bookmark_unopenable_blocked": {
+    "message": "يحظر Chrome فتح روابط $scheme$: من الإشارات المرجعية",
+    "placeholders": {
+      "scheme": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_bookmark_unopenable_bookmarklet": {
+    "message": "إشارة مرجعية برمجية، افتحها من شريط الإشارات المرجعية"
+  },
+  "common_bookmark_unopenable_no_address": {
+    "message": "لا تحتوي هذه الإشارة المرجعية على عنوان"
+  },
+  "common_catalog_locale": {
+    "message": "ar"
+  },
+  "common_crash_body": {
+    "message": "واجه Foldsby خطأً غير متوقع. جرِّب الإجراء أدناه، فإعداداتك المحفوظة وسجلّك في أمان."
+  },
+  "common_crash_details": {
+    "message": "عرض تفاصيل الخطأ"
+  },
+  "common_crash_reload": {
+    "message": "إعادة التحميل"
+  },
+  "common_crash_title": {
+    "message": "حدث خطأ ما"
+  },
+  "common_crash_try_again": {
+    "message": "إعادة المحاولة"
+  },
+  "common_filing_rationale_belongs": {
+    "message": "$topic$ ينتمي إلى «$folder$».",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "topic": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_category": {
+    "message": "الفئة القياسية «$category$».",
+    "placeholders": {
+      "category": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_default": {
+    "message": "لا يوجد موضوع واضح، لذا حُفظت للقراءة لاحقًا."
+  },
+  "common_filing_rationale_matches": {
+    "message": "يطابق «$folder$» في الكلمات: $words$.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "words": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_matches_topic": {
+    "message": "يطابق موضوع «$folder$».",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_memory": {
+    "message": "اعتدت حفظ $key$ في «$folder$».",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_memory_recreate": {
+    "message": "اعتدت حفظ $key$ في «$folder$»، وتجري إعادة إنشاء هذا المجلد.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_topic": {
+    "message": "الموضوع «$topic$».",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_untitled_folder": {
+    "message": "بلا عنوان"
+  },
+  "common_working": {
+    "message": "جارٍ العمل…"
+  },
+  "components_confirm_keep": {
+    "message": "إبقاء"
+  },
+  "components_flash_saved": {
+    "message": "تم الحفظ"
+  },
+  "components_toast_dismiss": {
+    "message": "إغلاق"
+  },
+  "errors_generic": {
+    "message": "حدث خطأ ما."
+  },
+  "options_bookmarks_close_button": {
+    "message": "إغلاق"
+  },
+  "options_bookmarks_dupes_truncated": {
+    "message": "قائمة جزئية: مكتبتك أكبر من أن يعرض فحص واحد كل التكرارات."
+  },
+  "options_bookmarks_restore_note_label": {
+    "message": "ملاحظة"
+  },
+  "options_theme_auto": {
+    "message": "تلقائي"
+  },
+  "options_theme_dark": {
+    "message": "داكن"
+  },
+  "options_theme_label": {
+    "message": "المظهر"
+  },
+  "options_theme_light": {
+    "message": "فاتح"
+  },
+  "popup_tile_settings_title": {
+    "message": "الإعدادات"
+  },
+  "recorder_more_actions": {
+    "message": "إجراءات أخرى"
+  },
+  "recorder_settings_error_title": {
+    "message": "تعذّر تحميل الإعدادات"
+  }
+}

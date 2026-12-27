@@ -1,0 +1,93 @@
+# How Foldsby handles a save
+
+Chrome owns the bookmark and its native editor. Foldsby listens for
+`bookmarks.onCreated`. That event can come from the keyboard shortcut,
+the star, or another writer. Pressing the shortcut on an existing bookmark
+normally edits it without creating another review.
+
+```mermaid
+flowchart LR
+    Chrome[Chrome bookmarks] -->|created| Worker[Service worker]
+    Worker -->|tree and preferences| Rank[Folder ranking]
+    Rank -->|one clear match| Session[Latest review]
+    Session --> Card[In-page card]
+    Session --> Library[Toolbar and library]
+    Card -->|user decision| Check[Validate review]
+    Library -->|user decision| Check
+    Check -->|approved move| Journal[Recovery journal]
+    Journal -->|recheck and move| Chrome
+    Journal --> Rules[Local filing rules]
+```
+
+## Ranking
+
+[The ranker](../src/bookmarks-local/suggestions/rank.ts) takes a bookmark,
+a tree snapshot and learned rules. It has no storage or UI dependencies.
+
+1. Resolve the most relevant learned preference. A saved folder name must
+   still identify one writable destination in the same sync scope.
+2. Count distinct pages from the same site or sharing a subject. Tracking
+   variants count once. A page copied into competing folders casts no vote.
+   Historical evidence needs at least two supporting pages and a majority.
+3. If history has no answer, try the bundled topic vocabulary and matching
+   words from folder names. Suppress ties and suggestions to stay in the
+   current folder.
+
+The reason displayed by all three views comes from the same decision.
+Titles and addresses are data. Foldsby never downloads the bookmarked page
+to classify it.
+
+## Event lifetime and UI
+
+[The service worker](../src/bookmarks-local/worker.ts) registers listeners
+synchronously. It ignores imports, ineligible URLs and managed entries.
+A newer save supersedes an older one. Session storage preserves the latest
+review across worker sleeps. Edits refresh or invalidate it.
+
+After a short delay, [the page adapter](../src/bookmarks-local/suggestions/page-review.ts)
+checks the active tab and saved URL before injecting a temporary view into
+the top frame. The isolated script renders a closed shadow root with
+packaged styles and text. It leaves focus alone. Chrome can close its native
+editor when the user clicks the page, including the card.
+
+The worker checks the port token, extension ID, tab, frame, document and
+URL. A strict schema validates every action. The worker resolves the selected
+folder ID against its own snapshot. Notes, learned rules and Undo records
+stay out of the page. Restricted sites retain toolbar and library review.
+
+## Approval and learning
+
+[Approval policy](../src/bookmarks-local/suggestions/approval.ts) depends
+on a small interface for reading the current review, checking the preference,
+learning a choice, moving and clearing. [The adapter](../src/bookmarks-local/suggestions/decide.ts)
+binds those operations under a Web Lock. This keeps the same policy testable
+with in-memory operations and prevents simultaneous approvals across views.
+
+A native folder correction within two minutes can teach one preference.
+Chrome does not identify the writer. A move made by sync or another extension
+can also count. The worker consumes the review once and suppresses the
+extension’s own move and Undo events. Turning off suggestions also stops
+this learning path.
+
+## Recovery and limits
+
+[The move adapter](../src/bookmarks-local/moves.ts) checks paths, identities,
+writability and sync scope. [The recovery engine](../src/lib/bookmarks/tidy.ts)
+records original position and learning changes before applying them. Undo
+uses the exact journal reviewed by the user. A later change to a rule or
+bookmark cannot be silently replaced by an earlier snapshot.
+
+Chrome offers no transaction spanning native bookmarks and extension
+storage. If a write fails, the journal can remain available for review.
+An interrupted move must be resolved in the library. A later card can
+replace a completed move’s Undo only with explicit approval.
+
+## Testing
+
+- `pnpm check` runs type checking, lint, unit tests, formatting and the build.
+  The build rejects network and model API references in emitted JavaScript.
+- `pnpm e2e` loads the build in disposable Chromium profiles. Requests are
+  observed and blocked. A positive control verifies that the observers work.
+  Fixture documents are fulfilled locally. The suite tests Chrome bookmark
+  events, focus, real clicks, keyboard selection, storage and recovery.
+- To check the browser's own UI, follow [the native shortcut test](native-test.md).

@@ -1,0 +1,546 @@
+{
+  "bookmarks_all_bookmarks": {
+    "message": "所有书签"
+  },
+  "bookmarks_assistant_cap": {
+    "message": "显示前 $count$ 个结果。请缩小范围以查看更多。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_copies": {
+    "message": "已保存副本：$count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_duplicate_hint": {
+    "message": "这些副本具有相同的规范化网址；跟踪参数和某些网址差异已忽略。删除前请核对原始网址和文件夹。"
+  },
+  "bookmarks_assistant_duplicates": {
+    "message": "审核重复项"
+  },
+  "bookmarks_assistant_empty": {
+    "message": "未找到候选项。请更换范围或减少关键词。"
+  },
+  "bookmarks_assistant_failed": {
+    "message": "无法读取本地书签信息。请重试。"
+  },
+  "bookmarks_assistant_filing": {
+    "message": "审核归档"
+  },
+  "bookmarks_assistant_filing_hint": {
+    "message": "这些是归档建议。移动前请核对完整的文件夹路径。"
+  },
+  "bookmarks_assistant_find": {
+    "message": "查找书签"
+  },
+  "bookmarks_assistant_heuristic": {
+    "message": "启发式建议"
+  },
+  "bookmarks_assistant_learned": {
+    "message": "基于已学习的规则"
+  },
+  "bookmarks_assistant_partial": {
+    "message": "部分审核：已检查 $total$ 个书签中的 $examined$ 个；目标文件夹也可能受限。请缩小范围。",
+    "placeholders": {
+      "examined": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_assistant_review_move": {
+    "message": "审核移动"
+  },
+  "bookmarks_assistant_scope": {
+    "message": "文件夹范围"
+  },
+  "bookmarks_assistant_title": {
+    "message": "本地书签助手"
+  },
+  "bookmarks_clear_folder_filter_label": {
+    "message": "清除文件夹筛选：$folder$",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_date_chip_tooltip": {
+    "message": "该时段的结果会优先显示，但不限于该时段。"
+  },
+  "bookmarks_delete": {
+    "message": "删除"
+  },
+  "bookmarks_delete_confirm": {
+    "message": "永久删除"
+  },
+  "bookmarks_delete_confirm_label": {
+    "message": "要删除“$title$”吗？",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_delete_confirm_prompt": {
+    "message": "要删除吗？"
+  },
+  "bookmarks_delete_keep": {
+    "message": "保留"
+  },
+  "bookmarks_empty_folder_title": {
+    "message": "“$folder$”中还没有书签",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_no_match_title": {
+    "message": "没有与“$query$”匹配的书签",
+    "placeholders": {
+      "query": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_show_all": {
+    "message": "显示所有书签"
+  },
+  "bookmarks_empty_title": {
+    "message": "这里还没有书签"
+  },
+  "bookmarks_error_body": {
+    "message": "Chrome 未能提供书签树。您的书签完好无损，这只是扩展程序与浏览器之间的问题，通常重试一次就能解决。"
+  },
+  "bookmarks_error_retry": {
+    "message": "重试"
+  },
+  "bookmarks_error_title": {
+    "message": "无法读取您的书签"
+  },
+  "bookmarks_folders_nav_label": {
+    "message": "文件夹"
+  },
+  "bookmarks_header_status_other": {
+    "message": "$count$ 个书签 · 保存在此设备上",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_local_brand": {
+    "message": "Foldsby"
+  },
+  "bookmarks_local_description": {
+    "message": "查找书签，保存时获取文件夹建议。Foldsby 会在本机学习您的选择，离线也能使用。"
+  },
+  "bookmarks_local_empty": {
+    "message": "在网页上按 Ctrl/⌘+D 即可保存首个书签。"
+  },
+  "bookmarks_local_failed": {
+    "message": "无法保存笔记，请重试。"
+  },
+  "bookmarks_local_keep": {
+    "message": "保留移动"
+  },
+  "bookmarks_local_learn": {
+    "message": "此设备将根据移动记录提供后续建议。"
+  },
+  "bookmarks_local_more": {
+    "message": "显示更多"
+  },
+  "bookmarks_local_no_related": {
+    "message": "暂无相关书签。"
+  },
+  "bookmarks_local_note_limit": {
+    "message": "最多可保留 200 条笔记。请先删除一条再添加新笔记。"
+  },
+  "bookmarks_local_notes": {
+    "message": "附有笔记"
+  },
+  "bookmarks_local_privacy": {
+    "message": "离线搜索和整理"
+  },
+  "bookmarks_local_related": {
+    "message": "相关书签"
+  },
+  "bookmarks_local_save": {
+    "message": "保存更改"
+  },
+  "bookmarks_local_suggestions": {
+    "message": "搜索建议"
+  },
+  "bookmarks_local_title": {
+    "message": "Foldsby · 智能书签"
+  },
+  "bookmarks_move": {
+    "message": "移至文件夹"
+  },
+  "bookmarks_move_dialog_label": {
+    "message": "移至文件夹"
+  },
+  "bookmarks_recent": {
+    "message": "最近添加"
+  },
+  "bookmarks_related_showing": {
+    "message": "显示 $shown$ 个，共 $total$ 个",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_rename": {
+    "message": "重命名"
+  },
+  "bookmarks_rename_input_label": {
+    "message": "书签名称"
+  },
+  "bookmarks_results_count_other": {
+    "message": "$count$ 个结果",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_accept": {
+    "message": "移至此处"
+  },
+  "bookmarks_save_active": {
+    "message": "保存时推荐文件夹"
+  },
+  "bookmarks_save_alert_help": {
+    "message": "在刚刚加入书签的网页上显示一张小卡片。需要网站访问权限。"
+  },
+  "bookmarks_save_alerts": {
+    "message": "在网页上显示建议"
+  },
+  "bookmarks_save_alternate": {
+    "message": "选择其他文件夹"
+  },
+  "bookmarks_save_apply_failed": {
+    "message": "无法移动此书签。请在书签库中查看。"
+  },
+  "bookmarks_save_empty": {
+    "message": "没有待查看的文件夹建议。"
+  },
+  "bookmarks_save_enable_failed": {
+    "message": "请在 Chrome 中允许访问网站，以便在已保存的网页上查看建议。"
+  },
+  "bookmarks_save_heading": {
+    "message": "建议的文件夹"
+  },
+  "bookmarks_save_keep": {
+    "message": "保留在此处"
+  },
+  "bookmarks_save_learned": {
+    "message": "根据您之前的选择推荐。"
+  },
+  "bookmarks_save_library": {
+    "message": "打开书签库"
+  },
+  "bookmarks_save_local": {
+    "message": "文件夹建议在此设备上生成。未经您确认，不会移动任何书签。"
+  },
+  "bookmarks_save_moved": {
+    "message": "已移至“$folder$”",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_mute_help": {
+    "message": "根据您为新书签选择的文件夹学习您的偏好。"
+  },
+  "bookmarks_save_name": {
+    "message": "文件夹名称与此网页匹配。"
+  },
+  "bookmarks_save_replace_undo": {
+    "message": "保留上次移动，仅允许撤消本次移动。"
+  },
+  "bookmarks_save_site": {
+    "message": "您已在此处保存了来自 $site$ 的其他网页。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_skip": {
+    "message": "忽略建议"
+  },
+  "bookmarks_save_status": {
+    "message": "已保存到“$folder$”",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_topic": {
+    "message": "此文件夹中的其他书签也提到了“$topic$”。",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_search_hint": {
+    "message": "按 ↓ 浏览 · 按 Enter 打开"
+  },
+  "bookmarks_search_label": {
+    "message": "搜索书签"
+  },
+  "bookmarks_search_placeholder": {
+    "message": "搜索书签…"
+  },
+  "bookmarks_source_add": {
+    "message": "添加回复来源"
+  },
+  "bookmarks_source_badge": {
+    "message": "回复来源"
+  },
+  "bookmarks_source_edit": {
+    "message": "编辑回复来源"
+  },
+  "bookmarks_source_note_label": {
+    "message": "保存此链接的原因（可选）"
+  },
+  "bookmarks_source_note_placeholder": {
+    "message": "简要记下此链接的重要之处…"
+  },
+  "bookmarks_source_review_approve": {
+    "message": "批准新网址"
+  },
+  "bookmarks_source_review_badge": {
+    "message": "检查笔记"
+  },
+  "bookmarks_source_review_changed": {
+    "message": "书签网址已更改"
+  },
+  "bookmarks_source_review_current_url": {
+    "message": "当前网址"
+  },
+  "bookmarks_source_review_deleted": {
+    "message": "书签已删除"
+  },
+  "bookmarks_source_review_heading": {
+    "message": "待检查的已保存笔记"
+  },
+  "bookmarks_source_review_reapprove": {
+    "message": "检查新网址"
+  },
+  "bookmarks_source_review_remove": {
+    "message": "移除已保存的笔记"
+  },
+  "bookmarks_source_review_saved_url": {
+    "message": "保存时的网址"
+  },
+  "bookmarks_source_switch_failed": {
+    "message": "无法更改“智能书签”设置。请重试。"
+  },
+  "bookmarks_toast_delete_failed": {
+    "message": "无法删除该书签。"
+  },
+  "bookmarks_toast_deleted": {
+    "message": "已删除"
+  },
+  "bookmarks_toast_move_failed": {
+    "message": "无法移动该书签。"
+  },
+  "bookmarks_toast_move_undone": {
+    "message": "已撤消移动"
+  },
+  "bookmarks_toast_moved_to": {
+    "message": "已移至“$folder$”",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_toast_refresh_failed": {
+    "message": "无法刷新，现显示上次读取的书签。"
+  },
+  "bookmarks_toast_rename_failed": {
+    "message": "无法重命名该书签。"
+  },
+  "bookmarks_toast_renamed": {
+    "message": "已重命名"
+  },
+  "bookmarks_toast_undo": {
+    "message": "撤消"
+  },
+  "bookmarks_toast_undo_failed": {
+    "message": "无法撤消此次移动。"
+  },
+  "bookmarks_undo_recovery_pending": {
+    "message": "撤销尚未完成。移动其他书签前请重试。"
+  },
+  "common_bookmark_unopenable_blocked": {
+    "message": "Chrome 会阻止从书签打开 $scheme$: 链接",
+    "placeholders": {
+      "scheme": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_bookmark_unopenable_bookmarklet": {
+    "message": "这是书签脚本，请从书签栏打开"
+  },
+  "common_bookmark_unopenable_no_address": {
+    "message": "此书签没有网址"
+  },
+  "common_catalog_locale": {
+    "message": "zh_CN"
+  },
+  "common_crash_body": {
+    "message": "Foldsby 遇到意外错误。请尝试下方的操作，您保存的设置和历史记录不受影响。"
+  },
+  "common_crash_details": {
+    "message": "显示错误详情"
+  },
+  "common_crash_reload": {
+    "message": "重新加载"
+  },
+  "common_crash_title": {
+    "message": "出了点问题"
+  },
+  "common_crash_try_again": {
+    "message": "重试"
+  },
+  "common_filing_rationale_belongs": {
+    "message": "$topic$ 属于“$folder$”。",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "topic": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_category": {
+    "message": "标准类别“$category$”。",
+    "placeholders": {
+      "category": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_default": {
+    "message": "没有明确的主题，先留待稍后阅读。"
+  },
+  "common_filing_rationale_matches": {
+    "message": "与“$folder$”匹配（共同词语：$words$）。",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "words": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_matches_topic": {
+    "message": "主题与“$folder$”匹配。",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_memory": {
+    "message": "您习惯把 $key$ 归入“$folder$”。",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_memory_recreate": {
+    "message": "您习惯把 $key$ 归入“$folder$”，正在重新创建该文件夹。",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_topic": {
+    "message": "主题“$topic$”。",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_untitled_folder": {
+    "message": "未命名"
+  },
+  "common_working": {
+    "message": "正在处理…"
+  },
+  "components_confirm_keep": {
+    "message": "保留"
+  },
+  "components_flash_saved": {
+    "message": "已保存"
+  },
+  "components_toast_dismiss": {
+    "message": "关闭"
+  },
+  "errors_generic": {
+    "message": "出了点问题。"
+  },
+  "options_bookmarks_close_button": {
+    "message": "关闭"
+  },
+  "options_bookmarks_dupes_truncated": {
+    "message": "仅显示部分列表：您的书签库太大，单次扫描无法列出所有重复项。"
+  },
+  "options_bookmarks_restore_note_label": {
+    "message": "备注"
+  },
+  "options_theme_auto": {
+    "message": "自动"
+  },
+  "options_theme_dark": {
+    "message": "深色"
+  },
+  "options_theme_label": {
+    "message": "主题"
+  },
+  "options_theme_light": {
+    "message": "浅色"
+  },
+  "popup_tile_settings_title": {
+    "message": "设置"
+  },
+  "recorder_more_actions": {
+    "message": "更多操作"
+  },
+  "recorder_settings_error_title": {
+    "message": "无法加载设置"
+  }
+}

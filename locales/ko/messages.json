@@ -1,0 +1,546 @@
+{
+  "bookmarks_all_bookmarks": {
+    "message": "모든 북마크"
+  },
+  "bookmarks_assistant_cap": {
+    "message": "처음 $count$개 결과를 표시합니다. 다른 결과를 보려면 범위를 좁히세요.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_copies": {
+    "message": "저장된 복사본: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_duplicate_hint": {
+    "message": "정규화된 URL이 같은 복사본입니다. 추적 매개변수와 일부 URL 차이는 무시합니다. 삭제 전에 원래 URL과 폴더를 확인하세요."
+  },
+  "bookmarks_assistant_duplicates": {
+    "message": "중복 검토"
+  },
+  "bookmarks_assistant_empty": {
+    "message": "후보가 없습니다. 다른 범위나 더 적은 검색어를 사용하세요."
+  },
+  "bookmarks_assistant_failed": {
+    "message": "로컬 북마크 정보를 읽지 못했습니다. 다시 시도하세요."
+  },
+  "bookmarks_assistant_filing": {
+    "message": "분류 검토"
+  },
+  "bookmarks_assistant_filing_hint": {
+    "message": "분류 제안입니다. 이동 전에 전체 폴더 경로를 확인하세요."
+  },
+  "bookmarks_assistant_find": {
+    "message": "북마크 찾기"
+  },
+  "bookmarks_assistant_heuristic": {
+    "message": "휴리스틱 제안"
+  },
+  "bookmarks_assistant_learned": {
+    "message": "학습한 규칙 기반"
+  },
+  "bookmarks_assistant_partial": {
+    "message": "일부 검토: $total$개 중 $examined$개 확인. 대상 폴더도 제한될 수 있습니다. 범위를 좁히세요.",
+    "placeholders": {
+      "examined": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_assistant_review_move": {
+    "message": "이동 검토"
+  },
+  "bookmarks_assistant_scope": {
+    "message": "폴더 범위"
+  },
+  "bookmarks_assistant_title": {
+    "message": "로컬 북마크 도우미"
+  },
+  "bookmarks_clear_folder_filter_label": {
+    "message": "폴더 필터 해제: $folder$",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_date_chip_tooltip": {
+    "message": "결과를 이 기간 위주로 정렬하며, 이 기간으로 제한하지는 않습니다."
+  },
+  "bookmarks_delete": {
+    "message": "삭제"
+  },
+  "bookmarks_delete_confirm": {
+    "message": "영구 삭제"
+  },
+  "bookmarks_delete_confirm_label": {
+    "message": "“$title$” 항목을 삭제할까요?",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_delete_confirm_prompt": {
+    "message": "삭제할까요?"
+  },
+  "bookmarks_delete_keep": {
+    "message": "유지"
+  },
+  "bookmarks_empty_folder_title": {
+    "message": "“$folder$” 폴더가 아직 비어 있습니다",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_no_match_title": {
+    "message": "“$query$”에 일치하는 북마크가 없습니다",
+    "placeholders": {
+      "query": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_show_all": {
+    "message": "모든 북마크 보기"
+  },
+  "bookmarks_empty_title": {
+    "message": "아직 북마크가 없습니다"
+  },
+  "bookmarks_error_body": {
+    "message": "Chrome에서 북마크 트리를 받지 못했습니다. 북마크에는 문제가 없습니다. 확장 프로그램과 브라우저 사이의 문제이며, 보통 다시 시도하면 해결됩니다."
+  },
+  "bookmarks_error_retry": {
+    "message": "다시 시도"
+  },
+  "bookmarks_error_title": {
+    "message": "북마크를 읽을 수 없음"
+  },
+  "bookmarks_folders_nav_label": {
+    "message": "폴더"
+  },
+  "bookmarks_header_status_other": {
+    "message": "$count$개 저장됨 · 이 기기",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_local_brand": {
+    "message": "Foldsby"
+  },
+  "bookmarks_local_description": {
+    "message": "북마크를 찾고 저장할 때 폴더를 추천받으세요. Foldsby는 이 기기에서 사용자의 선택을 학습하며 오프라인에서도 작동합니다."
+  },
+  "bookmarks_local_empty": {
+    "message": "페이지에서 Ctrl/⌘+D를 눌러 첫 북마크를 저장하세요."
+  },
+  "bookmarks_local_failed": {
+    "message": "메모를 저장하지 못했습니다. 다시 시도하세요."
+  },
+  "bookmarks_local_keep": {
+    "message": "이동 유지"
+  },
+  "bookmarks_local_learn": {
+    "message": "이 기기에서 이후에 폴더를 추천할 때 이동 기록을 참고합니다."
+  },
+  "bookmarks_local_more": {
+    "message": "더 보기"
+  },
+  "bookmarks_local_no_related": {
+    "message": "아직 관련 북마크가 없습니다."
+  },
+  "bookmarks_local_note_limit": {
+    "message": "메모는 200개까지 저장할 수 있습니다. 새 메모를 추가하려면 하나를 삭제하세요."
+  },
+  "bookmarks_local_notes": {
+    "message": "메모 있음"
+  },
+  "bookmarks_local_privacy": {
+    "message": "오프라인 검색 및 정리"
+  },
+  "bookmarks_local_related": {
+    "message": "관련 북마크"
+  },
+  "bookmarks_local_save": {
+    "message": "변경사항 저장"
+  },
+  "bookmarks_local_suggestions": {
+    "message": "추천 검색어"
+  },
+  "bookmarks_local_title": {
+    "message": "Foldsby · 스마트 북마크"
+  },
+  "bookmarks_move": {
+    "message": "폴더로 이동"
+  },
+  "bookmarks_move_dialog_label": {
+    "message": "폴더로 이동"
+  },
+  "bookmarks_recent": {
+    "message": "최근"
+  },
+  "bookmarks_related_showing": {
+    "message": "$total$개 중 $shown$개 표시",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_rename": {
+    "message": "이름 바꾸기"
+  },
+  "bookmarks_rename_input_label": {
+    "message": "북마크 이름"
+  },
+  "bookmarks_results_count_other": {
+    "message": "결과 $count$개",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_accept": {
+    "message": "여기로 이동"
+  },
+  "bookmarks_save_active": {
+    "message": "저장할 때 폴더 추천"
+  },
+  "bookmarks_save_alert_help": {
+    "message": "방금 북마크에 추가한 페이지에 작은 카드를 표시합니다. 사이트 액세스 권한이 필요합니다."
+  },
+  "bookmarks_save_alerts": {
+    "message": "페이지에 추천 표시"
+  },
+  "bookmarks_save_alternate": {
+    "message": "다른 폴더 선택"
+  },
+  "bookmarks_save_apply_failed": {
+    "message": "이 북마크를 이동하지 못했습니다. 라이브러리에서 확인하세요."
+  },
+  "bookmarks_save_empty": {
+    "message": "검토할 추천 폴더가 없습니다."
+  },
+  "bookmarks_save_enable_failed": {
+    "message": "저장한 페이지에서 추천을 보려면 Chrome에서 사이트 액세스를 허용하세요."
+  },
+  "bookmarks_save_heading": {
+    "message": "추천 폴더"
+  },
+  "bookmarks_save_keep": {
+    "message": "여기에 유지"
+  },
+  "bookmarks_save_learned": {
+    "message": "이전 선택을 바탕으로 추천했습니다."
+  },
+  "bookmarks_save_library": {
+    "message": "라이브러리 열기"
+  },
+  "bookmarks_save_local": {
+    "message": "이 기기에서 폴더를 추천합니다. 승인하기 전에는 북마크를 이동하지 않습니다."
+  },
+  "bookmarks_save_moved": {
+    "message": "이동 완료: “$folder$”",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_mute_help": {
+    "message": "새 북마크를 저장할 때 선택한 폴더를 바탕으로 학습합니다."
+  },
+  "bookmarks_save_name": {
+    "message": "폴더 이름이 이 페이지와 일치합니다."
+  },
+  "bookmarks_save_replace_undo": {
+    "message": "이전 이동은 유지하고 이번 이동만 취소할 수 있도록 합니다."
+  },
+  "bookmarks_save_site": {
+    "message": "$site$ 사이트의 다른 페이지도 여기에 저장했습니다.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_skip": {
+    "message": "추천 닫기"
+  },
+  "bookmarks_save_status": {
+    "message": "“$folder$” 폴더에 저장됨",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_topic": {
+    "message": "이 폴더의 다른 북마크에도 “$topic$” 문구가 있습니다.",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_search_hint": {
+    "message": "↓ 키로 탐색 · Enter 키로 열기"
+  },
+  "bookmarks_search_label": {
+    "message": "북마크 검색"
+  },
+  "bookmarks_search_placeholder": {
+    "message": "북마크 검색…"
+  },
+  "bookmarks_source_add": {
+    "message": "답장 자료 추가"
+  },
+  "bookmarks_source_badge": {
+    "message": "답장 자료"
+  },
+  "bookmarks_source_edit": {
+    "message": "답장 자료 편집"
+  },
+  "bookmarks_source_note_label": {
+    "message": "이 링크를 저장한 이유(선택 사항)"
+  },
+  "bookmarks_source_note_placeholder": {
+    "message": "이 링크가 중요한 이유를 짧게 적어 주세요…"
+  },
+  "bookmarks_source_review_approve": {
+    "message": "새 URL 승인"
+  },
+  "bookmarks_source_review_badge": {
+    "message": "메모 검토"
+  },
+  "bookmarks_source_review_changed": {
+    "message": "북마크 URL이 변경되었습니다"
+  },
+  "bookmarks_source_review_current_url": {
+    "message": "현재 URL"
+  },
+  "bookmarks_source_review_deleted": {
+    "message": "북마크가 삭제되었습니다"
+  },
+  "bookmarks_source_review_heading": {
+    "message": "검토할 저장된 메모"
+  },
+  "bookmarks_source_review_reapprove": {
+    "message": "새 URL 검토"
+  },
+  "bookmarks_source_review_remove": {
+    "message": "저장된 메모 삭제"
+  },
+  "bookmarks_source_review_saved_url": {
+    "message": "저장된 URL"
+  },
+  "bookmarks_source_switch_failed": {
+    "message": "스마트 북마크 설정을 바꾸지 못했습니다. 다시 시도하세요."
+  },
+  "bookmarks_toast_delete_failed": {
+    "message": "북마크를 삭제할 수 없습니다."
+  },
+  "bookmarks_toast_deleted": {
+    "message": "삭제됨"
+  },
+  "bookmarks_toast_move_failed": {
+    "message": "북마크를 이동할 수 없습니다."
+  },
+  "bookmarks_toast_move_undone": {
+    "message": "이동 실행취소됨"
+  },
+  "bookmarks_toast_moved_to": {
+    "message": "이동 완료: “$folder$”",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_toast_refresh_failed": {
+    "message": "새로고침할 수 없습니다. 마지막으로 읽은 북마크를 표시합니다."
+  },
+  "bookmarks_toast_rename_failed": {
+    "message": "북마크 이름을 변경할 수 없습니다."
+  },
+  "bookmarks_toast_renamed": {
+    "message": "이름 변경됨"
+  },
+  "bookmarks_toast_undo": {
+    "message": "실행취소"
+  },
+  "bookmarks_toast_undo_failed": {
+    "message": "이동을 실행취소할 수 없습니다."
+  },
+  "bookmarks_undo_recovery_pending": {
+    "message": "실행 취소가 끝나지 않았습니다. 다른 북마크를 이동하기 전에 다시 시도하세요."
+  },
+  "common_bookmark_unopenable_blocked": {
+    "message": "Chrome은 북마크에서 여는 $scheme$: 링크를 차단합니다",
+    "placeholders": {
+      "scheme": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_bookmark_unopenable_bookmarklet": {
+    "message": "북마크릿입니다. 북마크바에서 여세요"
+  },
+  "common_bookmark_unopenable_no_address": {
+    "message": "이 북마크에는 주소가 없습니다"
+  },
+  "common_catalog_locale": {
+    "message": "ko"
+  },
+  "common_crash_body": {
+    "message": "Foldsby에서 예기치 않은 오류가 발생했습니다. 아래 버튼을 사용해 보세요. 저장된 설정과 기록은 안전합니다."
+  },
+  "common_crash_details": {
+    "message": "오류 세부정보 보기"
+  },
+  "common_crash_reload": {
+    "message": "새로고침"
+  },
+  "common_crash_title": {
+    "message": "문제가 발생했습니다"
+  },
+  "common_crash_try_again": {
+    "message": "다시 시도"
+  },
+  "common_filing_rationale_belongs": {
+    "message": "$topic$ 주제는 “$folder$” 폴더에 속합니다.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "topic": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_category": {
+    "message": "표준 카테고리 “$category$”.",
+    "placeholders": {
+      "category": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_default": {
+    "message": "뚜렷한 주제가 없어 나중에 볼 수 있도록 보관했습니다."
+  },
+  "common_filing_rationale_matches": {
+    "message": "$words$ 단어가 “$folder$” 폴더와 일치합니다.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "words": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_matches_topic": {
+    "message": "주제가 “$folder$” 폴더와 일치합니다.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_memory": {
+    "message": "평소 $key$ 항목을 “$folder$” 폴더에 정리하셨습니다.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_memory_recreate": {
+    "message": "평소 $key$ 항목을 “$folder$” 폴더에 정리하셨습니다. 폴더를 다시 만듭니다.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_topic": {
+    "message": "주제 “$topic$”.",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_untitled_folder": {
+    "message": "제목 없음"
+  },
+  "common_working": {
+    "message": "작업 중…"
+  },
+  "components_confirm_keep": {
+    "message": "유지"
+  },
+  "components_flash_saved": {
+    "message": "저장됨"
+  },
+  "components_toast_dismiss": {
+    "message": "닫기"
+  },
+  "errors_generic": {
+    "message": "문제가 발생했습니다."
+  },
+  "options_bookmarks_close_button": {
+    "message": "닫기"
+  },
+  "options_bookmarks_dupes_truncated": {
+    "message": "일부 목록만 표시합니다. 라이브러리가 너무 커서 한 번의 검사로 모든 중복을 표시할 수 없습니다."
+  },
+  "options_bookmarks_restore_note_label": {
+    "message": "메모"
+  },
+  "options_theme_auto": {
+    "message": "자동"
+  },
+  "options_theme_dark": {
+    "message": "어둡게"
+  },
+  "options_theme_label": {
+    "message": "테마"
+  },
+  "options_theme_light": {
+    "message": "밝게"
+  },
+  "popup_tile_settings_title": {
+    "message": "설정"
+  },
+  "recorder_more_actions": {
+    "message": "추가 작업"
+  },
+  "recorder_settings_error_title": {
+    "message": "설정을 불러올 수 없음"
+  }
+}

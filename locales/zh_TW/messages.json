@@ -1,0 +1,546 @@
+{
+  "bookmarks_all_bookmarks": {
+    "message": "所有書籤"
+  },
+  "bookmarks_assistant_cap": {
+    "message": "顯示前 $count$ 個結果。請縮小範圍以查看更多。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_copies": {
+    "message": "已儲存副本：$count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_duplicate_hint": {
+    "message": "這些副本具有相同的正規化網址；追蹤參數與某些網址差異已忽略。刪除前請核對原始網址與資料夾。"
+  },
+  "bookmarks_assistant_duplicates": {
+    "message": "審核重複項目"
+  },
+  "bookmarks_assistant_empty": {
+    "message": "找不到候選項目。請更換範圍或減少關鍵字。"
+  },
+  "bookmarks_assistant_failed": {
+    "message": "無法讀取本機書籤資訊。請重試。"
+  },
+  "bookmarks_assistant_filing": {
+    "message": "審核歸檔"
+  },
+  "bookmarks_assistant_filing_hint": {
+    "message": "這些是歸檔建議。移動前請核對完整的資料夾路徑。"
+  },
+  "bookmarks_assistant_find": {
+    "message": "尋找書籤"
+  },
+  "bookmarks_assistant_heuristic": {
+    "message": "啟發式建議"
+  },
+  "bookmarks_assistant_learned": {
+    "message": "根據已學習的規則"
+  },
+  "bookmarks_assistant_partial": {
+    "message": "部分審核：已檢查 $total$ 個書籤中的 $examined$ 個；目標資料夾也可能受限。請縮小範圍。",
+    "placeholders": {
+      "examined": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_assistant_review_move": {
+    "message": "審核移動"
+  },
+  "bookmarks_assistant_scope": {
+    "message": "資料夾範圍"
+  },
+  "bookmarks_assistant_title": {
+    "message": "本機書籤助理"
+  },
+  "bookmarks_clear_folder_filter_label": {
+    "message": "清除資料夾篩選條件：$folder$",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_date_chip_tooltip": {
+    "message": "這段期間的結果會優先顯示，但不限於這段期間。"
+  },
+  "bookmarks_delete": {
+    "message": "刪除"
+  },
+  "bookmarks_delete_confirm": {
+    "message": "永久刪除"
+  },
+  "bookmarks_delete_confirm_label": {
+    "message": "要刪除「$title$」嗎？",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_delete_confirm_prompt": {
+    "message": "要刪除嗎？"
+  },
+  "bookmarks_delete_keep": {
+    "message": "保留"
+  },
+  "bookmarks_empty_folder_title": {
+    "message": "「$folder$」裡還沒有書籤",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_no_match_title": {
+    "message": "沒有符合「$query$」的書籤",
+    "placeholders": {
+      "query": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_show_all": {
+    "message": "顯示所有書籤"
+  },
+  "bookmarks_empty_title": {
+    "message": "這裡還沒有書籤"
+  },
+  "bookmarks_error_body": {
+    "message": "Chrome 沒有提供書籤樹狀結構。你的書籤完好無缺，這只是擴充功能和瀏覽器之間的問題，通常再試一次就能解決。"
+  },
+  "bookmarks_error_retry": {
+    "message": "再試一次"
+  },
+  "bookmarks_error_title": {
+    "message": "無法讀取你的書籤"
+  },
+  "bookmarks_folders_nav_label": {
+    "message": "資料夾"
+  },
+  "bookmarks_header_status_other": {
+    "message": "$count$ 個書籤 · 儲存在這部裝置上",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_local_brand": {
+    "message": "Foldsby"
+  },
+  "bookmarks_local_description": {
+    "message": "搜尋書籤，儲存時取得資料夾建議。Foldsby 會在這部裝置上學習您的選擇，離線也能使用。"
+  },
+  "bookmarks_local_empty": {
+    "message": "在網頁上按 Ctrl/⌘+D 即可儲存第一個書籤。"
+  },
+  "bookmarks_local_failed": {
+    "message": "無法儲存筆記，請再試一次。"
+  },
+  "bookmarks_local_keep": {
+    "message": "保留移動"
+  },
+  "bookmarks_local_learn": {
+    "message": "此裝置將根據移動記錄提供後續建議。"
+  },
+  "bookmarks_local_more": {
+    "message": "顯示更多"
+  },
+  "bookmarks_local_no_related": {
+    "message": "目前沒有相關書籤。"
+  },
+  "bookmarks_local_note_limit": {
+    "message": "最多可保留 200 則筆記。請先刪除一則再新增筆記。"
+  },
+  "bookmarks_local_notes": {
+    "message": "含有筆記"
+  },
+  "bookmarks_local_privacy": {
+    "message": "離線搜尋與整理"
+  },
+  "bookmarks_local_related": {
+    "message": "相關書籤"
+  },
+  "bookmarks_local_save": {
+    "message": "儲存變更"
+  },
+  "bookmarks_local_suggestions": {
+    "message": "搜尋建議"
+  },
+  "bookmarks_local_title": {
+    "message": "Foldsby · 智慧書籤"
+  },
+  "bookmarks_move": {
+    "message": "移至資料夾"
+  },
+  "bookmarks_move_dialog_label": {
+    "message": "移至資料夾"
+  },
+  "bookmarks_recent": {
+    "message": "最近新增"
+  },
+  "bookmarks_related_showing": {
+    "message": "顯示 $shown$ 個，共 $total$ 個",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_rename": {
+    "message": "重新命名"
+  },
+  "bookmarks_rename_input_label": {
+    "message": "書籤名稱"
+  },
+  "bookmarks_results_count_other": {
+    "message": "$count$ 項結果",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_accept": {
+    "message": "移到這裡"
+  },
+  "bookmarks_save_active": {
+    "message": "儲存時推薦資料夾"
+  },
+  "bookmarks_save_alert_help": {
+    "message": "在剛加入書籤的網頁上顯示一張小卡片。需要網站存取權限。"
+  },
+  "bookmarks_save_alerts": {
+    "message": "在網頁上顯示建議"
+  },
+  "bookmarks_save_alternate": {
+    "message": "選擇其他資料夾"
+  },
+  "bookmarks_save_apply_failed": {
+    "message": "無法移動這個書籤。請在書籤庫中查看。"
+  },
+  "bookmarks_save_empty": {
+    "message": "沒有待查看的資料夾建議。"
+  },
+  "bookmarks_save_enable_failed": {
+    "message": "請在 Chrome 中允許存取網站，才能在已儲存的網頁上查看建議。"
+  },
+  "bookmarks_save_heading": {
+    "message": "建議的資料夾"
+  },
+  "bookmarks_save_keep": {
+    "message": "保留在這裡"
+  },
+  "bookmarks_save_learned": {
+    "message": "根據您先前的選擇推薦。"
+  },
+  "bookmarks_save_library": {
+    "message": "開啟書籤庫"
+  },
+  "bookmarks_save_local": {
+    "message": "資料夾建議會在這部裝置上產生。未經您確認，不會移動任何書籤。"
+  },
+  "bookmarks_save_moved": {
+    "message": "已移至「$folder$」",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_mute_help": {
+    "message": "根據您為新書籤選擇的資料夾學習您的偏好。"
+  },
+  "bookmarks_save_name": {
+    "message": "資料夾名稱與這個網頁相符。"
+  },
+  "bookmarks_save_replace_undo": {
+    "message": "保留上次移動，只允許復原這次移動。"
+  },
+  "bookmarks_save_site": {
+    "message": "您曾將 $site$ 的其他網頁儲存在這裡。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_skip": {
+    "message": "略過建議"
+  },
+  "bookmarks_save_status": {
+    "message": "已儲存到「$folder$」",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_topic": {
+    "message": "這個資料夾中的其他書籤也提到「$topic$」。",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_search_hint": {
+    "message": "按 ↓ 瀏覽 · 按 Enter 開啟"
+  },
+  "bookmarks_search_label": {
+    "message": "搜尋書籤"
+  },
+  "bookmarks_search_placeholder": {
+    "message": "搜尋書籤…"
+  },
+  "bookmarks_source_add": {
+    "message": "新增回覆來源"
+  },
+  "bookmarks_source_badge": {
+    "message": "回覆來源"
+  },
+  "bookmarks_source_edit": {
+    "message": "編輯回覆來源"
+  },
+  "bookmarks_source_note_label": {
+    "message": "儲存此連結的原因（選填）"
+  },
+  "bookmarks_source_note_placeholder": {
+    "message": "簡短記下此連結的重要之處…"
+  },
+  "bookmarks_source_review_approve": {
+    "message": "核准新網址"
+  },
+  "bookmarks_source_review_badge": {
+    "message": "檢查筆記"
+  },
+  "bookmarks_source_review_changed": {
+    "message": "書籤網址已變更"
+  },
+  "bookmarks_source_review_current_url": {
+    "message": "目前網址"
+  },
+  "bookmarks_source_review_deleted": {
+    "message": "書籤已刪除"
+  },
+  "bookmarks_source_review_heading": {
+    "message": "待檢查的已儲存筆記"
+  },
+  "bookmarks_source_review_reapprove": {
+    "message": "檢查新網址"
+  },
+  "bookmarks_source_review_remove": {
+    "message": "移除已儲存的筆記"
+  },
+  "bookmarks_source_review_saved_url": {
+    "message": "儲存時的網址"
+  },
+  "bookmarks_source_switch_failed": {
+    "message": "無法變更「智慧書籤」設定。請重試。"
+  },
+  "bookmarks_toast_delete_failed": {
+    "message": "無法刪除這個書籤。"
+  },
+  "bookmarks_toast_deleted": {
+    "message": "已刪除"
+  },
+  "bookmarks_toast_move_failed": {
+    "message": "無法移動這個書籤。"
+  },
+  "bookmarks_toast_move_undone": {
+    "message": "已復原移動"
+  },
+  "bookmarks_toast_moved_to": {
+    "message": "已移至「$folder$」",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_toast_refresh_failed": {
+    "message": "無法重新整理，目前顯示上次讀取的書籤。"
+  },
+  "bookmarks_toast_rename_failed": {
+    "message": "無法重新命名這個書籤。"
+  },
+  "bookmarks_toast_renamed": {
+    "message": "已重新命名"
+  },
+  "bookmarks_toast_undo": {
+    "message": "復原"
+  },
+  "bookmarks_toast_undo_failed": {
+    "message": "無法復原這次移動。"
+  },
+  "bookmarks_undo_recovery_pending": {
+    "message": "復原尚未完成。移動其他書籤前請重試。"
+  },
+  "common_bookmark_unopenable_blocked": {
+    "message": "Chrome 會封鎖從書籤開啟的 $scheme$: 連結",
+    "placeholders": {
+      "scheme": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_bookmark_unopenable_bookmarklet": {
+    "message": "這是書籤小程式，請從書籤列開啟"
+  },
+  "common_bookmark_unopenable_no_address": {
+    "message": "這個書籤沒有網址"
+  },
+  "common_catalog_locale": {
+    "message": "zh_TW"
+  },
+  "common_crash_body": {
+    "message": "Foldsby 發生非預期的錯誤。請試試下方的操作，你儲存的設定和記錄不會受到影響。"
+  },
+  "common_crash_details": {
+    "message": "顯示錯誤詳細資料"
+  },
+  "common_crash_reload": {
+    "message": "重新載入"
+  },
+  "common_crash_title": {
+    "message": "發生錯誤"
+  },
+  "common_crash_try_again": {
+    "message": "再試一次"
+  },
+  "common_filing_rationale_belongs": {
+    "message": "$topic$ 屬於「$folder$」。",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "topic": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_category": {
+    "message": "標準類別「$category$」。",
+    "placeholders": {
+      "category": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_default": {
+    "message": "找不到明確的主題，先留待稍後閱讀。"
+  },
+  "common_filing_rationale_matches": {
+    "message": "與「$folder$」相符（共同字詞：$words$）。",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "words": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_matches_topic": {
+    "message": "主題與「$folder$」相符。",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_memory": {
+    "message": "你習慣把 $key$ 歸入「$folder$」。",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_memory_recreate": {
+    "message": "你習慣把 $key$ 歸入「$folder$」，正在重新建立這個資料夾。",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_topic": {
+    "message": "主題「$topic$」。",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_untitled_folder": {
+    "message": "未命名"
+  },
+  "common_working": {
+    "message": "正在處理…"
+  },
+  "components_confirm_keep": {
+    "message": "保留"
+  },
+  "components_flash_saved": {
+    "message": "已儲存"
+  },
+  "components_toast_dismiss": {
+    "message": "關閉"
+  },
+  "errors_generic": {
+    "message": "發生錯誤。"
+  },
+  "options_bookmarks_close_button": {
+    "message": "關閉"
+  },
+  "options_bookmarks_dupes_truncated": {
+    "message": "僅顯示部分清單：你的書籤庫太大，單次掃描無法列出所有重複項目。"
+  },
+  "options_bookmarks_restore_note_label": {
+    "message": "備註"
+  },
+  "options_theme_auto": {
+    "message": "自動"
+  },
+  "options_theme_dark": {
+    "message": "深色"
+  },
+  "options_theme_label": {
+    "message": "主題"
+  },
+  "options_theme_light": {
+    "message": "淺色"
+  },
+  "popup_tile_settings_title": {
+    "message": "設定"
+  },
+  "recorder_more_actions": {
+    "message": "更多動作"
+  },
+  "recorder_settings_error_title": {
+    "message": "無法載入設定"
+  }
+}

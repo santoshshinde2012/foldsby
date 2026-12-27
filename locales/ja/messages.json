@@ -1,0 +1,546 @@
+{
+  "bookmarks_all_bookmarks": {
+    "message": "すべてのブックマーク"
+  },
+  "bookmarks_assistant_cap": {
+    "message": "最初の $count$ 件を表示しています。対象を絞ると他の結果も確認できます。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_copies": {
+    "message": "保存されたコピー：$count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_duplicate_hint": {
+    "message": "コピーは正規化したURLが一致します。追跡パラメーターや一部のURLの違いは無視します。削除前に元のURLとフォルダーを確認してください。"
+  },
+  "bookmarks_assistant_duplicates": {
+    "message": "重複を確認"
+  },
+  "bookmarks_assistant_empty": {
+    "message": "候補がありません。対象を変えるか検索語を減らしてください。"
+  },
+  "bookmarks_assistant_failed": {
+    "message": "端末内のブックマーク情報を読み取れませんでした。再試行してください。"
+  },
+  "bookmarks_assistant_filing": {
+    "message": "分類を確認"
+  },
+  "bookmarks_assistant_filing_hint": {
+    "message": "分類の提案です。移動前にフォルダーの完全なパスを確認してください。"
+  },
+  "bookmarks_assistant_find": {
+    "message": "ブックマークを検索"
+  },
+  "bookmarks_assistant_heuristic": {
+    "message": "ヒューリスティックな提案"
+  },
+  "bookmarks_assistant_learned": {
+    "message": "学習したルールに基づく"
+  },
+  "bookmarks_assistant_partial": {
+    "message": "一部の確認：$total$ 件中 $examined$ 件。移動先フォルダーも制限される場合があります。対象を絞ってください。",
+    "placeholders": {
+      "examined": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_assistant_review_move": {
+    "message": "移動を確認"
+  },
+  "bookmarks_assistant_scope": {
+    "message": "対象フォルダー"
+  },
+  "bookmarks_assistant_title": {
+    "message": "ローカルブックマークアシスタント"
+  },
+  "bookmarks_clear_folder_filter_label": {
+    "message": "フォルダの絞り込みを解除：$folder$",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_date_chip_tooltip": {
+    "message": "結果はこの期間を優先して並べていますが、この期間だけに限定してはいません。"
+  },
+  "bookmarks_delete": {
+    "message": "削除"
+  },
+  "bookmarks_delete_confirm": {
+    "message": "完全に削除"
+  },
+  "bookmarks_delete_confirm_label": {
+    "message": "「$title$」を削除しますか？",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_delete_confirm_prompt": {
+    "message": "削除しますか？"
+  },
+  "bookmarks_delete_keep": {
+    "message": "残す"
+  },
+  "bookmarks_empty_folder_title": {
+    "message": "「$folder$」にはまだ何もありません",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_no_match_title": {
+    "message": "「$query$」に一致するブックマークはありません",
+    "placeholders": {
+      "query": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_show_all": {
+    "message": "すべてのブックマークを表示"
+  },
+  "bookmarks_empty_title": {
+    "message": "ブックマークはまだありません"
+  },
+  "bookmarks_error_body": {
+    "message": "Chrome からブックマークツリーを受け取れませんでした。ブックマーク自体に問題はありません。これは拡張機能とブラウザの間の問題で、通常はもう一度試すと解決します。"
+  },
+  "bookmarks_error_retry": {
+    "message": "再試行"
+  },
+  "bookmarks_error_title": {
+    "message": "ブックマークを読み込めませんでした"
+  },
+  "bookmarks_folders_nav_label": {
+    "message": "フォルダ"
+  },
+  "bookmarks_header_status_other": {
+    "message": "$count$ 件保存済み · このデバイス上",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_local_brand": {
+    "message": "Foldsby"
+  },
+  "bookmarks_local_description": {
+    "message": "ブックマークを検索し、保存時におすすめのフォルダを確認できます。Foldsby は選んだフォルダをこのデバイス上で学習し、オフラインでも動作します。"
+  },
+  "bookmarks_local_empty": {
+    "message": "ページで Ctrl/⌘+D を押して最初のブックマークを保存します。"
+  },
+  "bookmarks_local_failed": {
+    "message": "メモを保存できませんでした。もう一度お試しください。"
+  },
+  "bookmarks_local_keep": {
+    "message": "移動を確定"
+  },
+  "bookmarks_local_learn": {
+    "message": "この端末での今後の提案に移動先が反映されます。"
+  },
+  "bookmarks_local_more": {
+    "message": "もっと見る"
+  },
+  "bookmarks_local_no_related": {
+    "message": "関連するブックマークはまだありません。"
+  },
+  "bookmarks_local_note_limit": {
+    "message": "保存できるメモは200件です。新しく追加するには、メモを1件削除してください。"
+  },
+  "bookmarks_local_notes": {
+    "message": "メモ付き"
+  },
+  "bookmarks_local_privacy": {
+    "message": "オフラインで検索・整理"
+  },
+  "bookmarks_local_related": {
+    "message": "関連するブックマーク"
+  },
+  "bookmarks_local_save": {
+    "message": "変更を保存"
+  },
+  "bookmarks_local_suggestions": {
+    "message": "検索候補"
+  },
+  "bookmarks_local_title": {
+    "message": "Foldsby · スマートブックマーク"
+  },
+  "bookmarks_move": {
+    "message": "フォルダに移動"
+  },
+  "bookmarks_move_dialog_label": {
+    "message": "フォルダに移動"
+  },
+  "bookmarks_recent": {
+    "message": "最近"
+  },
+  "bookmarks_related_showing": {
+    "message": "$total$ 件中 $shown$ 件を表示",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_rename": {
+    "message": "名前を変更"
+  },
+  "bookmarks_rename_input_label": {
+    "message": "ブックマーク名"
+  },
+  "bookmarks_results_count_other": {
+    "message": "$count$ 件の結果",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_accept": {
+    "message": "ここに移動"
+  },
+  "bookmarks_save_active": {
+    "message": "保存時にフォルダを提案"
+  },
+  "bookmarks_save_alert_help": {
+    "message": "ブックマークに追加したばかりのページに小さなカードを表示します。サイトへのアクセス権が必要です。"
+  },
+  "bookmarks_save_alerts": {
+    "message": "ページ内に提案を表示"
+  },
+  "bookmarks_save_alternate": {
+    "message": "別のフォルダを選択"
+  },
+  "bookmarks_save_apply_failed": {
+    "message": "このブックマークを移動できませんでした。ライブラリで確認してください。"
+  },
+  "bookmarks_save_empty": {
+    "message": "確認するフォルダの提案はありません。"
+  },
+  "bookmarks_save_enable_failed": {
+    "message": "保存したページに提案を表示するには、Chrome でサイトへのアクセスを許可してください。"
+  },
+  "bookmarks_save_heading": {
+    "message": "おすすめのフォルダ"
+  },
+  "bookmarks_save_keep": {
+    "message": "ここに残す"
+  },
+  "bookmarks_save_learned": {
+    "message": "これまでの選択に基づく提案です。"
+  },
+  "bookmarks_save_library": {
+    "message": "ライブラリを開く"
+  },
+  "bookmarks_save_local": {
+    "message": "このデバイス上でフォルダを提案します。承認するまでブックマークは移動しません。"
+  },
+  "bookmarks_save_moved": {
+    "message": "「$folder$」に移動しました",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_mute_help": {
+    "message": "新しいブックマークの保存先として選んだフォルダから学習します。"
+  },
+  "bookmarks_save_name": {
+    "message": "フォルダ名がこのページと一致します。"
+  },
+  "bookmarks_save_replace_undo": {
+    "message": "前回の移動を確定し、今回の移動だけを元に戻せるようにします。"
+  },
+  "bookmarks_save_site": {
+    "message": "$site$ の他のページもここに保存されています。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_skip": {
+    "message": "提案を閉じる"
+  },
+  "bookmarks_save_status": {
+    "message": "「$folder$」に保存済み",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_topic": {
+    "message": "このフォルダの他のブックマークにも「$topic$」とあります。",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_search_hint": {
+    "message": "↓ で一覧へ移動 · Enter で開く"
+  },
+  "bookmarks_search_label": {
+    "message": "ブックマークを検索"
+  },
+  "bookmarks_search_placeholder": {
+    "message": "ブックマークを検索…"
+  },
+  "bookmarks_source_add": {
+    "message": "返信の参照元に追加"
+  },
+  "bookmarks_source_badge": {
+    "message": "返信の参照元"
+  },
+  "bookmarks_source_edit": {
+    "message": "返信の参照元を編集"
+  },
+  "bookmarks_source_note_label": {
+    "message": "このリンクを保存した理由（任意）"
+  },
+  "bookmarks_source_note_placeholder": {
+    "message": "このリンクが役立つ理由を短くメモ…"
+  },
+  "bookmarks_source_review_approve": {
+    "message": "新しいURLを承認"
+  },
+  "bookmarks_source_review_badge": {
+    "message": "メモを確認"
+  },
+  "bookmarks_source_review_changed": {
+    "message": "ブックマークのURLが変更されました"
+  },
+  "bookmarks_source_review_current_url": {
+    "message": "現在のURL"
+  },
+  "bookmarks_source_review_deleted": {
+    "message": "ブックマークが削除されました"
+  },
+  "bookmarks_source_review_heading": {
+    "message": "確認が必要な保存済みメモ"
+  },
+  "bookmarks_source_review_reapprove": {
+    "message": "新しいURLを確認"
+  },
+  "bookmarks_source_review_remove": {
+    "message": "保存済みメモを削除"
+  },
+  "bookmarks_source_review_saved_url": {
+    "message": "保存時のURL"
+  },
+  "bookmarks_source_switch_failed": {
+    "message": "スマートブックマークの設定を変更できませんでした。もう一度お試しください。"
+  },
+  "bookmarks_toast_delete_failed": {
+    "message": "ブックマークを削除できませんでした。"
+  },
+  "bookmarks_toast_deleted": {
+    "message": "削除しました"
+  },
+  "bookmarks_toast_move_failed": {
+    "message": "ブックマークを移動できませんでした。"
+  },
+  "bookmarks_toast_move_undone": {
+    "message": "移動を元に戻しました"
+  },
+  "bookmarks_toast_moved_to": {
+    "message": "「$folder$」に移動しました",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_toast_refresh_failed": {
+    "message": "更新できませんでした。最後に読み込んだブックマークを表示しています。"
+  },
+  "bookmarks_toast_rename_failed": {
+    "message": "ブックマークの名前を変更できませんでした。"
+  },
+  "bookmarks_toast_renamed": {
+    "message": "名前を変更しました"
+  },
+  "bookmarks_toast_undo": {
+    "message": "元に戻す"
+  },
+  "bookmarks_toast_undo_failed": {
+    "message": "移動を元に戻せませんでした。"
+  },
+  "bookmarks_undo_recovery_pending": {
+    "message": "元に戻す処理が未完了です。他のブックマークを移動する前に再試行してください。"
+  },
+  "common_bookmark_unopenable_blocked": {
+    "message": "Chrome は、ブックマークから開く $scheme$: リンクをブロックします",
+    "placeholders": {
+      "scheme": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_bookmark_unopenable_bookmarklet": {
+    "message": "ブックマークレットです。ブックマークバーから開いてください"
+  },
+  "common_bookmark_unopenable_no_address": {
+    "message": "このブックマークにはアドレスがありません"
+  },
+  "common_catalog_locale": {
+    "message": "ja"
+  },
+  "common_crash_body": {
+    "message": "Foldsby で予期しないエラーが発生しました。下のボタンをお試しください。保存済みの設定と履歴は失われていません。"
+  },
+  "common_crash_details": {
+    "message": "エラーの詳細を表示"
+  },
+  "common_crash_reload": {
+    "message": "再読み込み"
+  },
+  "common_crash_title": {
+    "message": "問題が発生しました"
+  },
+  "common_crash_try_again": {
+    "message": "再試行"
+  },
+  "common_filing_rationale_belongs": {
+    "message": "$topic$は「$folder$」に含まれます。",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "topic": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_category": {
+    "message": "標準カテゴリ「$category$」。",
+    "placeholders": {
+      "category": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_default": {
+    "message": "明確なトピックがないため、後で読む用に保存しました。"
+  },
+  "common_filing_rationale_matches": {
+    "message": "$words$ が「$folder$」と一致しました。",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "words": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_matches_topic": {
+    "message": "トピックが「$folder$」と一致しました。",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_memory": {
+    "message": "$key$ はいつも「$folder$」に分類されています。",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_memory_recreate": {
+    "message": "$key$ はいつも「$folder$」に分類されています。フォルダを作成し直します。",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_topic": {
+    "message": "トピック「$topic$」。",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_untitled_folder": {
+    "message": "無題"
+  },
+  "common_working": {
+    "message": "処理中…"
+  },
+  "components_confirm_keep": {
+    "message": "残す"
+  },
+  "components_flash_saved": {
+    "message": "保存しました"
+  },
+  "components_toast_dismiss": {
+    "message": "閉じる"
+  },
+  "errors_generic": {
+    "message": "問題が発生しました。"
+  },
+  "options_bookmarks_close_button": {
+    "message": "閉じる"
+  },
+  "options_bookmarks_dupes_truncated": {
+    "message": "一部のみ表示しています。ライブラリが大きいため、1 回のスキャンではすべての重複を表示できません。"
+  },
+  "options_bookmarks_restore_note_label": {
+    "message": "メモ"
+  },
+  "options_theme_auto": {
+    "message": "自動"
+  },
+  "options_theme_dark": {
+    "message": "ダーク"
+  },
+  "options_theme_label": {
+    "message": "テーマ"
+  },
+  "options_theme_light": {
+    "message": "ライト"
+  },
+  "popup_tile_settings_title": {
+    "message": "設定"
+  },
+  "recorder_more_actions": {
+    "message": "その他の操作"
+  },
+  "recorder_settings_error_title": {
+    "message": "設定を読み込めませんでした"
+  }
+}

@@ -1,0 +1,293 @@
+import { useEffect, useMemo, useRef, useState, type JSX } from "react";
+import { FOCUS } from "../bookmarks/components";
+import { Icon } from "../components/icons";
+import { Button, IconButton } from "../components/ui/Button";
+import { ConfirmActions, useTwoStepConfirm } from "../components/ui/confirm";
+import { t } from "../i18n";
+import {
+  BOOKMARK_NOTE_MAX_CHARS,
+  BookmarkKnowledgeError,
+  bookmarkDisplayTitle,
+  setBookmarkKnowledge,
+} from "../lib/bookmarks/knowledge";
+import type { ManagerData, ManagerFolder } from "../lib/bookmarks/manager";
+import { unopenableReason, type ManagerBookmark } from "../lib/bookmarks/search";
+import { fileBookmark } from "./moves";
+import { editBookmark } from "./mutations";
+import { relatedBookmarks } from "./related";
+
+export type ReviewTarget = { bookmark: ManagerBookmark } & (
+  | { kind: "related" }
+  | { kind: "note" }
+  | { kind: "manage"; copies: readonly ManagerBookmark[] }
+  | { kind: "move"; folders: readonly ManagerFolder[]; proposed?: ManagerFolder }
+);
+
+const field =
+  "w-full rounded-xl border border-line-strong bg-canvas p-3 text-body text-ink " + FOCUS;
+
+export function BookmarkLink({ bookmark }: { bookmark: ManagerBookmark }): JSX.Element {
+  const reason = unopenableReason(bookmark.url);
+  if (reason)
+    return (
+      <span className="block truncate" title={reason}>
+        {bookmarkDisplayTitle(bookmark)}
+      </span>
+    );
+  return (
+    <a
+      className={`block truncate rounded font-medium hover:text-link hover:underline ${FOCUS}`}
+      dir="auto"
+      title={bookmark.url}
+      href={bookmark.url}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {bookmarkDisplayTitle(bookmark)}
+    </a>
+  );
+}
+
+// The dialog owns the snapshot from the click, including native destination
+// IDs. Keep it across refreshes so an intervening edit never changes approval.
+export function BookmarkDialog({
+  target,
+  data,
+  canMove,
+  onClose,
+  onChange,
+}: {
+  target: ReviewTarget;
+  data: ManagerData;
+  canMove: boolean;
+  onClose: () => void;
+  onChange: (message?: string) => void;
+}): JSX.Element {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const { bookmark } = target;
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [text, setText] = useState(target.kind === "note" ? (bookmark.note ?? "") : bookmark.title);
+  const [folderId, setFolderId] = useState(
+    target.kind === "move" ? (target.proposed?.id ?? "") : "",
+  );
+  const related = useMemo(
+    () => (target.kind === "related" ? relatedBookmarks(bookmark, data.bookmarks) : []),
+    [target, bookmark, data.bookmarks],
+  );
+  useEffect(() => {
+    const el = dialog.current!;
+    el.showModal();
+    return () => el.close();
+  }, []);
+  async function apply(write: () => Promise<unknown>, failure: string, success?: string) {
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      await write();
+      onChange(success);
+      onClose();
+    } catch (cause) {
+      setError(
+        cause instanceof BookmarkKnowledgeError && cause.code === "limit"
+          ? t("bookmarks_local_note_limit")
+          : failure,
+      );
+      // A move can reach Chrome before the learning write fails.
+      onChange();
+    } finally {
+      setBusy(false);
+    }
+  }
+  const saveNote = (value: string | null) =>
+    apply(
+      () => setBookmarkKnowledge(bookmark.id, bookmark.url, value, bookmark.note ?? null),
+      t("bookmarks_local_failed"),
+      t("components_flash_saved"),
+    );
+  const remove = useTwoStepConfirm({
+    onConfirm: () => {
+      if (target.kind === "note") void saveNote(null);
+      if (target.kind === "manage")
+        void apply(
+          () => editBookmark(bookmark, { remove: true, copies: target.copies }),
+          t("bookmarks_toast_delete_failed"),
+          t("bookmarks_toast_deleted"),
+        );
+    },
+  });
+  const destination =
+    target.kind === "move" ? target.folders.find((f) => f.id === folderId) : undefined;
+  const heading =
+    target.kind === "move"
+      ? t("bookmarks_move")
+      : target.kind === "related"
+        ? t("bookmarks_local_related")
+        : target.kind === "note"
+          ? t("options_bookmarks_restore_note_label")
+          : t("bookmarks_rename_input_label");
+  return (
+    <dialog
+      ref={dialog}
+      aria-label={heading}
+      onCancel={(event) => {
+        event.preventDefault();
+        if (!busy) onClose();
+      }}
+      className="m-auto w-full max-w-lg rounded-2xl border border-line bg-canvas p-5 text-ink shadow-float backdrop:bg-ink/30"
+    >
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-title font-semibold">{heading}</h2>
+        <IconButton
+          type="button"
+          size="sm"
+          disabled={busy}
+          onClick={onClose}
+          aria-label={t("options_bookmarks_close_button")}
+        >
+          <Icon name="x" />
+        </IconButton>
+      </div>
+      <div className="mb-5 mt-3 space-y-1 rounded-xl bg-raised p-3 text-caption text-muted">
+        <p dir="auto" className="break-words text-lead font-medium text-ink">
+          {bookmarkDisplayTitle(bookmark)}
+        </p>
+        <p className="break-all" dir="ltr">
+          {bookmark.url}
+        </p>
+        <p className="break-words" dir="auto">
+          {bookmark.folderPath}
+        </p>
+      </div>
+      {target.kind === "related" &&
+        (related.length === 0 ? (
+          <p className="text-body text-muted">{t("bookmarks_local_no_related")}</p>
+        ) : (
+          <ul className="divide-y divide-line">
+            {related.map((item) => (
+              <li key={item.id} className="py-2 text-lead">
+                <BookmarkLink bookmark={item} />
+                <p className="truncate text-caption text-muted">
+                  <bdi>{item.host}</bdi> · <bdi>{item.folderPath}</bdi>
+                </p>
+              </li>
+            ))}
+          </ul>
+        ))}
+      {target.kind === "move" && (
+        <>
+          <select
+            aria-label={t("bookmarks_move_dialog_label")}
+            value={folderId}
+            disabled={busy}
+            className={field}
+            onChange={(event) => setFolderId(event.target.value)}
+          >
+            <option value="" disabled>
+              {t("bookmarks_move")}
+            </option>
+            {target.folders.map((folder) => (
+              <option key={folder.id} value={folder.id} dir="auto">
+                {folder.path}
+              </option>
+            ))}
+          </select>
+          {destination && (
+            <p className="mt-2 break-words text-body font-medium" dir="auto">
+              {destination.path}
+            </p>
+          )}
+          <p className="mt-2 text-caption text-muted">{t("bookmarks_local_learn")}</p>
+          <div className="mt-5 flex justify-end">
+            <Button
+              type="button"
+              variant="primary"
+              disabled={!destination || !canMove || busy}
+              onClick={() =>
+                destination &&
+                void apply(
+                  () => fileBookmark(bookmark, destination),
+                  t("bookmarks_toast_move_failed"),
+                )
+              }
+            >
+              {t("bookmarks_move")}
+            </Button>
+          </div>
+        </>
+      )}
+      {(target.kind === "manage" || target.kind === "note") && (
+        <>
+          {target.kind === "note" ? (
+            <textarea
+              aria-label={t("bookmarks_source_note_label")}
+              dir="auto"
+              rows={4}
+              maxLength={BOOKMARK_NOTE_MAX_CHARS}
+              className={field}
+              placeholder={t("bookmarks_source_note_placeholder")}
+              value={text}
+              disabled={busy}
+              onChange={(event) => setText(event.target.value)}
+            />
+          ) : (
+            <input
+              aria-label={heading}
+              dir="auto"
+              className={field}
+              value={text}
+              disabled={busy}
+              onChange={(event) => setText(event.target.value)}
+            />
+          )}
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+            {(target.kind === "manage" || bookmark.note) && (
+              <ConfirmActions
+                armed={remove.armed}
+                busy={busy}
+                onArm={remove.arm}
+                onCancel={remove.cancel}
+                onConfirm={remove.confirm}
+                armLabel={
+                  target.kind === "manage"
+                    ? t("bookmarks_delete")
+                    : t("bookmarks_source_review_remove")
+                }
+                confirmLabel={t("bookmarks_delete_confirm")}
+              />
+            )}
+            {!remove.armed && (
+              <Button
+                type="button"
+                className="ms-auto"
+                variant="primary"
+                disabled={
+                  busy ||
+                  !text.trim() ||
+                  text.trim() === (target.kind === "note" ? bookmark.note : bookmark.title)
+                }
+                onClick={() =>
+                  target.kind === "note"
+                    ? void saveNote(text.trim())
+                    : void apply(
+                        () => editBookmark(bookmark, { title: text }),
+                        t("bookmarks_toast_rename_failed"),
+                        t("bookmarks_toast_renamed"),
+                      )
+                }
+              >
+                {target.kind === "note" ? t("bookmarks_local_save") : t("bookmarks_rename")}
+              </Button>
+            )}
+          </div>
+        </>
+      )}
+      {error && (
+        <p role="alert" className="mt-3 rounded-lg bg-danger-soft p-3 text-body text-danger-ink">
+          {error}
+        </p>
+      )}
+    </dialog>
+  );
+}

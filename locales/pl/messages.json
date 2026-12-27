@@ -1,0 +1,594 @@
+{
+  "bookmarks_all_bookmarks": {
+    "message": "Wszystkie zakładki"
+  },
+  "bookmarks_assistant_cap": {
+    "message": "Wyświetlono pierwsze $count$ wyników. Zawęź zakres, aby zobaczyć więcej.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_copies": {
+    "message": "Zapisane kopie: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_duplicate_hint": {
+    "message": "Kopie mają wspólny znormalizowany URL; parametry śledzące i niektóre warianty są pomijane. Przed usunięciem sprawdź oryginalne URL i foldery."
+  },
+  "bookmarks_assistant_duplicates": {
+    "message": "Sprawdź duplikaty"
+  },
+  "bookmarks_assistant_empty": {
+    "message": "Brak kandydatów. Wybierz inny zakres lub mniej słów."
+  },
+  "bookmarks_assistant_failed": {
+    "message": "Nie udało się odczytać lokalnego kontekstu. Spróbuj ponownie."
+  },
+  "bookmarks_assistant_filing": {
+    "message": "Sprawdź porządek"
+  },
+  "bookmarks_assistant_filing_hint": {
+    "message": "To propozycje porządkowania. Przed przeniesieniem sprawdź pełną ścieżkę folderu."
+  },
+  "bookmarks_assistant_find": {
+    "message": "Znajdź zakładki"
+  },
+  "bookmarks_assistant_heuristic": {
+    "message": "Propozycja heurystyczna"
+  },
+  "bookmarks_assistant_learned": {
+    "message": "Na podstawie zapamiętanej reguły"
+  },
+  "bookmarks_assistant_partial": {
+    "message": "Przegląd częściowy: $examined$ z $total$ zakładek; foldery docelowe też mogą być ograniczone. Zawęź zakres.",
+    "placeholders": {
+      "examined": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_assistant_review_move": {
+    "message": "Sprawdź przeniesienie"
+  },
+  "bookmarks_assistant_scope": {
+    "message": "Zakres folderów"
+  },
+  "bookmarks_assistant_title": {
+    "message": "Lokalny asystent zakładek"
+  },
+  "bookmarks_clear_folder_filter_label": {
+    "message": "Wyczyść filtr folderu: $folder$",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_date_chip_tooltip": {
+    "message": "Wyniki z tego okresu są wyżej, ale pozostałe też są widoczne."
+  },
+  "bookmarks_delete": {
+    "message": "Usuń"
+  },
+  "bookmarks_delete_confirm": {
+    "message": "Usuń na zawsze"
+  },
+  "bookmarks_delete_confirm_label": {
+    "message": "Usunąć „$title$”?",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_delete_confirm_prompt": {
+    "message": "Usunąć?"
+  },
+  "bookmarks_delete_keep": {
+    "message": "Zachowaj"
+  },
+  "bookmarks_empty_folder_title": {
+    "message": "Folder „$folder$” jest jeszcze pusty",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_no_match_title": {
+    "message": "Żadna zakładka nie pasuje do „$query$”",
+    "placeholders": {
+      "query": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_show_all": {
+    "message": "Pokaż wszystkie zakładki"
+  },
+  "bookmarks_empty_title": {
+    "message": "Nie ma tu jeszcze zakładek"
+  },
+  "bookmarks_error_body": {
+    "message": "Chrome nie przekazał drzewa zakładek. Twoje zakładki są bezpieczne – to sprawa między rozszerzeniem a przeglądarką i zwykle druga próba się udaje."
+  },
+  "bookmarks_error_retry": {
+    "message": "Spróbuj ponownie"
+  },
+  "bookmarks_error_title": {
+    "message": "Nie udało się odczytać zakładek"
+  },
+  "bookmarks_folders_nav_label": {
+    "message": "Foldery"
+  },
+  "bookmarks_header_status_few": {
+    "message": "$count$ zakładki · na tym urządzeniu",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_header_status_many": {
+    "message": "$count$ zakładek · na tym urządzeniu",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_header_status_one": {
+    "message": "$count$ zakładka · na tym urządzeniu",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_header_status_other": {
+    "message": "$count$ zakładki · na tym urządzeniu",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_local_brand": {
+    "message": "Foldsby"
+  },
+  "bookmarks_local_description": {
+    "message": "Wyszukuj zakładki. Foldsby podpowiada foldery przy zapisie, uczy się lokalnie na podstawie twoich wyborów i działa offline."
+  },
+  "bookmarks_local_empty": {
+    "message": "Naciśnij Ctrl/⌘+D na stronie, aby zapisać pierwszą zakładkę."
+  },
+  "bookmarks_local_failed": {
+    "message": "Nie udało się zapisać notatki. Spróbuj ponownie."
+  },
+  "bookmarks_local_keep": {
+    "message": "Zachowaj zmianę"
+  },
+  "bookmarks_local_learn": {
+    "message": "Przenoszenie zakładek wpływa na kolejne sugestie na tym urządzeniu."
+  },
+  "bookmarks_local_more": {
+    "message": "Pokaż więcej"
+  },
+  "bookmarks_local_no_related": {
+    "message": "Nie ma jeszcze powiązanych zakładek."
+  },
+  "bookmarks_local_note_limit": {
+    "message": "Możesz zapisać 200 notatek. Usuń jedną, aby dodać nową."
+  },
+  "bookmarks_local_notes": {
+    "message": "Z notatkami"
+  },
+  "bookmarks_local_privacy": {
+    "message": "Wyszukiwanie i porządkowanie offline"
+  },
+  "bookmarks_local_related": {
+    "message": "Powiązane zakładki"
+  },
+  "bookmarks_local_save": {
+    "message": "Zapisz zmiany"
+  },
+  "bookmarks_local_suggestions": {
+    "message": "Sugerowane wyszukiwania"
+  },
+  "bookmarks_local_title": {
+    "message": "Foldsby · Inteligentne zakładki"
+  },
+  "bookmarks_move": {
+    "message": "Przenieś do folderu"
+  },
+  "bookmarks_move_dialog_label": {
+    "message": "Przenieś do folderu"
+  },
+  "bookmarks_recent": {
+    "message": "Ostatnie"
+  },
+  "bookmarks_related_showing": {
+    "message": "pokazano $shown$ z $total$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_rename": {
+    "message": "Zmień nazwę"
+  },
+  "bookmarks_rename_input_label": {
+    "message": "Nazwa zakładki"
+  },
+  "bookmarks_results_count_few": {
+    "message": "$count$ wyniki",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_results_count_many": {
+    "message": "$count$ wyników",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_results_count_one": {
+    "message": "$count$ wynik",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_results_count_other": {
+    "message": "$count$ wyniku",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_accept": {
+    "message": "Przenieś tutaj"
+  },
+  "bookmarks_save_active": {
+    "message": "Sugeruj foldery przy zapisywaniu"
+  },
+  "bookmarks_save_alert_help": {
+    "message": "Wyświetla małą kartę na stronie właśnie dodanej do zakładek. Wymaga dostępu do witryny."
+  },
+  "bookmarks_save_alerts": {
+    "message": "Pokazuj sugestie na stronie"
+  },
+  "bookmarks_save_alternate": {
+    "message": "Wybierz inny folder"
+  },
+  "bookmarks_save_apply_failed": {
+    "message": "Nie udało się przenieść tej zakładki. Sprawdź ją w bibliotece."
+  },
+  "bookmarks_save_empty": {
+    "message": "Nie ma sugestii folderów do sprawdzenia."
+  },
+  "bookmarks_save_enable_failed": {
+    "message": "Zezwól w Chrome na dostęp do witryn, aby widzieć sugestie na zapisanych stronach."
+  },
+  "bookmarks_save_heading": {
+    "message": "Sugerowany folder"
+  },
+  "bookmarks_save_keep": {
+    "message": "Zostaw tutaj"
+  },
+  "bookmarks_save_learned": {
+    "message": "Na podstawie twoich wcześniejszych wyborów."
+  },
+  "bookmarks_save_library": {
+    "message": "Otwórz bibliotekę"
+  },
+  "bookmarks_save_local": {
+    "message": "Sugestie folderów powstają na tym urządzeniu. Żadna zakładka nie zostanie przeniesiona bez twojej zgody."
+  },
+  "bookmarks_save_moved": {
+    "message": "Przeniesiono do „$folder$”",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_mute_help": {
+    "message": "Ucz się na podstawie folderów, które wybierasz dla nowych zakładek."
+  },
+  "bookmarks_save_name": {
+    "message": "Nazwa folderu pasuje do tej strony."
+  },
+  "bookmarks_save_replace_undo": {
+    "message": "Zachowaj poprzednią zmianę i pozwól cofnąć tylko tę."
+  },
+  "bookmarks_save_site": {
+    "message": "W tym folderze są już inne zapisane przez ciebie strony z witryny $site$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_skip": {
+    "message": "Odrzuć sugestię"
+  },
+  "bookmarks_save_status": {
+    "message": "Zapisano w folderze „$folder$”",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_topic": {
+    "message": "W innych zakładkach w tym folderze pojawia się „$topic$”.",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_search_hint": {
+    "message": "↓ – przeglądaj · Enter – otwórz"
+  },
+  "bookmarks_search_label": {
+    "message": "Szukaj zakładek"
+  },
+  "bookmarks_search_placeholder": {
+    "message": "Szukaj zakładek…"
+  },
+  "bookmarks_source_add": {
+    "message": "Dodaj źródło odpowiedzi"
+  },
+  "bookmarks_source_badge": {
+    "message": "Źródło odpowiedzi"
+  },
+  "bookmarks_source_edit": {
+    "message": "Edytuj źródło odpowiedzi"
+  },
+  "bookmarks_source_note_label": {
+    "message": "Dlaczego zapisano ten link (opcjonalnie)"
+  },
+  "bookmarks_source_note_placeholder": {
+    "message": "Dodaj krótką notatkę, dlaczego ten link jest ważny…"
+  },
+  "bookmarks_source_review_approve": {
+    "message": "Zatwierdź nowy adres URL"
+  },
+  "bookmarks_source_review_badge": {
+    "message": "Sprawdź notatkę"
+  },
+  "bookmarks_source_review_changed": {
+    "message": "Adres URL zakładki się zmienił"
+  },
+  "bookmarks_source_review_current_url": {
+    "message": "Bieżący adres URL"
+  },
+  "bookmarks_source_review_deleted": {
+    "message": "Zakładka została usunięta"
+  },
+  "bookmarks_source_review_heading": {
+    "message": "Zapisane notatki do sprawdzenia"
+  },
+  "bookmarks_source_review_reapprove": {
+    "message": "Sprawdź nowy adres URL"
+  },
+  "bookmarks_source_review_remove": {
+    "message": "Usuń zapisaną notatkę"
+  },
+  "bookmarks_source_review_saved_url": {
+    "message": "Zapisany adres URL"
+  },
+  "bookmarks_source_switch_failed": {
+    "message": "Nie udało się zmienić ustawienia Inteligentne zakładki. Spróbuj ponownie."
+  },
+  "bookmarks_toast_delete_failed": {
+    "message": "Nie udało się usunąć tej zakładki."
+  },
+  "bookmarks_toast_deleted": {
+    "message": "Usunięto"
+  },
+  "bookmarks_toast_move_failed": {
+    "message": "Nie udało się przenieść tej zakładki."
+  },
+  "bookmarks_toast_move_undone": {
+    "message": "Cofnięto przeniesienie"
+  },
+  "bookmarks_toast_moved_to": {
+    "message": "Przeniesiono do „$folder$”",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_toast_refresh_failed": {
+    "message": "Nie udało się odświeżyć – pokazano ostatnio odczytane zakładki."
+  },
+  "bookmarks_toast_rename_failed": {
+    "message": "Nie udało się zmienić nazwy tej zakładki."
+  },
+  "bookmarks_toast_renamed": {
+    "message": "Zmieniono nazwę"
+  },
+  "bookmarks_toast_undo": {
+    "message": "Cofnij"
+  },
+  "bookmarks_toast_undo_failed": {
+    "message": "Nie udało się cofnąć przeniesienia."
+  },
+  "bookmarks_undo_recovery_pending": {
+    "message": "Cofanie jest niedokończone. Ponów je przed przeniesieniem kolejnej zakładki."
+  },
+  "common_bookmark_unopenable_blocked": {
+    "message": "Chrome nie otwiera z zakładek linków typu $scheme$:",
+    "placeholders": {
+      "scheme": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_bookmark_unopenable_bookmarklet": {
+    "message": "Bookmarklet – otwórz go z paska zakładek"
+  },
+  "common_bookmark_unopenable_no_address": {
+    "message": "Ta zakładka nie ma adresu"
+  },
+  "common_catalog_locale": {
+    "message": "pl"
+  },
+  "common_crash_body": {
+    "message": "W Foldsby wystąpił nieoczekiwany błąd. Użyj przycisku poniżej – zapisane ustawienia i historia są bezpieczne."
+  },
+  "common_crash_details": {
+    "message": "Pokaż szczegóły błędu"
+  },
+  "common_crash_reload": {
+    "message": "Załaduj ponownie"
+  },
+  "common_crash_title": {
+    "message": "Coś poszło nie tak"
+  },
+  "common_crash_try_again": {
+    "message": "Spróbuj ponownie"
+  },
+  "common_filing_rationale_belongs": {
+    "message": "$topic$ należy do „$folder$”.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "topic": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_category": {
+    "message": "Standardowa kategoria „$category$”.",
+    "placeholders": {
+      "category": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_default": {
+    "message": "Brak wyraźnego tematu – zachowano na później."
+  },
+  "common_filing_rationale_matches": {
+    "message": "Pasuje do „$folder$” – wspólne słowa: $words$.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "words": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_matches_topic": {
+    "message": "Pasuje tematycznie do „$folder$”.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_memory": {
+    "message": "Zwykle zapisujesz $key$ w folderze „$folder$”.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_memory_recreate": {
+    "message": "Zwykle zapisujesz $key$ w folderze „$folder$” – zostanie on utworzony ponownie.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_topic": {
+    "message": "Temat „$topic$”.",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_untitled_folder": {
+    "message": "Bez nazwy"
+  },
+  "common_working": {
+    "message": "Przetwarzanie…"
+  },
+  "components_confirm_keep": {
+    "message": "Zachowaj"
+  },
+  "components_flash_saved": {
+    "message": "Zapisano"
+  },
+  "components_toast_dismiss": {
+    "message": "Zamknij"
+  },
+  "errors_generic": {
+    "message": "Coś poszło nie tak."
+  },
+  "options_bookmarks_close_button": {
+    "message": "Zamknij"
+  },
+  "options_bookmarks_dupes_truncated": {
+    "message": "Lista częściowa – Twoja biblioteka jest zbyt duża, by jedno skanowanie pokazało wszystkie duplikaty."
+  },
+  "options_bookmarks_restore_note_label": {
+    "message": "Notatka"
+  },
+  "options_theme_auto": {
+    "message": "Auto"
+  },
+  "options_theme_dark": {
+    "message": "Ciemny"
+  },
+  "options_theme_label": {
+    "message": "Motyw"
+  },
+  "options_theme_light": {
+    "message": "Jasny"
+  },
+  "popup_tile_settings_title": {
+    "message": "Ustawienia"
+  },
+  "recorder_more_actions": {
+    "message": "Więcej działań"
+  },
+  "recorder_settings_error_title": {
+    "message": "Nie udało się wczytać ustawień"
+  }
+}

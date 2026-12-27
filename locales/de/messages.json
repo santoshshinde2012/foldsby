@@ -1,0 +1,562 @@
+{
+  "bookmarks_all_bookmarks": {
+    "message": "Alle Lesezeichen"
+  },
+  "bookmarks_assistant_cap": {
+    "message": "Die ersten $count$ Ergebnisse werden angezeigt. Bereich für weitere eingrenzen.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_copies": {
+    "message": "Gespeicherte Kopien: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_duplicate_hint": {
+    "message": "Kopien haben dieselbe normalisierte URL; Trackingparameter und einige URL-Varianten werden ignoriert. Vor dem Löschen ursprüngliche URLs und Ordner prüfen."
+  },
+  "bookmarks_assistant_duplicates": {
+    "message": "Duplikate prüfen"
+  },
+  "bookmarks_assistant_empty": {
+    "message": "Keine Kandidaten gefunden. Anderen Bereich oder weniger Suchwörter wählen."
+  },
+  "bookmarks_assistant_failed": {
+    "message": "Lokaler Lesezeichenkontext konnte nicht gelesen werden. Erneut versuchen."
+  },
+  "bookmarks_assistant_filing": {
+    "message": "Ablage prüfen"
+  },
+  "bookmarks_assistant_filing_hint": {
+    "message": "Dies sind Ablagevorschläge. Vor dem Verschieben den vollständigen Ordnerpfad prüfen."
+  },
+  "bookmarks_assistant_find": {
+    "message": "Lesezeichen finden"
+  },
+  "bookmarks_assistant_heuristic": {
+    "message": "Heuristischer Vorschlag"
+  },
+  "bookmarks_assistant_learned": {
+    "message": "Basiert auf einer gelernten Regel"
+  },
+  "bookmarks_assistant_partial": {
+    "message": "Teilprüfung: $examined$ von $total$ Lesezeichen geprüft; auch Zielordner können begrenzt sein. Bereich eingrenzen.",
+    "placeholders": {
+      "examined": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_assistant_review_move": {
+    "message": "Verschieben prüfen"
+  },
+  "bookmarks_assistant_scope": {
+    "message": "Ordnerbereich"
+  },
+  "bookmarks_assistant_title": {
+    "message": "Lokaler Lesezeichenassistent"
+  },
+  "bookmarks_clear_folder_filter_label": {
+    "message": "Ordnerfilter entfernen: $folder$",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_date_chip_tooltip": {
+    "message": "Treffer aus diesem Zeitraum stehen oben, andere werden trotzdem angezeigt."
+  },
+  "bookmarks_delete": {
+    "message": "Löschen"
+  },
+  "bookmarks_delete_confirm": {
+    "message": "Endgültig löschen"
+  },
+  "bookmarks_delete_confirm_label": {
+    "message": "„$title$“ löschen?",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_delete_confirm_prompt": {
+    "message": "Löschen?"
+  },
+  "bookmarks_delete_keep": {
+    "message": "Behalten"
+  },
+  "bookmarks_empty_folder_title": {
+    "message": "„$folder$“ ist noch leer",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_no_match_title": {
+    "message": "Keine Lesezeichen für „$query$“",
+    "placeholders": {
+      "query": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_show_all": {
+    "message": "Alle Lesezeichen anzeigen"
+  },
+  "bookmarks_empty_title": {
+    "message": "Noch keine Lesezeichen"
+  },
+  "bookmarks_error_body": {
+    "message": "Chrome hat die Lesezeichenstruktur nicht übergeben. Ihre Lesezeichen sind in Ordnung – das betrifft nur die Erweiterung und den Browser und klappt meist beim zweiten Versuch."
+  },
+  "bookmarks_error_retry": {
+    "message": "Erneut versuchen"
+  },
+  "bookmarks_error_title": {
+    "message": "Fehler beim Lesen der Lesezeichen"
+  },
+  "bookmarks_folders_nav_label": {
+    "message": "Ordner"
+  },
+  "bookmarks_header_status_one": {
+    "message": "$count$ gespeichert · auf diesem Gerät",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_header_status_other": {
+    "message": "$count$ gespeichert · auf diesem Gerät",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_local_brand": {
+    "message": "Foldsby"
+  },
+  "bookmarks_local_description": {
+    "message": "Lesezeichen suchen und beim Speichern Ordnervorschläge erhalten. Foldsby lernt lokal aus Ihrer Auswahl und läuft offline."
+  },
+  "bookmarks_local_empty": {
+    "message": "Drücke auf einer Seite Ctrl/⌘+D, um dein erstes Lesezeichen zu speichern."
+  },
+  "bookmarks_local_failed": {
+    "message": "Die Notiz konnte nicht gespeichert werden. Versuche es erneut."
+  },
+  "bookmarks_local_keep": {
+    "message": "Verschiebung beibehalten"
+  },
+  "bookmarks_local_learn": {
+    "message": "Verschieben verbessert künftige Vorschläge auf diesem Gerät."
+  },
+  "bookmarks_local_more": {
+    "message": "Mehr anzeigen"
+  },
+  "bookmarks_local_no_related": {
+    "message": "Noch keine ähnlichen Lesezeichen."
+  },
+  "bookmarks_local_note_limit": {
+    "message": "Du kannst 200 Notizen speichern. Entferne eine, um eine neue hinzuzufügen."
+  },
+  "bookmarks_local_notes": {
+    "message": "Mit Notizen"
+  },
+  "bookmarks_local_privacy": {
+    "message": "Offline suchen und organisieren"
+  },
+  "bookmarks_local_related": {
+    "message": "Ähnliche Lesezeichen"
+  },
+  "bookmarks_local_save": {
+    "message": "Änderungen speichern"
+  },
+  "bookmarks_local_suggestions": {
+    "message": "Suchvorschläge"
+  },
+  "bookmarks_local_title": {
+    "message": "Foldsby · Intelligente Lesezeichen"
+  },
+  "bookmarks_move": {
+    "message": "In Ordner verschieben"
+  },
+  "bookmarks_move_dialog_label": {
+    "message": "In Ordner verschieben"
+  },
+  "bookmarks_recent": {
+    "message": "Neueste"
+  },
+  "bookmarks_related_showing": {
+    "message": "$shown$ von $total$ angezeigt",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_rename": {
+    "message": "Umbenennen"
+  },
+  "bookmarks_rename_input_label": {
+    "message": "Name des Lesezeichens"
+  },
+  "bookmarks_results_count_one": {
+    "message": "$count$ Treffer",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_results_count_other": {
+    "message": "$count$ Treffer",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_accept": {
+    "message": "Hierher verschieben"
+  },
+  "bookmarks_save_active": {
+    "message": "Beim Speichern Ordner vorschlagen"
+  },
+  "bookmarks_save_alert_help": {
+    "message": "Auf der gerade als Lesezeichen gespeicherten Seite erscheint eine kleine Karte. Dafür ist Websitezugriff erforderlich."
+  },
+  "bookmarks_save_alerts": {
+    "message": "Vorschläge auf der Seite anzeigen"
+  },
+  "bookmarks_save_alternate": {
+    "message": "Anderen Ordner auswählen"
+  },
+  "bookmarks_save_apply_failed": {
+    "message": "Das Lesezeichen konnte nicht verschoben werden. Prüfen Sie es in der Bibliothek."
+  },
+  "bookmarks_save_empty": {
+    "message": "Es gibt keine Ordnervorschläge zu prüfen."
+  },
+  "bookmarks_save_enable_failed": {
+    "message": "Erlauben Sie in Chrome den Websitezugriff, um Vorschläge auf gespeicherten Seiten anzuzeigen."
+  },
+  "bookmarks_save_heading": {
+    "message": "Vorgeschlagener Ordner"
+  },
+  "bookmarks_save_keep": {
+    "message": "Hier behalten"
+  },
+  "bookmarks_save_learned": {
+    "message": "Basierend auf Ihren bisherigen Entscheidungen."
+  },
+  "bookmarks_save_library": {
+    "message": "Bibliothek öffnen"
+  },
+  "bookmarks_save_local": {
+    "message": "Ordnervorschläge werden auf diesem Gerät erstellt. Erst nach Ihrer Zustimmung wird ein Lesezeichen verschoben."
+  },
+  "bookmarks_save_moved": {
+    "message": "Nach „$folder$“ verschoben",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_mute_help": {
+    "message": "Aus Ihrer Ordnerwahl für neue Lesezeichen lernen."
+  },
+  "bookmarks_save_name": {
+    "message": "Der Ordnername passt zu dieser Seite."
+  },
+  "bookmarks_save_replace_undo": {
+    "message": "Vorherige Verschiebung beibehalten. Nur die neue lässt sich rückgängig machen."
+  },
+  "bookmarks_save_site": {
+    "message": "Sie haben hier weitere Seiten von $site$ gespeichert.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_skip": {
+    "message": "Vorschlag verwerfen"
+  },
+  "bookmarks_save_status": {
+    "message": "Gespeichert in „$folder$“",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_topic": {
+    "message": "Andere Lesezeichen in diesem Ordner erwähnen „$topic$“.",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_search_hint": {
+    "message": "↓ zum Durchblättern · Enter zum Öffnen"
+  },
+  "bookmarks_search_label": {
+    "message": "Lesezeichen durchsuchen"
+  },
+  "bookmarks_search_placeholder": {
+    "message": "Lesezeichen durchsuchen…"
+  },
+  "bookmarks_source_add": {
+    "message": "Antwortquelle hinzufügen"
+  },
+  "bookmarks_source_badge": {
+    "message": "Antwortquelle"
+  },
+  "bookmarks_source_edit": {
+    "message": "Antwortquelle bearbeiten"
+  },
+  "bookmarks_source_note_label": {
+    "message": "Warum ich diesen Link gespeichert habe (optional)"
+  },
+  "bookmarks_source_note_placeholder": {
+    "message": "Notiere kurz, warum dieser Link wichtig ist…"
+  },
+  "bookmarks_source_review_approve": {
+    "message": "Neue URL bestätigen"
+  },
+  "bookmarks_source_review_badge": {
+    "message": "Notiz prüfen"
+  },
+  "bookmarks_source_review_changed": {
+    "message": "Lesezeichen-URL geändert"
+  },
+  "bookmarks_source_review_current_url": {
+    "message": "Aktuelle URL"
+  },
+  "bookmarks_source_review_deleted": {
+    "message": "Lesezeichen gelöscht"
+  },
+  "bookmarks_source_review_heading": {
+    "message": "Gespeicherte Notizen prüfen"
+  },
+  "bookmarks_source_review_reapprove": {
+    "message": "Neue URL prüfen"
+  },
+  "bookmarks_source_review_remove": {
+    "message": "Gespeicherte Notiz entfernen"
+  },
+  "bookmarks_source_review_saved_url": {
+    "message": "Gespeicherte URL"
+  },
+  "bookmarks_source_switch_failed": {
+    "message": "Smarte Lesezeichen konnten nicht umgeschaltet werden. Versuche es erneut."
+  },
+  "bookmarks_toast_delete_failed": {
+    "message": "Das Lesezeichen konnte nicht gelöscht werden."
+  },
+  "bookmarks_toast_deleted": {
+    "message": "Gelöscht"
+  },
+  "bookmarks_toast_move_failed": {
+    "message": "Das Lesezeichen konnte nicht verschoben werden."
+  },
+  "bookmarks_toast_move_undone": {
+    "message": "Verschieben rückgängig gemacht"
+  },
+  "bookmarks_toast_moved_to": {
+    "message": "Nach „$folder$“ verschoben",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_toast_refresh_failed": {
+    "message": "Aktualisierung fehlgeschlagen – angezeigt werden die zuletzt gelesenen Lesezeichen."
+  },
+  "bookmarks_toast_rename_failed": {
+    "message": "Das Lesezeichen konnte nicht umbenannt werden."
+  },
+  "bookmarks_toast_renamed": {
+    "message": "Umbenannt"
+  },
+  "bookmarks_toast_undo": {
+    "message": "Rückgängig"
+  },
+  "bookmarks_toast_undo_failed": {
+    "message": "Das Verschieben konnte nicht rückgängig gemacht werden."
+  },
+  "bookmarks_undo_recovery_pending": {
+    "message": "Rückgängig ist noch nicht abgeschlossen. Vor dem nächsten Verschieben erneut versuchen."
+  },
+  "common_bookmark_unopenable_blocked": {
+    "message": "Chrome blockiert $scheme$:-Links, die aus Lesezeichen geöffnet werden",
+    "placeholders": {
+      "scheme": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_bookmark_unopenable_bookmarklet": {
+    "message": "Bookmarklet – über die Lesezeichenleiste öffnen"
+  },
+  "common_bookmark_unopenable_no_address": {
+    "message": "Dieses Lesezeichen hat keine Adresse"
+  },
+  "common_catalog_locale": {
+    "message": "de"
+  },
+  "common_crash_body": {
+    "message": "In Foldsby ist ein unerwarteter Fehler aufgetreten. Versuchen Sie es mit der Aktion unten – Ihre gespeicherten Einstellungen und Ihr Verlauf sind sicher."
+  },
+  "common_crash_details": {
+    "message": "Fehlerdetails anzeigen"
+  },
+  "common_crash_reload": {
+    "message": "Neu laden"
+  },
+  "common_crash_title": {
+    "message": "Etwas ist schiefgelaufen"
+  },
+  "common_crash_try_again": {
+    "message": "Erneut versuchen"
+  },
+  "common_filing_rationale_belongs": {
+    "message": "$topic$ gehört zu „$folder$“.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "topic": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_category": {
+    "message": "Standardkategorie „$category$“.",
+    "placeholders": {
+      "category": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_default": {
+    "message": "Kein klares Thema – für später aufbewahrt."
+  },
+  "common_filing_rationale_matches": {
+    "message": "Passt zu „$folder$“ wegen $words$.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "words": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_matches_topic": {
+    "message": "Passt thematisch zu „$folder$“.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_memory": {
+    "message": "Sie legen $key$ unter „$folder$“ ab.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_memory_recreate": {
+    "message": "Sie legen $key$ unter „$folder$“ ab – der Ordner wird neu erstellt.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_topic": {
+    "message": "Thema „$topic$“.",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_untitled_folder": {
+    "message": "Unbenannt"
+  },
+  "common_working": {
+    "message": "Wird bearbeitet…"
+  },
+  "components_confirm_keep": {
+    "message": "Behalten"
+  },
+  "components_flash_saved": {
+    "message": "Gespeichert"
+  },
+  "components_toast_dismiss": {
+    "message": "Schließen"
+  },
+  "errors_generic": {
+    "message": "Etwas ist schiefgelaufen."
+  },
+  "options_bookmarks_close_button": {
+    "message": "Schließen"
+  },
+  "options_bookmarks_dupes_truncated": {
+    "message": "Teilliste – Ihre Bibliothek ist zu groß, um in einer Suche alle Duplikate aufzulisten."
+  },
+  "options_bookmarks_restore_note_label": {
+    "message": "Notiz"
+  },
+  "options_theme_auto": {
+    "message": "Auto"
+  },
+  "options_theme_dark": {
+    "message": "Dunkel"
+  },
+  "options_theme_label": {
+    "message": "Design"
+  },
+  "options_theme_light": {
+    "message": "Hell"
+  },
+  "popup_tile_settings_title": {
+    "message": "Einstellungen"
+  },
+  "recorder_more_actions": {
+    "message": "Weitere Aktionen"
+  },
+  "recorder_settings_error_title": {
+    "message": "Einstellungen nicht geladen"
+  }
+}

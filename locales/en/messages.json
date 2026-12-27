@@ -1,0 +1,562 @@
+{
+  "bookmarks_all_bookmarks": {
+    "message": "All bookmarks"
+  },
+  "bookmarks_assistant_cap": {
+    "message": "Showing the first $count$ results. Narrow the scope for more.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_copies": {
+    "message": "Saved copies: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_duplicate_hint": {
+    "message": "Copies share a normalized URL; tracking parameters and some URL variants are ignored. Review the original URLs and folders before deleting."
+  },
+  "bookmarks_assistant_duplicates": {
+    "message": "Review duplicates"
+  },
+  "bookmarks_assistant_empty": {
+    "message": "No candidates found. Try another scope or fewer keywords."
+  },
+  "bookmarks_assistant_failed": {
+    "message": "Could not read local bookmark context. Try again."
+  },
+  "bookmarks_assistant_filing": {
+    "message": "Review filing"
+  },
+  "bookmarks_assistant_filing_hint": {
+    "message": "These are filing proposals, not confirmed destinations. Review the full folder path before moving."
+  },
+  "bookmarks_assistant_find": {
+    "message": "Find bookmarks"
+  },
+  "bookmarks_assistant_heuristic": {
+    "message": "Heuristic proposal"
+  },
+  "bookmarks_assistant_learned": {
+    "message": "Based on a learned rule"
+  },
+  "bookmarks_assistant_partial": {
+    "message": "Partial review: checked $examined$ of $total$ bookmarks; destination folders may also be limited. Narrow the scope.",
+    "placeholders": {
+      "examined": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_assistant_review_move": {
+    "message": "Review move"
+  },
+  "bookmarks_assistant_scope": {
+    "message": "Folder scope"
+  },
+  "bookmarks_assistant_title": {
+    "message": "Local bookmark assistant"
+  },
+  "bookmarks_clear_folder_filter_label": {
+    "message": "Clear folder filter: $folder$",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_date_chip_tooltip": {
+    "message": "Results are ranked toward this window, not limited to it."
+  },
+  "bookmarks_delete": {
+    "message": "Delete"
+  },
+  "bookmarks_delete_confirm": {
+    "message": "Delete for good"
+  },
+  "bookmarks_delete_confirm_label": {
+    "message": "Delete “$title$”?",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_delete_confirm_prompt": {
+    "message": "Delete?"
+  },
+  "bookmarks_delete_keep": {
+    "message": "Keep"
+  },
+  "bookmarks_empty_folder_title": {
+    "message": "Nothing in “$folder$” yet",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_no_match_title": {
+    "message": "No bookmarks match “$query$”",
+    "placeholders": {
+      "query": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_show_all": {
+    "message": "Show all bookmarks"
+  },
+  "bookmarks_empty_title": {
+    "message": "No bookmarks here yet"
+  },
+  "bookmarks_error_body": {
+    "message": "Chrome didn’t hand over the bookmark tree. Your bookmarks are fine — this is between the extension and the browser, and it usually works on a second try."
+  },
+  "bookmarks_error_retry": {
+    "message": "Try again"
+  },
+  "bookmarks_error_title": {
+    "message": "Couldn’t read your bookmarks"
+  },
+  "bookmarks_folders_nav_label": {
+    "message": "Folders"
+  },
+  "bookmarks_header_status_one": {
+    "message": "$count$ saved · on this device",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_header_status_other": {
+    "message": "$count$ saved · on this device",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_local_brand": {
+    "message": "Foldsby"
+  },
+  "bookmarks_local_description": {
+    "message": "Find bookmarks and get folder suggestions as you save. Foldsby learns your choices locally and works offline."
+  },
+  "bookmarks_local_empty": {
+    "message": "Press Ctrl/⌘+D on a page to save your first bookmark."
+  },
+  "bookmarks_local_failed": {
+    "message": "Couldn’t save the note. Try again."
+  },
+  "bookmarks_local_keep": {
+    "message": "Keep move"
+  },
+  "bookmarks_local_learn": {
+    "message": "Moves teach future suggestions on this device."
+  },
+  "bookmarks_local_more": {
+    "message": "Show more"
+  },
+  "bookmarks_local_no_related": {
+    "message": "No related bookmarks yet."
+  },
+  "bookmarks_local_note_limit": {
+    "message": "You can keep 200 notes. Remove one to add a new note."
+  },
+  "bookmarks_local_notes": {
+    "message": "With notes"
+  },
+  "bookmarks_local_privacy": {
+    "message": "Offline search and organization"
+  },
+  "bookmarks_local_related": {
+    "message": "Related bookmarks"
+  },
+  "bookmarks_local_save": {
+    "message": "Save changes"
+  },
+  "bookmarks_local_suggestions": {
+    "message": "Suggested searches"
+  },
+  "bookmarks_local_title": {
+    "message": "Foldsby · Smart Bookmarks"
+  },
+  "bookmarks_move": {
+    "message": "Move to folder"
+  },
+  "bookmarks_move_dialog_label": {
+    "message": "Move to folder"
+  },
+  "bookmarks_recent": {
+    "message": "Recent"
+  },
+  "bookmarks_related_showing": {
+    "message": "showing $shown$ of $total$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_rename": {
+    "message": "Rename"
+  },
+  "bookmarks_rename_input_label": {
+    "message": "Bookmark name"
+  },
+  "bookmarks_results_count_one": {
+    "message": "$count$ result",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_results_count_other": {
+    "message": "$count$ results",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_accept": {
+    "message": "Move here"
+  },
+  "bookmarks_save_active": {
+    "message": "Suggest folders on save"
+  },
+  "bookmarks_save_alert_help": {
+    "message": "Shows a small card on the page you just bookmarked. Requires site access."
+  },
+  "bookmarks_save_alerts": {
+    "message": "Show in-page suggestions"
+  },
+  "bookmarks_save_alternate": {
+    "message": "Choose another folder"
+  },
+  "bookmarks_save_apply_failed": {
+    "message": "Couldn’t move this bookmark. Review it in the library."
+  },
+  "bookmarks_save_empty": {
+    "message": "No folder suggestions to review."
+  },
+  "bookmarks_save_enable_failed": {
+    "message": "Allow site access in Chrome to show suggestions on saved pages."
+  },
+  "bookmarks_save_heading": {
+    "message": "Suggested folder"
+  },
+  "bookmarks_save_keep": {
+    "message": "Keep here"
+  },
+  "bookmarks_save_learned": {
+    "message": "Based on your previous choices."
+  },
+  "bookmarks_save_library": {
+    "message": "Open library"
+  },
+  "bookmarks_save_local": {
+    "message": "Folders are suggested on this device. Nothing moves until you approve."
+  },
+  "bookmarks_save_moved": {
+    "message": "Moved to $folder$",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_mute_help": {
+    "message": "Learn from the folders you choose for new bookmarks."
+  },
+  "bookmarks_save_name": {
+    "message": "The folder name matches this page."
+  },
+  "bookmarks_save_replace_undo": {
+    "message": "Keep my previous move and replace its Undo."
+  },
+  "bookmarks_save_site": {
+    "message": "You saved other pages from $site$ here.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_skip": {
+    "message": "Dismiss suggestion"
+  },
+  "bookmarks_save_status": {
+    "message": "Saved in $folder$",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_topic": {
+    "message": "Other bookmarks here mention “$topic$”.",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_search_hint": {
+    "message": "↓ to browse · Enter to open"
+  },
+  "bookmarks_search_label": {
+    "message": "Search bookmarks"
+  },
+  "bookmarks_search_placeholder": {
+    "message": "Search bookmarks…"
+  },
+  "bookmarks_source_add": {
+    "message": "Add reply source"
+  },
+  "bookmarks_source_badge": {
+    "message": "Reply source"
+  },
+  "bookmarks_source_edit": {
+    "message": "Edit reply source"
+  },
+  "bookmarks_source_note_label": {
+    "message": "Why I saved this (optional)"
+  },
+  "bookmarks_source_note_placeholder": {
+    "message": "Add a short note about why this link matters…"
+  },
+  "bookmarks_source_review_approve": {
+    "message": "Approve new URL"
+  },
+  "bookmarks_source_review_badge": {
+    "message": "Review note"
+  },
+  "bookmarks_source_review_changed": {
+    "message": "Bookmark URL changed"
+  },
+  "bookmarks_source_review_current_url": {
+    "message": "Current URL"
+  },
+  "bookmarks_source_review_deleted": {
+    "message": "Bookmark was deleted"
+  },
+  "bookmarks_source_review_heading": {
+    "message": "Saved notes to review"
+  },
+  "bookmarks_source_review_reapprove": {
+    "message": "Review new URL"
+  },
+  "bookmarks_source_review_remove": {
+    "message": "Remove saved note"
+  },
+  "bookmarks_source_review_saved_url": {
+    "message": "Saved URL"
+  },
+  "bookmarks_source_switch_failed": {
+    "message": "Couldn’t change Smart Bookmarks. Try again."
+  },
+  "bookmarks_toast_delete_failed": {
+    "message": "Couldn’t delete that bookmark."
+  },
+  "bookmarks_toast_deleted": {
+    "message": "Deleted"
+  },
+  "bookmarks_toast_move_failed": {
+    "message": "Couldn’t move that bookmark."
+  },
+  "bookmarks_toast_move_undone": {
+    "message": "Move undone"
+  },
+  "bookmarks_toast_moved_to": {
+    "message": "Moved to “$folder$”",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_toast_refresh_failed": {
+    "message": "Couldn’t refresh — showing the last bookmarks we read."
+  },
+  "bookmarks_toast_rename_failed": {
+    "message": "Couldn’t rename that bookmark."
+  },
+  "bookmarks_toast_renamed": {
+    "message": "Renamed"
+  },
+  "bookmarks_toast_undo": {
+    "message": "Undo"
+  },
+  "bookmarks_toast_undo_failed": {
+    "message": "Couldn’t undo that move."
+  },
+  "bookmarks_undo_recovery_pending": {
+    "message": "Undo is unfinished. Retry before moving another bookmark."
+  },
+  "common_bookmark_unopenable_blocked": {
+    "message": "Chrome blocks $scheme$: links opened from a bookmark",
+    "placeholders": {
+      "scheme": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_bookmark_unopenable_bookmarklet": {
+    "message": "Bookmarklet — open it from the bookmarks bar"
+  },
+  "common_bookmark_unopenable_no_address": {
+    "message": "This bookmark has no address"
+  },
+  "common_catalog_locale": {
+    "message": "en"
+  },
+  "common_crash_body": {
+    "message": "Foldsby hit an unexpected error. Try the action below — your saved settings and history are safe."
+  },
+  "common_crash_details": {
+    "message": "Show error details"
+  },
+  "common_crash_reload": {
+    "message": "Reload"
+  },
+  "common_crash_title": {
+    "message": "Something went wrong"
+  },
+  "common_crash_try_again": {
+    "message": "Try again"
+  },
+  "common_filing_rationale_belongs": {
+    "message": "$topic$ belongs in “$folder$”.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "topic": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_category": {
+    "message": "Standard category “$category$”.",
+    "placeholders": {
+      "category": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_default": {
+    "message": "No clear topic — kept for later."
+  },
+  "common_filing_rationale_matches": {
+    "message": "Matches “$folder$” on $words$.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "words": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_matches_topic": {
+    "message": "Matches “$folder$” on topic.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_memory": {
+    "message": "You file $key$ under “$folder$”.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_memory_recreate": {
+    "message": "You file $key$ under “$folder$” — recreating it.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_topic": {
+    "message": "Topic “$topic$”.",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_untitled_folder": {
+    "message": "Untitled"
+  },
+  "common_working": {
+    "message": "Working…"
+  },
+  "components_confirm_keep": {
+    "message": "Keep"
+  },
+  "components_flash_saved": {
+    "message": "Saved"
+  },
+  "components_toast_dismiss": {
+    "message": "Dismiss"
+  },
+  "errors_generic": {
+    "message": "Something went wrong."
+  },
+  "options_bookmarks_close_button": {
+    "message": "Close"
+  },
+  "options_bookmarks_dupes_truncated": {
+    "message": "Showing a partial list — your library is too large for one scan to list every duplicate."
+  },
+  "options_bookmarks_restore_note_label": {
+    "message": "Note"
+  },
+  "options_theme_auto": {
+    "message": "Auto"
+  },
+  "options_theme_dark": {
+    "message": "Dark"
+  },
+  "options_theme_label": {
+    "message": "Theme"
+  },
+  "options_theme_light": {
+    "message": "Light"
+  },
+  "popup_tile_settings_title": {
+    "message": "Settings"
+  },
+  "recorder_more_actions": {
+    "message": "More actions"
+  },
+  "recorder_settings_error_title": {
+    "message": "Couldn’t load settings"
+  }
+}

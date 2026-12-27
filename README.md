@@ -1,0 +1,122 @@
+<p align="center">
+  <img src="icons/icon-128.png" width="80" height="80" alt="">
+</p>
+
+<h1 align="center">Foldsby</h1>
+
+<p align="center">
+  <strong>Find the right folder when you save. Find the page when you need it.</strong><br>
+  A Chrome extension for your existing bookmarks. Works offline in 16 languages.
+</p>
+
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#try-it">Try it</a> ·
+  <a href="docs/privacy.md">Privacy</a> ·
+  <a href="docs/architecture.md">Architecture</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
+
+Press <kbd>Ctrl</kbd> + <kbd>D</kbd> or <kbd>⌘</kbd> + <kbd>D</kbd> as usual.
+Foldsby looks at your folders and previous saves, suggests a destination and
+explains why. **You decide whether the bookmark moves.** The card appears
+in the saved page without taking focus. Clicking a card control can close
+Chrome’s editor just like clicking anywhere else on the page.
+
+![A folder suggestion on the page just saved in Chrome](docs/native-save.png)
+
+## Install
+
+You’ll need Chrome 116 or later, Node.js 22.12 or later and pnpm 9.12.0.
+
+```sh
+git clone https://github.com/santoshshinde2012/foldsby.git
+cd foldsby
+pnpm install --frozen-lockfile
+pnpm build
+```
+
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Choose **Load unpacked** and select the **`dist/`** folder inside `foldsby`.
+3. Pin **Foldsby · Smart Bookmarks** to open the library from the toolbar.
+
+For an in-page card, allow site access on the pages where you want suggestions.
+You can restrict access in Chrome and still review suggestions from the toolbar.
+After rebuilding, select **Reload** on Foldsby’s card in `chrome://extensions`.
+
+## Try it
+
+Save two different pages from one site in **Research**. Now save a third page
+from that site in **Inbox**. If **Research** is the clear match, Foldsby will
+suggest it. If the evidence is weak or two folders tie, it stays quiet.
+Create a third folder, such as **Reading**, to try **Choose another folder**.
+That option appears when there’s another eligible destination.
+
+| Your choice               | What happens                                                                                                   |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Move here**             | Move the bookmark to the suggested folder.                                                                     |
+| **Choose another folder** | Pick a different path, then confirm **Move to folder**. Foldsby learns your choice on this device.             |
+| **Keep here**             | Leave the bookmark in place and teach Foldsby to prefer the current folder if it’s a named folder you created. |
+| **×**                     | Dismiss the suggestion without teaching a preference.                                                          |
+| **Undo**                  | Restore the bookmark’s previous position and reverse what Foldsby learned from the move.                       |
+
+Missed the card? Click the **1** on the toolbar icon to review the latest
+suggestion. Turn off **Show in-page suggestions** for toolbar and library
+review only. Turn off **Suggest folders on save** to stop both new-save
+suggestions and learning from Chrome’s folder changes.
+
+## Rediscover your bookmarks
+
+![The Foldsby library with bookmark search and folder navigation](docs/library.png)
+
+- **Search by what you remember.** Search titles, notes, sites, folders and
+  URLs. Try `javascript` to find “ES6 handbook”, or add `last week` to favor
+  recent saves. Select a folder to include its subfolders.
+- **Follow a topic.** Open **Related bookmarks** to find pages with distinctive
+  words in common. **Suggested searches** highlights recurring topics and
+  sites in recent saves.
+- **Add context.** Write a searchable note about why a page mattered. Use
+  **With notes** to find it later.
+- **Tidy up.** **Review filing** suggests existing folders for older saves.
+  **Review duplicates** groups copies, including links with different tracking
+  parameters. Check the original URLs before deleting. Deletion has no Undo.
+
+Foldsby keeps one move available for Undo for up to seven days within the
+current browser session. Restarting Chrome or reloading the extension ends
+that window. Confirm **Keep move** when you’re done.
+
+## How it stays local
+
+Foldsby ranks matches from bookmark data and your choices. It needs no account,
+server, API key or model download. Opening a link visits its destination.
+Chrome can independently sync bookmarks and edits across devices. For a
+device-only library, turn off bookmark sync in Chrome.
+
+Read [Privacy and permissions](docs/privacy.md) for storage details and
+controls, or [Architecture](docs/architecture.md) to follow a save through
+the extension.
+
+## Development
+
+```sh
+pnpm check
+pnpm exec playwright install chromium
+pnpm e2e
+```
+
+The browser tests load the built extension in disposable offline Chromium
+profiles. They create bookmarks through Chrome’s API. The
+[native shortcut test](docs/native-test.md) also checks the browser’s own
+dialog, focus and filing behavior in a temporary profile.
+
+| Source                                               | Responsibility                                           |
+| ---------------------------------------------------- | -------------------------------------------------------- |
+| [`src/bookmarks-local/`](src/bookmarks-local/)       | Library, toolbar review, service worker and in-page card |
+| [`src/lib/bookmarks/`](src/lib/bookmarks/)           | Search, duplicate detection, bookmark moves and recovery |
+| [`src/shared/bookmarks.ts`](src/shared/bookmarks.ts) | Topic matching and filing preferences                    |
+
+## Project notes
+
+Foldsby uses the Typeglass icon and its local bookmark matching engine.
+The build includes its own source, design tokens and language catalogs.
+It runs independently of the Typeglass writing extension.

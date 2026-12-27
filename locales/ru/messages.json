@@ -1,0 +1,594 @@
+{
+  "bookmarks_all_bookmarks": {
+    "message": "Все закладки"
+  },
+  "bookmarks_assistant_cap": {
+    "message": "Показаны первые $count$ результатов. Сузьте область для остальных.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_copies": {
+    "message": "Сохранённых копий: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_duplicate_hint": {
+    "message": "У копий одинаковый нормализованный URL; параметры отслеживания и некоторые варианты игнорируются. Перед удалением проверьте исходные URL и папки."
+  },
+  "bookmarks_assistant_duplicates": {
+    "message": "Проверить дубликаты"
+  },
+  "bookmarks_assistant_empty": {
+    "message": "Кандидаты не найдены. Выберите другую область или меньше слов."
+  },
+  "bookmarks_assistant_failed": {
+    "message": "Не удалось прочитать локальный контекст. Повторите попытку."
+  },
+  "bookmarks_assistant_filing": {
+    "message": "Проверить размещение"
+  },
+  "bookmarks_assistant_filing_hint": {
+    "message": "Это предложения по размещению. Перед перемещением проверьте полный путь папки."
+  },
+  "bookmarks_assistant_find": {
+    "message": "Найти закладки"
+  },
+  "bookmarks_assistant_heuristic": {
+    "message": "Эвристическое предложение"
+  },
+  "bookmarks_assistant_learned": {
+    "message": "На основе изученного правила"
+  },
+  "bookmarks_assistant_partial": {
+    "message": "Частичная проверка: $examined$ из $total$ закладок; папки назначения тоже могут быть ограничены. Сузьте область.",
+    "placeholders": {
+      "examined": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_assistant_review_move": {
+    "message": "Проверить перемещение"
+  },
+  "bookmarks_assistant_scope": {
+    "message": "Область папок"
+  },
+  "bookmarks_assistant_title": {
+    "message": "Локальный помощник закладок"
+  },
+  "bookmarks_clear_folder_filter_label": {
+    "message": "Сбросить фильтр папки: $folder$",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_date_chip_tooltip": {
+    "message": "Результаты за этот период показаны выше, но остальные не скрываются."
+  },
+  "bookmarks_delete": {
+    "message": "Удалить"
+  },
+  "bookmarks_delete_confirm": {
+    "message": "Удалить навсегда"
+  },
+  "bookmarks_delete_confirm_label": {
+    "message": "Удалить «$title$»?",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_delete_confirm_prompt": {
+    "message": "Удалить?"
+  },
+  "bookmarks_delete_keep": {
+    "message": "Оставить"
+  },
+  "bookmarks_empty_folder_title": {
+    "message": "В папке «$folder$» пока пусто",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_no_match_title": {
+    "message": "Нет закладок по запросу «$query$»",
+    "placeholders": {
+      "query": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_show_all": {
+    "message": "Показать все закладки"
+  },
+  "bookmarks_empty_title": {
+    "message": "Закладок пока нет"
+  },
+  "bookmarks_error_body": {
+    "message": "Chrome не передал дерево закладок. С вашими закладками всё в порядке — это проблема между расширением и браузером, и обычно со второй попытки всё работает."
+  },
+  "bookmarks_error_retry": {
+    "message": "Повторить"
+  },
+  "bookmarks_error_title": {
+    "message": "Не удалось прочитать закладки"
+  },
+  "bookmarks_folders_nav_label": {
+    "message": "Папки"
+  },
+  "bookmarks_header_status_few": {
+    "message": "$count$ закладки · на этом устройстве",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_header_status_many": {
+    "message": "$count$ закладок · на этом устройстве",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_header_status_one": {
+    "message": "$count$ закладка · на этом устройстве",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_header_status_other": {
+    "message": "$count$ закладки · на этом устройстве",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_local_brand": {
+    "message": "Foldsby"
+  },
+  "bookmarks_local_description": {
+    "message": "Поиск закладок и подбор папок при сохранении. Foldsby учится на вашем выборе прямо на устройстве и работает офлайн."
+  },
+  "bookmarks_local_empty": {
+    "message": "Нажмите Ctrl/⌘+D на странице, чтобы сохранить первую закладку."
+  },
+  "bookmarks_local_failed": {
+    "message": "Не удалось сохранить заметку. Попробуйте ещё раз."
+  },
+  "bookmarks_local_keep": {
+    "message": "Оставить в папке"
+  },
+  "bookmarks_local_learn": {
+    "message": "Перемещения учитываются при следующих рекомендациях на этом устройстве."
+  },
+  "bookmarks_local_more": {
+    "message": "Показать ещё"
+  },
+  "bookmarks_local_no_related": {
+    "message": "Похожих закладок пока нет."
+  },
+  "bookmarks_local_note_limit": {
+    "message": "Можно сохранить 200 заметок. Удалите одну, чтобы добавить новую."
+  },
+  "bookmarks_local_notes": {
+    "message": "С заметками"
+  },
+  "bookmarks_local_privacy": {
+    "message": "Поиск и упорядочивание без интернета"
+  },
+  "bookmarks_local_related": {
+    "message": "Похожие закладки"
+  },
+  "bookmarks_local_save": {
+    "message": "Сохранить изменения"
+  },
+  "bookmarks_local_suggestions": {
+    "message": "Поисковые подсказки"
+  },
+  "bookmarks_local_title": {
+    "message": "Foldsby · Умные закладки"
+  },
+  "bookmarks_move": {
+    "message": "Переместить в папку"
+  },
+  "bookmarks_move_dialog_label": {
+    "message": "Переместить в папку"
+  },
+  "bookmarks_recent": {
+    "message": "Недавние"
+  },
+  "bookmarks_related_showing": {
+    "message": "показано $shown$ из $total$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_rename": {
+    "message": "Переименовать"
+  },
+  "bookmarks_rename_input_label": {
+    "message": "Название закладки"
+  },
+  "bookmarks_results_count_few": {
+    "message": "$count$ результата",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_results_count_many": {
+    "message": "$count$ результатов",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_results_count_one": {
+    "message": "$count$ результат",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_results_count_other": {
+    "message": "$count$ результата",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_accept": {
+    "message": "Переместить сюда"
+  },
+  "bookmarks_save_active": {
+    "message": "Предлагать папки при сохранении"
+  },
+  "bookmarks_save_alert_help": {
+    "message": "На странице, которую вы только что добавили в закладки, появится небольшая карточка. Нужен доступ к сайту."
+  },
+  "bookmarks_save_alerts": {
+    "message": "Показывать подсказки на странице"
+  },
+  "bookmarks_save_alternate": {
+    "message": "Выбрать другую папку"
+  },
+  "bookmarks_save_apply_failed": {
+    "message": "Не удалось переместить закладку. Проверьте её в библиотеке."
+  },
+  "bookmarks_save_empty": {
+    "message": "Нет новых предложений по выбору папки."
+  },
+  "bookmarks_save_enable_failed": {
+    "message": "Разрешите доступ к сайтам в Chrome, чтобы видеть подсказки на сохранённых страницах."
+  },
+  "bookmarks_save_heading": {
+    "message": "Предлагаемая папка"
+  },
+  "bookmarks_save_keep": {
+    "message": "Оставить здесь"
+  },
+  "bookmarks_save_learned": {
+    "message": "На основе ваших предыдущих решений."
+  },
+  "bookmarks_save_library": {
+    "message": "Открыть библиотеку"
+  },
+  "bookmarks_save_local": {
+    "message": "Папки подбираются на этом устройстве. Закладки перемещаются только с вашего согласия."
+  },
+  "bookmarks_save_moved": {
+    "message": "Перемещено в «$folder$»",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_mute_help": {
+    "message": "Учитывать, какие папки вы выбираете для новых закладок."
+  },
+  "bookmarks_save_name": {
+    "message": "Название папки подходит для этой страницы."
+  },
+  "bookmarks_save_replace_undo": {
+    "message": "Сохранить предыдущее перемещение и разрешить отмену только текущего."
+  },
+  "bookmarks_save_site": {
+    "message": "Вы сохранили здесь другие страницы сайта $site$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_skip": {
+    "message": "Скрыть предложение"
+  },
+  "bookmarks_save_status": {
+    "message": "Сохранено в папке «$folder$»",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_topic": {
+    "message": "В других закладках этой папки упоминается «$topic$».",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_search_hint": {
+    "message": "↓ — просмотр · Enter — открыть"
+  },
+  "bookmarks_search_label": {
+    "message": "Поиск закладок"
+  },
+  "bookmarks_search_placeholder": {
+    "message": "Поиск закладок…"
+  },
+  "bookmarks_source_add": {
+    "message": "Добавить источник для ответа"
+  },
+  "bookmarks_source_badge": {
+    "message": "Источник для ответа"
+  },
+  "bookmarks_source_edit": {
+    "message": "Изменить источник для ответа"
+  },
+  "bookmarks_source_note_label": {
+    "message": "Почему я сохранил эту ссылку (необязательно)"
+  },
+  "bookmarks_source_note_placeholder": {
+    "message": "Кратко запишите, почему эта ссылка важна…"
+  },
+  "bookmarks_source_review_approve": {
+    "message": "Подтвердить новый URL"
+  },
+  "bookmarks_source_review_badge": {
+    "message": "Проверить заметку"
+  },
+  "bookmarks_source_review_changed": {
+    "message": "URL закладки изменился"
+  },
+  "bookmarks_source_review_current_url": {
+    "message": "Текущий URL"
+  },
+  "bookmarks_source_review_deleted": {
+    "message": "Закладка удалена"
+  },
+  "bookmarks_source_review_heading": {
+    "message": "Сохранённые заметки для проверки"
+  },
+  "bookmarks_source_review_reapprove": {
+    "message": "Проверить новый URL"
+  },
+  "bookmarks_source_review_remove": {
+    "message": "Удалить сохранённую заметку"
+  },
+  "bookmarks_source_review_saved_url": {
+    "message": "Сохранённый URL"
+  },
+  "bookmarks_source_switch_failed": {
+    "message": "Не удалось изменить настройку «Умные закладки». Попробуйте ещё раз."
+  },
+  "bookmarks_toast_delete_failed": {
+    "message": "Не удалось удалить закладку."
+  },
+  "bookmarks_toast_deleted": {
+    "message": "Удалено"
+  },
+  "bookmarks_toast_move_failed": {
+    "message": "Не удалось переместить закладку."
+  },
+  "bookmarks_toast_move_undone": {
+    "message": "Перемещение отменено"
+  },
+  "bookmarks_toast_moved_to": {
+    "message": "Перемещено в «$folder$»",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_toast_refresh_failed": {
+    "message": "Не удалось обновить — показаны последние прочитанные закладки."
+  },
+  "bookmarks_toast_rename_failed": {
+    "message": "Не удалось переименовать закладку."
+  },
+  "bookmarks_toast_renamed": {
+    "message": "Переименовано"
+  },
+  "bookmarks_toast_undo": {
+    "message": "Отменить"
+  },
+  "bookmarks_toast_undo_failed": {
+    "message": "Не удалось отменить перемещение."
+  },
+  "bookmarks_undo_recovery_pending": {
+    "message": "Отмена не завершена. Повторите её перед перемещением другой закладки."
+  },
+  "common_bookmark_unopenable_blocked": {
+    "message": "Chrome не открывает из закладок ссылки вида $scheme$:",
+    "placeholders": {
+      "scheme": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_bookmark_unopenable_bookmarklet": {
+    "message": "Букмарклет — откройте его с панели закладок"
+  },
+  "common_bookmark_unopenable_no_address": {
+    "message": "У этой закладки нет адреса"
+  },
+  "common_catalog_locale": {
+    "message": "ru"
+  },
+  "common_crash_body": {
+    "message": "В Foldsby произошла непредвиденная ошибка. Воспользуйтесь кнопкой ниже — сохранённые настройки и история в безопасности."
+  },
+  "common_crash_details": {
+    "message": "Подробности ошибки"
+  },
+  "common_crash_reload": {
+    "message": "Перезагрузить"
+  },
+  "common_crash_title": {
+    "message": "Что-то пошло не так"
+  },
+  "common_crash_try_again": {
+    "message": "Повторить"
+  },
+  "common_filing_rationale_belongs": {
+    "message": "$topic$ относится к «$folder$».",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "topic": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_category": {
+    "message": "Стандартная категория «$category$».",
+    "placeholders": {
+      "category": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_default": {
+    "message": "Нет явной темы — сохранено на потом."
+  },
+  "common_filing_rationale_matches": {
+    "message": "Совпадает с «$folder$» по словам: $words$.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "words": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_matches_topic": {
+    "message": "Совпадает с «$folder$» по теме.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_memory": {
+    "message": "Вы обычно сохраняете $key$ в папку «$folder$».",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_memory_recreate": {
+    "message": "Вы обычно сохраняете $key$ в папку «$folder$» — она будет создана заново.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_topic": {
+    "message": "Тема «$topic$».",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_untitled_folder": {
+    "message": "Без названия"
+  },
+  "common_working": {
+    "message": "Обработка…"
+  },
+  "components_confirm_keep": {
+    "message": "Оставить"
+  },
+  "components_flash_saved": {
+    "message": "Сохранено"
+  },
+  "components_toast_dismiss": {
+    "message": "Закрыть"
+  },
+  "errors_generic": {
+    "message": "Что-то пошло не так."
+  },
+  "options_bookmarks_close_button": {
+    "message": "Закрыть"
+  },
+  "options_bookmarks_dupes_truncated": {
+    "message": "Список неполный — библиотека слишком большая, чтобы одна проверка показала все дубликаты."
+  },
+  "options_bookmarks_restore_note_label": {
+    "message": "Заметка"
+  },
+  "options_theme_auto": {
+    "message": "Авто"
+  },
+  "options_theme_dark": {
+    "message": "Тёмная"
+  },
+  "options_theme_label": {
+    "message": "Тема"
+  },
+  "options_theme_light": {
+    "message": "Светлая"
+  },
+  "popup_tile_settings_title": {
+    "message": "Настройки"
+  },
+  "recorder_more_actions": {
+    "message": "Другие действия"
+  },
+  "recorder_settings_error_title": {
+    "message": "Не удалось загрузить настройки"
+  }
+}

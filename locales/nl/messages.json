@@ -1,0 +1,562 @@
+{
+  "bookmarks_all_bookmarks": {
+    "message": "Alle bladwijzers"
+  },
+  "bookmarks_assistant_cap": {
+    "message": "De eerste $count$ resultaten worden getoond. Verklein het bereik voor meer.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_copies": {
+    "message": "Opgeslagen kopieën: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_duplicate_hint": {
+    "message": "Kopieën delen een genormaliseerde URL; volgparameters en sommige varianten worden genegeerd. Controleer oorspronkelijke URL’s en mappen vóór verwijderen."
+  },
+  "bookmarks_assistant_duplicates": {
+    "message": "Duplicaten beoordelen"
+  },
+  "bookmarks_assistant_empty": {
+    "message": "Geen kandidaten gevonden. Kies een ander bereik of minder zoekwoorden."
+  },
+  "bookmarks_assistant_failed": {
+    "message": "Lokale bladwijzercontext kon niet worden gelezen. Probeer opnieuw."
+  },
+  "bookmarks_assistant_filing": {
+    "message": "Indeling beoordelen"
+  },
+  "bookmarks_assistant_filing_hint": {
+    "message": "Dit zijn indelingsvoorstellen. Controleer het volledige mappad vóór verplaatsen."
+  },
+  "bookmarks_assistant_find": {
+    "message": "Bladwijzers zoeken"
+  },
+  "bookmarks_assistant_heuristic": {
+    "message": "Heuristisch voorstel"
+  },
+  "bookmarks_assistant_learned": {
+    "message": "Gebaseerd op een geleerde regel"
+  },
+  "bookmarks_assistant_partial": {
+    "message": "Gedeeltelijke controle: $examined$ van $total$ bladwijzers; ook doelmappen kunnen beperkt zijn. Verklein het bereik.",
+    "placeholders": {
+      "examined": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_assistant_review_move": {
+    "message": "Verplaatsing beoordelen"
+  },
+  "bookmarks_assistant_scope": {
+    "message": "Mapbereik"
+  },
+  "bookmarks_assistant_title": {
+    "message": "Lokale bladwijzerassistent"
+  },
+  "bookmarks_clear_folder_filter_label": {
+    "message": "Mapfilter wissen: $folder$",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_date_chip_tooltip": {
+    "message": "Resultaten uit deze periode staan bovenaan, maar andere worden ook getoond."
+  },
+  "bookmarks_delete": {
+    "message": "Verwijderen"
+  },
+  "bookmarks_delete_confirm": {
+    "message": "Definitief verwijderen"
+  },
+  "bookmarks_delete_confirm_label": {
+    "message": "‘$title$’ verwijderen?",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_delete_confirm_prompt": {
+    "message": "Verwijderen?"
+  },
+  "bookmarks_delete_keep": {
+    "message": "Behouden"
+  },
+  "bookmarks_empty_folder_title": {
+    "message": "Nog niets in ‘$folder$’",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_no_match_title": {
+    "message": "Geen bladwijzers gevonden voor ‘$query$’",
+    "placeholders": {
+      "query": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_show_all": {
+    "message": "Alle bladwijzers tonen"
+  },
+  "bookmarks_empty_title": {
+    "message": "Nog geen bladwijzers"
+  },
+  "bookmarks_error_body": {
+    "message": "Chrome heeft de bladwijzerstructuur niet doorgegeven. Je bladwijzers zijn in orde – dit speelt tussen de extensie en de browser en werkt meestal bij een tweede poging."
+  },
+  "bookmarks_error_retry": {
+    "message": "Opnieuw proberen"
+  },
+  "bookmarks_error_title": {
+    "message": "Kan je bladwijzers niet lezen"
+  },
+  "bookmarks_folders_nav_label": {
+    "message": "Mappen"
+  },
+  "bookmarks_header_status_one": {
+    "message": "$count$ opgeslagen · op dit apparaat",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_header_status_other": {
+    "message": "$count$ opgeslagen · op dit apparaat",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_local_brand": {
+    "message": "Foldsby"
+  },
+  "bookmarks_local_description": {
+    "message": "Zoek bladwijzers en krijg mapsuggesties bij het opslaan. Foldsby leert lokaal van je keuzes en werkt offline."
+  },
+  "bookmarks_local_empty": {
+    "message": "Druk op een pagina op Ctrl/⌘+D om je eerste bladwijzer op te slaan."
+  },
+  "bookmarks_local_failed": {
+    "message": "Kan de notitie niet opslaan. Probeer het opnieuw."
+  },
+  "bookmarks_local_keep": {
+    "message": "Verplaatsing behouden"
+  },
+  "bookmarks_local_learn": {
+    "message": "Verplaatsingen helpen bij toekomstige suggesties op dit apparaat."
+  },
+  "bookmarks_local_more": {
+    "message": "Meer tonen"
+  },
+  "bookmarks_local_no_related": {
+    "message": "Nog geen gerelateerde bladwijzers."
+  },
+  "bookmarks_local_note_limit": {
+    "message": "Je kunt 200 notities bewaren. Verwijder er een om een nieuwe toe te voegen."
+  },
+  "bookmarks_local_notes": {
+    "message": "Met notities"
+  },
+  "bookmarks_local_privacy": {
+    "message": "Offline zoeken en ordenen"
+  },
+  "bookmarks_local_related": {
+    "message": "Gerelateerde bladwijzers"
+  },
+  "bookmarks_local_save": {
+    "message": "Wijzigingen opslaan"
+  },
+  "bookmarks_local_suggestions": {
+    "message": "Voorgestelde zoekopdrachten"
+  },
+  "bookmarks_local_title": {
+    "message": "Foldsby · Slimme bladwijzers"
+  },
+  "bookmarks_move": {
+    "message": "Naar map verplaatsen"
+  },
+  "bookmarks_move_dialog_label": {
+    "message": "Naar map verplaatsen"
+  },
+  "bookmarks_recent": {
+    "message": "Recent"
+  },
+  "bookmarks_related_showing": {
+    "message": "$shown$ van $total$ getoond",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_rename": {
+    "message": "Naam wijzigen"
+  },
+  "bookmarks_rename_input_label": {
+    "message": "Naam van bladwijzer"
+  },
+  "bookmarks_results_count_one": {
+    "message": "$count$ resultaat",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_results_count_other": {
+    "message": "$count$ resultaten",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_accept": {
+    "message": "Hierheen verplaatsen"
+  },
+  "bookmarks_save_active": {
+    "message": "Mappen voorstellen bij het opslaan"
+  },
+  "bookmarks_save_alert_help": {
+    "message": "Toont een kleine kaart op de pagina die je net als bladwijzer hebt opgeslagen. Hiervoor is toegang tot de site nodig."
+  },
+  "bookmarks_save_alerts": {
+    "message": "Suggesties op de pagina tonen"
+  },
+  "bookmarks_save_alternate": {
+    "message": "Andere map kiezen"
+  },
+  "bookmarks_save_apply_failed": {
+    "message": "Deze bladwijzer kon niet worden verplaatst. Bekijk de bladwijzer in de bibliotheek."
+  },
+  "bookmarks_save_empty": {
+    "message": "Er zijn geen mapvoorstellen om te bekijken."
+  },
+  "bookmarks_save_enable_failed": {
+    "message": "Geef in Chrome toegang tot sites om suggesties op opgeslagen pagina’s te zien."
+  },
+  "bookmarks_save_heading": {
+    "message": "Voorgestelde map"
+  },
+  "bookmarks_save_keep": {
+    "message": "Hier laten staan"
+  },
+  "bookmarks_save_learned": {
+    "message": "Gebaseerd op je eerdere keuzes."
+  },
+  "bookmarks_save_library": {
+    "message": "Bibliotheek openen"
+  },
+  "bookmarks_save_local": {
+    "message": "Mapvoorstellen worden op dit apparaat gemaakt. Er wordt pas iets verplaatst als je toestemming geeft."
+  },
+  "bookmarks_save_moved": {
+    "message": "Verplaatst naar ‘$folder$’",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_mute_help": {
+    "message": "Leren van de mappen die je kiest voor nieuwe bladwijzers."
+  },
+  "bookmarks_save_name": {
+    "message": "De mapnaam past bij deze pagina."
+  },
+  "bookmarks_save_replace_undo": {
+    "message": "Vorige verplaatsing behouden. Je kunt alleen de nieuwe ongedaan maken."
+  },
+  "bookmarks_save_site": {
+    "message": "Je hebt hier andere pagina’s van $site$ opgeslagen.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_skip": {
+    "message": "Voorstel negeren"
+  },
+  "bookmarks_save_status": {
+    "message": "Opgeslagen in ‘$folder$’",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_topic": {
+    "message": "Andere bladwijzers in deze map vermelden ‘$topic$’.",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_search_hint": {
+    "message": "↓ om te bladeren · Enter om te openen"
+  },
+  "bookmarks_search_label": {
+    "message": "Bladwijzers zoeken"
+  },
+  "bookmarks_search_placeholder": {
+    "message": "Bladwijzers zoeken…"
+  },
+  "bookmarks_source_add": {
+    "message": "Antwoordbron toevoegen"
+  },
+  "bookmarks_source_badge": {
+    "message": "Antwoordbron"
+  },
+  "bookmarks_source_edit": {
+    "message": "Antwoordbron bewerken"
+  },
+  "bookmarks_source_note_label": {
+    "message": "Waarom ik deze link heb opgeslagen (optioneel)"
+  },
+  "bookmarks_source_note_placeholder": {
+    "message": "Schrijf kort op waarom deze link belangrijk is…"
+  },
+  "bookmarks_source_review_approve": {
+    "message": "Nieuwe URL goedkeuren"
+  },
+  "bookmarks_source_review_badge": {
+    "message": "Notitie controleren"
+  },
+  "bookmarks_source_review_changed": {
+    "message": "URL van bladwijzer gewijzigd"
+  },
+  "bookmarks_source_review_current_url": {
+    "message": "Huidige URL"
+  },
+  "bookmarks_source_review_deleted": {
+    "message": "Bladwijzer verwijderd"
+  },
+  "bookmarks_source_review_heading": {
+    "message": "Opgeslagen notities controleren"
+  },
+  "bookmarks_source_review_reapprove": {
+    "message": "Nieuwe URL controleren"
+  },
+  "bookmarks_source_review_remove": {
+    "message": "Opgeslagen notitie verwijderen"
+  },
+  "bookmarks_source_review_saved_url": {
+    "message": "Opgeslagen URL"
+  },
+  "bookmarks_source_switch_failed": {
+    "message": "Slimme bladwijzers kon niet worden gewijzigd. Probeer het opnieuw."
+  },
+  "bookmarks_toast_delete_failed": {
+    "message": "Kan die bladwijzer niet verwijderen."
+  },
+  "bookmarks_toast_deleted": {
+    "message": "Verwijderd"
+  },
+  "bookmarks_toast_move_failed": {
+    "message": "Kan die bladwijzer niet verplaatsen."
+  },
+  "bookmarks_toast_move_undone": {
+    "message": "Verplaatsing ongedaan gemaakt"
+  },
+  "bookmarks_toast_moved_to": {
+    "message": "Verplaatst naar ‘$folder$’",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_toast_refresh_failed": {
+    "message": "Kan niet vernieuwen – de laatst gelezen bladwijzers worden getoond."
+  },
+  "bookmarks_toast_rename_failed": {
+    "message": "Kan de naam van die bladwijzer niet wijzigen."
+  },
+  "bookmarks_toast_renamed": {
+    "message": "Naam gewijzigd"
+  },
+  "bookmarks_toast_undo": {
+    "message": "Ongedaan maken"
+  },
+  "bookmarks_toast_undo_failed": {
+    "message": "Kan die verplaatsing niet ongedaan maken."
+  },
+  "bookmarks_undo_recovery_pending": {
+    "message": "Ongedaan maken is onvoltooid. Probeer opnieuw voordat je een andere bladwijzer verplaatst."
+  },
+  "common_bookmark_unopenable_blocked": {
+    "message": "Chrome blokkeert $scheme$:-links die vanuit een bladwijzer worden geopend",
+    "placeholders": {
+      "scheme": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_bookmark_unopenable_bookmarklet": {
+    "message": "Bookmarklet – open deze via de bladwijzerbalk"
+  },
+  "common_bookmark_unopenable_no_address": {
+    "message": "Deze bladwijzer heeft geen adres"
+  },
+  "common_catalog_locale": {
+    "message": "nl"
+  },
+  "common_crash_body": {
+    "message": "Er is een onverwachte fout opgetreden in Foldsby. Probeer de actie hieronder – je opgeslagen instellingen en geschiedenis zijn veilig."
+  },
+  "common_crash_details": {
+    "message": "Foutdetails tonen"
+  },
+  "common_crash_reload": {
+    "message": "Opnieuw laden"
+  },
+  "common_crash_title": {
+    "message": "Er is iets misgegaan"
+  },
+  "common_crash_try_again": {
+    "message": "Opnieuw proberen"
+  },
+  "common_filing_rationale_belongs": {
+    "message": "$topic$ hoort in ‘$folder$’.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "topic": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_category": {
+    "message": "Standaardcategorie ‘$category$’.",
+    "placeholders": {
+      "category": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_default": {
+    "message": "Geen duidelijk onderwerp – bewaard voor later."
+  },
+  "common_filing_rationale_matches": {
+    "message": "Past bij ‘$folder$’ vanwege $words$.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "words": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_matches_topic": {
+    "message": "Past qua onderwerp bij ‘$folder$’.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_memory": {
+    "message": "Je bergt $key$ op in ‘$folder$’.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_memory_recreate": {
+    "message": "Je bergt $key$ op in ‘$folder$’ – de map wordt opnieuw gemaakt.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_topic": {
+    "message": "Onderwerp ‘$topic$’.",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_untitled_folder": {
+    "message": "Naamloos"
+  },
+  "common_working": {
+    "message": "Bezig…"
+  },
+  "components_confirm_keep": {
+    "message": "Behouden"
+  },
+  "components_flash_saved": {
+    "message": "Opgeslagen"
+  },
+  "components_toast_dismiss": {
+    "message": "Sluiten"
+  },
+  "errors_generic": {
+    "message": "Er is iets misgegaan."
+  },
+  "options_bookmarks_close_button": {
+    "message": "Sluiten"
+  },
+  "options_bookmarks_dupes_truncated": {
+    "message": "Gedeeltelijke lijst – je bibliotheek is te groot om in één scan alle dubbele bladwijzers te tonen."
+  },
+  "options_bookmarks_restore_note_label": {
+    "message": "Notitie"
+  },
+  "options_theme_auto": {
+    "message": "Auto"
+  },
+  "options_theme_dark": {
+    "message": "Donker"
+  },
+  "options_theme_label": {
+    "message": "Thema"
+  },
+  "options_theme_light": {
+    "message": "Licht"
+  },
+  "popup_tile_settings_title": {
+    "message": "Instellingen"
+  },
+  "recorder_more_actions": {
+    "message": "Meer acties"
+  },
+  "recorder_settings_error_title": {
+    "message": "Kan instellingen niet laden"
+  }
+}

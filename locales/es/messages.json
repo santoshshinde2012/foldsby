@@ -1,0 +1,578 @@
+{
+  "bookmarks_all_bookmarks": {
+    "message": "Todos los marcadores"
+  },
+  "bookmarks_assistant_cap": {
+    "message": "Se muestran los primeros $count$ resultados. Reduce el ámbito para ver más.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_copies": {
+    "message": "Copias guardadas: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_assistant_duplicate_hint": {
+    "message": "Las copias comparten una URL normalizada; se ignoran parámetros de seguimiento y algunas variantes. Revisa las URL y carpetas originales antes de borrar."
+  },
+  "bookmarks_assistant_duplicates": {
+    "message": "Revisar duplicados"
+  },
+  "bookmarks_assistant_empty": {
+    "message": "No se encontraron candidatos. Prueba otro ámbito o menos palabras."
+  },
+  "bookmarks_assistant_failed": {
+    "message": "No se pudo leer el contexto local. Inténtalo de nuevo."
+  },
+  "bookmarks_assistant_filing": {
+    "message": "Revisar organización"
+  },
+  "bookmarks_assistant_filing_hint": {
+    "message": "Son propuestas de organización. Revisa la ruta completa antes de mover."
+  },
+  "bookmarks_assistant_find": {
+    "message": "Buscar marcadores"
+  },
+  "bookmarks_assistant_heuristic": {
+    "message": "Propuesta heurística"
+  },
+  "bookmarks_assistant_learned": {
+    "message": "Basado en una regla aprendida"
+  },
+  "bookmarks_assistant_partial": {
+    "message": "Revisión parcial: $examined$ de $total$ marcadores; las carpetas de destino también pueden estar limitadas. Reduce el ámbito.",
+    "placeholders": {
+      "examined": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_assistant_review_move": {
+    "message": "Revisar movimiento"
+  },
+  "bookmarks_assistant_scope": {
+    "message": "Carpetas incluidas"
+  },
+  "bookmarks_assistant_title": {
+    "message": "Asistente local de marcadores"
+  },
+  "bookmarks_clear_folder_filter_label": {
+    "message": "Quitar filtro de carpeta: $folder$",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_date_chip_tooltip": {
+    "message": "Los resultados de este periodo aparecen primero, pero no se ocultan los demás."
+  },
+  "bookmarks_delete": {
+    "message": "Eliminar"
+  },
+  "bookmarks_delete_confirm": {
+    "message": "Eliminar para siempre"
+  },
+  "bookmarks_delete_confirm_label": {
+    "message": "¿Eliminar «$title$»?",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_delete_confirm_prompt": {
+    "message": "¿Eliminar?"
+  },
+  "bookmarks_delete_keep": {
+    "message": "Conservar"
+  },
+  "bookmarks_empty_folder_title": {
+    "message": "Aún no hay nada en «$folder$»",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_no_match_title": {
+    "message": "Ningún marcador coincide con «$query$»",
+    "placeholders": {
+      "query": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_empty_show_all": {
+    "message": "Mostrar todos los marcadores"
+  },
+  "bookmarks_empty_title": {
+    "message": "Aún no hay marcadores"
+  },
+  "bookmarks_error_body": {
+    "message": "Chrome no ha proporcionado el árbol de marcadores. Tus marcadores están bien: es un problema entre la extensión y el navegador, y suele resolverse al segundo intento."
+  },
+  "bookmarks_error_retry": {
+    "message": "Reintentar"
+  },
+  "bookmarks_error_title": {
+    "message": "No se han podido leer tus marcadores"
+  },
+  "bookmarks_folders_nav_label": {
+    "message": "Carpetas"
+  },
+  "bookmarks_header_status_many": {
+    "message": "$count$ guardados · en este dispositivo",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_header_status_one": {
+    "message": "$count$ guardado · en este dispositivo",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_header_status_other": {
+    "message": "$count$ guardados · en este dispositivo",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_local_brand": {
+    "message": "Foldsby"
+  },
+  "bookmarks_local_description": {
+    "message": "Busca marcadores y recibe sugerencias de carpetas al guardar. Foldsby aprende de tus elecciones en tu equipo y funciona sin red."
+  },
+  "bookmarks_local_empty": {
+    "message": "Pulsa Ctrl/⌘+D en una página para guardar tu primer marcador."
+  },
+  "bookmarks_local_failed": {
+    "message": "No se pudo guardar la nota. Inténtalo de nuevo."
+  },
+  "bookmarks_local_keep": {
+    "message": "Mantener el cambio"
+  },
+  "bookmarks_local_learn": {
+    "message": "Los cambios de carpeta orientan las sugerencias futuras en este dispositivo."
+  },
+  "bookmarks_local_more": {
+    "message": "Mostrar más"
+  },
+  "bookmarks_local_no_related": {
+    "message": "Aún no hay marcadores relacionados."
+  },
+  "bookmarks_local_note_limit": {
+    "message": "Puedes guardar 200 notas. Elimina una para añadir otra."
+  },
+  "bookmarks_local_notes": {
+    "message": "Con notas"
+  },
+  "bookmarks_local_privacy": {
+    "message": "Búsqueda y organización sin conexión"
+  },
+  "bookmarks_local_related": {
+    "message": "Marcadores relacionados"
+  },
+  "bookmarks_local_save": {
+    "message": "Guardar cambios"
+  },
+  "bookmarks_local_suggestions": {
+    "message": "Búsquedas sugeridas"
+  },
+  "bookmarks_local_title": {
+    "message": "Foldsby · Marcadores inteligentes"
+  },
+  "bookmarks_move": {
+    "message": "Mover a carpeta"
+  },
+  "bookmarks_move_dialog_label": {
+    "message": "Mover a carpeta"
+  },
+  "bookmarks_recent": {
+    "message": "Recientes"
+  },
+  "bookmarks_related_showing": {
+    "message": "se muestran $shown$ de $total$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_rename": {
+    "message": "Cambiar nombre"
+  },
+  "bookmarks_rename_input_label": {
+    "message": "Nombre del marcador"
+  },
+  "bookmarks_results_count_many": {
+    "message": "$count$ de resultados",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_results_count_one": {
+    "message": "$count$ resultado",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_results_count_other": {
+    "message": "$count$ resultados",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_accept": {
+    "message": "Mover aquí"
+  },
+  "bookmarks_save_active": {
+    "message": "Sugerir carpetas al guardar"
+  },
+  "bookmarks_save_alert_help": {
+    "message": "Muestra una tarjeta pequeña en la página que acabas de añadir a marcadores. Requiere acceso al sitio."
+  },
+  "bookmarks_save_alerts": {
+    "message": "Mostrar sugerencias en la página"
+  },
+  "bookmarks_save_alternate": {
+    "message": "Elegir otra carpeta"
+  },
+  "bookmarks_save_apply_failed": {
+    "message": "No se pudo mover este marcador. Revísalo en la biblioteca."
+  },
+  "bookmarks_save_empty": {
+    "message": "No hay sugerencias de carpetas pendientes de revisión."
+  },
+  "bookmarks_save_enable_failed": {
+    "message": "Permite el acceso a los sitios en Chrome para ver sugerencias en las páginas guardadas."
+  },
+  "bookmarks_save_heading": {
+    "message": "Carpeta sugerida"
+  },
+  "bookmarks_save_keep": {
+    "message": "Mantener aquí"
+  },
+  "bookmarks_save_learned": {
+    "message": "Según tus elecciones anteriores."
+  },
+  "bookmarks_save_library": {
+    "message": "Abrir la biblioteca"
+  },
+  "bookmarks_save_local": {
+    "message": "Las sugerencias de carpetas se generan en este dispositivo. No se moverá ningún marcador sin tu aprobación."
+  },
+  "bookmarks_save_moved": {
+    "message": "Movido a «$folder$»",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_mute_help": {
+    "message": "Aprender de las carpetas que eliges para los marcadores nuevos."
+  },
+  "bookmarks_save_name": {
+    "message": "El nombre de la carpeta coincide con esta página."
+  },
+  "bookmarks_save_replace_undo": {
+    "message": "Mantener el cambio anterior y permitir deshacer solo este movimiento."
+  },
+  "bookmarks_save_site": {
+    "message": "Has guardado aquí otras páginas de $site$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_skip": {
+    "message": "Descartar sugerencia"
+  },
+  "bookmarks_save_status": {
+    "message": "Guardado en «$folder$»",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_topic": {
+    "message": "Otros marcadores de esta carpeta mencionan «$topic$».",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_search_hint": {
+    "message": "↓ para explorar · Intro para abrir"
+  },
+  "bookmarks_search_label": {
+    "message": "Buscar marcadores"
+  },
+  "bookmarks_search_placeholder": {
+    "message": "Buscar marcadores…"
+  },
+  "bookmarks_source_add": {
+    "message": "Añadir fuente para respuestas"
+  },
+  "bookmarks_source_badge": {
+    "message": "Fuente para respuestas"
+  },
+  "bookmarks_source_edit": {
+    "message": "Editar fuente para respuestas"
+  },
+  "bookmarks_source_note_label": {
+    "message": "Por qué guardé este enlace (opcional)"
+  },
+  "bookmarks_source_note_placeholder": {
+    "message": "Añade una nota breve sobre por qué importa este enlace…"
+  },
+  "bookmarks_source_review_approve": {
+    "message": "Aprobar la nueva URL"
+  },
+  "bookmarks_source_review_badge": {
+    "message": "Revisar nota"
+  },
+  "bookmarks_source_review_changed": {
+    "message": "Cambió la URL del marcador"
+  },
+  "bookmarks_source_review_current_url": {
+    "message": "URL actual"
+  },
+  "bookmarks_source_review_deleted": {
+    "message": "Se eliminó el marcador"
+  },
+  "bookmarks_source_review_heading": {
+    "message": "Notas guardadas pendientes de revisión"
+  },
+  "bookmarks_source_review_reapprove": {
+    "message": "Revisar la nueva URL"
+  },
+  "bookmarks_source_review_remove": {
+    "message": "Eliminar nota guardada"
+  },
+  "bookmarks_source_review_saved_url": {
+    "message": "URL guardada"
+  },
+  "bookmarks_source_switch_failed": {
+    "message": "No se pudo cambiar Marcadores inteligentes. Inténtalo de nuevo."
+  },
+  "bookmarks_toast_delete_failed": {
+    "message": "No se ha podido eliminar el marcador."
+  },
+  "bookmarks_toast_deleted": {
+    "message": "Eliminado"
+  },
+  "bookmarks_toast_move_failed": {
+    "message": "No se ha podido mover el marcador."
+  },
+  "bookmarks_toast_move_undone": {
+    "message": "Cambio deshecho"
+  },
+  "bookmarks_toast_moved_to": {
+    "message": "Movido a «$folder$»",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_toast_refresh_failed": {
+    "message": "No se ha podido actualizar. Se muestran los últimos marcadores leídos."
+  },
+  "bookmarks_toast_rename_failed": {
+    "message": "No se ha podido cambiar el nombre del marcador."
+  },
+  "bookmarks_toast_renamed": {
+    "message": "Nombre cambiado"
+  },
+  "bookmarks_toast_undo": {
+    "message": "Deshacer"
+  },
+  "bookmarks_toast_undo_failed": {
+    "message": "No se ha podido deshacer el cambio."
+  },
+  "bookmarks_undo_recovery_pending": {
+    "message": "La acción de deshacer está incompleta. Reinténtala antes de mover otro marcador."
+  },
+  "common_bookmark_unopenable_blocked": {
+    "message": "Chrome bloquea los enlaces $scheme$: abiertos desde un marcador",
+    "placeholders": {
+      "scheme": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_bookmark_unopenable_bookmarklet": {
+    "message": "Bookmarklet: ábrelo desde la barra de marcadores"
+  },
+  "common_bookmark_unopenable_no_address": {
+    "message": "Este marcador no tiene dirección"
+  },
+  "common_catalog_locale": {
+    "message": "es"
+  },
+  "common_crash_body": {
+    "message": "Foldsby ha tenido un error inesperado. Prueba la acción de abajo: tu configuración guardada y tu historial están a salvo."
+  },
+  "common_crash_details": {
+    "message": "Ver detalles del error"
+  },
+  "common_crash_reload": {
+    "message": "Recargar"
+  },
+  "common_crash_title": {
+    "message": "Se ha producido un error"
+  },
+  "common_crash_try_again": {
+    "message": "Reintentar"
+  },
+  "common_filing_rationale_belongs": {
+    "message": "$topic$ pertenece a «$folder$».",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "topic": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_category": {
+    "message": "Categoría estándar «$category$».",
+    "placeholders": {
+      "category": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_default": {
+    "message": "Sin tema claro: se guarda para más tarde."
+  },
+  "common_filing_rationale_matches": {
+    "message": "Coincide con «$folder$» por las palabras $words$.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "words": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_matches_topic": {
+    "message": "Coincide con el tema de «$folder$».",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_filing_rationale_memory": {
+    "message": "Sueles archivar $key$ en «$folder$».",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_memory_recreate": {
+    "message": "Sueles archivar $key$ en «$folder$»; se vuelve a crear la carpeta.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "common_filing_rationale_topic": {
+    "message": "Tema «$topic$».",
+    "placeholders": {
+      "topic": {
+        "content": "$1"
+      }
+    }
+  },
+  "common_untitled_folder": {
+    "message": "Sin título"
+  },
+  "common_working": {
+    "message": "Trabajando…"
+  },
+  "components_confirm_keep": {
+    "message": "Conservar"
+  },
+  "components_flash_saved": {
+    "message": "Guardado"
+  },
+  "components_toast_dismiss": {
+    "message": "Cerrar"
+  },
+  "errors_generic": {
+    "message": "Se ha producido un error."
+  },
+  "options_bookmarks_close_button": {
+    "message": "Cerrar"
+  },
+  "options_bookmarks_dupes_truncated": {
+    "message": "Lista parcial: tu biblioteca es demasiado grande para que un solo análisis muestre todos los duplicados."
+  },
+  "options_bookmarks_restore_note_label": {
+    "message": "Nota"
+  },
+  "options_theme_auto": {
+    "message": "Auto"
+  },
+  "options_theme_dark": {
+    "message": "Oscuro"
+  },
+  "options_theme_label": {
+    "message": "Tema"
+  },
+  "options_theme_light": {
+    "message": "Claro"
+  },
+  "popup_tile_settings_title": {
+    "message": "Configuración"
+  },
+  "recorder_more_actions": {
+    "message": "Más acciones"
+  },
+  "recorder_settings_error_title": {
+    "message": "No se ha podido cargar la configuración"
+  }
+}
