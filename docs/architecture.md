@@ -116,6 +116,23 @@ These proposals have no route to the edit planner or a bookmark writer.
   built-in names can be proposed. The review shows evidence types and related
   subjects without persisting the analysis or displaying raw path tokens.
 
+- [Topic review](../src/bookmarks-local/folders/semantic-review.ts) considers
+  only eligible singletons left after placement. The review type carries a
+  source ID, reason, clues and an optional label. There is no edit target.
+  Recognized subjects and [activity clues](../src/bookmarks-local/folders/semantic-anchors.ts)
+  can identify specific uses of otherwise ambiguous words.
+- The [concept index](../src/bookmarks-local/folders/concept-space.ts) builds
+  sparse TF-IDF vectors from bundled categories and vocabulary. It ranks them
+  by cosine similarity. Repeating a term across a title and URL gives it
+  only one vote. A matching folder name or parent keyword can reinforce a
+  page clue. Weak scores and close races do not qualify as word matches.
+- [Local associations](../src/bookmarks-local/folders/semantic-neighbors.ts)
+  require two shared terms recurring on at least two distinct pages in a
+  sibling folder with a recognized label in the same sync scope. The index
+  excludes the source URL, ignores site names and caps common-word lookups.
+  Conflicting matches can leave a page unclassified. The index is discarded
+  after the review. No external model, training service or page fetch is used.
+
 The [folder editor](../src/bookmarks-local/folders/FolderEditor.tsx) works on
 drafts. The [planner](../src/bookmarks-local/folders/refactor-plan.ts)
 checks a snapshot and computes new paths for edited folders and descendants.

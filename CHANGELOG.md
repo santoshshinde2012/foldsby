@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Added
+
+- **Settings → Review cleanup → Suggested topics** offers a subject for one-bookmark folders that still have no proposed move. You can see the clues behind each topic and filter the list. Uncertain pages stay visible under **Needs more evidence**.
+- Offline matching uses a bundled vocabulary, related words and repeated patterns in sibling folders. It needs no downloads or new permissions. Topic review leaves bookmarks and search keywords untouched.
+
+## [1.0.11]
+
 ### Improved
 
 - **Settings → Review cleanup → One bookmark** now uses saved titles, public hostnames, safe URL path words and existing folder context to find destinations on this device. The review shows which clues supported each suggestion and how many folders stayed separate.

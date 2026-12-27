@@ -889,5 +889,35 @@
   },
   "cleanup_related": {
     "message": "Assuntos relacionados"
+  },
+  "semantic_tab": {
+    "message": "Temas sugeridos"
+  },
+  "semantic_intro": {
+    "message": "Estas pastas têm um favorito cada e não há sugestão de mudança de pasta. Confira os possíveis temas sem alterar as pastas nem as palavras-chave de pesquisa."
+  },
+  "semantic_topic": {
+    "message": "Possível tema"
+  },
+  "semantic_none": {
+    "message": "Não há indícios suficientes para sugerir outros temas."
+  },
+  "semantic_related": {
+    "message": "Conceitos relacionados"
+  },
+  "semantic_recurring": {
+    "message": "Páginas semelhantes na sua biblioteca"
+  },
+  "semantic_known": {
+    "message": "Assunto reconhecido"
+  },
+  "semantic_service": {
+    "message": "Site reconhecido"
+  },
+  "semantic_wait": {
+    "message": "São necessários mais indícios"
+  },
+  "semantic_count": {
+    "message": "Pastas com um tema sugerido"
   }
 }

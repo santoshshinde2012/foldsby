@@ -1,7 +1,7 @@
 # Chrome Web Store privacy fields
 
 Each quoted field below is ready to paste. The explanations correspond to
-the manifest in version 1.0.11. Foldsby uses no optional permissions.
+the manifest in version 1.0.12. Foldsby uses no optional permissions.
 
 ## Single purpose
 

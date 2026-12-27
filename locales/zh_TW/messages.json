@@ -857,5 +857,35 @@
   },
   "cleanup_related": {
     "message": "相關主題"
+  },
+  "semantic_tab": {
+    "message": "建議主題"
+  },
+  "semantic_intro": {
+    "message": "這些資料夾各有一個書籤，目前沒有移動建議。您可以查看可能的主題，不必變更資料夾或搜尋關鍵字。"
+  },
+  "semantic_topic": {
+    "message": "可能的主題"
+  },
+  "semantic_none": {
+    "message": "目前沒有足夠的線索可推薦其他主題。"
+  },
+  "semantic_related": {
+    "message": "相關概念"
+  },
+  "semantic_recurring": {
+    "message": "書籤庫中的相似網頁"
+  },
+  "semantic_known": {
+    "message": "已辨識的主題"
+  },
+  "semantic_service": {
+    "message": "已辨識的網站"
+  },
+  "semantic_wait": {
+    "message": "需要更多線索"
+  },
+  "semantic_count": {
+    "message": "有主題建議的資料夾"
   }
 }

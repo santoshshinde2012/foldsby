@@ -857,5 +857,35 @@
   },
   "cleanup_related": {
     "message": "관련 주제"
+  },
+  "semantic_tab": {
+    "message": "추천 주제"
+  },
+  "semantic_intro": {
+    "message": "각 폴더에 북마크가 하나씩 있으며 이동 제안은 없습니다. 폴더나 검색 키워드를 변경하지 않고 주제 후보를 검토할 수 있습니다."
+  },
+  "semantic_topic": {
+    "message": "주제 후보"
+  },
+  "semantic_none": {
+    "message": "다른 주제를 추천할 만한 근거가 부족합니다."
+  },
+  "semantic_related": {
+    "message": "관련 개념"
+  },
+  "semantic_recurring": {
+    "message": "라이브러리의 유사한 페이지"
+  },
+  "semantic_known": {
+    "message": "인식된 주제"
+  },
+  "semantic_service": {
+    "message": "인식된 웹사이트"
+  },
+  "semantic_wait": {
+    "message": "추가 근거 필요"
+  },
+  "semantic_count": {
+    "message": "추천 주제가 있는 폴더"
   }
 }

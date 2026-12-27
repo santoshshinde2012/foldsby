@@ -148,3 +148,58 @@ test("saved destination keywords explain a one-bookmark suggestion without chang
   await dialog.getByRole("button", { name: "Back to editing" }).click();
   expect(await snapshot(library)).toEqual(before);
 });
+
+test("open empty folders before a topic review that only needs more evidence", async ({
+  library,
+}) => {
+  await library.evaluate(async () => {
+    const root = (await chrome.bookmarks.getTree())[0]!.children!.find(
+      (folder) => folder.folderType === "other",
+    )!;
+    await chrome.bookmarks.create({ parentId: root.id, title: "Old notes" });
+    const links = await chrome.bookmarks.create({ parentId: root.id, title: "Links" });
+    await chrome.bookmarks.create({
+      parentId: links.id,
+      title: "Welcome home",
+      url: "https://studio.test/one",
+    });
+  });
+  await expect(library.getByRole("link", { name: "Welcome home" })).toBeVisible();
+
+  const before = await snapshot(library);
+  const dialog = await openCleanup(library);
+  await expect(
+    dialog.getByRole("button", { name: "Empty folders · 1", exact: true, pressed: true }),
+  ).toBeVisible();
+  await expect(dialog.getByText("Other bookmarks / Old notes", { exact: true })).toBeVisible();
+  await dialog.getByRole("button", { name: "Suggested topics · 0", exact: true }).click();
+  const row = dialog.getByRole("listitem").filter({ hasText: "Other bookmarks / Links" });
+  await expect(row.getByText("Needs more evidence", { exact: true })).toBeVisible();
+  await previewOnly(dialog);
+  expect(await snapshot(library)).toEqual(before);
+});
+
+test("preview Photography for a lone bookmark without proposing a move", async ({ library }) => {
+  await library.evaluate(async () => {
+    const root = (await chrome.bookmarks.getTree())[0]!.children!.find(
+      (folder) => folder.folderType === "other",
+    )!;
+    const links = await chrome.bookmarks.create({ parentId: root.id, title: "Links" });
+    await chrome.bookmarks.create({
+      parentId: links.id,
+      title: "Aperture and shutter speed",
+      url: "https://studio.test/lens/exposure",
+    });
+  });
+  await expect(library.getByRole("link", { name: "Aperture and shutter speed" })).toBeVisible();
+
+  const before = await snapshot(library);
+  const dialog = await openCleanup(library);
+  await dialog.getByRole("button", { name: "Suggested topics · 1", exact: true }).click();
+  await expect(dialog.getByRole("button", { name: "One bookmark · 0", exact: true })).toBeVisible();
+  await expect(dialog.getByText("Other bookmarks / Links", { exact: true })).toBeVisible();
+  await expect(dialog.getByText("Photography", { exact: true })).toBeVisible();
+  await previewOnly(dialog);
+  await dialog.getByRole("button", { name: "Back to editing" }).click();
+  expect(await snapshot(library)).toEqual(before);
+});

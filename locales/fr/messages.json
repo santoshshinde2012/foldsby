@@ -889,5 +889,35 @@
   },
   "cleanup_related": {
     "message": "Sujets connexes"
+  },
+  "semantic_tab": {
+    "message": "Thèmes suggérés"
+  },
+  "semantic_intro": {
+    "message": "Aucun déplacement n’est proposé pour ces dossiers qui contiennent chacun un seul favori. Examinez les thèmes possibles sans modifier les dossiers ni les mots-clés de recherche."
+  },
+  "semantic_topic": {
+    "message": "Thème possible"
+  },
+  "semantic_none": {
+    "message": "Il n’y a pas assez d’indices pour suggérer d’autres thèmes."
+  },
+  "semantic_related": {
+    "message": "Concepts associés"
+  },
+  "semantic_recurring": {
+    "message": "Pages similaires dans votre bibliothèque"
+  },
+  "semantic_known": {
+    "message": "Sujet reconnu"
+  },
+  "semantic_service": {
+    "message": "Site web reconnu"
+  },
+  "semantic_wait": {
+    "message": "Indices supplémentaires nécessaires"
+  },
+  "semantic_count": {
+    "message": "Dossiers avec un thème suggéré"
   }
 }

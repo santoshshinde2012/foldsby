@@ -116,11 +116,12 @@ current paths, bookmark counts and the reason for each suggestion.
 
 ![Reviewing similar folders without editing bookmarks](docs/cleanup.png)
 
-| Group               | What to look for                                                                                                                              |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Similar folders** | Equivalent sibling names such as **Docs** and **Documentation**, overlapping saved pages, or related collections that could share a new home. |
-| **One bookmark**    | A good existing destination for a lone page, or a new collection for related pages from different sites.                                      |
-| **Empty folders**   | Only folders without bookmarks **and** without subfolders. Keep any you plan to use again.                                                    |
+| Group                | What to look for                                                                                                                              |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Similar folders**  | Equivalent sibling names such as **Docs** and **Documentation**, overlapping saved pages, or related collections that could share a new home. |
+| **One bookmark**     | A good existing destination for a lone page, or a new collection for related pages from different sites.                                      |
+| **Suggested topics** | A possible subject for a one-bookmark folder that still has no proposed destination. The count includes only folders with a suggestion.       |
+| **Empty folders**    | Only folders without bookmarks **and** without subfolders. Keep any you plan to use again.                                                    |
 
 This screen is **preview only**. It has no Apply or Delete button. A proposed
 new folder is a name to consider. Foldsby never creates it during review.
@@ -140,6 +141,19 @@ When no existing folder is a clear match, related pages on different sites
 can suggest a new topic. More specific groups get first choice. For example,
 one Vue guide and one Angular guide can share **Front End**. Weak matches
 stay separate. A count at the bottom includes folders with unsupported links.
+
+#### Review a topic without moving a bookmark
+
+Open **Suggested topics** to see what a lone page might be about. For
+example, **Aperture and shutter speed** can suggest **Photography** without
+a photography folder or a second bookmark. Each card lists its clues. You
+can filter larger reviews by folder path or suggested topic.
+
+Foldsby compares related words, recognized websites and recurring patterns
+in nearby folders. Its built-in vocabulary is primarily English. When the
+clues are weak or conflict, the card says **Needs more evidence**. Use a
+helpful suggestion as a search keyword in **Folders & search** if you wish.
+Reviewing the card leaves search keywords and bookmark locations unchanged.
 
 ### Edit folders yourself
 

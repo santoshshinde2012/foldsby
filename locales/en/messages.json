@@ -873,5 +873,35 @@
   },
   "cleanup_related": {
     "message": "Related subjects"
+  },
+  "semantic_tab": {
+    "message": "Suggested topics"
+  },
+  "semantic_intro": {
+    "message": "These one-bookmark folders have no proposed move. Review possible topics without changing folders or search keywords."
+  },
+  "semantic_topic": {
+    "message": "Possible topic"
+  },
+  "semantic_none": {
+    "message": "No additional topics have enough support."
+  },
+  "semantic_related": {
+    "message": "Related concepts"
+  },
+  "semantic_recurring": {
+    "message": "Similar pages in your library"
+  },
+  "semantic_known": {
+    "message": "Recognized subject"
+  },
+  "semantic_service": {
+    "message": "Recognized website"
+  },
+  "semantic_wait": {
+    "message": "Needs more evidence"
+  },
+  "semantic_count": {
+    "message": "Folders with a suggested topic"
   }
 }

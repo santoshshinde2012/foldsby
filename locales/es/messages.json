@@ -889,5 +889,35 @@
   },
   "cleanup_related": {
     "message": "Temas relacionados"
+  },
+  "semantic_tab": {
+    "message": "Temas sugeridos"
+  },
+  "semantic_intro": {
+    "message": "No se propone ningún traslado para estas carpetas con un solo marcador. Puedes revisar los posibles temas sin cambiar las carpetas ni las palabras clave de búsqueda."
+  },
+  "semantic_topic": {
+    "message": "Posible tema"
+  },
+  "semantic_none": {
+    "message": "No hay indicios suficientes para sugerir más temas."
+  },
+  "semantic_related": {
+    "message": "Conceptos relacionados"
+  },
+  "semantic_recurring": {
+    "message": "Páginas similares en tu biblioteca"
+  },
+  "semantic_known": {
+    "message": "Tema reconocido"
+  },
+  "semantic_service": {
+    "message": "Sitio web reconocido"
+  },
+  "semantic_wait": {
+    "message": "Se necesitan más indicios"
+  },
+  "semantic_count": {
+    "message": "Carpetas con un tema sugerido"
   }
 }
