@@ -803,7 +803,7 @@
     "message": "Show more"
   },
   "cleanup_skipped": {
-    "message": "Folders with custom search context are kept. Unclear matches are skipped."
+    "message": "Folders with custom search keywords stay in place. They can still be suggested as destinations."
   },
   "cleanup_combine": {
     "message": "Consider combining in a new folder"
@@ -834,5 +834,44 @@
   },
   "cleanup_subject": {
     "message": "The page titles share a topic across different sites."
+  },
+  "cleanup_context": {
+    "message": "The saved page matches this folder’s name or search keywords."
+  },
+  "cleanup_evidence": {
+    "message": "The page matches a recurring subject in this folder."
+  },
+  "cleanup_cluster": {
+    "message": "These pages share a subject across different sites."
+  },
+  "cleanup_clues": {
+    "message": "Matching clues"
+  },
+  "cleanup_title_clue": {
+    "message": "Page title"
+  },
+  "cleanup_site_clue": {
+    "message": "Website"
+  },
+  "cleanup_path_clue": {
+    "message": "URL path"
+  },
+  "cleanup_folder_clue": {
+    "message": "Folder name"
+  },
+  "cleanup_keyword_clue": {
+    "message": "Search keywords"
+  },
+  "cleanup_library_clue": {
+    "message": "Other bookmarks"
+  },
+  "cleanup_unchanged": {
+    "message": "One-bookmark folders kept as they are"
+  },
+  "cleanup_broader": {
+    "message": "The pages cover related subjects within a broader topic."
+  },
+  "cleanup_related": {
+    "message": "Related subjects"
   }
 }

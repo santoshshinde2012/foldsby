@@ -819,7 +819,7 @@
     "message": "Afficher plus"
   },
   "cleanup_skipped": {
-    "message": "Les dossiers dont le contexte de recherche a été personnalisé sont conservés. Les correspondances incertaines sont ignorées."
+    "message": "Les dossiers dont vous avez personnalisé les mots-clés de recherche restent en place. Ils peuvent toujours être proposés comme destinations."
   },
   "cleanup_combine": {
     "message": "Regroupement possible dans un nouveau dossier"
@@ -850,5 +850,44 @@
   },
   "cleanup_subject": {
     "message": "Les titres de pages de différents sites ont un thème en commun."
+  },
+  "cleanup_context": {
+    "message": "La page enregistrée correspond au nom ou aux mots-clés de ce dossier."
+  },
+  "cleanup_evidence": {
+    "message": "La page aborde un thème récurrent dans ce dossier."
+  },
+  "cleanup_cluster": {
+    "message": "Ces pages de différents sites ont un thème en commun."
+  },
+  "cleanup_clues": {
+    "message": "Indices de correspondance"
+  },
+  "cleanup_title_clue": {
+    "message": "Titre de la page"
+  },
+  "cleanup_site_clue": {
+    "message": "Site web"
+  },
+  "cleanup_path_clue": {
+    "message": "Chemin de l’URL"
+  },
+  "cleanup_folder_clue": {
+    "message": "Nom du dossier"
+  },
+  "cleanup_keyword_clue": {
+    "message": "Mots-clés de recherche"
+  },
+  "cleanup_library_clue": {
+    "message": "Autres favoris"
+  },
+  "cleanup_unchanged": {
+    "message": "Dossiers conservés en l’état avec un seul favori"
+  },
+  "cleanup_broader": {
+    "message": "Ces pages abordent des sujets connexes qui relèvent d’un thème plus large."
+  },
+  "cleanup_related": {
+    "message": "Sujets connexes"
   }
 }

@@ -124,9 +124,22 @@ current paths, bookmark counts and the reason for each suggestion.
 
 This screen is **preview only**. It has no Apply or Delete button. A proposed
 new folder is a name to consider. Foldsby never creates it during review.
-Folders with their own search keywords, learned destinations, managed
-folders and ambiguous matches are skipped. Reopen Settings to refresh the
-snapshot after changes in Chrome.
+Foldsby keeps folders with their own search keywords in place. They can
+still be suggested as destinations. Learned destinations and managed folders
+are protected. Reopen Settings after changes in Chrome to refresh the review.
+
+#### How one-bookmark suggestions work
+
+Suppose you saved **Container orchestration basics** in **Links**. The
+page path includes `kubernetes` and you tagged **Reference shelf** with
+`kubernetes, orchestration`. Foldsby can suggest **Reference shelf** even if
+it’s empty. The card shows **Page title**, **URL path** and **Search keywords**
+as the clues. You can review these suggestions without opening saved pages.
+
+When no existing folder is a clear match, related pages on different sites
+can suggest a new topic. More specific groups get first choice. For example,
+one Vue guide and one Angular guide can share **Front End**. Weak matches
+stay separate. A count at the bottom includes folders with unsupported links.
 
 ### Edit folders yourself
 

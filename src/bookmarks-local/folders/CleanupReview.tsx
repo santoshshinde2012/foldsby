@@ -50,7 +50,13 @@ function Review({ data, rows }: { data: LibraryData; rows: CleanupSuggestion[] }
       const text = [...sources.map((f) => f.path), target].join(" ").toLocaleLowerCase();
       return { row, sources, target, text };
     });
+    const parents = new Set(data.folders.map((f) => f.parentId));
+    const used = new Set(items.flatMap((item) => item.sources.map((f) => f.id)));
+    const unchanged = data.folders.filter(
+      (f) => f.depth > 0 && f.count === 1 && !parents.has(f.id) && !used.has(f.id),
+    ).length;
     return {
+      unchanged,
       merge: items.filter((r) => r.row.kind === "merge"),
       single: items.filter((r) => r.row.kind === "single"),
       empty: items.filter((r) => r.row.kind === "empty"),
@@ -128,6 +134,25 @@ function Review({ data, rows }: { data: LibraryData; rows: CleanupSuggestion[] }
                     </div>
                   ))}
                   <p className="text-caption text-muted">{t(`cleanup_${row.reason}`)}</p>
+                  {"related" in row && row.related && (
+                    <p className="text-caption text-muted">
+                      {t("cleanup_related")} ·{" "}
+                      <bdi className="text-ink">{row.related.join(" · ")}</bdi>
+                    </p>
+                  )}
+                  {"clues" in row && (
+                    <div className="flex flex-wrap items-center gap-1.5 text-caption">
+                      <span className="me-1 text-muted">{t("cleanup_clues")}</span>
+                      {row.clues.map((clue) => (
+                        <span
+                          key={clue}
+                          className="rounded-md bg-segment-on px-2 py-1 text-segment-on-ink"
+                        >
+                          {t(clue === "host" ? "cleanup_site_clue" : `cleanup_${clue}_clue`)}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
                 {target && (
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-line bg-raised px-4 py-3">

@@ -787,7 +787,7 @@
     "message": "顯示更多"
   },
   "cleanup_skipped": {
-    "message": "設有自訂搜尋關鍵字的資料夾會予以保留。無法確定是否相符時會略過。"
+    "message": "設有自訂搜尋關鍵字的資料夾會保留在原處。Foldsby 仍可能建議將書籤移到這些資料夾。"
   },
   "cleanup_combine": {
     "message": "建議合併到新資料夾"
@@ -818,5 +818,44 @@
   },
   "cleanup_subject": {
     "message": "不同網站的網頁標題有共同的主題。"
+  },
+  "cleanup_context": {
+    "message": "已儲存的網頁符合這個資料夾的名稱或搜尋關鍵字。"
+  },
+  "cleanup_evidence": {
+    "message": "這個網頁的主題在資料夾中經常出現。"
+  },
+  "cleanup_cluster": {
+    "message": "這些網頁來自不同網站，但有共同的主題。"
+  },
+  "cleanup_clues": {
+    "message": "比對依據"
+  },
+  "cleanup_title_clue": {
+    "message": "網頁標題"
+  },
+  "cleanup_site_clue": {
+    "message": "網站"
+  },
+  "cleanup_path_clue": {
+    "message": "網址路徑"
+  },
+  "cleanup_folder_clue": {
+    "message": "資料夾名稱"
+  },
+  "cleanup_keyword_clue": {
+    "message": "搜尋關鍵字"
+  },
+  "cleanup_library_clue": {
+    "message": "其他書籤"
+  },
+  "cleanup_unchanged": {
+    "message": "維持原狀的資料夾（僅含一個書籤）"
+  },
+  "cleanup_broader": {
+    "message": "這些網頁探討的內容彼此相關，屬於同一個較廣泛的主題。"
+  },
+  "cleanup_related": {
+    "message": "相關主題"
   }
 }

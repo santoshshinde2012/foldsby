@@ -819,7 +819,7 @@
     "message": "Mostra altro"
   },
   "cleanup_skipped": {
-    "message": "Le cartelle con un contesto di ricerca personalizzato vengono conservate. Le corrispondenze incerte vengono ignorate."
+    "message": "Le cartelle con parole chiave di ricerca personalizzate restano dove sono. Possono ancora essere suggerite come destinazioni."
   },
   "cleanup_combine": {
     "message": "Valuta se riunirle in una nuova cartella"
@@ -850,5 +850,44 @@
   },
   "cleanup_subject": {
     "message": "I titoli di pagine di siti diversi hanno un argomento in comune."
+  },
+  "cleanup_context": {
+    "message": "La pagina salvata corrisponde al nome o alle parole chiave di questa cartella."
+  },
+  "cleanup_evidence": {
+    "message": "La pagina tratta un argomento ricorrente in questa cartella."
+  },
+  "cleanup_cluster": {
+    "message": "Queste pagine di siti diversi hanno un argomento in comune."
+  },
+  "cleanup_clues": {
+    "message": "Indizi di corrispondenza"
+  },
+  "cleanup_title_clue": {
+    "message": "Titolo della pagina"
+  },
+  "cleanup_site_clue": {
+    "message": "Sito web"
+  },
+  "cleanup_path_clue": {
+    "message": "Percorso dell’URL"
+  },
+  "cleanup_folder_clue": {
+    "message": "Nome della cartella"
+  },
+  "cleanup_keyword_clue": {
+    "message": "Parole chiave di ricerca"
+  },
+  "cleanup_library_clue": {
+    "message": "Altri preferiti"
+  },
+  "cleanup_unchanged": {
+    "message": "Cartelle con un solo preferito lasciate invariate"
+  },
+  "cleanup_broader": {
+    "message": "Le pagine trattano argomenti correlati che rientrano in un tema più ampio."
+  },
+  "cleanup_related": {
+    "message": "Argomenti correlati"
   }
 }

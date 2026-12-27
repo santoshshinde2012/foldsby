@@ -819,7 +819,7 @@
     "message": "Mostrar mais"
   },
   "cleanup_skipped": {
-    "message": "As pastas com contexto de pesquisa personalizado são mantidas. As correspondências incertas são ignoradas."
+    "message": "As pastas com palavras-chave de pesquisa personalizadas ficam onde estão. Elas ainda podem ser sugeridas como destino."
   },
   "cleanup_combine": {
     "message": "Considere agrupar em uma nova pasta"
@@ -850,5 +850,44 @@
   },
   "cleanup_subject": {
     "message": "Os títulos de páginas de sites diferentes têm um tema em comum."
+  },
+  "cleanup_context": {
+    "message": "A página salva corresponde ao nome ou às palavras-chave de pesquisa desta pasta."
+  },
+  "cleanup_evidence": {
+    "message": "A página trata de um assunto recorrente nesta pasta."
+  },
+  "cleanup_cluster": {
+    "message": "Estas páginas de sites diferentes têm um assunto em comum."
+  },
+  "cleanup_clues": {
+    "message": "Indícios de correspondência"
+  },
+  "cleanup_title_clue": {
+    "message": "Título da página"
+  },
+  "cleanup_site_clue": {
+    "message": "Site"
+  },
+  "cleanup_path_clue": {
+    "message": "Caminho da URL"
+  },
+  "cleanup_folder_clue": {
+    "message": "Nome da pasta"
+  },
+  "cleanup_keyword_clue": {
+    "message": "Palavras-chave de pesquisa"
+  },
+  "cleanup_library_clue": {
+    "message": "Outros favoritos"
+  },
+  "cleanup_unchanged": {
+    "message": "Pastas com um único favorito mantidas como estão"
+  },
+  "cleanup_broader": {
+    "message": "As páginas abordam assuntos relacionados dentro de um tema mais amplo."
+  },
+  "cleanup_related": {
+    "message": "Assuntos relacionados"
   }
 }

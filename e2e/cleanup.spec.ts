@@ -103,3 +103,48 @@ test("default to the first nonempty group and filter a longer review without cha
   await expect(dialog.getByText("No suggestions in this group.")).toBeVisible();
   await previewOnly(dialog);
 });
+
+test("saved destination keywords explain a one-bookmark suggestion without changing the library", async ({
+  library,
+}) => {
+  await library.evaluate(async () => {
+    const root = (await chrome.bookmarks.getTree())[0]!.children!.find(
+      (folder) => folder.folderType === "other",
+    )!;
+    await chrome.bookmarks.create({ parentId: root.id, title: "Reference shelf" });
+    const links = await chrome.bookmarks.create({ parentId: root.id, title: "Links" });
+    await chrome.bookmarks.create({
+      parentId: links.id,
+      title: "Container orchestration basics",
+      url: "https://example.test/guides/kubernetes/intro",
+    });
+  });
+  await expect(library.getByRole("link", { name: "Container orchestration basics" })).toBeVisible();
+
+  // The empty destination has no matching name or saved pages. Only its keywords change.
+  const editor = await openCleanup(library);
+  await expect(editor.getByRole("button", { name: /^One bookmark · 0/ })).toBeVisible();
+  await editor.getByRole("button", { name: "Back to editing" }).click();
+  await editor.getByRole("button", { name: /^Reference shelf/ }).click();
+  await editor.getByLabel("Search context").fill("kubernetes, orchestration");
+  await editor.getByRole("button", { name: /^Review changes/ }).click();
+  await editor.getByRole("button", { name: "Apply changes" }).click();
+  await editor.getByRole("button", { name: "Keep changes" }).click();
+
+  await library.reload();
+  await expect(library.getByRole("link", { name: "Container orchestration basics" })).toBeVisible();
+  const before = await snapshot(library);
+  const dialog = await openCleanup(library);
+  await dialog.getByRole("button", { name: /^One bookmark · 1/ }).click();
+  const suggestion = dialog.getByRole("listitem").filter({ hasText: "Other bookmarks / Links" });
+  await expect(suggestion.locator("bdi")).toHaveText([
+    "Other bookmarks / Links",
+    "Other bookmarks / Reference shelf",
+  ]);
+  for (const label of ["Page title", "URL path", "Search keywords"]) {
+    await expect(suggestion.getByText(label, { exact: true })).toBeVisible();
+  }
+  await previewOnly(dialog);
+  await dialog.getByRole("button", { name: "Back to editing" }).click();
+  expect(await snapshot(library)).toEqual(before);
+});

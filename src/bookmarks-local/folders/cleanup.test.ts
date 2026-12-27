@@ -162,6 +162,7 @@ it("matches a specific title topic across site-named singletons and ignores unre
       companions: ["lessons"],
       name: "Docker",
       reason: "subject",
+      clues: ["title"],
     },
   ]);
 });

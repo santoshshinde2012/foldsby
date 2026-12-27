@@ -787,7 +787,7 @@
     "message": "もっと見る"
   },
   "cleanup_skipped": {
-    "message": "独自の検索用キーワードを設定したフォルダは残します。一致が明確でない場合は提案しません。"
+    "message": "検索用キーワードを独自に設定したフォルダは現在の場所に残します。引き続き移動先の候補になることがあります。"
   },
   "cleanup_combine": {
     "message": "新しいフォルダへの統合候補"
@@ -818,5 +818,44 @@
   },
   "cleanup_subject": {
     "message": "異なるサイトのページタイトルに共通のテーマがあります。"
+  },
+  "cleanup_context": {
+    "message": "保存したページは、このフォルダの名前または検索用キーワードに合っています。"
+  },
+  "cleanup_evidence": {
+    "message": "このページは、このフォルダでよく取り上げられるテーマを扱っています。"
+  },
+  "cleanup_cluster": {
+    "message": "これらのページは異なるサイトにありますが、テーマは共通しています。"
+  },
+  "cleanup_clues": {
+    "message": "一致の手がかり"
+  },
+  "cleanup_title_clue": {
+    "message": "ページタイトル"
+  },
+  "cleanup_site_clue": {
+    "message": "ウェブサイト"
+  },
+  "cleanup_path_clue": {
+    "message": "URL のパス"
+  },
+  "cleanup_folder_clue": {
+    "message": "フォルダ名"
+  },
+  "cleanup_keyword_clue": {
+    "message": "検索用キーワード"
+  },
+  "cleanup_library_clue": {
+    "message": "ほかのブックマーク"
+  },
+  "cleanup_unchanged": {
+    "message": "変更しないフォルダ（ブックマーク 1 件）"
+  },
+  "cleanup_broader": {
+    "message": "これらのページは、共通の大きなテーマのもとで互いに関連する話題を扱っています。"
+  },
+  "cleanup_related": {
+    "message": "関連する話題"
   }
 }

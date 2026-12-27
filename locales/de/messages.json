@@ -803,7 +803,7 @@
     "message": "Mehr anzeigen"
   },
   "cleanup_skipped": {
-    "message": "Ordner mit eigenem Suchkontext bleiben erhalten. Unklare Übereinstimmungen werden übersprungen."
+    "message": "Ordner mit eigenen Suchbegriffen bleiben an ihrem Platz. Sie können weiterhin als Zielordner vorgeschlagen werden."
   },
   "cleanup_combine": {
     "message": "In einem neuen Ordner bündeln"
@@ -834,5 +834,44 @@
   },
   "cleanup_subject": {
     "message": "Die Seitentitel auf verschiedenen Websites weisen auf ein gemeinsames Thema hin."
+  },
+  "cleanup_context": {
+    "message": "Die gespeicherte Seite passt zum Namen oder zu den Suchbegriffen dieses Ordners."
+  },
+  "cleanup_evidence": {
+    "message": "Die Seite passt zu einem Thema, das in diesem Ordner häufiger vorkommt."
+  },
+  "cleanup_cluster": {
+    "message": "Diese Seiten von verschiedenen Websites haben ein gemeinsames Thema."
+  },
+  "cleanup_clues": {
+    "message": "Hinweise auf Übereinstimmungen"
+  },
+  "cleanup_title_clue": {
+    "message": "Seitentitel"
+  },
+  "cleanup_site_clue": {
+    "message": "Website"
+  },
+  "cleanup_path_clue": {
+    "message": "URL-Pfad"
+  },
+  "cleanup_folder_clue": {
+    "message": "Ordnername"
+  },
+  "cleanup_keyword_clue": {
+    "message": "Suchbegriffe"
+  },
+  "cleanup_library_clue": {
+    "message": "Weitere Lesezeichen"
+  },
+  "cleanup_unchanged": {
+    "message": "Unveränderte Ordner mit nur einem Lesezeichen"
+  },
+  "cleanup_broader": {
+    "message": "Die Seiten behandeln verwandte Themen aus einem gemeinsamen Themenbereich."
+  },
+  "cleanup_related": {
+    "message": "Verwandte Themen"
   }
 }

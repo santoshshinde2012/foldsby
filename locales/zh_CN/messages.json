@@ -787,7 +787,7 @@
     "message": "显示更多"
   },
   "cleanup_skipped": {
-    "message": "保留设有自定义搜索关键词的文件夹。匹配关系不明确时会跳过。"
+    "message": "设有自定义搜索关键词的文件夹会保留在原处。Foldsby 仍可能建议将书签移入这些文件夹。"
   },
   "cleanup_combine": {
     "message": "建议合并到新文件夹"
@@ -818,5 +818,44 @@
   },
   "cleanup_subject": {
     "message": "不同网站的网页标题有共同的主题。"
+  },
+  "cleanup_context": {
+    "message": "已保存的网页与此文件夹的名称或搜索关键词匹配。"
+  },
+  "cleanup_evidence": {
+    "message": "此网页的主题在该文件夹中经常出现。"
+  },
+  "cleanup_cluster": {
+    "message": "这些网页来自不同网站，但有共同的主题。"
+  },
+  "cleanup_clues": {
+    "message": "匹配依据"
+  },
+  "cleanup_title_clue": {
+    "message": "网页标题"
+  },
+  "cleanup_site_clue": {
+    "message": "网站"
+  },
+  "cleanup_path_clue": {
+    "message": "网址路径"
+  },
+  "cleanup_folder_clue": {
+    "message": "文件夹名称"
+  },
+  "cleanup_keyword_clue": {
+    "message": "搜索关键词"
+  },
+  "cleanup_library_clue": {
+    "message": "其他书签"
+  },
+  "cleanup_unchanged": {
+    "message": "保留原样的文件夹（仅含一个书签）"
+  },
+  "cleanup_broader": {
+    "message": "这些网页讨论的内容彼此相关，同属一个更广泛的主题。"
+  },
+  "cleanup_related": {
+    "message": "相关话题"
   }
 }

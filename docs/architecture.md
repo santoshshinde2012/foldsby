@@ -92,19 +92,29 @@ checkpoint. It emits IDs, reason codes and optional new collection names.
 These proposals have no route to the edit planner or a bookmark writer.
 
 - The [profiles](../src/bookmarks-local/folders/cleanup-signals.ts) reuse page
-  classification. One ineligible direct URL excludes the folder. User keywords,
-  learned destinations, protected folders and common queue labels are excluded.
+  classification. One ineligible direct URL excludes the folder. A folder with
+  its own keywords is eligible as a destination only. Learned destinations,
+  protected folders and common queue labels are excluded.
   An explicit child index keeps a branch with zero bookmarks out of the empty list.
 - [Merge matching](../src/bookmarks-local/folders/cleanup-merges.ts) compares
   leaves within one parent and sync scope. It distinguishes versions, checks
   conflicting subjects and reserves both sides before considering singletons.
-- [Singleton ranking](../src/bookmarks-local/folders/cleanup-singles.ts) looks
-  for an appropriate parent or a populated sibling. Both indexes bound common
-  candidate lists. Ties and duplicate placements are suppressed.
-- [Collections](../src/bookmarks-local/folders/cleanup-groups.ts) require
-  matching labels and verified site families, or a specific title topic across
-  independent site-named singletons. An existing sibling or parent with the
-  proposed name blocks the suggestion. The view paginates longer lists.
+- [Site families](../src/bookmarks-local/folders/cleanup-groups.ts) reserve
+  related product folders only when their labels and hosts agree.
+- [Signal extraction](../src/bookmarks-local/folders/single-signals.ts) keeps
+  bounded token sets for the title, hostname and path. It omits query strings,
+  fragments, sensitive routes and likely identifiers. Canonical URLs are
+  compared only in memory. Repeated tracking copies give one vote per folder.
+- [Context matching](../src/bookmarks-local/folders/single-context.ts) indexes
+  direct keywords, folder labels and recurring words within the same parent
+  and sync scope. It also checks the direct parent. It skips large candidate
+  buckets, near ties and duplicate placements. Unmatched sources can still use
+  [site and subject ranking](../src/bookmarks-local/folders/cleanup-singles.ts).
+- [Topic groups](../src/bookmarks-local/folders/single-groups.ts) consider
+  unassigned site-named and generic folders. A group needs independent sites.
+  Specific subjects precede broader ones from the filing hierarchy. Only
+  built-in names can be proposed. The review shows evidence types and related
+  subjects without persisting the analysis or displaying raw path tokens.
 
 The [folder editor](../src/bookmarks-local/folders/FolderEditor.tsx) works on
 drafts. The [planner](../src/bookmarks-local/folders/refactor-plan.ts)

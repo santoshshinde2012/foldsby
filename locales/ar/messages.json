@@ -867,7 +867,7 @@
     "message": "عرض المزيد"
   },
   "cleanup_skipped": {
-    "message": "يُحتفظ بالمجلدات التي لها سياق بحث مخصّص، وتُتخطّى المطابقات غير الواضحة."
+    "message": "تبقى المجلدات التي خصّصت لها كلمات بحث في مكانها. ويمكن اقتراحها وجهاتٍ لحفظ الإشارات المرجعية."
   },
   "cleanup_combine": {
     "message": "يمكنك جمعها في مجلد جديد"
@@ -898,5 +898,44 @@
   },
   "cleanup_subject": {
     "message": "تشترك عناوين الصفحات من مواقع مختلفة في موضوع واحد."
+  },
+  "cleanup_context": {
+    "message": "تتوافق الصفحة المحفوظة مع اسم هذا المجلد أو كلمات البحث الخاصة به."
+  },
+  "cleanup_evidence": {
+    "message": "تتناول الصفحة موضوعًا يتكرر في هذا المجلد."
+  },
+  "cleanup_cluster": {
+    "message": "تتناول هذه الصفحات موضوعًا مشتركًا رغم اختلاف مواقعها."
+  },
+  "cleanup_clues": {
+    "message": "دلائل التطابق"
+  },
+  "cleanup_title_clue": {
+    "message": "عنوان الصفحة"
+  },
+  "cleanup_site_clue": {
+    "message": "الموقع الإلكتروني"
+  },
+  "cleanup_path_clue": {
+    "message": "مسار عنوان URL"
+  },
+  "cleanup_folder_clue": {
+    "message": "اسم المجلد"
+  },
+  "cleanup_keyword_clue": {
+    "message": "كلمات البحث"
+  },
+  "cleanup_library_clue": {
+    "message": "إشارات مرجعية أخرى"
+  },
+  "cleanup_unchanged": {
+    "message": "مجلدات بإشارة مرجعية واحدة تُركت كما هي"
+  },
+  "cleanup_broader": {
+    "message": "تتناول الصفحات مواضيع مترابطة تندرج تحت موضوع أوسع."
+  },
+  "cleanup_related": {
+    "message": "مواضيع ذات صلة"
   }
 }

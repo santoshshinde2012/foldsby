@@ -58,7 +58,7 @@ const families = {
 type Family = keyof typeof families;
 export type CollectionTitle = (family: Family) => string;
 export interface Collection {
-  reason: "family" | "subject";
+  reason: "family";
   kind: "single" | "merge";
   source: string;
   companions: string[];
@@ -81,7 +81,6 @@ for (const family of Object.keys(families) as Family[]) {
 
 interface Group {
   name: string;
-  reason: Collection["reason"];
   members: Map<string, ManagerFolder | null>;
 }
 
@@ -94,18 +93,12 @@ export function suggestCollections(
   const existing = new Set(folders.map((f) => location(f.parentId, f.name)));
   const names = new Map(folders.map((f) => [f.id, key(f.name)]));
   const groups = new Map<string, Group>();
-  function add(
-    folder: ManagerFolder,
-    name: string,
-    identity: string,
-    reason: Collection["reason"],
-  ) {
+  function add(folder: ManagerFolder, name: string, identity: string) {
     const path = location(folder.parentId, name);
     if (existing.has(path) || names.get(folder.parentId) === key(name)) return;
-    const id = JSON.stringify([path, folder.syncing, reason]);
+    const id = JSON.stringify([path, folder.syncing]);
     const group = groups.get(id) ?? {
       name,
-      reason,
       members: new Map<string, ManagerFolder | null>(),
     };
     // Two labels for the same product are not independent evidence.
@@ -113,7 +106,7 @@ export function suggestCollections(
     groups.set(id, group);
   }
 
-  for (const { folder, hosts, titleTopic } of leaves) {
+  for (const { folder, hosts } of leaves) {
     const match = products.get(key(folder.name));
     if (
       match &&
@@ -122,25 +115,16 @@ export function suggestCollections(
         match.hosts.some((site) => host === site || host.endsWith("." + site)),
       )
     ) {
-      add(folder, title(match.family), match.hosts[0]!, "family");
-      continue;
+      add(folder, title(match.family), match.hosts[0]!);
     }
-    // Require a site-derived label, a literal topic in the page title,
-    // and independent sites. A shared hosting suffix or project name is
-    // insufficient. The proposed name comes from the built-in lexicon.
-    const host = hosts.keys().next().value;
-    if (!titleTopic || !host || folder.count !== 1) continue;
-    const parts = host.split(".");
-    if (parts.length !== 2 || key(folder.name) !== key(parts[0]!)) continue;
-    add(folder, titleTopic, host, "subject");
   }
   const results: Collection[] = [];
-  for (const { name, members, reason } of groups.values()) {
+  for (const { name, members } of groups.values()) {
     const unique = [...members.values()].filter((f) => f !== null);
     if (unique.length < 2) continue;
     results.push({
       kind: unique.every((f) => f.count === 1) ? "single" : "merge",
-      reason,
+      reason: "family",
       source: unique[0]!.id,
       companions: unique.slice(1).map((f) => f.id),
       name,

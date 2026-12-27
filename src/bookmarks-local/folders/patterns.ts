@@ -138,7 +138,7 @@ export function pageSignals(bm: Pick<ManagerBookmark, "title" | "url">) {
   if (/(?:^|\.)(?:github|gitlab)\.com$/u.test(host)) titleKeys.delete(host.split(".").at(-2)!);
   const topic = classify(topics, titleKeys, hostKeys);
   const category = classify(categories, titleKeys, hostKeys);
-  return { host, topic, category, titleKeys, ...titleWords(title) };
+  return { host, topic, category, ...titleWords(title) };
 }
 
 interface Bucket {

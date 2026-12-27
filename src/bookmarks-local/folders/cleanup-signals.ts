@@ -1,7 +1,9 @@
 import { canonicalBookmarkUrl } from "../../lib/bookmarks/dupes";
 import type { ManagerData, ManagerFolder } from "../../lib/bookmarks/manager";
-import { normalizeFolderName, tokenize } from "../../shared/bookmarks";
+import { normalizeFolderName } from "../../shared/bookmarks";
 import { eligibleDestination, eligibleSaveUrl } from "../suggestions/eligibility";
+import { singleSignals, type SingleSignals } from "./single-signals";
+import { pageWords } from "./single-topics";
 import { pageSignals } from "./patterns";
 
 export type CleanupLibrary = ManagerData & { contexts: ReadonlyMap<string, string> };
@@ -11,7 +13,8 @@ export interface CleanupProfile {
   hosts: ReadonlyMap<string, number>;
   topics: ReadonlyMap<string, number>;
   categories: ReadonlyMap<string, number>;
-  titleTopic?: string | undefined;
+  page?: SingleSignals | undefined;
+  evidence?: ReadonlyMap<string, number>;
   terms: ReadonlyMap<string, number>;
 }
 
@@ -27,7 +30,8 @@ function profile(folder: ManagerFolder) {
     topics: new Map<string, number>(),
     categories: new Map<string, number>(),
     terms: new Map<string, number>(),
-    titleTopic: undefined as string | undefined,
+    page: undefined as SingleSignals | undefined,
+    evidence: new Map<string, number>(),
     seen: 0,
   };
 }
@@ -42,6 +46,7 @@ export async function cleanupProfiles(
   data: CleanupLibrary,
   learnedNames: readonly string[],
   checkpoint?: () => Promise<void>,
+  { includeDestinations = false } = {},
 ): Promise<CleanupProfile[]> {
   const protectedNames = new Set(learnedNames.map(normalizeFolderName));
   const candidates = new Map<string, ReturnType<typeof profile>>();
@@ -49,7 +54,7 @@ export async function cleanupProfiles(
     if (checkpoint && i % 256 === 0) await checkpoint();
     if (
       !eligibleDestination(f) ||
-      data.contexts.has(f.id) ||
+      (!includeDestinations && data.contexts.has(f.id)) ||
       protectedNames.has(normalizeFolderName(f.name)) ||
       queue.test(
         f.name
@@ -74,9 +79,12 @@ export async function cleanupProfiles(
     const key = canonicalBookmarkUrl(bm.url);
     if (p.urls.has(key)) continue;
     p.urls.add(key);
-    const { host, topic, category, words, titleKeys } = pageSignals(bm);
-    if (topic && p.folder.count === 1 && tokenize(topic).every((part) => titleKeys.has(part)))
-      p.titleTopic = topic;
+    const page = singleSignals(bm);
+    if (page) {
+      if (p.folder.count === 1) p.page = page;
+      for (const token of pageWords(page)) record(p.evidence, token);
+    }
+    const { host, topic, category, words } = pageSignals(bm);
     record(p.hosts, host);
     record(p.topics, topic);
     record(p.categories, category);

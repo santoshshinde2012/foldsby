@@ -819,7 +819,7 @@
     "message": "Mostrar más"
   },
   "cleanup_skipped": {
-    "message": "Se conservan las carpetas con un contexto de búsqueda personalizado y se omiten las coincidencias dudosas."
+    "message": "Las carpetas con palabras clave de búsqueda personalizadas se quedan donde están. Se pueden seguir sugiriendo como destino."
   },
   "cleanup_combine": {
     "message": "Considera agruparlas en una carpeta nueva"
@@ -850,5 +850,44 @@
   },
   "cleanup_subject": {
     "message": "Los títulos de páginas de distintos sitios tienen un tema en común."
+  },
+  "cleanup_context": {
+    "message": "La página guardada coincide con el nombre o las palabras clave de esta carpeta."
+  },
+  "cleanup_evidence": {
+    "message": "La página trata un tema recurrente en esta carpeta."
+  },
+  "cleanup_cluster": {
+    "message": "Estas páginas de distintos sitios comparten un mismo tema."
+  },
+  "cleanup_clues": {
+    "message": "Indicios de coincidencia"
+  },
+  "cleanup_title_clue": {
+    "message": "Título de la página"
+  },
+  "cleanup_site_clue": {
+    "message": "Sitio web"
+  },
+  "cleanup_path_clue": {
+    "message": "Ruta de la URL"
+  },
+  "cleanup_folder_clue": {
+    "message": "Nombre de la carpeta"
+  },
+  "cleanup_keyword_clue": {
+    "message": "Palabras clave de búsqueda"
+  },
+  "cleanup_library_clue": {
+    "message": "Otros marcadores"
+  },
+  "cleanup_unchanged": {
+    "message": "Carpetas sin cambios con un único marcador"
+  },
+  "cleanup_broader": {
+    "message": "Las páginas tratan temas relacionados dentro de un área más amplia."
+  },
+  "cleanup_related": {
+    "message": "Temas relacionados"
   }
 }

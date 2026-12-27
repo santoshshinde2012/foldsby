@@ -835,7 +835,7 @@
     "message": "Pokaż więcej"
   },
   "cleanup_skipped": {
-    "message": "Foldery z własnym kontekstem wyszukiwania są zachowywane. Niepewne dopasowania są pomijane."
+    "message": "Foldery z własnymi słowami kluczowymi pozostają na swoim miejscu. Nadal mogą być proponowane jako foldery docelowe."
   },
   "cleanup_combine": {
     "message": "Rozważ połączenie w nowym folderze"
@@ -866,5 +866,44 @@
   },
   "cleanup_subject": {
     "message": "Tytuły stron z różnych witryn łączy wspólny temat."
+  },
+  "cleanup_context": {
+    "message": "Zapisana strona pasuje do nazwy lub słów kluczowych tego folderu."
+  },
+  "cleanup_evidence": {
+    "message": "Temat strony często pojawia się w tym folderze."
+  },
+  "cleanup_cluster": {
+    "message": "Te strony z różnych witryn łączy wspólny temat."
+  },
+  "cleanup_clues": {
+    "message": "Podstawy dopasowania"
+  },
+  "cleanup_title_clue": {
+    "message": "Tytuł strony"
+  },
+  "cleanup_site_clue": {
+    "message": "Witryna"
+  },
+  "cleanup_path_clue": {
+    "message": "Ścieżka adresu URL"
+  },
+  "cleanup_folder_clue": {
+    "message": "Nazwa folderu"
+  },
+  "cleanup_keyword_clue": {
+    "message": "Słowa kluczowe"
+  },
+  "cleanup_library_clue": {
+    "message": "Inne zakładki"
+  },
+  "cleanup_unchanged": {
+    "message": "Foldery z jedną zakładką pozostawione bez zmian"
+  },
+  "cleanup_broader": {
+    "message": "Strony poruszają powiązane zagadnienia w ramach szerszego tematu."
+  },
+  "cleanup_related": {
+    "message": "Powiązane zagadnienia"
   }
 }

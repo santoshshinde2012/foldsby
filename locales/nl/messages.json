@@ -803,7 +803,7 @@
     "message": "Meer tonen"
   },
   "cleanup_skipped": {
-    "message": "Mappen met een aangepaste zoekcontext blijven behouden. Bij twijfel wordt er geen suggestie gedaan."
+    "message": "Mappen met zelfgekozen zoekwoorden blijven op hun plek. Ze kunnen nog steeds als bestemming worden voorgesteld."
   },
   "cleanup_combine": {
     "message": "Overweeg ze samen te voegen in een nieuwe map"
@@ -834,5 +834,44 @@
   },
   "cleanup_subject": {
     "message": "De paginatitels op verschillende sites hebben een onderwerp gemeen."
+  },
+  "cleanup_context": {
+    "message": "De opgeslagen pagina past bij de naam of de zoekwoorden van deze map."
+  },
+  "cleanup_evidence": {
+    "message": "De pagina gaat over een onderwerp dat in deze map vaker voorkomt."
+  },
+  "cleanup_cluster": {
+    "message": "Deze pagina’s van verschillende sites hebben een onderwerp gemeen."
+  },
+  "cleanup_clues": {
+    "message": "Aanwijzingen voor een overeenkomst"
+  },
+  "cleanup_title_clue": {
+    "message": "Paginatitel"
+  },
+  "cleanup_site_clue": {
+    "message": "Website"
+  },
+  "cleanup_path_clue": {
+    "message": "URL-pad"
+  },
+  "cleanup_folder_clue": {
+    "message": "Mapnaam"
+  },
+  "cleanup_keyword_clue": {
+    "message": "Zoekwoorden"
+  },
+  "cleanup_library_clue": {
+    "message": "Andere bladwijzers"
+  },
+  "cleanup_unchanged": {
+    "message": "Ongewijzigde mappen met één bladwijzer"
+  },
+  "cleanup_broader": {
+    "message": "De pagina’s gaan over verwante onderwerpen binnen een breder thema."
+  },
+  "cleanup_related": {
+    "message": "Verwante onderwerpen"
   }
 }

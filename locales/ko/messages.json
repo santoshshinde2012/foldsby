@@ -787,7 +787,7 @@
     "message": "더 보기"
   },
   "cleanup_skipped": {
-    "message": "검색 키워드를 직접 설정한 폴더는 유지합니다. 일치 여부가 불분명하면 건너뜁니다."
+    "message": "검색 키워드를 직접 설정한 폴더는 현재 위치에 유지됩니다. 이 폴더도 여전히 북마크를 옮길 위치로 추천될 수 있습니다."
   },
   "cleanup_combine": {
     "message": "새 폴더로 묶기 제안"
@@ -818,5 +818,44 @@
   },
   "cleanup_subject": {
     "message": "서로 다른 사이트의 페이지 제목에서 공통 주제가 확인됩니다."
+  },
+  "cleanup_context": {
+    "message": "저장한 페이지가 이 폴더의 이름이나 검색 키워드와 일치합니다."
+  },
+  "cleanup_evidence": {
+    "message": "이 페이지는 이 폴더에서 자주 다루는 주제와 관련이 있습니다."
+  },
+  "cleanup_cluster": {
+    "message": "서로 다른 사이트의 이 페이지들은 공통된 주제를 다룹니다."
+  },
+  "cleanup_clues": {
+    "message": "일치 판단 근거"
+  },
+  "cleanup_title_clue": {
+    "message": "페이지 제목"
+  },
+  "cleanup_site_clue": {
+    "message": "웹사이트"
+  },
+  "cleanup_path_clue": {
+    "message": "URL 경로"
+  },
+  "cleanup_folder_clue": {
+    "message": "폴더 이름"
+  },
+  "cleanup_keyword_clue": {
+    "message": "검색 키워드"
+  },
+  "cleanup_library_clue": {
+    "message": "다른 북마크"
+  },
+  "cleanup_unchanged": {
+    "message": "그대로 둔 폴더(북마크 1개)"
+  },
+  "cleanup_broader": {
+    "message": "이 페이지들은 하나의 큰 주제 안에서 서로 관련된 내용을 다룹니다."
+  },
+  "cleanup_related": {
+    "message": "관련 주제"
   }
 }

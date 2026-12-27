@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Improved
+
+- **Settings → Review cleanup → One bookmark** now uses saved titles, public hostnames, safe URL path words and existing folder context to find destinations on this device. The review shows which clues supported each suggestion and how many folders stayed separate.
+- The engine can group related subjects under a shared parent when there is no more specific collection. Ambiguous matches, project identifiers and sensitive URL fields are excluded from this pass.
+
+## [1.0.10]
+
 ### Added
 
 - Settings → Review cleanup offers an offline preview of similar folders, truly empty folders and one-bookmark folders. It explains possible destinations and keeps this review separate from folder edits.
