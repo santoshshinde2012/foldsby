@@ -681,5 +681,68 @@
   },
   "folders_preferences": {
     "message": "Voorkeuren"
+  },
+  "organize_title": {
+    "message": "Suggesties voor mappen"
+  },
+  "organize_action": {
+    "message": "Suggesties bekijken"
+  },
+  "organize_scanning": {
+    "message": "Bladwijzers op dit apparaat analyseren…"
+  },
+  "organize_intro": {
+    "message": "Gebaseerd op terugkerende onderwerpen, sites en woorden in titels. Vink de wijzigingen uit die je wilt overslaan."
+  },
+  "organize_analyzed": {
+    "message": "Geanalyseerde bladwijzers"
+  },
+  "organize_selected": {
+    "message": "Geselecteerde wijzigingen"
+  },
+  "organize_none": {
+    "message": "Nog geen duidelijke suggesties"
+  },
+  "organize_empty": {
+    "message": "Foldsby zoekt naar overeenkomsten tussen verschillende pagina’s. Je kunt namen, locaties en zoekwoorden nog steeds zelf bewerken."
+  },
+  "organize_all": {
+    "message": "Alles selecteren"
+  },
+  "organize_clear": {
+    "message": "Alles deselecteren"
+  },
+  "organize_apply": {
+    "message": "Selectie toepassen"
+  },
+  "organize_edit": {
+    "message": "Eerst bewerken"
+  },
+  "organize_location": {
+    "message": "Verplaatsen naar"
+  },
+  "organize_keywords": {
+    "message": "Zoekwoorden toevoegen"
+  },
+  "organize_paths": {
+    "message": "Betrokken mappaden"
+  },
+  "organize_matches": {
+    "message": "Overeenkomende pagina’s"
+  },
+  "organize_cleanup": {
+    "message": "Consistente spelling en spatiëring"
+  },
+  "organize_failed": {
+    "message": "Kan de bladwijzers niet analyseren. Open de instellingen opnieuw om het nogmaals te proberen."
+  },
+  "organize_source": {
+    "message": "Verschillende pagina’s"
+  },
+  "organize_before": {
+    "message": "Voor"
+  },
+  "organize_after": {
+    "message": "Na"
   }
 }

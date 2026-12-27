@@ -37,6 +37,42 @@ does not secure an unlocked profile against someone using the extension.
 
 ## Folder organization
 
+### From bookmarks to proposals
+
+Opening Settings after consent starts a cancellable pass over a fixed library
+snapshot. [The hook](../src/bookmarks-local/folders/useSuggestions.ts) schedules
+work in chunks and stops stale runs. The
+[pattern collector](../src/bookmarks-local/folders/patterns.ts) uses the
+same local taxonomy and tokenizer as save suggestions. No network, page
+content, browsing history, remote model or persistent analysis cache is involved.
+
+- Only eligible web bookmarks directly in each editable folder count. The
+  canonical URL identifies duplicate pages within that folder. Titles and
+  hostnames supply the evidence. Personal notes and URL paths or queries
+  do not supply keywords.
+- A subject needs two or more distinct pages and at least two thirds support.
+  A repeated two-word phrase must occur in that order in the titles. Tied
+  words alone cannot replace a folder name. Additional search terms need
+  two pages and at least one fifth support. The ranked pool is bounded to
+  five candidates, preserving saved context within its 300-character limit.
+- [Parent selection](../src/bookmarks-local/folders/structure.ts) follows
+  known broader subjects to an existing destination. Only loose leaf folders
+  move. Ambiguous targets, custom branches, conflicting names, managed
+  folders and cross-root or cross-sync moves are excluded.
+- [Proposal assembly](../src/bookmarks-local/folders/analysis.ts) reserves
+  names in both old and new locations, so unchecking a rename or move cannot
+  silently introduce a new collision. A subject can replace a generic label.
+  Existing descriptive labels are eligible for formatting corrections only.
+
+### Review and approval
+
+The review uses the same planner as manual editing. A proposed batch passes
+the original bookmark evidence into the approval path, even after **Edit
+first**. The coordinator rechecks consent and compares the live tree,
+including bookmark IDs, titles, URLs, parents and creation dates. Reopen
+Settings after a stale review to build a new proposal. Chrome can still
+change during a write.
+
 The [folder editor](../src/bookmarks-local/folders/FolderEditor.tsx) works on
 drafts. The [planner](../src/bookmarks-local/folders/refactor-plan.ts)
 checks a snapshot and computes new paths for edited folders and descendants.

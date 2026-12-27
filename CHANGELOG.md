@@ -4,6 +4,14 @@
 
 ### Added
 
+- Settings analyzes the current library locally and suggests folder names, moves into existing folders and search keywords.
+- Review the supporting page counts and affected paths, fine-tune individual fields and apply the selection in one click. Undo is available while the confirmation stays open.
+- A fresh bookmark check prevents applying a proposal after a page changes, even when the number of bookmarks stays the same.
+
+## [1.0.7]
+
+### Added
+
 - Settings lets you rename or move folders, preview naming changes across a filtered set and undo the batch while the confirmation stays open.
 - Search includes local folder keywords and passes them down to subfolders.
 - A welcome screen asks for agreement before Foldsby reads the bookmark library. Settings → Preferences controls save suggestions and page cards.

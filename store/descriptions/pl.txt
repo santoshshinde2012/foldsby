@@ -6,6 +6,8 @@ Możesz przenieść zakładkę do proponowanego folderu, zostawić ją na miejsc
 
 Przy pierwszym uruchomieniu Foldsby prosi o zgodę na korzystanie z danych zakładek. Zmieniaj nazwy folderów, przenoś je i dodawaj lokalne słowa kluczowe, które obejmują też podfoldery.
 
+W ustawieniach możesz przejrzeć lokalnie wygenerowane propozycje nazw, słów kluczowych i przeniesienia folderów do już istniejących, a następnie zastosować wybrane zmiany jednym kliknięciem.
+
 Szukaj po tytule, notatce, witrynie, folderze lub adresie URL. Przejrzyj możliwe duplikaty i porównaj adresy przed usunięciem zakładek.
 
 Foldsby działa lokalnie, także bez internetu i bez konta. W zależności od ustawień Chrome może niezależnie synchronizować zakładki między urządzeniami.

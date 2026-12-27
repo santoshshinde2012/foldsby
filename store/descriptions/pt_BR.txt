@@ -6,6 +6,8 @@ Mova o favorito para a pasta sugerida, deixe onde está ou escolha outra pasta d
 
 No primeiro uso, o Foldsby pede permissão para usar os dados dos favoritos. Renomeie e mova pastas ou adicione palavras-chave locais que também valem para as subpastas.
 
+Nas configurações, confira as sugestões de nomes, palavras-chave e mudanças para pastas existentes geradas no seu dispositivo e aplique as que escolher com um clique.
+
 Pesquise por título, nota, site, pasta ou URL. Revise possíveis duplicatas e compare os links antes de excluir qualquer favorito.
 
 O Foldsby funciona localmente, mesmo offline, sem exigir uma conta. Conforme suas configurações, o Chrome pode sincronizar seus favoritos separadamente.

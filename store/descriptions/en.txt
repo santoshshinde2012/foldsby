@@ -10,6 +10,8 @@ Give your folders some context
 
 Open Settings to rename folders, move a whole branch or clean up several names together. Review the affected paths before applying changes to Chrome. You can undo the batch while its confirmation is open.
 
+Foldsby analyzes bookmarks on your device to suggest new folder names, keywords and moves into existing folders, then lets you apply the changes you choose in one click.
+
 Add keywords such as “weekend routes” to a Travel folder. Searching for those words now finds pages in Travel and its subfolders, even when those words never appear in the page title.
 
 Find something you saved

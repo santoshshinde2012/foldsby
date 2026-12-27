@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "../../components/icons";
 import { Button, IconButton } from "../../components/ui/Button";
-import { t } from "../../i18n";
+import { formatNumber, t } from "../../i18n";
 import type { LibraryData } from "../library-data";
 import { Preferences } from "../suggestions/Preferences";
+import { selectedDrafts } from "./analysis";
+import { SuggestionReview } from "./SuggestionReview";
+import { useSuggestions } from "./useSuggestions";
 import { FolderEditor } from "./FolderEditor";
 import { applyBatch, undoBatch, type AppliedBatch } from "./changes";
 import { editsFor, type Draft } from "./drafts";
@@ -29,7 +32,7 @@ function message(code: unknown) {
   }
 }
 
-type Page = "edit" | "review" | "saved" | "undone" | "discard";
+type Page = "suggest" | "edit" | "review" | "saved" | "undone" | "discard";
 
 export function Settings({
   data,
@@ -44,6 +47,10 @@ export function Settings({
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [snapshot] = useState(data);
+  const { rows, keys, loading, failed } = useSuggestions(snapshot);
+  const [skipped, setSkipped] = useState<ReadonlySet<string>>(() => new Set());
+  const [assisted, setAssisted] = useState(false);
+  const selected = keys.length - skipped.size;
   const [drafts, setDrafts] = useState<ReadonlyMap<string, Draft>>(() => new Map());
   const [page, setPage] = useState<Page>("edit");
   const [preferences, setPreferences] = useState(false);
@@ -76,9 +83,20 @@ export function Settings({
       return next;
     });
   }
+  function choose(skip: ReadonlySet<string>) {
+    setError("");
+    setSkipped(skip);
+    setAssisted(true);
+    setDrafts(selectedDrafts(snapshot, rows, skip));
+  }
+  function clear() {
+    setError("");
+    setAssisted(false);
+    setDrafts(new Map());
+  }
   function close() {
     if (busy) return;
-    if (!dirty || final) onClose();
+    if (!dirty || final || page === "suggest") onClose();
     else if (page === "discard") setPage("edit");
     else {
       setPreferences(false);
@@ -97,6 +115,7 @@ export function Settings({
         setReceipt(
           await applyBatch({
             snapshot: snapshot.folders,
+            evidence: assisted ? snapshot.bookmarks : undefined,
             edits,
             contexts: snapshot.contexts,
             keywords,
@@ -115,11 +134,13 @@ export function Settings({
   }
   const heading = preferences
     ? t("folders_preferences")
-    : page === "discard"
-      ? t("folders_leave")
-      : page === "review"
-        ? t("folders_preview")
-        : t("folders_title");
+    : page === "suggest"
+      ? t("organize_title")
+      : page === "discard"
+        ? t("folders_leave")
+        : page === "review"
+          ? t("folders_preview")
+          : t("folders_title");
   return (
     <dialog
       ref={dialog}
@@ -134,10 +155,13 @@ export function Settings({
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 md:px-7">
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-segment-on text-segment-on-ink">
-              <Icon name={preferences ? "settings" : "folder"} />
+              <Icon name={preferences ? "settings" : page === "suggest" ? "sparkles" : "folder"} />
             </span>
-            <div>
+            <div className="min-w-0 break-words">
               <h2 className="text-title font-semibold tracking-tight">{heading}</h2>
+              {page === "suggest" && rows.length > 0 && (
+                <p className="mt-0.5 text-caption text-muted">{t("organize_intro")}</p>
+              )}
               {page === "edit" && !preferences && (
                 <p className="mt-0.5 text-caption text-muted">{t("folders_intro")}</p>
               )}
@@ -162,7 +186,18 @@ export function Settings({
             <Preferences />
           </div>
         ) : page === "edit" ? (
-          <FolderEditor data={snapshot} drafts={drafts} update={update} initial={initial} />
+          <FolderEditor
+            data={snapshot}
+            drafts={drafts}
+            update={update}
+            initial={assisted ? (drafts.keys().next().value ?? initial) : initial}
+          />
+        ) : page === "suggest" ? (
+          <SuggestionReview
+            {...{ snapshot, rows, keys, skipped, busy }}
+            paths={plan.changes}
+            change={choose}
+          />
         ) : page === "discard" ? null : (
           <div className="min-h-0 overflow-y-auto px-6 py-5 text-body">
             <p role="status" className="mb-4 rounded-xl bg-surface p-3 text-lead font-medium">
@@ -206,35 +241,84 @@ export function Settings({
             )}
           </div>
         )}
-        {(error || (!preferences && page === "edit" && plan.error)) && (
+        {(error || (!preferences && (page === "edit" || page === "suggest") && plan.error)) && (
           <p role="alert" className="mx-5 mb-3 rounded-xl bg-warn-soft p-3 text-body text-warn-ink">
             {error || message(plan.error)}
           </p>
         )}
-        <footer className="flex flex-wrap items-center justify-end gap-2 border-t border-line px-5 py-4 md:px-7">
+        {page === "suggest" && !!rows.length && (
+          <p className="border-t border-line px-5 py-3 text-caption text-muted md:px-7">
+            {t("folders_warning")}
+          </p>
+        )}
+        <footer
+          className={`flex flex-wrap items-center justify-end gap-2 border-line px-5 py-4 md:px-7 ${page === "suggest" && rows.length ? "pt-0" : "border-t"}`}
+        >
           {preferences ? (
             <Button onClick={() => setPreferences(false)}>{t("folders_back")}</Button>
           ) : page === "edit" ? (
             <>
-              {dirty && (
-                <Button
-                  variant="ghost"
-                  onClick={() => {
-                    setError("");
-                    setDrafts(new Map());
-                  }}
-                >
+              {dirty ? (
+                <Button variant="ghost" onClick={clear}>
                   {t("folders_clear")}
                 </Button>
+              ) : loading || failed ? (
+                <span role="status" className="text-caption text-muted">
+                  {t(loading ? "organize_scanning" : "organize_failed")}
+                </span>
+              ) : (
+                <Button
+                  variant={keys.length ? "primary" : "secondary"}
+                  leadingIcon={<Icon name="sparkles" />}
+                  onClick={() => {
+                    choose(new Set());
+                    setPage("suggest");
+                  }}
+                >
+                  {t("organize_action")}
+                  {keys.length ? " · " + formatNumber(keys.length) : ""}
+                </Button>
               )}
+              {dirty && (
+                <Button
+                  variant="primary"
+                  disabled={!dirty || !!plan.error}
+                  onClick={() => setPage("review")}
+                >
+                  {t("folders_preview")}
+                  {preview.length ? " · " + preview.length : ""}
+                </Button>
+              )}
+            </>
+          ) : page === "suggest" ? (
+            <>
               <Button
-                variant="primary"
-                disabled={!dirty || !!plan.error}
-                onClick={() => setPage("review")}
+                variant="ghost"
+                className="me-auto"
+                disabled={busy}
+                onClick={() => {
+                  clear();
+                  setPage("edit");
+                }}
               >
-                {t("folders_preview")}
-                {preview.length ? " · " + preview.length : ""}
+                {t("folders_back")}
               </Button>
+              {!!rows.length && (
+                <>
+                  <Button disabled={busy || !dirty} onClick={() => setPage("edit")}>
+                    {t("organize_edit")}
+                  </Button>
+                  <Button
+                    variant="primary"
+                    disabled={busy || !dirty || !!plan.error}
+                    onClick={() => void perform()}
+                  >
+                    {busy
+                      ? t("common_working")
+                      : t("organize_apply") + " · " + formatNumber(selected)}
+                  </Button>
+                </>
+              )}
             </>
           ) : page === "discard" ? (
             <>

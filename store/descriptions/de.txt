@@ -6,6 +6,8 @@ Sie können das Lesezeichen dorthin verschieben, am bisherigen Ort lassen oder e
 
 Beim ersten Start bittet Foldsby um Ihre Zustimmung zur Nutzung Ihrer Lesezeichendaten. Sie können Ordner umbenennen, verschieben und lokale Suchbegriffe vergeben, die auch für Unterordner gelten.
 
+In den Einstellungen können Sie lokal ermittelte Vorschläge für Ordnernamen, Verschiebungen in bestehende Ordner und Suchbegriffe prüfen und Ihre Auswahl mit einem Klick übernehmen.
+
 Durchsuchen Sie Titel, Notizen, Websites, Ordner und URLs. Prüfen Sie mögliche Duplikate und vergleichen Sie die Links vor dem Löschen.
 
 Foldsby arbeitet lokal und funktioniert auch offline, ganz ohne Konto. Je nach Einstellung synchronisiert Chrome Ihre Lesezeichen unabhängig davon auf Ihren Geräten.

@@ -697,5 +697,68 @@
   },
   "folders_preferences": {
     "message": "Preferenze"
+  },
+  "organize_title": {
+    "message": "Suggerimenti per le cartelle"
+  },
+  "organize_action": {
+    "message": "Esamina suggerimenti"
+  },
+  "organize_scanning": {
+    "message": "Analisi dei preferiti su questo dispositivo…"
+  },
+  "organize_intro": {
+    "message": "I suggerimenti si basano su temi, siti e parole ricorrenti nei titoli. Deseleziona le modifiche che vuoi saltare."
+  },
+  "organize_analyzed": {
+    "message": "Preferiti analizzati"
+  },
+  "organize_selected": {
+    "message": "Modifiche selezionate"
+  },
+  "organize_none": {
+    "message": "Ancora nessun suggerimento chiaro"
+  },
+  "organize_empty": {
+    "message": "Foldsby cerca elementi comuni tra pagine diverse. Puoi comunque modificare nomi, posizioni e parole chiave manualmente."
+  },
+  "organize_all": {
+    "message": "Seleziona tutto"
+  },
+  "organize_clear": {
+    "message": "Deseleziona tutto"
+  },
+  "organize_apply": {
+    "message": "Applica selezione"
+  },
+  "organize_edit": {
+    "message": "Modifica prima"
+  },
+  "organize_location": {
+    "message": "Sposta in"
+  },
+  "organize_keywords": {
+    "message": "Aggiungi parole chiave"
+  },
+  "organize_paths": {
+    "message": "Percorsi delle cartelle interessate"
+  },
+  "organize_matches": {
+    "message": "Pagine corrispondenti"
+  },
+  "organize_cleanup": {
+    "message": "Ortografia e spaziatura uniformi"
+  },
+  "organize_failed": {
+    "message": "Impossibile analizzare i preferiti. Riapri le impostazioni per riprovare."
+  },
+  "organize_source": {
+    "message": "Pagine distinte"
+  },
+  "organize_before": {
+    "message": "Prima"
+  },
+  "organize_after": {
+    "message": "Dopo"
   }
 }

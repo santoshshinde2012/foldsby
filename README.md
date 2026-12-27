@@ -12,6 +12,7 @@
 <p align="center">
   <a href="#install">Install</a> ·
   <a href="#try-it">Try it</a> ·
+  <a href="#organize-folders-and-improve-search">Organize folders</a> ·
   <a href="docs/privacy.md">Privacy</a> ·
   <a href="docs/architecture.md">Architecture</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
@@ -70,6 +71,31 @@ suggestions and learning from Chrome’s folder changes.
 
 ## Organize folders and improve search
 
+Open **Settings** to analyze your library on this device. Suppose **New folder**
+holds five React pages and you already have a **Development** folder. Foldsby
+can suggest the name **React**, move the folder under **Development** and add
+keywords such as `hooks` and `Front End`.
+
+![Reviewing proposed folder names, parent folders and search keywords](store/screenshots/04-folder-suggestions.png)
+
+1. Choose **Review suggestions**. Each folder shows the recurring subject and
+   how many distinct pages support it. Expand **Affected folder paths** to
+   see where nested folders will end up.
+2. All proposed changes start selected. Uncheck any name, move or keyword
+   update you want to skip. Choose **Edit first** to adjust the selection
+   in the regular editor.
+3. Choose **Apply selected** once. Check the result and choose **Undo** or
+   **Keep changes** before closing the confirmation.
+
+Foldsby looks at the whole library, including bookmarks outside the current
+search. It uses eligible public web addresses and saved titles, without
+opening pages. A topic needs at least two distinct pages and support from
+two thirds of the folder’s eligible pages to replace a generic label.
+Moves need a clear match with an existing parent. When the evidence is
+thin, you can still organize folders by hand.
+
+### Edit folders yourself
+
 ![Editing the search context for a folder](store/screenshots/02-folder-context.png)
 
 Open **Settings → Folders & search**. Select any editable folder, change its
@@ -83,7 +109,7 @@ the first screen. Filter first to narrow the selection. Clean up spacing,
 capitalize words or switch to lowercase. Capitalizing also turns underscores
 into spaces. The preview shows changes to nested paths before you approve.
 
-**Apply changes** updates real Chrome folders and may sync through Chrome.
+Both workflows change real Chrome folders. Chrome may sync those changes.
 Built-in and managed folders are protected. Foldsby checks for cycles, new
 sibling name conflicts and outdated previews. You can undo the batch while
 the confirmation remains open. If another edit intervenes, Foldsby may
@@ -102,7 +128,7 @@ decline to undo it. Folder operations never delete or merge folders.
 - **Add context.** Write a searchable note about why a page mattered. Use
   **With notes** to find it later.
 - **Tidy up.** **Review filing** suggests existing folders for older saves.
-  **Review duplicates** groups copies, including links with different tracking
+  [**Review duplicates**](docs/duplicates.png) groups copies, including links with different tracking
   parameters. Check the original URLs before deleting. Deletion has no Undo.
 
 Foldsby keeps one move available for Undo for up to seven days within the

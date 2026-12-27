@@ -6,11 +6,15 @@ import {
 } from "../../lib/bookmarks/db";
 import { saveContexts } from "../../lib/bookmarks/folder-context";
 import { getManagerData, type ManagerFolder } from "../../lib/bookmarks/manager";
+import { withBookmarkOperation } from "../../lib/bookmarks/operation-lock";
+import type { ManagerBookmark } from "../../lib/bookmarks/search";
+import { hasConsent } from "../consent";
 import { withSaveLock } from "../suggestions/session";
 import { redirectedRules } from "./drafts";
-import { applyFolders, undoFolders, type FolderEdit } from "./refactor";
+import { applyFolders, checkReviewedTree, undoFolders, type FolderEdit } from "./refactor";
 
 interface FolderBatch {
+  evidence?: readonly ManagerBookmark[] | undefined;
   snapshot: readonly ManagerFolder[];
   edits: readonly FolderEdit[];
   contexts: ReadonlyMap<string, string>;
@@ -54,8 +58,21 @@ async function coordinated<T>(
 async function checkContextTargets(
   snapshot: readonly ManagerFolder[],
   keywords: ReadonlyMap<string, string>,
+  evidence: readonly ManagerBookmark[] | undefined,
+  native: boolean,
 ) {
   if (!keywords.size) return;
+  if (evidence) {
+    const reviewed = new Map(snapshot.map((f) => [f.id, f]));
+    if (reviewed.size !== snapshot.length) throw new BatchError("stale");
+    for (const id of keywords.keys()) {
+      const folder = reviewed.get(id);
+      if (!folder || folder.unmodifiable) throw new BatchError("stale");
+    }
+    // A mixed batch verifies every folder on the locked native read.
+    if (!native) checkReviewedTree(await getManagerData(), reviewed, evidence);
+    return;
+  }
   const current = new Map((await getManagerData()).folders.map((f) => [f.id, f]));
   for (const f of snapshot) {
     if (!keywords.has(f.id)) continue;
@@ -71,29 +88,41 @@ async function checkContextTargets(
   }
 }
 
-export function applyBatch({
-  snapshot,
-  edits,
-  contexts,
-  keywords,
-}: FolderBatch): Promise<AppliedBatch> {
-  return withSaveLock(() =>
+export function applyBatch(batch: FolderBatch): Promise<AppliedBatch> {
+  // A queued worker event can hold the save lock. Preserve the evidence the
+  // user actually approved even if the caller refreshes its view meanwhile.
+  const { snapshot, edits, contexts, keywords, evidence } = batch.evidence
+    ? {
+        snapshot: batch.snapshot.map((f) => ({ ...f })),
+        edits: batch.edits.map((e) => ({ ...e })),
+        contexts: new Map(batch.contexts),
+        keywords: new Map(batch.keywords),
+        evidence: batch.evidence.map((page) => ({ ...page })),
+      }
+    : batch;
+  const apply = () =>
     coordinated(async (onFailure) => {
-      await checkContextTargets(snapshot, keywords);
+      if (evidence && !(await hasConsent())) throw new BatchError("stale");
+      await checkContextTargets(snapshot, keywords, evidence, edits.length > 0);
       const before = new Map([...keywords.keys()].map((id) => [id, contexts.get(id) ?? ""]));
       const rules = edits.length
         ? redirectedRules(snapshot, edits, await getFilingRulesForRecovery())
         : [];
-      const native = edits.length ? await applyFolders(snapshot, edits) : null;
+      const native = edits.length ? await applyFolders(snapshot, edits, evidence) : null;
       if (native) onFailure(() => undoFolders(native));
       if (rules.length) {
         await applyFilingLearning(rules);
         onFailure(() => undoFilingLearning(rules));
       }
-      if (keywords.size) await saveContexts(contexts, keywords);
+      if (keywords.size) {
+        if (evidence && !(await hasConsent())) throw new BatchError("stale");
+        await saveContexts(contexts, keywords);
+      }
       return { native, rules, before, after: keywords };
-    }),
-  );
+    });
+  // Native edits lock inside applyFolders. Keyword-only suggestions need
+  // the same protection from a concurrent filing during review and save.
+  return withSaveLock(() => (evidence && !edits.length ? withBookmarkOperation(apply) : apply()));
 }
 
 export function undoBatch({ native, rules, after, before }: AppliedBatch): Promise<void> {

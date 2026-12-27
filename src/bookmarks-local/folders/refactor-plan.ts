@@ -23,7 +23,7 @@ export function editable(folder: ManagerFolder): boolean {
   );
 }
 
-function siblingKey({ name, parentId }: FolderEdit): string {
+export function siblingKey({ name, parentId }: FolderEdit): string {
   // Folder names are literal labels. Sorting words or dropping punctuation
   // as in search would make distinct names such as C and C++ collide.
   return JSON.stringify([

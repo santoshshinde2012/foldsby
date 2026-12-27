@@ -6,6 +6,8 @@ Vous pouvez déplacer le favori, le laisser à sa place ou choisir un autre doss
 
 Au premier lancement, Foldsby vous demande l’autorisation d’utiliser les données de vos favoris. Renommez ou déplacez vos dossiers et ajoutez des mots-clés locaux qui s’appliquent aussi aux sous-dossiers.
 
+Dans les paramètres, Foldsby analyse vos favoris sur votre appareil et propose des noms, des déplacements vers des dossiers existants et des mots-clés à sélectionner et à appliquer en un clic.
+
 Recherchez un favori par titre, note, site, dossier ou URL. Examinez les doublons possibles et comparez les liens avant de les supprimer.
 
 Foldsby fonctionne en local, même hors ligne, sans compte. Selon vos réglages, Chrome peut synchroniser vos favoris entre vos appareils indépendamment de Foldsby.

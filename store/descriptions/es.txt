@@ -6,6 +6,8 @@ Puedes mover el marcador a esa carpeta, dejarlo donde está o elegir otra carpet
 
 Al empezar, Foldsby pide tu permiso para usar los datos de tus marcadores. Puedes renombrar y mover carpetas y añadir palabras clave locales que también se aplican a las subcarpetas.
 
+En Configuración, Foldsby analiza tus marcadores en el dispositivo y propone nombres, traslados a carpetas existentes y palabras clave para que elijas qué cambios aplicar con un clic.
+
 Busca por título, nota, sitio, carpeta o URL. Revisa los posibles duplicados y compara los enlaces antes de borrar nada.
 
 Foldsby funciona en tu dispositivo, sin conexión ni cuenta. Chrome puede sincronizar tus marcadores por separado según tu configuración.

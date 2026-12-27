@@ -6,6 +6,8 @@ Pode mover o marcador para a pasta sugerida, deixá-lo onde está ou escolher ou
 
 Na primeira utilização, o Foldsby pede autorização para usar os dados dos marcadores. Mude o nome das pastas, mova-as e adicione palavras-chave locais que também se aplicam às subpastas.
 
+Nas definições, reveja as sugestões de nomes, palavras-chave e mudanças para pastas existentes geradas no seu dispositivo e aplique as que escolher com um clique.
+
 Pesquise por título, nota, site, pasta ou URL. Reveja possíveis duplicados e compare as ligações antes de eliminar marcadores.
 
 O Foldsby funciona localmente, mesmo sem ligação à Internet, e dispensa uma conta. Consoante as suas definições, o Chrome pode sincronizar os marcadores de forma independente.

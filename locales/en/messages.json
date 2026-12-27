@@ -681,5 +681,68 @@
   },
   "folders_preferences": {
     "message": "Preferences"
+  },
+  "organize_title": {
+    "message": "Folder suggestions"
+  },
+  "organize_action": {
+    "message": "Review suggestions"
+  },
+  "organize_scanning": {
+    "message": "Analyzing bookmarks on this device…"
+  },
+  "organize_intro": {
+    "message": "Based on recurring topics, sites and title words. Uncheck any change you want to skip."
+  },
+  "organize_analyzed": {
+    "message": "Bookmarks analyzed"
+  },
+  "organize_selected": {
+    "message": "Selected changes"
+  },
+  "organize_none": {
+    "message": "No clear suggestions yet"
+  },
+  "organize_empty": {
+    "message": "Foldsby looks for patterns across distinct pages. You can still edit names, locations and keywords yourself."
+  },
+  "organize_all": {
+    "message": "Select all"
+  },
+  "organize_clear": {
+    "message": "Deselect all"
+  },
+  "organize_apply": {
+    "message": "Apply selected"
+  },
+  "organize_edit": {
+    "message": "Edit first"
+  },
+  "organize_location": {
+    "message": "Move under"
+  },
+  "organize_keywords": {
+    "message": "Add keywords"
+  },
+  "organize_paths": {
+    "message": "Affected folder paths"
+  },
+  "organize_matches": {
+    "message": "Matching pages"
+  },
+  "organize_cleanup": {
+    "message": "Consistent spelling and spacing"
+  },
+  "organize_failed": {
+    "message": "Could not analyze bookmarks. Reopen Settings to try again."
+  },
+  "organize_source": {
+    "message": "Distinct pages"
+  },
+  "organize_before": {
+    "message": "Before"
+  },
+  "organize_after": {
+    "message": "After"
   }
 }

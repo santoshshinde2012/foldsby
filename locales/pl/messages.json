@@ -713,5 +713,68 @@
   },
   "folders_preferences": {
     "message": "Preferencje"
+  },
+  "organize_title": {
+    "message": "Sugestie dotyczące folderów"
+  },
+  "organize_action": {
+    "message": "Sprawdź sugestie"
+  },
+  "organize_scanning": {
+    "message": "Analizowanie zakładek na tym urządzeniu…"
+  },
+  "organize_intro": {
+    "message": "Sugestie opierają się na powtarzających się tematach, witrynach i słowach w tytułach. Odznacz zmiany, które chcesz pominąć."
+  },
+  "organize_analyzed": {
+    "message": "Przeanalizowane zakładki"
+  },
+  "organize_selected": {
+    "message": "Wybrane zmiany"
+  },
+  "organize_none": {
+    "message": "Brak jednoznacznych sugestii"
+  },
+  "organize_empty": {
+    "message": "Foldsby szuka podobieństw między różnymi stronami. Nadal możesz samodzielnie edytować nazwy, położenie folderów i słowa kluczowe."
+  },
+  "organize_all": {
+    "message": "Zaznacz wszystko"
+  },
+  "organize_clear": {
+    "message": "Odznacz wszystko"
+  },
+  "organize_apply": {
+    "message": "Zastosuj wybrane"
+  },
+  "organize_edit": {
+    "message": "Najpierw edytuj"
+  },
+  "organize_location": {
+    "message": "Przenieś do folderu"
+  },
+  "organize_keywords": {
+    "message": "Dodaj słowa kluczowe"
+  },
+  "organize_paths": {
+    "message": "Ścieżki folderów objętych zmianami"
+  },
+  "organize_matches": {
+    "message": "Pasujące strony"
+  },
+  "organize_cleanup": {
+    "message": "Jednolita pisownia i odstępy"
+  },
+  "organize_failed": {
+    "message": "Nie udało się przeanalizować zakładek. Otwórz ustawienia ponownie, aby spróbować jeszcze raz."
+  },
+  "organize_source": {
+    "message": "Różne strony"
+  },
+  "organize_before": {
+    "message": "Przed zmianą"
+  },
+  "organize_after": {
+    "message": "Po zmianie"
   }
 }

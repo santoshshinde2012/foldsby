@@ -1,7 +1,7 @@
 # Chrome Web Store privacy fields
 
 Each quoted field below is ready to paste. The explanations correspond to
-the manifest in version 1.0.7. Foldsby uses no optional permissions.
+the manifest in version 1.0.8. Foldsby uses no optional permissions.
 
 ## Single purpose
 
@@ -9,7 +9,7 @@ the manifest in version 1.0.7. Foldsby uses no optional permissions.
 
 ## bookmarks
 
-> Foldsby reads the bookmark tree after consent to search titles, URLs, folders and save dates, detect duplicates, and recommend folders. It listens for saves and changes so suggestions stay current and can learn from filing corrections. It uses Chrome’s bookmark API to apply user-approved moves, folder reorganizations, renames, bookmark deletions and Undo.
+> Foldsby reads the bookmark tree after consent to search titles, URLs, folders and save dates, detect duplicates, and recommend folders. In Settings, Foldsby analyzes recurring bookmark titles and site names locally to suggest more specific folder names, moves into existing folders and search keywords. It shows a preview before making any change. It listens for saves and changes so suggestions stay current and can learn from filing corrections. It uses Chrome’s bookmark API to apply user-approved moves, folder reorganizations, renames, bookmark deletions and Undo.
 
 ## storage
 

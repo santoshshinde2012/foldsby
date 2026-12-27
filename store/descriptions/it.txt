@@ -6,6 +6,8 @@ Puoi spostare il preferito nella cartella suggerita, lasciarlo dov’è o scegli
 
 Al primo avvio Foldsby ti chiede il consenso per usare i dati dei preferiti. Puoi rinominare e spostare le cartelle e aggiungere parole chiave locali valide anche per le sottocartelle.
 
+Nelle impostazioni, Foldsby analizza i preferiti sul dispositivo e suggerisce nomi, spostamenti in cartelle esistenti e parole chiave che puoi selezionare e applicare con un clic.
+
 Cerca per titolo, nota, sito, cartella o URL. Esamina i possibili duplicati e confronta i link prima di eliminarli.
 
 Foldsby funziona in locale, anche offline, senza bisogno di un account. In base alle tue impostazioni, Chrome può sincronizzare i preferiti tra i tuoi dispositivi indipendentemente da Foldsby.

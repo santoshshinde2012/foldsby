@@ -665,5 +665,68 @@
   },
   "folders_preferences": {
     "message": "偏好设置"
+  },
+  "organize_title": {
+    "message": "文件夹整理建议"
+  },
+  "organize_action": {
+    "message": "查看建议"
+  },
+  "organize_scanning": {
+    "message": "正在本机分析书签…"
+  },
+  "organize_intro": {
+    "message": "建议基于常见主题、网站和标题中反复出现的词语。取消勾选您想跳过的更改。"
+  },
+  "organize_analyzed": {
+    "message": "已分析的书签数"
+  },
+  "organize_selected": {
+    "message": "已选更改"
+  },
+  "organize_none": {
+    "message": "暂时没有明确的建议"
+  },
+  "organize_empty": {
+    "message": "Foldsby 会在不同网页之间查找共同点。您仍可自行编辑名称、位置和关键词。"
+  },
+  "organize_all": {
+    "message": "全选"
+  },
+  "organize_clear": {
+    "message": "取消全选"
+  },
+  "organize_apply": {
+    "message": "应用所选更改"
+  },
+  "organize_edit": {
+    "message": "先编辑"
+  },
+  "organize_location": {
+    "message": "移至此文件夹下"
+  },
+  "organize_keywords": {
+    "message": "添加关键词"
+  },
+  "organize_paths": {
+    "message": "受影响的文件夹路径"
+  },
+  "organize_matches": {
+    "message": "匹配的网页"
+  },
+  "organize_cleanup": {
+    "message": "统一拼写和空格"
+  },
+  "organize_failed": {
+    "message": "无法分析书签。请重新打开设置后重试。"
+  },
+  "organize_source": {
+    "message": "去重后的网页数"
+  },
+  "organize_before": {
+    "message": "更改前"
+  },
+  "organize_after": {
+    "message": "更改后"
   }
 }

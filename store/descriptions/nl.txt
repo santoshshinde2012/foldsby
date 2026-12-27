@@ -6,6 +6,8 @@ Verplaats de bladwijzer naar de voorgestelde map, laat hem staan of kies een and
 
 De eerste keer vraagt Foldsby toestemming om je bladwijzergegevens te gebruiken. Je kunt mappen hernoemen, verplaatsen en lokale zoekwoorden toevoegen die ook voor submappen gelden.
 
+Bekijk in de instellingen welke mapnamen, verplaatsingen naar bestaande mappen en zoekwoorden Foldsby na een lokale analyse voorstelt en pas je selectie met één klik toe.
+
 Zoek op titel, notitie, site, map of URL. Bekijk mogelijke duplicaten en vergelijk de links voordat je iets verwijdert.
 
 Foldsby werkt lokaal, ook offline en zonder account. Afhankelijk van je instellingen kan Chrome je bladwijzers los van Foldsby synchroniseren.

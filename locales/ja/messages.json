@@ -665,5 +665,68 @@
   },
   "folders_preferences": {
     "message": "環境設定"
+  },
+  "organize_title": {
+    "message": "フォルダの整理案"
+  },
+  "organize_action": {
+    "message": "提案を確認"
+  },
+  "organize_scanning": {
+    "message": "このデバイスでブックマークを分析しています…"
+  },
+  "organize_intro": {
+    "message": "よく出てくるトピックやサイト、タイトル内の単語をもとに提案しています。不要な変更はチェックを外してください。"
+  },
+  "organize_analyzed": {
+    "message": "分析したブックマーク数"
+  },
+  "organize_selected": {
+    "message": "選択した変更"
+  },
+  "organize_none": {
+    "message": "まだ明確な提案はありません"
+  },
+  "organize_empty": {
+    "message": "Foldsby は異なるページの共通点を探します。名前や場所、キーワードは引き続きご自身で編集できます。"
+  },
+  "organize_all": {
+    "message": "すべて選択"
+  },
+  "organize_clear": {
+    "message": "すべての選択を解除"
+  },
+  "organize_apply": {
+    "message": "選択した変更を適用"
+  },
+  "organize_edit": {
+    "message": "先に編集"
+  },
+  "organize_location": {
+    "message": "移動先の親フォルダ"
+  },
+  "organize_keywords": {
+    "message": "キーワードを追加"
+  },
+  "organize_paths": {
+    "message": "変更の影響を受けるフォルダのパス"
+  },
+  "organize_matches": {
+    "message": "一致するページ"
+  },
+  "organize_cleanup": {
+    "message": "表記と空白を統一"
+  },
+  "organize_failed": {
+    "message": "ブックマークを分析できませんでした。設定を開き直してもう一度お試しください。"
+  },
+  "organize_source": {
+    "message": "重複を除いたページ数"
+  },
+  "organize_before": {
+    "message": "変更前"
+  },
+  "organize_after": {
+    "message": "変更後"
   }
 }

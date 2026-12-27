@@ -697,5 +697,68 @@
   },
   "folders_preferences": {
     "message": "Préférences"
+  },
+  "organize_title": {
+    "message": "Suggestions pour les dossiers"
+  },
+  "organize_action": {
+    "message": "Vérifier les suggestions"
+  },
+  "organize_scanning": {
+    "message": "Analyse des favoris sur cet appareil…"
+  },
+  "organize_intro": {
+    "message": "Les suggestions tiennent compte des thèmes et sites fréquents ainsi que des mots récurrents dans les titres. Décochez les modifications à ignorer."
+  },
+  "organize_analyzed": {
+    "message": "Favoris analysés"
+  },
+  "organize_selected": {
+    "message": "Modifications sélectionnées"
+  },
+  "organize_none": {
+    "message": "Aucune suggestion claire pour le moment"
+  },
+  "organize_empty": {
+    "message": "Foldsby recherche des points communs entre des pages distinctes. Vous pouvez toujours modifier les noms, les emplacements et les mots-clés vous-même."
+  },
+  "organize_all": {
+    "message": "Tout sélectionner"
+  },
+  "organize_clear": {
+    "message": "Tout désélectionner"
+  },
+  "organize_apply": {
+    "message": "Appliquer la sélection"
+  },
+  "organize_edit": {
+    "message": "Modifier d’abord"
+  },
+  "organize_location": {
+    "message": "Déplacer dans"
+  },
+  "organize_keywords": {
+    "message": "Ajouter des mots-clés"
+  },
+  "organize_paths": {
+    "message": "Chemins des dossiers concernés"
+  },
+  "organize_matches": {
+    "message": "Pages correspondantes"
+  },
+  "organize_cleanup": {
+    "message": "Orthographe et espacement uniformes"
+  },
+  "organize_failed": {
+    "message": "Impossible d’analyser les favoris. Rouvrez les paramètres pour réessayer."
+  },
+  "organize_source": {
+    "message": "Pages distinctes"
+  },
+  "organize_before": {
+    "message": "Avant"
+  },
+  "organize_after": {
+    "message": "Après"
   }
 }

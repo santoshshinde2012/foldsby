@@ -745,5 +745,68 @@
   },
   "folders_preferences": {
     "message": "التفضيلات"
+  },
+  "organize_title": {
+    "message": "اقتراحات للمجلدات"
+  },
+  "organize_action": {
+    "message": "مراجعة الاقتراحات"
+  },
+  "organize_scanning": {
+    "message": "جارٍ تحليل الإشارات المرجعية على هذا الجهاز…"
+  },
+  "organize_intro": {
+    "message": "تستند الاقتراحات إلى المواضيع والمواقع والكلمات المتكررة في العناوين. أزل علامة الاختيار عن أي تغيير لا تريده."
+  },
+  "organize_analyzed": {
+    "message": "الإشارات المرجعية التي تم تحليلها"
+  },
+  "organize_selected": {
+    "message": "التغييرات المحددة"
+  },
+  "organize_none": {
+    "message": "لا توجد اقتراحات واضحة بعد"
+  },
+  "organize_empty": {
+    "message": "يبحث Foldsby عن أنماط مشتركة بين صفحات مختلفة. ما زال بإمكانك تعديل الأسماء والمواقع والكلمات المفتاحية بنفسك."
+  },
+  "organize_all": {
+    "message": "تحديد الكل"
+  },
+  "organize_clear": {
+    "message": "إلغاء تحديد الكل"
+  },
+  "organize_apply": {
+    "message": "تطبيق المحدد"
+  },
+  "organize_edit": {
+    "message": "التعديل أولًا"
+  },
+  "organize_location": {
+    "message": "نقل إلى داخل"
+  },
+  "organize_keywords": {
+    "message": "إضافة كلمات مفتاحية"
+  },
+  "organize_paths": {
+    "message": "مسارات المجلدات المتأثرة"
+  },
+  "organize_matches": {
+    "message": "الصفحات المطابقة"
+  },
+  "organize_cleanup": {
+    "message": "توحيد الإملاء والمسافات"
+  },
+  "organize_failed": {
+    "message": "تعذّر تحليل الإشارات المرجعية. أعد فتح الإعدادات للمحاولة مجددًا."
+  },
+  "organize_source": {
+    "message": "صفحات مختلفة"
+  },
+  "organize_before": {
+    "message": "قبل"
+  },
+  "organize_after": {
+    "message": "بعد"
   }
 }

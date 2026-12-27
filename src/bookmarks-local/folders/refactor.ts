@@ -1,4 +1,6 @@
-import { projectTree, type ManagerFolder } from "../../lib/bookmarks/manager";
+import { projectTree, type ManagerData, type ManagerFolder } from "../../lib/bookmarks/manager";
+import type { ManagerBookmark } from "../../lib/bookmarks/search";
+import { hasConsent } from "../consent";
 import { withBookmarkOperation } from "../../lib/bookmarks/operation-lock";
 import { peekTidyUndo } from "../../lib/bookmarks/pending-undo";
 import { reviewFolders, type FolderEdit } from "./refactor-plan";
@@ -183,25 +185,53 @@ function sameReview(old: ManagerFolder, current: ManagerFolder): boolean {
   );
 }
 
+// Suggestions can depend on any folder, including a sibling outside the
+// proposed changes. Native order and local annotations are not evidence.
+export function checkReviewedTree(
+  live: ManagerData,
+  reviewed: ReadonlyMap<string, ManagerFolder>,
+  evidence?: readonly ManagerBookmark[],
+): void {
+  if (
+    live.folders.length !== reviewed.size ||
+    live.folders.some((folder) => {
+      const old = reviewed.get(folder.id);
+      return !old || !sameReview(old, folder);
+    })
+  )
+    throw new FolderRefactorError("stale");
+  if (!evidence) return;
+  if (live.bookmarks.length !== evidence.length) throw new FolderRefactorError("stale");
+  const current = new Map(live.bookmarks.map((bookmark) => [bookmark.id, bookmark]));
+  for (const old of evidence) {
+    const now = current.get(old.id);
+    if (
+      !now ||
+      now.title !== old.title ||
+      now.url !== old.url ||
+      now.parentId !== old.parentId ||
+      now.dateAdded !== old.dateAdded
+    )
+      throw new FolderRefactorError("stale");
+    current.delete(old.id);
+  }
+}
+
 export async function applyFolders(
   folders: readonly ManagerFolder[],
   edits: readonly FolderEdit[],
+  evidence?: readonly ManagerBookmark[],
 ): Promise<FolderReceipt> {
   const plan = reviewFolders(folders, edits);
   if (plan.error || !plan.edits.length) throw new FolderRefactorError(plan.error ?? "invalid");
   const reviewed = new Map(folders.map((folder) => [folder.id, { ...folder }]));
+  const pages = evidence?.map((page) => ({ ...page }));
   return withBookmarkOperation(async () => {
+    if (pages && !(await hasConsent())) throw new FolderRefactorError("stale");
     if (await peekTidyUndo()) throw new FolderRefactorError("pending");
     const tree = await chrome.bookmarks.getTree();
-    const live = projectTree(tree).folders;
-    if (
-      live.length !== reviewed.size ||
-      live.some((folder) => {
-        const old = reviewed.get(folder.id);
-        return !old || !sameReview(old, folder);
-      })
-    )
-      throw new FolderRefactorError("stale");
+    checkReviewedTree(projectTree(tree), reviewed, pages);
+    if (pages && !(await hasConsent())) throw new FolderRefactorError("stale");
     const steps: Step[] = [];
     for (const { id, name, parentId } of plan.edits) {
       const before = reviewed.get(id)!;

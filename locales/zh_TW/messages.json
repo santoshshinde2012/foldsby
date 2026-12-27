@@ -665,5 +665,68 @@
   },
   "folders_preferences": {
     "message": "偏好設定"
+  },
+  "organize_title": {
+    "message": "資料夾整理建議"
+  },
+  "organize_action": {
+    "message": "查看建議"
+  },
+  "organize_scanning": {
+    "message": "正在這部裝置上分析書籤…"
+  },
+  "organize_intro": {
+    "message": "建議是根據常見主題、網站和標題中重複出現的詞彙產生的。請取消勾選想略過的變更。"
+  },
+  "organize_analyzed": {
+    "message": "已分析的書籤數"
+  },
+  "organize_selected": {
+    "message": "已選取的變更"
+  },
+  "organize_none": {
+    "message": "目前沒有明確的建議"
+  },
+  "organize_empty": {
+    "message": "Foldsby 會找出不同網頁之間的共通點。您仍可自行編輯名稱、位置和關鍵字。"
+  },
+  "organize_all": {
+    "message": "全選"
+  },
+  "organize_clear": {
+    "message": "取消全選"
+  },
+  "organize_apply": {
+    "message": "套用所選變更"
+  },
+  "organize_edit": {
+    "message": "先編輯"
+  },
+  "organize_location": {
+    "message": "移至此資料夾下"
+  },
+  "organize_keywords": {
+    "message": "新增關鍵字"
+  },
+  "organize_paths": {
+    "message": "受影響的資料夾路徑"
+  },
+  "organize_matches": {
+    "message": "相符的網頁"
+  },
+  "organize_cleanup": {
+    "message": "統一拼字和空格"
+  },
+  "organize_failed": {
+    "message": "無法分析書籤。請重新開啟設定後再試一次。"
+  },
+  "organize_source": {
+    "message": "不重複的網頁數"
+  },
+  "organize_before": {
+    "message": "變更前"
+  },
+  "organize_after": {
+    "message": "變更後"
   }
 }

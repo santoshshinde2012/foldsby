@@ -697,5 +697,68 @@
   },
   "folders_preferences": {
     "message": "Preferencias"
+  },
+  "organize_title": {
+    "message": "Sugerencias para carpetas"
+  },
+  "organize_action": {
+    "message": "Revisar sugerencias"
+  },
+  "organize_scanning": {
+    "message": "Analizando los marcadores en este dispositivo…"
+  },
+  "organize_intro": {
+    "message": "Las sugerencias se basan en temas y sitios frecuentes y en palabras que se repiten en los títulos. Desmarca los cambios que quieras omitir."
+  },
+  "organize_analyzed": {
+    "message": "Marcadores analizados"
+  },
+  "organize_selected": {
+    "message": "Cambios seleccionados"
+  },
+  "organize_none": {
+    "message": "Aún no hay sugerencias claras"
+  },
+  "organize_empty": {
+    "message": "Foldsby busca patrones en páginas distintas. Puedes seguir editando los nombres, las ubicaciones y las palabras clave por tu cuenta."
+  },
+  "organize_all": {
+    "message": "Seleccionar todo"
+  },
+  "organize_clear": {
+    "message": "Deseleccionar todo"
+  },
+  "organize_apply": {
+    "message": "Aplicar selección"
+  },
+  "organize_edit": {
+    "message": "Editar primero"
+  },
+  "organize_location": {
+    "message": "Mover a la carpeta"
+  },
+  "organize_keywords": {
+    "message": "Añadir palabras clave"
+  },
+  "organize_paths": {
+    "message": "Rutas de carpetas afectadas"
+  },
+  "organize_matches": {
+    "message": "Páginas coincidentes"
+  },
+  "organize_cleanup": {
+    "message": "Ortografía y espaciado uniformes"
+  },
+  "organize_failed": {
+    "message": "No se han podido analizar los marcadores. Vuelve a abrir Configuración para intentarlo de nuevo."
+  },
+  "organize_source": {
+    "message": "Páginas distintas"
+  },
+  "organize_before": {
+    "message": "Antes"
+  },
+  "organize_after": {
+    "message": "Después"
   }
 }

@@ -697,5 +697,68 @@
   },
   "folders_preferences": {
     "message": "Preferências"
+  },
+  "organize_title": {
+    "message": "Sugestões para pastas"
+  },
+  "organize_action": {
+    "message": "Rever sugestões"
+  },
+  "organize_scanning": {
+    "message": "A analisar os marcadores neste dispositivo…"
+  },
+  "organize_intro": {
+    "message": "As sugestões baseiam-se em temas, sites e palavras recorrentes nos títulos. Desmarque as alterações que pretende ignorar."
+  },
+  "organize_analyzed": {
+    "message": "Marcadores analisados"
+  },
+  "organize_selected": {
+    "message": "Alterações selecionadas"
+  },
+  "organize_none": {
+    "message": "Ainda não há sugestões claras"
+  },
+  "organize_empty": {
+    "message": "O Foldsby procura padrões em páginas diferentes. Pode continuar a editar nomes, localizações e palavras-chave manualmente."
+  },
+  "organize_all": {
+    "message": "Selecionar tudo"
+  },
+  "organize_clear": {
+    "message": "Desmarcar tudo"
+  },
+  "organize_apply": {
+    "message": "Aplicar seleção"
+  },
+  "organize_edit": {
+    "message": "Editar primeiro"
+  },
+  "organize_location": {
+    "message": "Mover para a pasta"
+  },
+  "organize_keywords": {
+    "message": "Adicionar palavras-chave"
+  },
+  "organize_paths": {
+    "message": "Caminhos das pastas afetadas"
+  },
+  "organize_matches": {
+    "message": "Páginas correspondentes"
+  },
+  "organize_cleanup": {
+    "message": "Ortografia e espaçamento uniformes"
+  },
+  "organize_failed": {
+    "message": "Não foi possível analisar os marcadores. Volte a abrir as definições para tentar novamente."
+  },
+  "organize_source": {
+    "message": "Páginas distintas"
+  },
+  "organize_before": {
+    "message": "Antes"
+  },
+  "organize_after": {
+    "message": "Depois"
   }
 }
