@@ -22,10 +22,17 @@ test("the standalone MV3 library searches native bookmarks offline without autom
   expect(manifest.manifest_version).toBe(3);
   expect(manifest.key).toBeUndefined();
   expect(manifest.background).toEqual({ service_worker: "worker.js", type: "module" });
-  expect(manifest.permissions?.slice().sort()).toEqual(["bookmarks", "scripting", "storage"]);
+  expect(manifest.permissions?.slice().sort()).toEqual([
+    "bookmarks",
+    "scripting",
+    "sidePanel",
+    "storage",
+  ]);
   expect(manifest.optional_permissions ?? []).toEqual([]);
-  expect(manifest.host_permissions?.slice().sort()).toEqual(["http://*/*", "https://*/*"]);
-  expect(manifest.optional_host_permissions ?? []).toEqual([]);
+  expect(manifest.host_permissions ?? []).toEqual([]);
+  expect(manifest.optional_host_permissions?.slice().sort()).toEqual(["http://*/*", "https://*/*"]);
+  expect(manifest.omnibox).toEqual({ keyword: "fb" });
+  expect(manifest.side_panel).toEqual({ default_path: "src/bookmarks-local/index.html" });
   expect(manifest.content_scripts ?? []).toEqual([]);
   expect(manifest.externally_connectable).toBeUndefined();
   expect(manifest.web_accessible_resources ?? []).toEqual([]);

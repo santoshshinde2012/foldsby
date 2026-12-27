@@ -1,3 +1,6 @@
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, expect, test as base, type Page, type Worker } from "@playwright/test";
 
@@ -56,13 +59,46 @@ export const test = base.extend<{ library: Page; site: Page }>({
     await use(page);
   },
   context: async ({}, use) => {
-    // An empty userDataDir asks Playwright for a disposable, isolated profile.
-    const context = await chromium.launchPersistentContext("", {
-      channel: "chromium",
-      headless: true,
-      offline: true,
-      args: [`--disable-extensions-except=${dist}`, `--load-extension=${dist}`],
-    });
+    // Playwright cannot accept Chrome's optional-permission prompt. Pre-grant
+    // the declared HTTP(S) origins in a disposable profile so card tests can
+    // exercise the same runtime path a user reaches after allowing site access.
+    const profile = mkdtempSync(join(tmpdir(), "foldsby-e2e-"));
+    const launch = (offline: boolean) =>
+      chromium.launchPersistentContext(profile, {
+        channel: "chromium",
+        headless: true,
+        offline,
+        args: [`--disable-extensions-except=${dist}`, `--load-extension=${dist}`],
+      });
+    const boot = await launch(false);
+    const bootWorker =
+      boot.serviceWorkers().find(isWorker) ??
+      (await boot.waitForEvent("serviceworker", { predicate: isWorker }));
+    const extensionId = new URL(bootWorker.url()).host;
+    await boot.close();
+    const prefsPath = join(profile, "Default/Preferences");
+    const prefs = JSON.parse(readFileSync(prefsPath, "utf8")) as {
+      extensions?: { settings?: Record<string, Record<string, unknown>> };
+    };
+    const settings = prefs.extensions?.settings?.[extensionId];
+    if (!settings) throw new Error("Missing unpacked extension profile");
+    const hosts = ["http://*/*", "https://*/*"];
+    for (const key of ["granted_permissions", "active_permissions"] as const) {
+      const current = (settings[key] ?? {}) as {
+        api?: string[];
+        explicit_host?: string[];
+        manifest_permissions?: string[];
+        scriptable_host?: string[];
+      };
+      settings[key] = {
+        api: current.api ?? [],
+        manifest_permissions: current.manifest_permissions ?? [],
+        explicit_host: hosts,
+        scriptable_host: hosts,
+      };
+    }
+    writeFileSync(prefsPath, JSON.stringify(prefs));
+    const context = await launch(true);
     const requests: string[] = [];
     const routed: string[] = [];
     const violations: string[] = [];
@@ -104,6 +140,7 @@ export const test = base.extend<{ library: Page; site: Page }>({
       await use(context);
     } finally {
       await context.close();
+      rmSync(profile, { recursive: true, force: true });
     }
     expect(requests).toEqual([control]);
     expect(routed).toEqual([control]);

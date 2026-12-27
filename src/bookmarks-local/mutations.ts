@@ -8,6 +8,7 @@ import { withBookmarkOperation } from "../lib/bookmarks/operation-lock";
 import { peekTidyUndo } from "../lib/bookmarks/pending-undo";
 import { canonicalBookmarkUrl } from "../lib/bookmarks/dupes";
 import type { ManagerBookmark } from "../lib/bookmarks/search";
+import { rememberDeletedDuplicate, snapshotBookmarkForUndo } from "./duplicate-undo";
 
 // Editing the title or deleting the moved bookmark would invalidate its Undo.
 // If this was a duplicate review also ensure that another reviewed copy is
@@ -38,8 +39,10 @@ export function editBookmark(
         )
       )
         throw new Error("No other reviewed copy remains");
+      const undo = edit.copies.length ? await snapshotBookmarkForUndo(bookmark.id) : null;
       if (!(await removeBookmark(bookmark.id, bookmark)))
         throw new Error("Bookmark removal refused");
+      if (undo) await rememberDeletedDuplicate(undo);
       return;
     }
     const title = edit.title.trim();

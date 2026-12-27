@@ -84,7 +84,8 @@ function history(
     // Host labels can name known topics. Arbitrary shared suffixes such as
     // ".dev" must never supply a match between unrelated sites.
     const title = suggestionTitle(row.title);
-    for (const word of tokenize(topic ? `${title} ${host}` : title)) {
+    const extra = `${row.pageMeta ?? ""} ${(row.tags ?? []).join(" ")}`;
+    for (const word of tokenize(topic ? `${title} ${host} ${extra}` : `${title} ${extra}`)) {
       if (words.has(word)) signals.add(topic ?? word);
     }
     pages.set(key, { folder, signals });

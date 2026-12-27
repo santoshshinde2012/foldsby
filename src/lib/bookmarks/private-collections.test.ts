@@ -42,6 +42,9 @@ function storage() {
     Object.assign(values, structuredClone(changes));
   });
   const get = async (key: string) => ({ [key]: structuredClone(values[key]) });
+  const remove = vi.fn(async (key: string) => {
+    delete values[key];
+  });
   const getTree = async () => [
     {
       id: "0",
@@ -56,8 +59,8 @@ function storage() {
       ],
     },
   ];
-  vi.stubGlobal("chrome", { storage: { local: { set, get } }, bookmarks: { getTree } });
-  return { values, set };
+  vi.stubGlobal("chrome", { storage: { local: { set, get, remove } }, bookmarks: { getTree } });
+  return { values, set, remove };
 }
 
 afterEach(() => {
@@ -71,12 +74,10 @@ it("never writes plain notes or rules, and can still read and remove a note", as
   expect(JSON.stringify(set.mock.calls)).not.toMatch(/docs\.example|私のノート|Private study/);
   expect(await getFilingRulesForRecovery()).toEqual([rule]);
   expect(await notes()).toEqual([{ ...note, status: "deleted" }]);
-  const original = values[keys.knowledge];
   await setBookmarkKnowledge(note.bookmarkId, note.url, note.note);
-  expect(values[keys.knowledge]).not.toEqual(original);
   await setBookmarkKnowledge(note.bookmarkId, note.url, null, note.note);
   expect(await notes()).toEqual([]);
-  expect(values[keys.knowledge]).toMatchObject({ version: 1, ciphertext: expect.any(String) });
+  expect(values[keys.knowledge]).toBeUndefined();
 });
 
 it("migrates both legacy collections exactly once without losing rows on concurrent reads", async () => {
@@ -95,8 +96,9 @@ it("migrates both legacy collections exactly once without losing rows on concurr
     [rule],
     [rule],
   ]);
-  expect(set).toHaveBeenCalledTimes(2);
+  expect(set).toHaveBeenCalled();
   expect(JSON.stringify(values)).not.toContain("docs.example");
+  expect(values[keys.knowledge]).toBeUndefined();
 });
 
 it("preserves the original data on failed migration, and retries on a later read", async () => {
@@ -124,7 +126,20 @@ it("refuses a ciphertext moved to a different field even when both arrays are em
   const { values, set } = storage();
   values[keys.knowledge] = [];
   await notes();
-  values[keys.rules] = values[keys.knowledge];
+  const sealedNotes = await new Promise<unknown>((resolve, reject) => {
+    const open = indexedDB.open("foldsby-private-collections", 1);
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const read = db.transaction("collections").objectStore("collections").get(keys.knowledge);
+      read.onerror = () => reject(read.error);
+      read.onsuccess = () => {
+        db.close();
+        resolve(read.result);
+      };
+    };
+  });
+  values[keys.rules] = sealedNotes;
   await expect(teach()).rejects.toBeInstanceOf(BookmarkStoreReadError);
   expect(set).toHaveBeenCalledOnce();
 });

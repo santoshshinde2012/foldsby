@@ -28,6 +28,9 @@ function fixture() {
     Object.assign(values, structuredClone(entries));
   });
   const get = async (name: string) => ({ [name]: structuredClone(values[name]) });
+  const remove = async (name: string) => {
+    delete values[name];
+  };
   const child = { id: "child", syncing: false, parentId: "first", title: "Reading" };
   const url = "https://example.test/page";
   const rows: chrome.bookmarks.BookmarkTreeNode[] = [
@@ -48,7 +51,7 @@ function fixture() {
     return { ...node, children: rows.filter((row) => row.parentId === node.id).map(tree) };
   }
   const getTree = async () => [tree({ id: "0", syncing: false, title: "" })];
-  vi.stubGlobal("chrome", { storage: { local: { get, set } }, bookmarks: { getTree } });
+  vi.stubGlobal("chrome", { storage: { local: { get, set, remove } }, bookmarks: { getTree } });
   const tails = new Map<string, Promise<unknown>>();
   const request = vi.fn((name: string, run: () => Promise<unknown>) => {
     const next = (tails.get(name) ?? Promise.resolve()).then(run);

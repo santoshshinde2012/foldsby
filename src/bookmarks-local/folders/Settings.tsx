@@ -1,17 +1,22 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "../../components/icons";
 import { Button, IconButton } from "../../components/ui/Button";
 import { formatNumber, t } from "../../i18n";
 import type { LibraryData } from "../library-data";
 import { Preferences } from "../suggestions/Preferences";
 import { selectedDrafts } from "./analysis";
-import { SuggestionReview } from "./SuggestionReview";
 import { useSuggestions } from "./useSuggestions";
-import { CleanupReview } from "./CleanupReview";
 import { FolderEditor } from "./FolderEditor";
 import { applyBatch, undoBatch, type AppliedBatch } from "./changes";
 import { editsFor, type Draft } from "./drafts";
 import { planFolders } from "./refactor";
+
+const SuggestionReview = lazy(() =>
+  import("./SuggestionReview").then((module) => ({ default: module.SuggestionReview })),
+);
+const CleanupReview = lazy(() =>
+  import("./CleanupReview").then((module) => ({ default: module.CleanupReview })),
+);
 
 function message(code: unknown) {
   switch (code) {
@@ -196,13 +201,17 @@ export function Settings({
             initial={assisted ? (drafts.keys().next().value ?? initial) : initial}
           />
         ) : page === "cleanup" ? (
-          <CleanupReview snapshot={snapshot} />
+          <Suspense fallback={<p className="p-6 text-body text-muted">{t("common_working")}</p>}>
+            <CleanupReview snapshot={snapshot} onChange={onChange} />
+          </Suspense>
         ) : page === "suggest" ? (
-          <SuggestionReview
-            {...{ snapshot, rows, keys, skipped, busy }}
-            paths={plan.changes}
-            change={choose}
-          />
+          <Suspense fallback={<p className="p-6 text-body text-muted">{t("common_working")}</p>}>
+            <SuggestionReview
+              {...{ snapshot, rows, keys, skipped, busy }}
+              paths={plan.changes}
+              change={choose}
+            />
+          </Suspense>
         ) : page === "discard" ? null : (
           <div className="min-h-0 overflow-y-auto px-6 py-5 text-body">
             <p role="status" className="mb-4 rounded-xl bg-surface p-3 text-lead font-medium">

@@ -43,9 +43,11 @@ pnpm build
 3. Read the welcome screen. Choose **Agree and open library** to enable Foldsby.
    **Not now** closes setup. You can return from the toolbar.
 4. Pin **Foldsby · Smart Bookmarks** to open the library from the toolbar.
+   Type `fb` in the address bar, open the side panel, or use the keyboard
+   shortcuts to search without leaving the current page.
 
-For an in-page card, allow site access on the pages where you want suggestions.
-You can restrict access in Chrome and still review suggestions from the toolbar.
+For an in-page card or optional page descriptions, allow site access from
+Settings. Toolbar, library, side panel and address-bar search work without it.
 After rebuilding, select **Reload** on Foldsby’s card in `chrome://extensions`.
 
 ## Try it
@@ -122,8 +124,9 @@ current paths, bookmark counts and the reason for each suggestion.
 | **One bookmark**    | A good existing destination for a lone page, or a new collection for related pages from different sites.                                      |
 | **Empty folders**   | Only folders without bookmarks **and** without subfolders. Keep any you plan to use again.                                                    |
 
-This screen is **preview only**. It has no Apply or Delete button. A proposed
-new folder is a name to consider. Foldsby never creates it during review.
+Review the suggestions, select the ones you want, then choose **Apply selected**.
+Empty folders are removed only after a second confirmation. Undo is available
+while the review stays open.
 Foldsby keeps folders with their own search keywords in place. They can
 still be suggested as destinations. Learned destinations and managed folders
 are protected. Reopen Settings after changes in Chrome to refresh the review.
@@ -176,7 +179,8 @@ decline to undo it. Folder operations never delete or merge folders.
   **With notes** to find it later.
 - **Tidy up.** **Review filing** suggests existing folders for older saves.
   [**Review duplicates**](docs/duplicates.png) groups copies, including links with different tracking
-  parameters. Check the original URLs before deleting. Deletion has no Undo.
+  parameters. Check the original URLs before deleting. Undo restores the last
+  deleted duplicate in the current session.
 
 Foldsby keeps one move available for Undo for up to seven days within the
 current browser session. Restarting Chrome or reloading the extension ends

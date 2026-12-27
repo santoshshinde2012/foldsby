@@ -10,7 +10,7 @@ import { findDuplicateBookmarks } from "./dupes";
 import type { ManagerData, ManagerFolder } from "./manager";
 import { searchBookmarks, type ManagerBookmark } from "./search";
 
-export const BOOKMARK_ASSISTANT_LIMITS = { scan: 2000, folders: 300, results: 20 } as const;
+export const BOOKMARK_ASSISTANT_LIMITS = { scan: 50_000, folders: 10_000, results: 20 } as const;
 
 export type BookmarkAssistantSkill = "find" | "duplicates" | "filing";
 

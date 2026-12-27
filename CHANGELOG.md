@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+## [1.1.0]
+
+### Added
+
+- The toolbar reuses one library tab. The side panel, `fb` address-bar search and keyboard shortcuts open the same local library.
+- Duplicate deletion can be undone in the current session. Private notes, tags, folder keywords, filing rules and optional page descriptions can be exported and imported as a local JSON backup.
+- Search caches tokenized bookmarks, tolerates a one-character typo on longer terms, and can match tags and opted-in page descriptions.
+- Settings cleanup suggestions can be applied and undone after confirmation.
+
+### Improved
+
+- Notes, tags and page descriptions use encrypted IndexedDB storage with migration from earlier local collections. Large libraries are no longer capped at 200 notes or 2,000 filing scans.
+- HTTP and HTTPS site access is optional and requested only for in-page cards or page-description capture.
+
 ### Improved
 
 - **Settings → Review cleanup → One bookmark** now uses saved titles, public hostnames, safe URL path words and existing folder context to find destinations on this device. The review shows which clues supported each suggestion and how many folders stayed separate.

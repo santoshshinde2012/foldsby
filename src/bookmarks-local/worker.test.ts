@@ -108,7 +108,10 @@ async function start(consented = true) {
     onConnect.fire(view);
     return view;
   }
-  const create = vi.fn().mockResolvedValue({});
+  const create = vi.fn().mockResolvedValue({ id: 11 });
+  const tabsGet = vi.fn(async (id: number) => ({ id, windowId: 1 }));
+  const tabsUpdate = vi.fn().mockResolvedValue({});
+  const windowsUpdate = vi.fn().mockResolvedValue({});
   const bar: NativeNode = { id: "1", title: "Bar", parentId: "0", syncing: false };
   const react: NativeNode = { id: "2", title: "React", parentId: bar.id, syncing: false };
   const other: NativeNode = { id: "3", title: "Reading", parentId: bar.id, syncing: false };
@@ -140,9 +143,19 @@ async function start(consented = true) {
   const browser = {
     action,
     bookmarks,
-    runtime: { id: sender.id, getURL: (path: string) => base + path, onConnect, onInstalled },
-    tabs: { create, query },
-    permissions: { onRemoved },
+    runtime: {
+      id: sender.id,
+      getURL: (path: string) => base + path,
+      onConnect,
+      onInstalled,
+      onStartup: event(),
+    },
+    tabs: { create, query, get: tabsGet, update: tabsUpdate },
+    windows: { update: windowsUpdate, getLastFocused: vi.fn(async () => ({ id: 1 })) },
+    omnibox: { onInputChanged: event(), onInputEntered: event() },
+    commands: { onCommand: event() },
+    sidePanel: { setPanelBehavior: vi.fn().mockResolvedValue(undefined), open: vi.fn() },
+    permissions: { onRemoved, contains: vi.fn().mockResolvedValue(true) },
     scripting: { executeScript },
     storage: { local, session },
   };
@@ -255,7 +268,13 @@ it("registers the cold worker before any native read and opens the packaged mana
   expect(executeScript).not.toHaveBeenCalled();
   expect(create).not.toHaveBeenCalled();
   action.onClicked.fire();
-  expect(create).toHaveBeenCalledExactlyOnceWith({ url: base + LIBRARY_PATH });
+  await vi.waitFor(() =>
+    expect(create).toHaveBeenCalledExactlyOnceWith({ url: base + LIBRARY_PATH }),
+  );
+  action.onClicked.fire();
+  await Promise.resolve();
+  expect(create).toHaveBeenCalledOnce();
+  session.data.delete("bookmarks.libraryTabId");
   const reason = new Error("Browser unavailable");
   create.mockRejectedValueOnce(reason);
   action.onClicked.fire();
@@ -708,11 +727,13 @@ it("requests consent on install and ignores new saves until the user agrees", as
     await start(false);
   onInstalled.fire({ reason: "install" });
   await settle();
-  expect(create).toHaveBeenCalledExactlyOnceWith({ url: base + LIBRARY_PATH });
+  await vi.waitFor(() =>
+    expect(create).toHaveBeenCalledExactlyOnceWith({ url: base + LIBRARY_PATH }),
+  );
   save();
   await settle();
   expect(bookmarks.getTree).not.toHaveBeenCalled();
-  expect(session.set).not.toHaveBeenCalled();
+  expect(session.data.has(SAVE_KEY)).toBe(false);
   expect(executeScript).not.toHaveBeenCalled();
   await local.set({ "foldsby.consent.v1": true });
   onInstalled.fire({ reason: "update" });

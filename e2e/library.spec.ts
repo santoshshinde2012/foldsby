@@ -53,7 +53,7 @@ test("folder proposal needs approval and Undo restores the original folder and r
   await button(library, "Undo").click();
   await expect(button(library, "Keep move")).toHaveCount(0);
   expect(await parent()).toBe(ids.inbox);
-  expect(await ruleCount()).toBe(0);
+  await expect.poll(ruleCount).toBe(0);
 });
 
 test("a title match reveals all tracked copies and deleting one never removes the last reviewed copy", async ({

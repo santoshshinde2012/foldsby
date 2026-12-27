@@ -99,7 +99,7 @@ const MAX_SCAN = 50_000;
 
 /** Exact groups returned. Beyond a few hundred the list is not something a
  *  human reviews, it is something they need a different tool for. */
-const MAX_GROUPS = 500;
+const MAX_GROUPS = 5_000;
 
 /** Members kept per group. A group of 200 is a sync accident; showing the
  *  oldest 100 is enough to act on. */

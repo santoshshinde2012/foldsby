@@ -5,7 +5,7 @@ import type { ManagerBookmark } from "./search";
 
 export const BOOKMARK_NOTE_MAX_CHARS = 1200;
 
-export const BOOKMARK_KNOWLEDGE_MAX_SOURCES = 200;
+export const BOOKMARK_KNOWLEDGE_MAX_SOURCES = 50_000;
 
 const MAX_BOOKMARK_ID_CHARS = 256;
 

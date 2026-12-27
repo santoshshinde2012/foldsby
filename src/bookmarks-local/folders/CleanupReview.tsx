@@ -6,6 +6,8 @@ import { formatNumber, t } from "../../i18n";
 import { learnedFolderNames } from "../../lib/bookmarks/db";
 import type { LibraryData } from "../library-data";
 import { analyzeCleanup, type CleanupSuggestion } from "./cleanup";
+import { applyCleanup, undoCleanup, type CleanupReceipt } from "./cleanup-apply";
+import { planCleanup } from "./cleanup-plan";
 import { useFolderScan } from "./useFolderScan";
 
 const groups = ["merge", "single", "empty"] as const;
@@ -16,7 +18,13 @@ async function scan(data: LibraryData, checkpoint: () => Promise<void>) {
   return analyzeCleanup(data, t, names, checkpoint);
 }
 
-export function CleanupReview({ snapshot }: { snapshot: LibraryData }) {
+export function CleanupReview({
+  snapshot,
+  onChange,
+}: {
+  snapshot: LibraryData;
+  onChange: () => void;
+}) {
   const result = useFolderScan(snapshot, scan);
   if (!Array.isArray(result))
     return (
@@ -24,15 +32,30 @@ export function CleanupReview({ snapshot }: { snapshot: LibraryData }) {
         {t(result === "failed" ? "organize_failed" : "organize_scanning")}
       </p>
     );
-  return <Review data={snapshot} rows={result} />;
+  return <Review data={snapshot} rows={result} onChange={onChange} />;
 }
 
-function Review({ data, rows }: { data: LibraryData; rows: CleanupSuggestion[] }) {
+function Review({
+  data,
+  rows,
+  onChange,
+}: {
+  data: LibraryData;
+  rows: CleanupSuggestion[];
+  onChange: () => void;
+}) {
   const [active, setActive] = useState(
     () => groups.find((k) => rows.some((r) => r.kind === k)) ?? "merge",
   );
   const [limit, setLimit] = useState(pageSize);
   const [filter, setFilter] = useState("");
+  const [selected, setSelected] = useState<ReadonlySet<string>>(
+    () => new Set(rows.map((row) => row.source)),
+  );
+  const [confirmEmpty, setConfirmEmpty] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [receipt, setReceipt] = useState<CleanupReceipt>();
   const buckets = useMemo(() => {
     const folders = new Map(data.folders.map((f) => [f.id, f]));
     const items = rows.map((row) => {
@@ -65,6 +88,40 @@ function Review({ data, rows }: { data: LibraryData; rows: CleanupSuggestion[] }
   const group = buckets[active];
   const query = filter.trim().toLocaleLowerCase();
   const visible = query ? group.filter((item) => item.text.includes(query)) : group;
+  const chosen = rows.filter((row) => selected.has(row.source));
+  async function apply() {
+    if (busy || !chosen.length) return;
+    setBusy(true);
+    setError("");
+    try {
+      const plan = planCleanup(data, rows, selected);
+      if (plan.removesEmpty && !confirmEmpty) {
+        setConfirmEmpty(true);
+        return;
+      }
+      setReceipt(await applyCleanup(plan.operations));
+      setConfirmEmpty(false);
+      onChange();
+    } catch {
+      setError(t("folders_failed"));
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function undo() {
+    if (!receipt || busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      await undoCleanup(receipt);
+      setReceipt(undefined);
+      onChange();
+    } catch {
+      setError(t("folders_failed"));
+    } finally {
+      setBusy(false);
+    }
+  }
   return (
     <section className="flex min-h-0 flex-col overflow-y-auto px-5 text-body md:px-7">
       <p className="pt-4 text-muted">{t("cleanup_intro")}</p>
@@ -121,6 +178,22 @@ function Review({ data, rows }: { data: LibraryData; rows: CleanupSuggestion[] }
                 className="overflow-hidden rounded-xl border border-line bg-surface"
               >
                 <div className="space-y-2 px-4 py-3">
+                  <label className="flex items-center gap-2 text-caption font-medium">
+                    <input
+                      type="checkbox"
+                      checked={selected.has(row.source)}
+                      disabled={!!receipt || busy}
+                      onChange={() => {
+                        setSelected((current) => {
+                          const next = new Set(current);
+                          if (next.has(row.source)) next.delete(row.source);
+                          else next.add(row.source);
+                          return next;
+                        });
+                      }}
+                    />
+                    {t("cleanup_select")}
+                  </label>
                   {sources.map((f) => (
                     <div key={f.id} className="flex items-center gap-2 font-medium">
                       <Icon name="folder" className="shrink-0 text-link" />
@@ -178,7 +251,28 @@ function Review({ data, rows }: { data: LibraryData; rows: CleanupSuggestion[] }
           </Button>
         )}
       </div>
-      <p className="border-t border-line py-3 text-caption text-muted">{t("cleanup_skipped")}</p>
+      {confirmEmpty && (
+        <p role="alert" className="mb-3 rounded-xl bg-warn-soft p-3 text-warn-ink">
+          {t("cleanup_confirm_empty")}
+        </p>
+      )}
+      {error && (
+        <p role="alert" className="mb-3 text-danger-ink">
+          {error}
+        </p>
+      )}
+      <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line py-3">
+        <p className="me-auto text-caption text-muted">{t("cleanup_skipped")}</p>
+        {receipt ? (
+          <Button disabled={busy} onClick={() => void undo()}>
+            {t("bookmarks_toast_undo")}
+          </Button>
+        ) : (
+          <Button variant="primary" disabled={busy || !chosen.length} onClick={() => void apply()}>
+            {confirmEmpty ? t("cleanup_confirm_apply") : t("cleanup_apply")}
+          </Button>
+        )}
+      </div>
     </section>
   );
 }

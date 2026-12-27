@@ -8,6 +8,8 @@ import {
   type Season,
   type SearchLexicon,
 } from "./search-lexicon";
+import { bookmarkSearchCache, cacheBookmark, type CachedBookmark } from "./search-cache";
+import { typoCandidates } from "./search-typo";
 
 //
 // This is the brain behind "single click on the right bookmark": given the
@@ -24,8 +26,8 @@ import {
 //   tokenizeQuery ─────  splits what's left into REQUIRED terms and SOFT ones
 //   scoreBookmark ─────  AND over the required terms, boosts for everything else
 //
-// Matching model: every required token must hit somewhere (title / host /
-// folder / url / note / folder context) — AND semantics, so "react hooks" doesn't surface a generic
+// Matching: every required token must hit somewhere (title / host /
+// folder / url / note / tags / page metadata / folder context) — AND semantics, so "react hooks" doesn't surface a generic
 // React page. Each hit is weighted by field (title > note > host > folder > url > context) with a
 // word-boundary/prefix bonus; the date range, the soft terms and a gentle
 // recency nudge then order the survivors. Nothing but a required token can
@@ -52,6 +54,10 @@ export interface ManagerBookmark {
   folderPath: string;
   /** Optional user-authored reason or excerpt, stored only for opted-in sources. */
   note?: string;
+  /** User tags stored encrypted with the bookmark. */
+  tags?: string[];
+  /** Opt-in declared page description and keywords captured at save time. */
+  pageMeta?: string;
   /** Searchable descriptions from this folder and its ancestors. */
   folderContext?: string;
   /** chrome.bookmarks dateAdded (ms epoch); 0 when unknown. */
@@ -72,14 +78,23 @@ export const QUERY_LIMITS = {
   MAX_QUERY_CHARS: 200,
   /** Most terms we'll AND together. */
   MAX_TOKENS: 24,
-  /** Most non-gating terms (filler + temporal leftovers + AI synonyms). */
+  /** Most non-gating terms (filler + temporal leftovers + related terms). */
   MAX_SOFT_TERMS: 16,
   /** Largest N we honour in "N days/weeks/months/years ago" and "in the last
    *  N days"; a bigger number is clamped to this, never refused. */
   MAX_AGO_UNITS: 120,
 } as const;
 
-const WEIGHT = { title: 6, note: 5, host: 4, folder: 2, url: 1, context: 0.5 } as const;
+const WEIGHT = {
+  title: 6,
+  note: 5,
+  tags: 5,
+  host: 4,
+  folder: 2,
+  url: 1,
+  pageMeta: 1,
+  context: 0.5,
+} as const;
 
 /** A hit on another name for the same thing, versus the word itself. */
 const ALTERNATE_WEIGHT = 2;
@@ -96,9 +111,7 @@ const ALTERNATE_ROW_PENALTY = 0.4;
  * library with folders called "ES6", "Angular" and "Angular2" cannot be searched
  * for "javascript" or "angularjs".
  *
- * Synchronous, offline, no model, no network: it is a table already in the
- * bundle. That matters more than it sounds, because the model reaches roughly
- * 10% of users on any given day and this reaches all of them.
+ * Synchronous, offline, and local: it is a table already in the bundle.
  *
  * Deliberately NOT the shared `tokenize()`. This file refuses it for the reason
  * its own header gives — it drops one-character and stop words, which once
@@ -1165,13 +1178,10 @@ export function scoreBookmark(
   extraTerms: readonly string[] = [],
   range: DateRange | null = null,
   relatedTerms: readonly string[] = [],
+  cached: CachedBookmark = cacheBookmark(bm),
+  vocabulary: ReadonlySet<string> = new Set(cached.tokens),
 ): number {
-  const title = bm.title.toLowerCase();
-  const host = bm.host; // already normalized
-  const folder = bm.folderPath.toLowerCase();
-  const url = bm.url.toLowerCase();
-  const note = bm.note?.toLowerCase() ?? "";
-  const context = bm.folderContext?.toLowerCase().normalize("NFC") ?? "";
+  const { title, host, folder, url, note, context, tags, pageMeta } = cached;
   // A shared description can supply a missing term, but should not inflate
   // the score of every bookmark that already matches the word directly.
   const contextHit = (term: string) =>
@@ -1181,6 +1191,8 @@ export function scoreBookmark(
     scoreField(title, term, weight) +
     scoreField(host, term, weight) +
     scoreField(note, term, weight) +
+    scoreField(tags, term, weight) +
+    scoreField(pageMeta, term, weight) +
     scoreField(folder, term, weight) +
     scoreField(url, term, weight);
 
@@ -1194,6 +1206,8 @@ export function scoreBookmark(
         scoreField(title, token, WEIGHT.title) +
         scoreField(host, token, WEIGHT.host) +
         scoreField(note, token, WEIGHT.note) +
+        scoreField(tags, token, WEIGHT.tags) +
+        scoreField(pageMeta, token, WEIGHT.pageMeta) +
         scoreField(folder, token, WEIGHT.folder) +
         scoreField(url, token, WEIGHT.url);
       continue;
@@ -1206,21 +1220,7 @@ export function scoreBookmark(
     }
 
     // The literal word is nowhere. Before excluding the bookmark, try the other
-    // names for the same thing.
-    //
-    // This is the difference between a search that re-ranks and one that finds.
-    // The gate used to `return 0` here, BEFORE `extraTerms` was ever read a few
-    // lines below — so a synonym, whether from the lexicon or from the model,
-    // could only add score to a row the literal query had already matched. It
-    // could never add a row. Against the failure the evidence actually names —
-    // people forget the word they filed something under — re-ranking a list
-    // that does not contain the answer is worth nothing.
-    //
-    // On this library that is concrete: "javascript" cannot reach the folder
-    // called "ES6", and "angularjs" cannot reach either "Angular" or
-    // "Angular2", because `scoreField` is substring-only and those words share
-    // no substring. `TOPIC_LEXICON` has known they are the same thing all
-    // along; this file simply never asked it.
+    // names for the same thing, then a bounded one-edit neighbour.
     let best = 0;
     for (const alt of alternatesFor(token)) {
       // Alternates score strictly below a literal hit, so a page that really
@@ -1228,8 +1228,11 @@ export function scoreBookmark(
       best = Math.max(best, anyField(alt, ALTERNATE_WEIGHT) || contextHit(alt));
     }
     if (best === 0) {
-      // No name for this token lands anywhere. Smart search may still vouch
-      // for the row below; without it, this is where the row is excluded.
+      for (const typo of typoCandidates(token, vocabulary.size ? vocabulary : cached.tokens)) {
+        best = Math.max(best, anyField(typo, ALTERNATE_WEIGHT) || contextHit(typo));
+      }
+    }
+    if (best === 0) {
       missed = true;
       continue;
     }
@@ -1238,19 +1241,13 @@ export function scoreBookmark(
   }
 
   if (missed) {
-    // Smart search used to stop here: the gate excluded the row before the
-    // model's terms were read, so turning it on only re-ordered what plain
-    // search had already found — while the empty state offered it as the way
-    // to "match related terms" to someone with zero results. Now one related
-    // term naming the row lets it in, once per row rather than once per
-    // missing token, so a row that misses more of the query earns no more for
-    // it. At the start of a word in a field the user can see ("cost" finds
-    // "costs"), never inside one and never in the URL: a two-letter model term
-    // must not reach inside "build".
+    // One related term naming the row lets it in, once per row rather than
+    // once per missing token. Match at the start of a visible word, never
+    // inside one and never in the URL.
     let related = 0;
     for (const term of relatedTerms) {
       let hit = 0;
-      for (const field of [title, host, note, folder]) {
+      for (const field of [title, host, note, tags, pageMeta, folder]) {
         if (field && hasBoundaryHit(field, term)) hit += ALTERNATE_WEIGHT + BOUNDARY_BONUS;
       }
       related = Math.max(related, hit);
@@ -1335,16 +1332,25 @@ export function searchBookmarks(
     extra.push(t);
   }
 
-  // The model's terms alone may stand in for a missed token — see
-  // `scoreBookmark`. Bounded by the same cap as every other soft term.
   const related = [
     ...new Set((opts.extraTerms ?? []).map((term) => term.trim().toLowerCase()).filter(Boolean)),
   ].slice(0, QUERY_LIMITS.MAX_SOFT_TERMS);
 
+  const cached = bookmarkSearchCache.refresh(items);
+  const vocabulary = bookmarkSearchCache.vocabulary(cached);
   const scored: ScoredBookmark[] = [];
-  for (const bm of items) {
-    const score = scoreBookmark(bm, tokens, now, extra, temporal.range, related);
-    if (score > 0) scored.push({ bm, score });
+  for (const row of cached) {
+    const score = scoreBookmark(
+      row.bookmark,
+      tokens,
+      now,
+      extra,
+      temporal.range,
+      related,
+      row,
+      vocabulary,
+    );
+    if (score > 0) scored.push({ bm: row.bookmark, score });
   }
   scored.sort((a, b) => b.score - a.score || b.bm.dateAdded - a.bm.dateAdded);
   return opts.limit ? scored.slice(0, opts.limit) : scored;

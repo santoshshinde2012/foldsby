@@ -44,15 +44,18 @@ def package() -> None:
     manifest = json.loads((DIST / "manifest.json").read_bytes())
     version = json.loads((ROOT / "package.json").read_bytes())["version"]
     require(manifest["version"] == version and manifest["manifest_version"] == 3, "Build first")
-    require(set(manifest["permissions"]) == {"bookmarks", "storage", "scripting"}, "Check disclosures")
-    require(set(manifest["host_permissions"]) == {"https://*/*", "http://*/*"}, "Check host access")
+    require(set(manifest["permissions"]) == {"bookmarks", "storage", "scripting", "sidePanel"}, "Check disclosures")
+    require(not manifest.get("host_permissions"), "Host access must stay optional")
+    require(set(manifest["optional_host_permissions"]) == {"https://*/*", "http://*/*"}, "Check host access")
+    require(manifest.get("omnibox") == {"keyword": "fb"}, "Check omnibox")
+    require(manifest.get("side_panel") == {"default_path": "src/bookmarks-local/index.html"}, "Check side panel")
     require("connect-src 'none'" in manifest["content_security_policy"]["extension_pages"], "Check CSP")
     require(not {"key", "externally_connectable", "content_scripts", "optional_permissions",
-                 "optional_host_permissions", "update_url"} & manifest.keys(), "Unexpected manifest change")
+                 "update_url"} & manifest.keys(), "Unexpected manifest change")
     files = {}
     allowed = re.compile(
         r"(?:manifest\.json|(?:worker|bookmarks)\.js|src/bookmarks-local/index\.html|"
-        r"assets/(?:bookmarks-[\w-]+\.css|toolbar-[\w-]+\.js)|"
+        r"assets/(?:[\w-]+\.css|[\w-]+\.js)|"
         r"icons/icon-(?:16|32|48|128)\.png|_locales/\w+/messages\.json)"
     )
     for path in DIST.rglob("*"):
@@ -62,10 +65,9 @@ def package() -> None:
             require(bool(allowed.fullmatch(name)), f"Unexpected build file: {name}")
             files[name] = path.read_bytes()
     expected = {"manifest.json", "worker.js", "bookmarks.js", "src/bookmarks-local/index.html"}
-    require(expected <= files.keys() and len(files) == 26, "Incomplete or unexpected build")
-    for kind in ("css", "js"):
-        require(sum(k.startswith("assets/") and k.endswith("." + kind) for k in files) == 1,
-                f"Missing or duplicated asset of type {kind}")
+    require(expected <= files.keys() and len(files) >= 26, "Incomplete or unexpected build")
+    require(sum(k.startswith("assets/") and k.endswith(".css") for k in files) == 1, "Missing stylesheet")
+    require(sum(k.startswith("assets/") and k.endswith(".js") for k in files) >= 1, "Missing script chunk")
     for size in (16, 32, 48, 128):
         path = manifest["icons"][str(size)]
         require(files[path] == (ROOT / path).read_bytes(), "Icon mismatch")
@@ -99,7 +101,7 @@ def package() -> None:
         kit[path.relative_to(ROOT).as_posix()] = path.read_bytes()
     disclosures = (STORE / "permissions.md").read_text(encoding="utf8")
     fields = re.findall(r"^## (.+?)\n(?:(?!^## ).)*?^> (.+?)$", disclosures, re.M | re.S)
-    require(len(fields) == 6 and all(len(body) <= 1000 for _, body in fields), "Check privacy answers")
+    require(len(fields) == 7 and all(len(body) <= 1000 for _, body in fields), "Check privacy answers")
     data = {"version": version, "installer": installer.name, "descriptions": text, "fields": fields,
             "shots": [p.name for p in shots], "review": kit["store/reviewer-notes.txt"].decode().strip(),
             "title": json.loads(files["_locales/en/messages.json"])["bookmarks_local_title"]["message"],

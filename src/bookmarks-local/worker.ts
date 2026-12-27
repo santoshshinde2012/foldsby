@@ -1,6 +1,5 @@
 import { CONSENT_KEY, hasConsent } from "./consent";
 import { getFilingRulesForRecovery } from "../lib/bookmarks/db";
-import { getManagerData } from "../lib/bookmarks/manager";
 import { learnChoice } from "./suggestions/learning";
 import { correction, fromCreation, propose } from "./suggestions/observe";
 import {
@@ -15,6 +14,10 @@ import {
 } from "./suggestions/session";
 import { showLibrary, updateToolbar } from "./suggestions/toolbar";
 import { closePageReview, connectPageReview, showPageReview } from "./suggestions/page-review";
+import { captureSavedPageMetadata } from "./capture-metadata";
+import { registerOmnibox } from "./omnibox";
+import { registerCommands } from "./commands";
+import { loadLibrary } from "./library-data";
 
 // Chrome owns Ctrl+D. Observe native saves and register listeners synchronously
 // on every MV3 wake. A page card never opens an extension popup on its own.
@@ -23,6 +26,12 @@ const open = () => {
 };
 chrome.action.onClicked.addListener(open);
 chrome.runtime.onConnect.addListener(connectPageReview);
+registerOmnibox();
+registerCommands();
+void chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: false }).catch(() => undefined);
+chrome.runtime.onStartup.addListener(() => {
+  void chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: false }).catch(() => undefined);
+});
 // The first-run page is also the normal library entry point. Closing it
 // leaves Foldsby dormant until the user opens it again from the toolbar.
 chrome.runtime.onInstalled.addListener(({ reason }) => {
@@ -62,7 +71,8 @@ chrome.bookmarks.onCreated.addListener((_id, node) => {
     if (request !== revision || !(await suggestionsEnabled())) return;
     const saved = fromCreation(node, when);
     if (!saved) return;
-    const [tree, rules] = await Promise.all([getManagerData(), getFilingRulesForRecovery()]);
+    if (saved.url) await captureSavedPageMetadata(saved.id, saved.url);
+    const [tree, rules] = await Promise.all([loadLibrary(), getFilingRulesForRecovery()]);
     if (request === revision) await rememberSave(propose(saved, tree, rules));
   });
 });
@@ -81,7 +91,7 @@ chrome.bookmarks.onMoved.addListener((id, info) => {
     // answer to the initial suggestion.
     await rememberSave(null);
     if (info.oldParentId !== saved.parentId || !(await suggestionsEnabled())) return;
-    const choice = correction(saved, await getManagerData(), info.parentId, when);
+    const choice = correction(saved, await loadLibrary(), info.parentId, when);
     if (choice) await learnChoice(choice.bookmark, choice.folder, when);
   });
 });
@@ -90,7 +100,7 @@ chrome.bookmarks.onChanged.addListener((id) =>
     const saved = await recentSave();
     if (!saved) return;
     if (id === saved.id && (await suggestionsEnabled())) {
-      await rememberSave(propose(saved, await getManagerData(), await getFilingRulesForRecovery()));
+      await rememberSave(propose(saved, await loadLibrary(), await getFilingRulesForRecovery()));
     } else if (saved.ancestors.includes(id)) {
       await rememberSave(null);
     }

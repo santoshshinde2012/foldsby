@@ -19,7 +19,7 @@
     }
   },
   "bookmarks_assistant_duplicate_hint": {
-    "message": "コピーは正規化したURLが一致します。追跡パラメーターや一部のURLの違いは無視します。削除前に元のURLとフォルダーを確認してください。"
+    "message": "Copies share a normalized URL; tracking parameters and some URL variants are ignored. Review the original URLs and folders before deleting. Undo restores the last deleted duplicate in this session."
   },
   "bookmarks_assistant_duplicates": {
     "message": "重複を確認"
@@ -742,7 +742,7 @@
     "message": "整理候補を確認"
   },
   "cleanup_intro": {
-    "message": "プレビューのみです。移動や削除は行われません。今後の保存に使うフォルダは残しておきましょう。"
+    "message": "Review suggested folder cleanup, then apply the selected changes. Empty folders are removed only after confirmation."
   },
   "cleanup_merge": {
     "message": "似ているフォルダ"
@@ -857,5 +857,59 @@
   },
   "cleanup_related": {
     "message": "関連する話題"
+  },
+  "command_open_library": {
+    "message": "Open the Foldsby library"
+  },
+  "command_open_side_panel": {
+    "message": "Open the Foldsby side panel"
+  },
+  "bookmarks_tags": {
+    "message": "Tags"
+  },
+  "bookmarks_tags_placeholder": {
+    "message": "Comma-separated tags"
+  },
+  "bookmarks_backup_export": {
+    "message": "Export backup"
+  },
+  "bookmarks_backup_import": {
+    "message": "Import backup"
+  },
+  "bookmarks_backup_failed": {
+    "message": "Could not export a backup."
+  },
+  "bookmarks_backup_invalid": {
+    "message": "That file is not a valid Foldsby backup."
+  },
+  "bookmarks_duplicate_undo": {
+    "message": "A duplicate bookmark was deleted."
+  },
+  "bookmarks_metadata_capture": {
+    "message": "Capture page descriptions when saving"
+  },
+  "bookmarks_metadata_help": {
+    "message": "When enabled, Foldsby stores the page description and keywords from the saved tab. Article text is never read."
+  },
+  "bookmarks_allow_site_access": {
+    "message": "Allow site access"
+  },
+  "cleanup_select": {
+    "message": "Select"
+  },
+  "cleanup_apply": {
+    "message": "Apply selected"
+  },
+  "cleanup_confirm_apply": {
+    "message": "Confirm empty folder removal"
+  },
+  "cleanup_confirm_empty": {
+    "message": "This will remove empty folders. Confirm to continue."
+  },
+  "bookmarks_backup_exported": {
+    "message": "Backup downloaded."
+  },
+  "bookmarks_backup_imported": {
+    "message": "Backup imported."
   }
 }
