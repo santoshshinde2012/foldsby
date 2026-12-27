@@ -734,5 +734,89 @@
   },
   "organize_branch": {
     "message": "サブフォルダを含む"
+  },
+  "cleanup_title": {
+    "message": "フォルダの整理"
+  },
+  "cleanup_review": {
+    "message": "整理候補を確認"
+  },
+  "cleanup_intro": {
+    "message": "プレビューのみです。移動や削除は行われません。今後の保存に使うフォルダは残しておきましょう。"
+  },
+  "cleanup_merge": {
+    "message": "似ているフォルダ"
+  },
+  "cleanup_empty": {
+    "message": "空のフォルダ"
+  },
+  "cleanup_single": {
+    "message": "ブックマークが 1 件"
+  },
+  "cleanup_none": {
+    "message": "このグループに提案はありません。"
+  },
+  "cleanup_names": {
+    "message": "これらのフォルダの名前は実質的に同じです。"
+  },
+  "cleanup_pages": {
+    "message": "これらのフォルダには共通のページが保存されています。"
+  },
+  "cleanup_overlap": {
+    "message": "名前が似ていて、内容にも関連があります。"
+  },
+  "cleanup_vacant": {
+    "message": "ブックマークもサブフォルダもありません。このフォルダの削除を検討してください。"
+  },
+  "cleanup_site": {
+    "message": "同じサイトのページがすでに複数保存されています。"
+  },
+  "cleanup_topic": {
+    "message": "このブックマークはフォルダのテーマに合っています。"
+  },
+  "cleanup_parent": {
+    "message": "このブックマークは親フォルダの内容に合っています。"
+  },
+  "cleanup_merge_into": {
+    "message": "統合先の候補"
+  },
+  "cleanup_move_to": {
+    "message": "ブックマークの移動先候補"
+  },
+  "cleanup_more": {
+    "message": "もっと見る"
+  },
+  "cleanup_skipped": {
+    "message": "独自の検索用キーワードを設定したフォルダは残します。一致が明確でない場合は提案しません。"
+  },
+  "cleanup_combine": {
+    "message": "新しいフォルダへの統合候補"
+  },
+  "cleanup_family": {
+    "message": "フォルダ名と保存したサイトから、共通のテーマが見つかりました。"
+  },
+  "cleanup_answers": {
+    "message": "技術系Q&A"
+  },
+  "cleanup_design": {
+    "message": "デザインツール"
+  },
+  "cleanup_courses": {
+    "message": "オンライン講座"
+  },
+  "cleanup_cloud": {
+    "message": "クラウドホスティング"
+  },
+  "cleanup_css": {
+    "message": "CSS資料"
+  },
+  "cleanup_playgrounds": {
+    "message": "コード実験環境"
+  },
+  "cleanup_media": {
+    "message": "ストックフォト"
+  },
+  "cleanup_subject": {
+    "message": "異なるサイトのページタイトルに共通のテーマがあります。"
   }
 }

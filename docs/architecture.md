@@ -84,6 +84,28 @@ including bookmark IDs, titles, URLs, parents and creation dates. Reopen
 Settings after a stale review to build a new proposal. Chrome can still
 change during a write.
 
+The [cleanup review](../src/bookmarks-local/folders/CleanupReview.tsx)
+starts a separate scan on demand. It reads live filing destinations without
+migrating legacy rules. The [policy](../src/bookmarks-local/folders/cleanup.ts)
+accepts values, a localized collection label function and a cancellation
+checkpoint. It emits IDs, reason codes and optional new collection names.
+These proposals have no route to the edit planner or a bookmark writer.
+
+- The [profiles](../src/bookmarks-local/folders/cleanup-signals.ts) reuse page
+  classification. One ineligible direct URL excludes the folder. User keywords,
+  learned destinations, protected folders and common queue labels are excluded.
+  An explicit child index keeps a branch with zero bookmarks out of the empty list.
+- [Merge matching](../src/bookmarks-local/folders/cleanup-merges.ts) compares
+  leaves within one parent and sync scope. It distinguishes versions, checks
+  conflicting subjects and reserves both sides before considering singletons.
+- [Singleton ranking](../src/bookmarks-local/folders/cleanup-singles.ts) looks
+  for an appropriate parent or a populated sibling. Both indexes bound common
+  candidate lists. Ties and duplicate placements are suppressed.
+- [Collections](../src/bookmarks-local/folders/cleanup-groups.ts) require
+  matching labels and verified site families, or a specific title topic across
+  independent site-named singletons. An existing sibling or parent with the
+  proposed name blocks the suggestion. The view paginates longer lists.
+
 The [folder editor](../src/bookmarks-local/folders/FolderEditor.tsx) works on
 drafts. The [planner](../src/bookmarks-local/folders/refactor-plan.ts)
 checks a snapshot and computes new paths for edited folders and descendants.

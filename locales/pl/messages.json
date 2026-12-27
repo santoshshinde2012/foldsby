@@ -782,5 +782,89 @@
   },
   "organize_branch": {
     "message": "Obejmuje podfoldery"
+  },
+  "cleanup_title": {
+    "message": "Porządkowanie folderów"
+  },
+  "cleanup_review": {
+    "message": "Sprawdź propozycje porządkowania"
+  },
+  "cleanup_intro": {
+    "message": "To tylko podgląd. Nic nie zostanie przeniesione ani usunięte. Zachowaj foldery, w których chcesz później zapisywać zakładki."
+  },
+  "cleanup_merge": {
+    "message": "Podobne foldery"
+  },
+  "cleanup_empty": {
+    "message": "Puste foldery"
+  },
+  "cleanup_single": {
+    "message": "Jedna zakładka"
+  },
+  "cleanup_none": {
+    "message": "Brak sugestii w tej grupie."
+  },
+  "cleanup_names": {
+    "message": "Nazwy tych folderów są w zasadzie takie same."
+  },
+  "cleanup_pages": {
+    "message": "W tych folderach zapisano część tych samych stron."
+  },
+  "cleanup_overlap": {
+    "message": "Podobne nazwy i powiązane treści."
+  },
+  "cleanup_vacant": {
+    "message": "Ten folder nie zawiera zakładek ani podfolderów. Rozważ jego usunięcie."
+  },
+  "cleanup_site": {
+    "message": "Jest tu już kilka stron z tej samej witryny."
+  },
+  "cleanup_topic": {
+    "message": "Zakładka pasuje do tematyki tego folderu."
+  },
+  "cleanup_parent": {
+    "message": "Zakładka pasuje do folderu nadrzędnego."
+  },
+  "cleanup_merge_into": {
+    "message": "Rozważ połączenie z folderem"
+  },
+  "cleanup_move_to": {
+    "message": "Rozważ przeniesienie zakładki do folderu"
+  },
+  "cleanup_more": {
+    "message": "Pokaż więcej"
+  },
+  "cleanup_skipped": {
+    "message": "Foldery z własnym kontekstem wyszukiwania są zachowywane. Niepewne dopasowania są pomijane."
+  },
+  "cleanup_combine": {
+    "message": "Rozważ połączenie w nowym folderze"
+  },
+  "cleanup_family": {
+    "message": "Nazwy folderów i zapisane witryny wskazują na ten sam temat."
+  },
+  "cleanup_answers": {
+    "message": "Pytania i odpowiedzi techniczne"
+  },
+  "cleanup_design": {
+    "message": "Narzędzia do projektowania"
+  },
+  "cleanup_courses": {
+    "message": "Kursy online"
+  },
+  "cleanup_cloud": {
+    "message": "Hosting w chmurze"
+  },
+  "cleanup_css": {
+    "message": "Materiały o CSS"
+  },
+  "cleanup_playgrounds": {
+    "message": "Piaskownice do kodu"
+  },
+  "cleanup_media": {
+    "message": "Zdjęcia stockowe"
+  },
+  "cleanup_subject": {
+    "message": "Tytuły stron z różnych witryn łączy wspólny temat."
   }
 }

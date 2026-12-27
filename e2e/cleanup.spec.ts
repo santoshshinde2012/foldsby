@@ -1,0 +1,105 @@
+import type { Locator, Page } from "@playwright/test";
+import { expect, test } from "./fixtures";
+
+async function openCleanup(page: Page) {
+  await page.getByRole("button", { name: "Settings", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "Settings" });
+  await dialog.getByRole("button", { name: "Review cleanup" }).click();
+  await expect(dialog.getByRole("heading", { name: "Folder cleanup" })).toBeVisible();
+  return dialog;
+}
+
+function snapshot(page: Page) {
+  return page.evaluate(async () => ({
+    tree: await chrome.bookmarks.getTree(),
+    local: await chrome.storage.local.get(null),
+  }));
+}
+
+async function previewOnly(dialog: Locator) {
+  await expect(dialog.getByRole("checkbox")).toHaveCount(0);
+  await expect(
+    dialog.getByRole("button", { name: /^(Apply|Delete|Remove|Merge|Move)\b/ }),
+  ).toHaveCount(0);
+}
+
+test("review similar, single-bookmark and empty folders without changing Chrome or local storage", async ({
+  library,
+}) => {
+  await library.evaluate(async () => {
+    const root = (await chrome.bookmarks.getTree())[0]!.children!.find(
+      (folder) => folder.folderType === "other",
+    )!;
+    const folder = async (title: string, parentId = root.id) =>
+      (await chrome.bookmarks.create({ parentId, title })).id;
+    const page = (parentId: string, title: string, url: string) =>
+      chrome.bookmarks.create({ parentId, title, url });
+    await folder("Inbox");
+    await folder("Old notes", await folder("Projects"));
+    await page(await folder("Docs"), "React effects", "https://react.dev/learn/effects");
+    const docs = await folder("Documentation");
+    await page(docs, "React forms", "https://react.dev/learn/forms");
+    await page(docs, "React state", "https://react.dev/learn/state");
+    await page(await folder("Unsplash"), "Dunes", "https://unsplash.com/photos/dunes");
+    await page(await folder("Pexels"), "Mountain lake", "https://pexels.com/photo/lake");
+  });
+  await expect(library.getByRole("link", { name: "Mountain lake" })).toBeVisible();
+  const before = await snapshot(library);
+  const dialog = await openCleanup(library);
+  const paths = dialog.locator("bdi");
+  await expect(
+    dialog.getByRole("button", { name: /^Similar folders · 1/, pressed: true }),
+  ).toBeVisible();
+  await expect(paths).toHaveText(["Other bookmarks / Docs", "Other bookmarks / Documentation"]);
+  await expect(dialog.locator("bdi + span")).toHaveText(["1"]);
+  await expect(dialog.getByText("These folders have equivalent names.")).toBeVisible();
+  await previewOnly(dialog);
+
+  await dialog.getByRole("button", { name: /^One bookmark · 1/ }).click();
+  await expect(paths).toHaveText([
+    "Other bookmarks / Unsplash",
+    "Other bookmarks / Pexels",
+    "Other bookmarks / Stock photos",
+  ]);
+  await expect(dialog.locator("bdi + span")).toHaveText(["1", "1"]);
+  await expect(dialog.getByText("Consider combining in a new folder")).toBeVisible();
+  await previewOnly(dialog);
+
+  await dialog.getByRole("button", { name: /^Empty folders · 1/ }).click();
+  await expect(paths).toHaveText(["Other bookmarks / Projects / Old notes"]);
+  await previewOnly(dialog);
+  await dialog.getByRole("button", { name: "Back to editing" }).click();
+  await expect(dialog.getByRole("button", { name: "Review cleanup" })).toBeVisible();
+  await expect(dialog.getByRole("button", { name: /^Review changes/ })).toHaveCount(0);
+  expect(await snapshot(library)).toEqual(before);
+});
+
+test("default to the first nonempty group and filter a longer review without changing its contents", async ({
+  library,
+}) => {
+  await library.evaluate(async () => {
+    const root = (await chrome.bookmarks.getTree())[0]!.children!.find(
+      (folder) => folder.folderType === "other",
+    )!;
+    for (let i = 1; i <= 9; i++)
+      await chrome.bookmarks.create({ parentId: root.id, title: "Shelf " + i });
+  });
+  await library.reload();
+  const dialog = await openCleanup(library);
+  const paths = dialog.locator("bdi");
+  await expect(
+    dialog.getByRole("button", { name: /^Empty folders · 9/, pressed: true }),
+  ).toBeVisible();
+  await expect(paths).toHaveCount(9);
+  const filter = dialog.getByRole("searchbox", { name: "Filter folders" });
+  await filter.fill("shelf 7");
+  await expect(paths).toHaveText(["Other bookmarks / Shelf 7"]);
+  await filter.fill("absent");
+  await expect(paths).toHaveCount(0);
+  await expect(dialog.getByText("No matching folders")).toBeVisible();
+  await filter.clear();
+  await expect(paths).toHaveCount(9);
+  await dialog.getByRole("button", { name: /^Similar folders/ }).click();
+  await expect(dialog.getByText("No suggestions in this group.")).toBeVisible();
+  await previewOnly(dialog);
+});

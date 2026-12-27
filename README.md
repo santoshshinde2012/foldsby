@@ -109,6 +109,25 @@ subfolders, since a few direct pages could misrepresent an entire branch.
 Search terms come from repeated evidence and a built-in vocabulary.
 Saved keywords stay in place.
 
+### Review folder cleanup
+
+Open **Settings → Review cleanup** with no pending edits. The review shows
+current paths, bookmark counts and the reason for each suggestion.
+
+![Reviewing similar folders without editing bookmarks](docs/cleanup.png)
+
+| Group               | What to look for                                                                                                                              |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Similar folders** | Equivalent sibling names such as **Docs** and **Documentation**, overlapping saved pages, or related collections that could share a new home. |
+| **One bookmark**    | A good existing destination for a lone page, or a new collection for related pages from different sites.                                      |
+| **Empty folders**   | Only folders without bookmarks **and** without subfolders. Keep any you plan to use again.                                                    |
+
+This screen is **preview only**. It has no Apply or Delete button. A proposed
+new folder is a name to consider. Foldsby never creates it during review.
+Folders with their own search keywords, learned destinations, managed
+folders and ambiguous matches are skipped. Reopen Settings to refresh the
+snapshot after changes in Chrome.
+
 ### Edit folders yourself
 
 ![Editing the search context for a folder](store/screenshots/02-folder-context.png)

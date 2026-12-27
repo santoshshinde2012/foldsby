@@ -1,6 +1,6 @@
 # Foldsby privacy policy
 
-**Last updated December 27, 2026** · Foldsby 1.0.9 for Chrome
+**Last updated December 28, 2026** · Foldsby 1.0.10 for Chrome
 
 Foldsby helps you find and organize your Chrome bookmarks. It processes your
 data in your browser. The extension sends no bookmarks, notes, folder keywords,
@@ -29,6 +29,11 @@ the toolbar icon.
   It does not visit saved pages, use private notes to generate suggestions or
   store a separate analysis history. You choose which names, moves and
   keywords to apply. Chrome may sync approved folder edits independently.
+- **Folder cleanup.** When you choose **Review cleanup**, Foldsby checks
+  the Settings snapshot for similar folders, empty folders and folders with
+  one bookmark. It checks local keywords and learned folder names to protect
+  existing destinations. Suggestions stay in memory. This screen cannot
+  create, merge, move or delete anything.
 - **Search, notes and keywords.** Foldsby matches queries against bookmarks,
   notes and your folder keywords. Keywords help find bookmarks in a folder and
   its subfolders. Foldsby does not keep a search history.

@@ -766,5 +766,89 @@
   },
   "organize_branch": {
     "message": "Include le sottocartelle"
+  },
+  "cleanup_title": {
+    "message": "Pulizia delle cartelle"
+  },
+  "cleanup_review": {
+    "message": "Esamina le proposte di pulizia"
+  },
+  "cleanup_intro": {
+    "message": "È solo un’anteprima. Nessun elemento viene spostato o eliminato. Conserva le cartelle che intendi usare per i prossimi preferiti."
+  },
+  "cleanup_merge": {
+    "message": "Cartelle simili"
+  },
+  "cleanup_empty": {
+    "message": "Cartelle vuote"
+  },
+  "cleanup_single": {
+    "message": "Un solo preferito"
+  },
+  "cleanup_none": {
+    "message": "Nessun suggerimento in questo gruppo."
+  },
+  "cleanup_names": {
+    "message": "Queste cartelle hanno nomi equivalenti."
+  },
+  "cleanup_pages": {
+    "message": "Queste cartelle hanno alcune pagine salvate in comune."
+  },
+  "cleanup_overlap": {
+    "message": "Nomi simili e contenuti correlati."
+  },
+  "cleanup_vacant": {
+    "message": "La cartella non contiene preferiti né sottocartelle. Valuta se eliminarla."
+  },
+  "cleanup_site": {
+    "message": "Qui sono già salvate diverse pagine dello stesso sito."
+  },
+  "cleanup_topic": {
+    "message": "Il preferito è in tema con questa cartella."
+  },
+  "cleanup_parent": {
+    "message": "Il preferito è adatto alla cartella superiore."
+  },
+  "cleanup_merge_into": {
+    "message": "Valuta se unire la cartella a"
+  },
+  "cleanup_move_to": {
+    "message": "Valuta se spostare il preferito in"
+  },
+  "cleanup_more": {
+    "message": "Mostra altro"
+  },
+  "cleanup_skipped": {
+    "message": "Le cartelle con un contesto di ricerca personalizzato vengono conservate. Le corrispondenze incerte vengono ignorate."
+  },
+  "cleanup_combine": {
+    "message": "Valuta se riunirle in una nuova cartella"
+  },
+  "cleanup_family": {
+    "message": "I nomi delle cartelle e i siti salvati rimandano allo stesso argomento."
+  },
+  "cleanup_answers": {
+    "message": "Domande e risposte tecniche"
+  },
+  "cleanup_design": {
+    "message": "Strumenti di design"
+  },
+  "cleanup_courses": {
+    "message": "Corsi online"
+  },
+  "cleanup_cloud": {
+    "message": "Hosting cloud"
+  },
+  "cleanup_css": {
+    "message": "Risorse CSS"
+  },
+  "cleanup_playgrounds": {
+    "message": "Ambienti di prova del codice"
+  },
+  "cleanup_media": {
+    "message": "Foto stock"
+  },
+  "cleanup_subject": {
+    "message": "I titoli di pagine di siti diversi hanno un argomento in comune."
   }
 }

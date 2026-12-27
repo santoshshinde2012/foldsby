@@ -1,6 +1,11 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { BOOKMARK_DATA_KEYS as keys } from "./data-keys";
-import { BookmarkStoreReadError, getFilingRulesForRecovery, learnFiling } from "./db";
+import {
+  BookmarkStoreReadError,
+  getFilingRulesForRecovery,
+  learnedFolderNames,
+  learnFiling,
+} from "./db";
 import { getBookmarkKnowledgeReview, setBookmarkKnowledge } from "./knowledge";
 
 vi.unmock("./private-collections");
@@ -143,4 +148,14 @@ it("aborts when a new key cannot be persisted, never falling back to plain rows"
   loadKey.mockRejectedValueOnce(new Error("Key store unavailable"));
   await expect(setBookmarkKnowledge(note.bookmarkId, note.url, note.note)).rejects.toThrow();
   expect(set).not.toHaveBeenCalled();
+});
+
+it("reads live filing destinations for cleanup without migrating the ledger, including on error", async () => {
+  const { values, set } = storage();
+  values[keys.rules] = [rule, { ...rule, key: "retired.example", folderName: "Old", misses: 50 }];
+  expect(await learnedFolderNames()).toEqual(["Private study"]);
+  values[keys.rules] = [{}];
+  await expect(learnedFolderNames()).rejects.toThrow();
+  expect(set).not.toHaveBeenCalled();
+  expect(loadKey).not.toHaveBeenCalled();
 });

@@ -734,5 +734,89 @@
   },
   "organize_branch": {
     "message": "包含子資料夾"
+  },
+  "cleanup_title": {
+    "message": "資料夾清理"
+  },
+  "cleanup_review": {
+    "message": "查看清理建議"
+  },
+  "cleanup_intro": {
+    "message": "這只是預覽，不會移動或刪除任何項目。請保留日後打算用來儲存書籤的資料夾。"
+  },
+  "cleanup_merge": {
+    "message": "相似的資料夾"
+  },
+  "cleanup_empty": {
+    "message": "空白資料夾"
+  },
+  "cleanup_single": {
+    "message": "只有一個書籤"
+  },
+  "cleanup_none": {
+    "message": "這個群組目前沒有建議。"
+  },
+  "cleanup_names": {
+    "message": "這些資料夾的名稱實質上相同。"
+  },
+  "cleanup_pages": {
+    "message": "這些資料夾中有部分相同的網頁。"
+  },
+  "cleanup_overlap": {
+    "message": "名稱相似，內容也有關聯。"
+  },
+  "cleanup_vacant": {
+    "message": "這個資料夾沒有書籤或子資料夾，可以考慮刪除。"
+  },
+  "cleanup_site": {
+    "message": "這裡已儲存來自同一網站的多個網頁。"
+  },
+  "cleanup_topic": {
+    "message": "這個書籤符合資料夾的主題。"
+  },
+  "cleanup_parent": {
+    "message": "這個書籤適合放在上層資料夾。"
+  },
+  "cleanup_merge_into": {
+    "message": "建議合併到"
+  },
+  "cleanup_move_to": {
+    "message": "建議將書籤移至"
+  },
+  "cleanup_more": {
+    "message": "顯示更多"
+  },
+  "cleanup_skipped": {
+    "message": "設有自訂搜尋關鍵字的資料夾會予以保留。無法確定是否相符時會略過。"
+  },
+  "cleanup_combine": {
+    "message": "建議合併到新資料夾"
+  },
+  "cleanup_family": {
+    "message": "從資料夾名稱和已儲存的網站來看，這些資料夾的主題相同。"
+  },
+  "cleanup_answers": {
+    "message": "技術問答"
+  },
+  "cleanup_design": {
+    "message": "設計工具"
+  },
+  "cleanup_courses": {
+    "message": "線上課程"
+  },
+  "cleanup_cloud": {
+    "message": "雲端代管"
+  },
+  "cleanup_css": {
+    "message": "CSS 資源"
+  },
+  "cleanup_playgrounds": {
+    "message": "程式碼實驗場"
+  },
+  "cleanup_media": {
+    "message": "圖庫照片"
+  },
+  "cleanup_subject": {
+    "message": "不同網站的網頁標題有共同的主題。"
   }
 }

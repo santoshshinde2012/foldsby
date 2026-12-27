@@ -323,6 +323,15 @@ function learnedRules(
   return rows;
 }
 
+/** Only names leave the rule ledger. Opening a preview must not write even
+ * when a profile still has rules from before encrypted storage. */
+export async function learnedFolderNames(): Promise<string[]> {
+  return serialize(async () => {
+    const rules = await readCollection(RULES_KEY, parseRules, { migrate: false });
+    return rules.filter(isRuleLive).map((rule) => rule.folderName);
+  });
+}
+
 /** Recovery reads must not mistake an unavailable ledger for an empty one. */
 export async function getFilingRulesForRecovery(): Promise<FilingRule[]> {
   // A first read of legacy data can migrate it. Share the writer's lock.

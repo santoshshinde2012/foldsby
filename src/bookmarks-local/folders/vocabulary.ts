@@ -49,6 +49,7 @@ const communities: Product[] = [
     keywords: [...answers, "system administration"],
   },
 ];
+export const productFamilies = { cleanup_answers: communities, cleanup_design: apps };
 const technical = [
   ...communities.flatMap((site) => site.hosts),
   ...[

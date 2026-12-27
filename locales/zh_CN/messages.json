@@ -734,5 +734,89 @@
   },
   "organize_branch": {
     "message": "包含子文件夹"
+  },
+  "cleanup_title": {
+    "message": "文件夹清理"
+  },
+  "cleanup_review": {
+    "message": "查看清理建议"
+  },
+  "cleanup_intro": {
+    "message": "这只是预览，不会移动或删除任何内容。请保留打算继续用来保存书签的文件夹。"
+  },
+  "cleanup_merge": {
+    "message": "相似文件夹"
+  },
+  "cleanup_empty": {
+    "message": "空文件夹"
+  },
+  "cleanup_single": {
+    "message": "只有一个书签"
+  },
+  "cleanup_none": {
+    "message": "此组暂无建议。"
+  },
+  "cleanup_names": {
+    "message": "这些文件夹的名称实质相同。"
+  },
+  "cleanup_pages": {
+    "message": "这些文件夹中保存了部分相同的网页。"
+  },
+  "cleanup_overlap": {
+    "message": "名称相似，内容相关。"
+  },
+  "cleanup_vacant": {
+    "message": "此文件夹中没有书签或子文件夹，可以考虑删除。"
+  },
+  "cleanup_site": {
+    "message": "这里已保存了多个来自同一网站的网页。"
+  },
+  "cleanup_topic": {
+    "message": "此书签与该文件夹的主题相符。"
+  },
+  "cleanup_parent": {
+    "message": "此书签适合放在上级文件夹中。"
+  },
+  "cleanup_merge_into": {
+    "message": "建议合并到"
+  },
+  "cleanup_move_to": {
+    "message": "建议将书签移至"
+  },
+  "cleanup_more": {
+    "message": "显示更多"
+  },
+  "cleanup_skipped": {
+    "message": "保留设有自定义搜索关键词的文件夹。匹配关系不明确时会跳过。"
+  },
+  "cleanup_combine": {
+    "message": "建议合并到新文件夹"
+  },
+  "cleanup_family": {
+    "message": "文件夹名称和已保存的网站都指向同一主题。"
+  },
+  "cleanup_answers": {
+    "message": "技术问答"
+  },
+  "cleanup_design": {
+    "message": "设计工具"
+  },
+  "cleanup_courses": {
+    "message": "在线课程"
+  },
+  "cleanup_cloud": {
+    "message": "云托管"
+  },
+  "cleanup_css": {
+    "message": "CSS 资源"
+  },
+  "cleanup_playgrounds": {
+    "message": "代码沙盒"
+  },
+  "cleanup_media": {
+    "message": "图库照片"
+  },
+  "cleanup_subject": {
+    "message": "不同网站的网页标题有共同的主题。"
   }
 }

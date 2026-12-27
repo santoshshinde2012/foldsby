@@ -766,5 +766,89 @@
   },
   "organize_branch": {
     "message": "Inclui subpastas"
+  },
+  "cleanup_title": {
+    "message": "Limpeza de pastas"
+  },
+  "cleanup_review": {
+    "message": "Rever sugestões de limpeza"
+  },
+  "cleanup_intro": {
+    "message": "Esta é apenas uma pré-visualização. Nada é movido ou eliminado. Mantenha as pastas que pretende usar para guardar novos marcadores."
+  },
+  "cleanup_merge": {
+    "message": "Pastas semelhantes"
+  },
+  "cleanup_empty": {
+    "message": "Pastas vazias"
+  },
+  "cleanup_single": {
+    "message": "Um marcador"
+  },
+  "cleanup_none": {
+    "message": "Não há sugestões neste grupo."
+  },
+  "cleanup_names": {
+    "message": "Estas pastas têm nomes equivalentes."
+  },
+  "cleanup_pages": {
+    "message": "Estas pastas têm páginas guardadas em comum."
+  },
+  "cleanup_overlap": {
+    "message": "Nomes semelhantes e conteúdos relacionados."
+  },
+  "cleanup_vacant": {
+    "message": "Não há marcadores nem subpastas. Considere eliminar esta pasta."
+  },
+  "cleanup_site": {
+    "message": "Já estão aqui guardadas várias páginas do mesmo site."
+  },
+  "cleanup_topic": {
+    "message": "O marcador corresponde ao tema desta pasta."
+  },
+  "cleanup_parent": {
+    "message": "O marcador enquadra-se na pasta de nível superior."
+  },
+  "cleanup_merge_into": {
+    "message": "Considere unir esta pasta a"
+  },
+  "cleanup_move_to": {
+    "message": "Considere mover o marcador para"
+  },
+  "cleanup_more": {
+    "message": "Mostrar mais"
+  },
+  "cleanup_skipped": {
+    "message": "As pastas com contexto de pesquisa personalizado são mantidas. As correspondências incertas são ignoradas."
+  },
+  "cleanup_combine": {
+    "message": "Considere agrupá-las numa nova pasta"
+  },
+  "cleanup_family": {
+    "message": "Os nomes das pastas e os sites guardados apontam para o mesmo tema."
+  },
+  "cleanup_answers": {
+    "message": "Perguntas e respostas técnicas"
+  },
+  "cleanup_design": {
+    "message": "Ferramentas de design"
+  },
+  "cleanup_courses": {
+    "message": "Cursos online"
+  },
+  "cleanup_cloud": {
+    "message": "Alojamento na nuvem"
+  },
+  "cleanup_css": {
+    "message": "Recursos de CSS"
+  },
+  "cleanup_playgrounds": {
+    "message": "Ambientes de teste de código"
+  },
+  "cleanup_media": {
+    "message": "Fotografias de stock"
+  },
+  "cleanup_subject": {
+    "message": "Os títulos de páginas de sites diferentes têm um tema em comum."
   }
 }

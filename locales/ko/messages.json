@@ -734,5 +734,89 @@
   },
   "organize_branch": {
     "message": "하위 폴더 포함"
+  },
+  "cleanup_title": {
+    "message": "폴더 정리"
+  },
+  "cleanup_review": {
+    "message": "정리 제안 검토"
+  },
+  "cleanup_intro": {
+    "message": "미리보기입니다. 항목을 이동하거나 삭제하지 않습니다. 앞으로 북마크를 저장할 폴더는 남겨 두세요."
+  },
+  "cleanup_merge": {
+    "message": "비슷한 폴더"
+  },
+  "cleanup_empty": {
+    "message": "빈 폴더"
+  },
+  "cleanup_single": {
+    "message": "북마크 1개"
+  },
+  "cleanup_none": {
+    "message": "이 그룹에는 제안이 없습니다."
+  },
+  "cleanup_names": {
+    "message": "이 폴더들의 이름은 사실상 같습니다."
+  },
+  "cleanup_pages": {
+    "message": "이 폴더들에 공통으로 저장된 페이지가 있습니다."
+  },
+  "cleanup_overlap": {
+    "message": "이름이 비슷하고 내용도 관련이 있습니다."
+  },
+  "cleanup_vacant": {
+    "message": "북마크나 하위 폴더가 없습니다. 이 폴더를 삭제해도 될지 확인해 보세요."
+  },
+  "cleanup_site": {
+    "message": "같은 사이트의 여러 페이지가 이미 여기에 저장되어 있습니다."
+  },
+  "cleanup_topic": {
+    "message": "북마크가 이 폴더의 주제와 일치합니다."
+  },
+  "cleanup_parent": {
+    "message": "북마크가 상위 폴더의 주제에 맞습니다."
+  },
+  "cleanup_merge_into": {
+    "message": "병합할 폴더 추천"
+  },
+  "cleanup_move_to": {
+    "message": "북마크를 옮길 폴더 추천"
+  },
+  "cleanup_more": {
+    "message": "더 보기"
+  },
+  "cleanup_skipped": {
+    "message": "검색 키워드를 직접 설정한 폴더는 유지합니다. 일치 여부가 불분명하면 건너뜁니다."
+  },
+  "cleanup_combine": {
+    "message": "새 폴더로 묶기 제안"
+  },
+  "cleanup_family": {
+    "message": "폴더 이름과 저장한 사이트를 보면 주제가 같습니다."
+  },
+  "cleanup_answers": {
+    "message": "기술 Q&A"
+  },
+  "cleanup_design": {
+    "message": "디자인 도구"
+  },
+  "cleanup_courses": {
+    "message": "온라인 강의"
+  },
+  "cleanup_cloud": {
+    "message": "클라우드 호스팅"
+  },
+  "cleanup_css": {
+    "message": "CSS 자료"
+  },
+  "cleanup_playgrounds": {
+    "message": "코드 실습 환경"
+  },
+  "cleanup_media": {
+    "message": "스톡 사진"
+  },
+  "cleanup_subject": {
+    "message": "서로 다른 사이트의 페이지 제목에서 공통 주제가 확인됩니다."
   }
 }

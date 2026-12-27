@@ -1,0 +1,37 @@
+import { useEffect, useState } from "react";
+import type { LibraryData } from "../library-data";
+
+/** Both reviews use the same immutable Settings snapshot. Cancel on exit
+ * and yield periodically so large imports never hold the dialog open. */
+export function useFolderScan<Row>(
+  snapshot: LibraryData,
+  analyze: (data: LibraryData, checkpoint: () => Promise<void>) => Promise<Row[]>,
+) {
+  const [result, setResult] = useState<Row[] | "failed" | null>(null);
+  useEffect(() => {
+    let active = true;
+    let lastYield = performance.now();
+    async function checkpoint() {
+      if (performance.now() - lastYield >= 8) {
+        await new Promise<void>((resolve) => setTimeout(resolve, 0));
+        lastYield = performance.now();
+      }
+      if (!active) throw new DOMException("Cancelled", "AbortError");
+    }
+    const timer = window.setTimeout(() => {
+      void analyze(snapshot, checkpoint).then(
+        (rows) => {
+          if (active) setResult(rows);
+        },
+        () => {
+          if (active) setResult("failed");
+        },
+      );
+    }, 0);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [snapshot, analyze]);
+  return result;
+}

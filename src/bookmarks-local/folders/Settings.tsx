@@ -7,6 +7,7 @@ import { Preferences } from "../suggestions/Preferences";
 import { selectedDrafts } from "./analysis";
 import { SuggestionReview } from "./SuggestionReview";
 import { useSuggestions } from "./useSuggestions";
+import { CleanupReview } from "./CleanupReview";
 import { FolderEditor } from "./FolderEditor";
 import { applyBatch, undoBatch, type AppliedBatch } from "./changes";
 import { editsFor, type Draft } from "./drafts";
@@ -32,7 +33,7 @@ function message(code: unknown) {
   }
 }
 
-type Page = "suggest" | "edit" | "review" | "saved" | "undone" | "discard";
+type Page = "cleanup" | "suggest" | "edit" | "review" | "saved" | "undone" | "discard";
 
 export function Settings({
   data,
@@ -134,13 +135,15 @@ export function Settings({
   }
   const heading = preferences
     ? t("folders_preferences")
-    : page === "suggest"
-      ? t("organize_title")
-      : page === "discard"
-        ? t("folders_leave")
-        : page === "review"
-          ? t("folders_preview")
-          : t("folders_title");
+    : page === "cleanup"
+      ? t("cleanup_title")
+      : page === "suggest"
+        ? t("organize_title")
+        : page === "discard"
+          ? t("folders_leave")
+          : page === "review"
+            ? t("folders_preview")
+            : t("folders_title");
   return (
     <dialog
       ref={dialog}
@@ -192,6 +195,8 @@ export function Settings({
             update={update}
             initial={assisted ? (drafts.keys().next().value ?? initial) : initial}
           />
+        ) : page === "cleanup" ? (
+          <CleanupReview snapshot={snapshot} />
         ) : page === "suggest" ? (
           <SuggestionReview
             {...{ snapshot, rows, keys, skipped, busy }}
@@ -254,10 +259,17 @@ export function Settings({
         <footer
           className={`flex flex-wrap items-center justify-end gap-2 border-line px-5 py-4 md:px-7 ${page === "suggest" && rows.length ? "pt-0" : "border-t"}`}
         >
-          {preferences ? (
+          {page === "cleanup" ? (
+            <Button onClick={() => setPage("edit")}>{t("folders_back")}</Button>
+          ) : preferences ? (
             <Button onClick={() => setPreferences(false)}>{t("folders_back")}</Button>
           ) : page === "edit" ? (
             <>
+              {!dirty && (
+                <Button leadingIcon={<Icon name="folder" />} onClick={() => setPage("cleanup")}>
+                  {t("cleanup_review")}
+                </Button>
+              )}
               {dirty ? (
                 <Button variant="ghost" onClick={clear}>
                   {t("folders_clear")}

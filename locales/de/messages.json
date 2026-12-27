@@ -750,5 +750,89 @@
   },
   "organize_branch": {
     "message": "Inklusive Unterordnern"
+  },
+  "cleanup_title": {
+    "message": "Ordner aufräumen"
+  },
+  "cleanup_review": {
+    "message": "Aufräumvorschläge prüfen"
+  },
+  "cleanup_intro": {
+    "message": "Dies ist nur eine Vorschau. Es wird nichts verschoben oder gelöscht. Behalten Sie Ordner, die Sie für künftige Lesezeichen nutzen möchten."
+  },
+  "cleanup_merge": {
+    "message": "Ähnliche Ordner"
+  },
+  "cleanup_empty": {
+    "message": "Leere Ordner"
+  },
+  "cleanup_single": {
+    "message": "Ein Lesezeichen"
+  },
+  "cleanup_none": {
+    "message": "Keine Vorschläge in dieser Gruppe."
+  },
+  "cleanup_names": {
+    "message": "Die Ordnernamen sind im Wesentlichen gleich."
+  },
+  "cleanup_pages": {
+    "message": "In diesen Ordnern sind einige der gleichen Seiten gespeichert."
+  },
+  "cleanup_overlap": {
+    "message": "Ähnliche Namen und verwandte Inhalte."
+  },
+  "cleanup_vacant": {
+    "message": "Keine Lesezeichen oder Unterordner. Überlegen Sie, ob Sie diesen Ordner entfernen möchten."
+  },
+  "cleanup_site": {
+    "message": "Hier sind bereits mehrere Seiten derselben Website gespeichert."
+  },
+  "cleanup_topic": {
+    "message": "Das Lesezeichen passt zum Thema dieses Ordners."
+  },
+  "cleanup_parent": {
+    "message": "Das Lesezeichen passt in den übergeordneten Ordner."
+  },
+  "cleanup_merge_into": {
+    "message": "Mögliches Ziel für die Zusammenführung"
+  },
+  "cleanup_move_to": {
+    "message": "Vorgeschlagener Zielordner für das Lesezeichen"
+  },
+  "cleanup_more": {
+    "message": "Mehr anzeigen"
+  },
+  "cleanup_skipped": {
+    "message": "Ordner mit eigenem Suchkontext bleiben erhalten. Unklare Übereinstimmungen werden übersprungen."
+  },
+  "cleanup_combine": {
+    "message": "In einem neuen Ordner bündeln"
+  },
+  "cleanup_family": {
+    "message": "Die Ordnernamen und die gespeicherten Websites weisen auf dasselbe Thema hin."
+  },
+  "cleanup_answers": {
+    "message": "Technische Fragen und Antworten"
+  },
+  "cleanup_design": {
+    "message": "Design-Tools"
+  },
+  "cleanup_courses": {
+    "message": "Onlinekurse"
+  },
+  "cleanup_cloud": {
+    "message": "Cloud-Hosting"
+  },
+  "cleanup_css": {
+    "message": "CSS-Ressourcen"
+  },
+  "cleanup_playgrounds": {
+    "message": "Code-Playgrounds"
+  },
+  "cleanup_media": {
+    "message": "Stockfotos"
+  },
+  "cleanup_subject": {
+    "message": "Die Seitentitel auf verschiedenen Websites weisen auf ein gemeinsames Thema hin."
   }
 }

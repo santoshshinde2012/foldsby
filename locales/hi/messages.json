@@ -750,5 +750,89 @@
   },
   "organize_branch": {
     "message": "सबफ़ोल्डर भी शामिल हैं"
+  },
+  "cleanup_title": {
+    "message": "फ़ोल्डर की सफ़ाई"
+  },
+  "cleanup_review": {
+    "message": "सफ़ाई के सुझाव जाँचें"
+  },
+  "cleanup_intro": {
+    "message": "यह सिर्फ़ एक झलक है। कुछ भी हटाया या दूसरी जगह नहीं ले जाया जाएगा। जिन फ़ोल्डर में आगे बुकमार्क सेव करने हैं, उन्हें रहने दें।"
+  },
+  "cleanup_merge": {
+    "message": "मिलते-जुलते फ़ोल्डर"
+  },
+  "cleanup_empty": {
+    "message": "खाली फ़ोल्डर"
+  },
+  "cleanup_single": {
+    "message": "एक बुकमार्क"
+  },
+  "cleanup_none": {
+    "message": "इस समूह में कोई सुझाव नहीं है।"
+  },
+  "cleanup_names": {
+    "message": "इन फ़ोल्डर के नामों का मतलब एक ही है।"
+  },
+  "cleanup_pages": {
+    "message": "कुछ पेज इन सभी फ़ोल्डर में सेव हैं।"
+  },
+  "cleanup_overlap": {
+    "message": "नाम मिलते-जुलते हैं और सामग्री भी आपस में जुड़ी है।"
+  },
+  "cleanup_vacant": {
+    "message": "इस फ़ोल्डर में कोई बुकमार्क या सबफ़ोल्डर नहीं है। आप इसे हटाने पर विचार कर सकते हैं।"
+  },
+  "cleanup_site": {
+    "message": "इसी साइट के कई पेज यहाँ पहले से सेव हैं।"
+  },
+  "cleanup_topic": {
+    "message": "बुकमार्क इस फ़ोल्डर के विषय से मेल खाता है।"
+  },
+  "cleanup_parent": {
+    "message": "यह बुकमार्क पैरंट फ़ोल्डर में भी रखा जा सकता है।"
+  },
+  "cleanup_merge_into": {
+    "message": "इस फ़ोल्डर में मिलाने का सुझाव"
+  },
+  "cleanup_move_to": {
+    "message": "बुकमार्क को यहाँ ले जाने का सुझाव"
+  },
+  "cleanup_more": {
+    "message": "और दिखाएँ"
+  },
+  "cleanup_skipped": {
+    "message": "जिन फ़ोल्डर में आपने खोज के लिए संदर्भ जोड़ा है, उन्हें रखा जाता है। मेल साफ़ न होने पर सुझाव नहीं दिया जाता।"
+  },
+  "cleanup_combine": {
+    "message": "इन्हें एक नए फ़ोल्डर में रखने पर विचार करें"
+  },
+  "cleanup_family": {
+    "message": "फ़ोल्डर के नाम और सेव की गई साइटें एक ही विषय की ओर इशारा करती हैं।"
+  },
+  "cleanup_answers": {
+    "message": "तकनीकी सवाल-जवाब"
+  },
+  "cleanup_design": {
+    "message": "डिज़ाइन टूल"
+  },
+  "cleanup_courses": {
+    "message": "ऑनलाइन कोर्स"
+  },
+  "cleanup_cloud": {
+    "message": "क्लाउड होस्टिंग"
+  },
+  "cleanup_css": {
+    "message": "CSS संसाधन"
+  },
+  "cleanup_playgrounds": {
+    "message": "कोड प्लेग्राउंड"
+  },
+  "cleanup_media": {
+    "message": "स्टॉक फ़ोटो"
+  },
+  "cleanup_subject": {
+    "message": "अलग-अलग साइटों के पेजों के शीर्षक एक ही विषय से जुड़े हैं।"
   }
 }

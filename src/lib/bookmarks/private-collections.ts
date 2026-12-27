@@ -45,12 +45,13 @@ export async function writeCollection(name: Collection, rows: readonly unknown[]
 export async function readCollection<T>(
   name: Collection,
   parse: (value: unknown) => T[],
+  { migrate = true } = {},
 ): Promise<T[]> {
   const raw: unknown = (await chrome.storage.local.get(name))[name];
   if (raw === undefined) return [];
   if (Array.isArray(raw)) {
     const validated = parse(raw);
-    await writeCollection(name, raw);
+    if (migrate) await writeCollection(name, raw);
     return validated;
   }
   const sealed = envelope.parse(raw);

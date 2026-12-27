@@ -124,6 +124,23 @@ function titleWords(title: string) {
   return { words, phrases };
 }
 
+export function pageSignals(bm: Pick<ManagerBookmark, "title" | "url">) {
+  // Never copy a URL path, query string, personal note or email address
+  // into a suggested name or keyword. Only use the public host and title.
+  const title = suggestionTitle(bm.title).replace(/\S*[@?=#]\S*/gu, " ");
+  const host = new URL(bm.url).hostname.replace(/^www\./, "");
+  const hostKeys = new Set(tokenize(host.slice(0, host.lastIndexOf("."))));
+  // A repository host is evidence for a keyword, not for Git as
+  // the subject of everything published on that platform.
+  for (const platform of ["github", "gitlab"]) hostKeys.delete(platform);
+  const titleKeys = new Set(tokenize(title));
+  // A page title can repeat the platform brand as a suffix or prefix.
+  if (/(?:^|\.)(?:github|gitlab)\.com$/u.test(host)) titleKeys.delete(host.split(".").at(-2)!);
+  const topic = classify(topics, titleKeys, hostKeys);
+  const category = classify(categories, titleKeys, hostKeys);
+  return { host, topic, category, titleKeys, ...titleWords(title) };
+}
+
 interface Bucket {
   seen: Set<string>;
   topic: Counts;
@@ -171,20 +188,9 @@ export async function collectPatterns(
     const unique = canonicalBookmarkUrl(bm.url);
     if (bucket.seen.has(unique)) continue;
     bucket.seen.add(unique);
-    // Never copy a URL path, query string, personal note or email address
-    // into a suggested name or keyword. Only use the public host and title.
-    const title = suggestionTitle(bm.title).replace(/\S*[@?=#]\S*/gu, " ");
-    const host = new URL(bm.url).hostname.replace(/^www\./, "");
-    const hostKeys = new Set(tokenize(host.slice(0, host.lastIndexOf("."))));
-    // A repository host is evidence for a keyword, not for Git as
-    // the subject of everything published on that platform.
-    for (const platform of ["github", "gitlab"]) hostKeys.delete(platform);
-    const titleKeys = new Set(tokenize(title));
-    const topic = classify(topics, titleKeys, hostKeys);
-    const category = classify(categories, titleKeys, hostKeys);
+    const { host, topic, category, words, phrases } = pageSignals(bm);
     if (topic) count(bucket.topic, topic);
     if (category) count(bucket.category, category);
-    const { words, phrases } = titleWords(title);
     for (const label of words.values()) count(bucket.words, label);
     for (const label of phrases.values()) count(bucket.phrases, label);
     if (host.length <= 52 && !host.split(".").some((part) => part.length > 22))

@@ -766,5 +766,89 @@
   },
   "organize_branch": {
     "message": "Sous-dossiers inclus"
+  },
+  "cleanup_title": {
+    "message": "Nettoyage des dossiers"
+  },
+  "cleanup_review": {
+    "message": "Vérifier les suggestions de nettoyage"
+  },
+  "cleanup_intro": {
+    "message": "Ceci est un aperçu. Aucun élément n’est déplacé ni supprimé. Gardez les dossiers que vous comptez utiliser pour vos prochains favoris."
+  },
+  "cleanup_merge": {
+    "message": "Dossiers similaires"
+  },
+  "cleanup_empty": {
+    "message": "Dossiers vides"
+  },
+  "cleanup_single": {
+    "message": "Un seul favori"
+  },
+  "cleanup_none": {
+    "message": "Aucune suggestion dans ce groupe."
+  },
+  "cleanup_names": {
+    "message": "Ces dossiers ont des noms équivalents."
+  },
+  "cleanup_pages": {
+    "message": "Ces dossiers ont des pages enregistrées en commun."
+  },
+  "cleanup_overlap": {
+    "message": "Noms similaires et contenus apparentés."
+  },
+  "cleanup_vacant": {
+    "message": "Ce dossier ne contient ni favoris ni sous-dossiers. Vous pouvez envisager de le supprimer."
+  },
+  "cleanup_site": {
+    "message": "Plusieurs pages du même site sont déjà enregistrées ici."
+  },
+  "cleanup_topic": {
+    "message": "Ce favori correspond au thème du dossier."
+  },
+  "cleanup_parent": {
+    "message": "Ce favori a sa place dans le dossier parent."
+  },
+  "cleanup_merge_into": {
+    "message": "Fusion possible avec"
+  },
+  "cleanup_move_to": {
+    "message": "Destination suggérée pour le favori"
+  },
+  "cleanup_more": {
+    "message": "Afficher plus"
+  },
+  "cleanup_skipped": {
+    "message": "Les dossiers dont le contexte de recherche a été personnalisé sont conservés. Les correspondances incertaines sont ignorées."
+  },
+  "cleanup_combine": {
+    "message": "Regroupement possible dans un nouveau dossier"
+  },
+  "cleanup_family": {
+    "message": "Les noms des dossiers et les sites enregistrés renvoient au même sujet."
+  },
+  "cleanup_answers": {
+    "message": "Questions-réponses techniques"
+  },
+  "cleanup_design": {
+    "message": "Outils de conception"
+  },
+  "cleanup_courses": {
+    "message": "Cours en ligne"
+  },
+  "cleanup_cloud": {
+    "message": "Hébergement cloud"
+  },
+  "cleanup_css": {
+    "message": "Ressources CSS"
+  },
+  "cleanup_playgrounds": {
+    "message": "Bacs à sable de code"
+  },
+  "cleanup_media": {
+    "message": "Banques de photos"
+  },
+  "cleanup_subject": {
+    "message": "Les titres de pages de différents sites ont un thème en commun."
   }
 }

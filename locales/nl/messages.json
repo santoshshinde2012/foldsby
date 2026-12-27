@@ -750,5 +750,89 @@
   },
   "organize_branch": {
     "message": "Inclusief submappen"
+  },
+  "cleanup_title": {
+    "message": "Mappen opruimen"
+  },
+  "cleanup_review": {
+    "message": "Opruimvoorstellen bekijken"
+  },
+  "cleanup_intro": {
+    "message": "Dit is alleen een voorbeeld. Er wordt niets verplaatst of verwijderd. Bewaar mappen die je later voor nieuwe bladwijzers wilt gebruiken."
+  },
+  "cleanup_merge": {
+    "message": "Vergelijkbare mappen"
+  },
+  "cleanup_empty": {
+    "message": "Lege mappen"
+  },
+  "cleanup_single": {
+    "message": "Eén bladwijzer"
+  },
+  "cleanup_none": {
+    "message": "Geen suggesties in deze groep."
+  },
+  "cleanup_names": {
+    "message": "De namen van deze mappen komen op hetzelfde neer."
+  },
+  "cleanup_pages": {
+    "message": "Sommige pagina’s staan in meerdere van deze mappen."
+  },
+  "cleanup_overlap": {
+    "message": "Vergelijkbare namen en verwante inhoud."
+  },
+  "cleanup_vacant": {
+    "message": "Deze map bevat geen bladwijzers of submappen. Overweeg de map te verwijderen."
+  },
+  "cleanup_site": {
+    "message": "Hier staan al meerdere pagina’s van dezelfde site."
+  },
+  "cleanup_topic": {
+    "message": "De bladwijzer past bij het onderwerp van deze map."
+  },
+  "cleanup_parent": {
+    "message": "De bladwijzer past in de bovenliggende map."
+  },
+  "cleanup_merge_into": {
+    "message": "Mogelijke map om mee samen te voegen"
+  },
+  "cleanup_move_to": {
+    "message": "Overweeg de bladwijzer te verplaatsen naar"
+  },
+  "cleanup_more": {
+    "message": "Meer tonen"
+  },
+  "cleanup_skipped": {
+    "message": "Mappen met een aangepaste zoekcontext blijven behouden. Bij twijfel wordt er geen suggestie gedaan."
+  },
+  "cleanup_combine": {
+    "message": "Overweeg ze samen te voegen in een nieuwe map"
+  },
+  "cleanup_family": {
+    "message": "De mapnamen en opgeslagen sites wijzen op hetzelfde onderwerp."
+  },
+  "cleanup_answers": {
+    "message": "Technische vragen en antwoorden"
+  },
+  "cleanup_design": {
+    "message": "Ontwerptools"
+  },
+  "cleanup_courses": {
+    "message": "Online cursussen"
+  },
+  "cleanup_cloud": {
+    "message": "Cloudhosting"
+  },
+  "cleanup_css": {
+    "message": "CSS-bronnen"
+  },
+  "cleanup_playgrounds": {
+    "message": "Codeplaygrounds"
+  },
+  "cleanup_media": {
+    "message": "Stockfoto’s"
+  },
+  "cleanup_subject": {
+    "message": "De paginatitels op verschillende sites hebben een onderwerp gemeen."
   }
 }

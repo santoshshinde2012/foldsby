@@ -750,5 +750,89 @@
   },
   "organize_branch": {
     "message": "Includes subfolders"
+  },
+  "cleanup_title": {
+    "message": "Folder cleanup"
+  },
+  "cleanup_review": {
+    "message": "Review cleanup"
+  },
+  "cleanup_intro": {
+    "message": "Preview only. Nothing is moved or deleted. Keep folders you use for future saves."
+  },
+  "cleanup_merge": {
+    "message": "Similar folders"
+  },
+  "cleanup_empty": {
+    "message": "Empty folders"
+  },
+  "cleanup_single": {
+    "message": "One bookmark"
+  },
+  "cleanup_none": {
+    "message": "No suggestions in this group."
+  },
+  "cleanup_names": {
+    "message": "These folders have equivalent names."
+  },
+  "cleanup_pages": {
+    "message": "These folders share saved pages."
+  },
+  "cleanup_overlap": {
+    "message": "Similar names and related content."
+  },
+  "cleanup_vacant": {
+    "message": "No bookmarks or subfolders. Consider removing this folder."
+  },
+  "cleanup_site": {
+    "message": "Several pages from the same site are already here."
+  },
+  "cleanup_topic": {
+    "message": "The bookmark matches this folder’s subject."
+  },
+  "cleanup_parent": {
+    "message": "The bookmark fits its parent folder."
+  },
+  "cleanup_merge_into": {
+    "message": "Consider merging into"
+  },
+  "cleanup_move_to": {
+    "message": "Consider moving the bookmark to"
+  },
+  "cleanup_more": {
+    "message": "Show more"
+  },
+  "cleanup_skipped": {
+    "message": "Folders with custom search context are kept. Unclear matches are skipped."
+  },
+  "cleanup_combine": {
+    "message": "Consider combining in a new folder"
+  },
+  "cleanup_family": {
+    "message": "The folder names and saved sites point to the same subject."
+  },
+  "cleanup_answers": {
+    "message": "Technical Q&A"
+  },
+  "cleanup_design": {
+    "message": "Design tools"
+  },
+  "cleanup_courses": {
+    "message": "Online courses"
+  },
+  "cleanup_cloud": {
+    "message": "Cloud hosting"
+  },
+  "cleanup_css": {
+    "message": "CSS resources"
+  },
+  "cleanup_playgrounds": {
+    "message": "Code playgrounds"
+  },
+  "cleanup_media": {
+    "message": "Stock photos"
+  },
+  "cleanup_subject": {
+    "message": "The page titles share a topic across different sites."
   }
 }

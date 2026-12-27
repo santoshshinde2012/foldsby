@@ -814,5 +814,89 @@
   },
   "organize_branch": {
     "message": "يشمل المجلدات الفرعية"
+  },
+  "cleanup_title": {
+    "message": "تنظيم المجلدات"
+  },
+  "cleanup_review": {
+    "message": "مراجعة اقتراحات التنظيم"
+  },
+  "cleanup_intro": {
+    "message": "هذه معاينة فقط. لن يُنقل أو يُحذف أي شيء. احتفظ بالمجلدات التي تنوي استخدامها لاحقًا."
+  },
+  "cleanup_merge": {
+    "message": "مجلدات متشابهة"
+  },
+  "cleanup_empty": {
+    "message": "مجلدات فارغة"
+  },
+  "cleanup_single": {
+    "message": "إشارة مرجعية واحدة"
+  },
+  "cleanup_none": {
+    "message": "لا توجد اقتراحات في هذه المجموعة."
+  },
+  "cleanup_names": {
+    "message": "أسماء هذه المجلدات متكافئة."
+  },
+  "cleanup_pages": {
+    "message": "توجد صفحات محفوظة مشتركة بين هذه المجلدات."
+  },
+  "cleanup_overlap": {
+    "message": "أسماء متشابهة ومحتوى مترابط."
+  },
+  "cleanup_vacant": {
+    "message": "لا توجد إشارات مرجعية أو مجلدات فرعية. يمكنك التفكير في حذف هذا المجلد."
+  },
+  "cleanup_site": {
+    "message": "سبق أن حفظت هنا عدة صفحات من الموقع نفسه."
+  },
+  "cleanup_topic": {
+    "message": "تتوافق الإشارة المرجعية مع موضوع هذا المجلد."
+  },
+  "cleanup_parent": {
+    "message": "تناسب الإشارة المرجعية موضوع المجلد الأصل."
+  },
+  "cleanup_merge_into": {
+    "message": "يمكنك دمج هذا المجلد في"
+  },
+  "cleanup_move_to": {
+    "message": "يمكنك نقل الإشارة المرجعية إلى"
+  },
+  "cleanup_more": {
+    "message": "عرض المزيد"
+  },
+  "cleanup_skipped": {
+    "message": "يُحتفظ بالمجلدات التي لها سياق بحث مخصّص، وتُتخطّى المطابقات غير الواضحة."
+  },
+  "cleanup_combine": {
+    "message": "يمكنك جمعها في مجلد جديد"
+  },
+  "cleanup_family": {
+    "message": "تشير أسماء المجلدات والمواقع المحفوظة إلى موضوع واحد."
+  },
+  "cleanup_answers": {
+    "message": "أسئلة وأجوبة تقنية"
+  },
+  "cleanup_design": {
+    "message": "أدوات التصميم"
+  },
+  "cleanup_courses": {
+    "message": "دورات عبر الإنترنت"
+  },
+  "cleanup_cloud": {
+    "message": "استضافة سحابية"
+  },
+  "cleanup_css": {
+    "message": "موارد CSS"
+  },
+  "cleanup_playgrounds": {
+    "message": "تجربة الأكواد"
+  },
+  "cleanup_media": {
+    "message": "صور جاهزة"
+  },
+  "cleanup_subject": {
+    "message": "تشترك عناوين الصفحات من مواقع مختلفة في موضوع واحد."
   }
 }

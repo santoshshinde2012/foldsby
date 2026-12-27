@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Added
+
+- Settings → Review cleanup offers an offline preview of similar folders, truly empty folders and one-bookmark folders. It explains possible destinations and keeps this review separate from folder edits.
+- Related site folders can suggest a new shared collection when the sites and labels agree. Individual bookmarks from different sites can also share a specific topic in their saved titles.
+
+## [1.0.9]
+
 ### Improved
 
 - Folder suggestions recognize common product names, technology stacks and versions using local evidence. They can group related folders under a shared subject or an existing reference folder.
