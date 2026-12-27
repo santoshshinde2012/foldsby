@@ -927,5 +927,35 @@
   },
   "bookmarks_backup_imported": {
     "message": "Backup imported."
+  },
+  "semantic_tab": {
+    "message": "Voorgestelde onderwerpen"
+  },
+  "semantic_intro": {
+    "message": "Voor deze mappen met elk één bladwijzer is geen verplaatsing voorgesteld. Bekijk mogelijke onderwerpen zonder de mappen of zoekwoorden te wijzigen."
+  },
+  "semantic_topic": {
+    "message": "Mogelijk onderwerp"
+  },
+  "semantic_none": {
+    "message": "Er zijn onvoldoende aanwijzingen om meer onderwerpen voor te stellen."
+  },
+  "semantic_related": {
+    "message": "Verwante begrippen"
+  },
+  "semantic_recurring": {
+    "message": "Vergelijkbare pagina’s in je bibliotheek"
+  },
+  "semantic_known": {
+    "message": "Herkend onderwerp"
+  },
+  "semantic_service": {
+    "message": "Herkende website"
+  },
+  "semantic_wait": {
+    "message": "Meer aanwijzingen nodig"
+  },
+  "semantic_count": {
+    "message": "Mappen met een voorgesteld onderwerp"
   }
 }

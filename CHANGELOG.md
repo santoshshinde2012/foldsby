@@ -10,11 +10,22 @@
 - Duplicate deletion can be undone in the current session. Private notes, tags, folder keywords, filing rules and optional page descriptions can be exported and imported as a local JSON backup.
 - Search caches tokenized bookmarks, tolerates a one-character typo on longer terms, and can match tags and opted-in page descriptions.
 - Settings cleanup suggestions can be applied and undone after confirmation.
+- **Settings → Review cleanup → Suggested topics** offers a subject for one-bookmark folders that still have no proposed move. You can see the clues behind each topic and filter the list. Uncertain pages stay visible under **Needs more evidence**.
+- Offline matching uses a bundled vocabulary, related words and repeated patterns in sibling folders. It needs no downloads or new permissions. Topic review leaves bookmarks and search keywords untouched.
 
 ### Improved
 
 - Notes, tags and page descriptions use encrypted IndexedDB storage with migration from earlier local collections. Large libraries are no longer capped at 200 notes or 2,000 filing scans.
 - HTTP and HTTPS site access is optional and requested only for in-page cards or page-description capture.
+
+## [1.0.12]
+
+### Added
+
+- **Settings → Review cleanup → Suggested topics** offers a subject for one-bookmark folders that still have no proposed move. You can see the clues behind each topic and filter the list. Uncertain pages stay visible under **Needs more evidence**.
+- Offline matching uses a bundled vocabulary, related words and repeated patterns in sibling folders. It needs no downloads or new permissions. Topic review leaves bookmarks and search keywords untouched.
+
+## [1.0.11]
 
 ### Improved
 

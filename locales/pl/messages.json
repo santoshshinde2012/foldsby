@@ -959,5 +959,35 @@
   },
   "bookmarks_backup_imported": {
     "message": "Backup imported."
+  },
+  "semantic_tab": {
+    "message": "Proponowane tematy"
+  },
+  "semantic_intro": {
+    "message": "W tych folderach jest po jednej zakładce, dla której Foldsby nie proponuje zmiany miejsca. Możesz przejrzeć możliwe tematy bez zmieniania folderów ani słów kluczowych."
+  },
+  "semantic_topic": {
+    "message": "Możliwy temat"
+  },
+  "semantic_none": {
+    "message": "Brakuje wskazówek, by zaproponować kolejne tematy."
+  },
+  "semantic_related": {
+    "message": "Powiązane pojęcia"
+  },
+  "semantic_recurring": {
+    "message": "Podobne strony w twojej bibliotece"
+  },
+  "semantic_known": {
+    "message": "Rozpoznany temat"
+  },
+  "semantic_service": {
+    "message": "Rozpoznana witryna"
+  },
+  "semantic_wait": {
+    "message": "Potrzeba więcej wskazówek"
+  },
+  "semantic_count": {
+    "message": "Foldery z proponowanym tematem"
   }
 }

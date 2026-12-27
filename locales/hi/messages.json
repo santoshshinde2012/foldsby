@@ -927,5 +927,35 @@
   },
   "bookmarks_backup_imported": {
     "message": "Backup imported."
+  },
+  "semantic_tab": {
+    "message": "सुझाए गए विषय"
+  },
+  "semantic_intro": {
+    "message": "इन फ़ोल्डर में एक-एक बुकमार्क है और इन्हें किसी दूसरी जगह ले जाने का कोई सुझाव नहीं है। फ़ोल्डर या खोज के कीवर्ड बदले बिना संभावित विषय देखें।"
+  },
+  "semantic_topic": {
+    "message": "संभावित विषय"
+  },
+  "semantic_none": {
+    "message": "और विषय सुझाने के लिए पर्याप्त संकेत नहीं मिले।"
+  },
+  "semantic_related": {
+    "message": "संबंधित अवधारणाएँ"
+  },
+  "semantic_recurring": {
+    "message": "आपकी लाइब्रेरी में मिलते-जुलते पेज"
+  },
+  "semantic_known": {
+    "message": "पहचाना गया विषय"
+  },
+  "semantic_service": {
+    "message": "पहचानी गई वेबसाइट"
+  },
+  "semantic_wait": {
+    "message": "और संकेत चाहिए"
+  },
+  "semantic_count": {
+    "message": "जिन फ़ोल्डर के लिए विषय सुझाया गया है"
   }
 }

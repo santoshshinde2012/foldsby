@@ -991,5 +991,35 @@
   },
   "bookmarks_backup_imported": {
     "message": "Backup imported."
+  },
+  "semantic_tab": {
+    "message": "مواضيع مقترحة"
+  },
+  "semantic_intro": {
+    "message": "يحتوي كل مجلد من هذه المجلدات على إشارة مرجعية واحدة، ولا توجد اقتراحات بالنقل. يمكنك استعراض المواضيع المحتملة دون تغيير المجلدات أو كلمات البحث."
+  },
+  "semantic_topic": {
+    "message": "موضوع محتمل"
+  },
+  "semantic_none": {
+    "message": "لا توجد دلائل كافية لاقتراح مواضيع إضافية."
+  },
+  "semantic_related": {
+    "message": "مفاهيم ذات صلة"
+  },
+  "semantic_recurring": {
+    "message": "صفحات مشابهة في مكتبتك"
+  },
+  "semantic_known": {
+    "message": "موضوع تم التعرّف عليه"
+  },
+  "semantic_service": {
+    "message": "موقع إلكتروني تم التعرّف عليه"
+  },
+  "semantic_wait": {
+    "message": "يلزم المزيد من الدلائل"
+  },
+  "semantic_count": {
+    "message": "مجلدات لها موضوع مقترح"
   }
 }

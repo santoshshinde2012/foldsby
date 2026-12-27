@@ -927,5 +927,35 @@
   },
   "bookmarks_backup_imported": {
     "message": "Backup imported."
+  },
+  "semantic_tab": {
+    "message": "Themenvorschläge"
+  },
+  "semantic_intro": {
+    "message": "Für diese Ordner mit jeweils einem Lesezeichen wird keine Verschiebung vorgeschlagen. Prüfen Sie mögliche Themen, ohne Ordner oder Suchbegriffe zu ändern."
+  },
+  "semantic_topic": {
+    "message": "Mögliches Thema"
+  },
+  "semantic_none": {
+    "message": "Für weitere Themen gibt es nicht genügend Anhaltspunkte."
+  },
+  "semantic_related": {
+    "message": "Verwandte Begriffe"
+  },
+  "semantic_recurring": {
+    "message": "Ähnliche Seiten in Ihrer Bibliothek"
+  },
+  "semantic_known": {
+    "message": "Erkanntes Thema"
+  },
+  "semantic_service": {
+    "message": "Erkannte Website"
+  },
+  "semantic_wait": {
+    "message": "Weitere Anhaltspunkte nötig"
+  },
+  "semantic_count": {
+    "message": "Ordner mit Themenvorschlag"
   }
 }

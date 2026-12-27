@@ -943,5 +943,35 @@
   },
   "bookmarks_backup_imported": {
     "message": "Backup imported."
+  },
+  "semantic_tab": {
+    "message": "Argomenti suggeriti"
+  },
+  "semantic_intro": {
+    "message": "Per queste cartelle con un solo preferito non sono stati proposti spostamenti. Puoi esaminare i possibili argomenti senza modificare le cartelle o le parole chiave di ricerca."
+  },
+  "semantic_topic": {
+    "message": "Possibile argomento"
+  },
+  "semantic_none": {
+    "message": "Non ci sono indizi sufficienti per suggerire altri argomenti."
+  },
+  "semantic_related": {
+    "message": "Concetti correlati"
+  },
+  "semantic_recurring": {
+    "message": "Pagine simili nella tua raccolta"
+  },
+  "semantic_known": {
+    "message": "Argomento riconosciuto"
+  },
+  "semantic_service": {
+    "message": "Sito web riconosciuto"
+  },
+  "semantic_wait": {
+    "message": "Servono altri indizi"
+  },
+  "semantic_count": {
+    "message": "Cartelle con un argomento suggerito"
   }
 }

@@ -911,5 +911,35 @@
   },
   "bookmarks_backup_imported": {
     "message": "Backup imported."
+  },
+  "semantic_tab": {
+    "message": "建议的主题"
+  },
+  "semantic_intro": {
+    "message": "这些文件夹各有一个书签，暂无移动建议。您可以查看可能的主题，而无需更改文件夹或搜索关键词。"
+  },
+  "semantic_topic": {
+    "message": "可能的主题"
+  },
+  "semantic_none": {
+    "message": "目前没有足够的线索来推荐其他主题。"
+  },
+  "semantic_related": {
+    "message": "相关概念"
+  },
+  "semantic_recurring": {
+    "message": "书签库中的相似网页"
+  },
+  "semantic_known": {
+    "message": "已识别的主题"
+  },
+  "semantic_service": {
+    "message": "已识别的网站"
+  },
+  "semantic_wait": {
+    "message": "需要更多线索"
+  },
+  "semantic_count": {
+    "message": "有主题建议的文件夹"
   }
 }

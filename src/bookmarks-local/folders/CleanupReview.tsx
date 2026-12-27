@@ -5,17 +5,17 @@ import { Button } from "../../components/ui/Button";
 import { formatNumber, t } from "../../i18n";
 import { learnedFolderNames } from "../../lib/bookmarks/db";
 import type { LibraryData } from "../library-data";
-import { analyzeCleanup, type CleanupSuggestion } from "./cleanup";
+import { reviewCleanup, type ReviewRow } from "./cleanup";
 import { applyCleanup, undoCleanup, type CleanupReceipt } from "./cleanup-apply";
 import { planCleanup } from "./cleanup-plan";
 import { useFolderScan } from "./useFolderScan";
 
-const groups = ["merge", "single", "empty"] as const;
+const groups = ["merge", "single", "semantic", "empty"] as const;
 const pageSize = 24;
 
 async function scan(data: LibraryData, checkpoint: () => Promise<void>) {
   const names = await learnedFolderNames();
-  return analyzeCleanup(data, t, names, checkpoint);
+  return reviewCleanup(data, t, names, checkpoint);
 }
 
 export function CleanupReview({
@@ -41,16 +41,13 @@ function Review({
   onChange,
 }: {
   data: LibraryData;
-  rows: CleanupSuggestion[];
+  rows: ReviewRow[];
   onChange: () => void;
 }) {
-  const [active, setActive] = useState(
-    () => groups.find((k) => rows.some((r) => r.kind === k)) ?? "merge",
-  );
   const [limit, setLimit] = useState(pageSize);
   const [filter, setFilter] = useState("");
   const [selected, setSelected] = useState<ReadonlySet<string>>(
-    () => new Set(rows.map((row) => row.source)),
+    () => new Set(rows.filter((row) => row.kind !== "semantic").map((row) => row.source)),
   );
   const [confirmEmpty, setConfirmEmpty] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -70,25 +67,45 @@ function Review({
           : "target" in row
             ? folders.get(row.target)!.path
             : "";
-      const text = [...sources.map((f) => f.path), target].join(" ").toLocaleLowerCase();
+      const text = [
+        ...sources.map((f) => f.path),
+        target,
+        row.kind === "semantic" ? (row.topic ?? t("semantic_wait")) : "",
+      ]
+        .join(" ")
+        .toLocaleLowerCase();
       return { row, sources, target, text };
     });
     const parents = new Set(data.folders.map((f) => f.parentId));
-    const used = new Set(items.flatMap((item) => item.sources.map((f) => f.id)));
+    const used = new Set(
+      items
+        .filter((item) => item.row.kind !== "semantic")
+        .flatMap((item) => item.sources.map((f) => f.id)),
+    );
     const unchanged = data.folders.filter(
       (f) => f.depth > 0 && f.count === 1 && !parents.has(f.id) && !used.has(f.id),
     ).length;
     return {
       unchanged,
+      semantic: items.filter((item) => item.row.kind === "semantic"),
+      classified: items.filter((item) => item.row.kind === "semantic" && item.row.topic).length,
       merge: items.filter((r) => r.row.kind === "merge"),
       single: items.filter((r) => r.row.kind === "single"),
       empty: items.filter((r) => r.row.kind === "empty"),
     };
   }, [data, rows]);
+  const suggestionCount = (k: (typeof groups)[number]) =>
+    k === "semantic" ? buckets.classified : buckets[k].length;
+  // Show uncertain topics first only when no group has a suggestion.
+  const [active, setActive] = useState(
+    () =>
+      groups.find((k) => suggestionCount(k) > 0) ??
+      (buckets.semantic.length ? "semantic" : "merge"),
+  );
   const group = buckets[active];
   const query = filter.trim().toLocaleLowerCase();
   const visible = query ? group.filter((item) => item.text.includes(query)) : group;
-  const chosen = rows.filter((row) => selected.has(row.source));
+  const chosen = rows.filter((row) => row.kind !== "semantic" && selected.has(row.source));
   async function apply() {
     if (busy || !chosen.length) return;
     setBusy(true);
@@ -124,7 +141,9 @@ function Review({
   }
   return (
     <section className="flex min-h-0 flex-col overflow-y-auto px-5 text-body md:px-7">
-      <p className="pt-4 text-muted">{t("cleanup_intro")}</p>
+      <p className="pt-4 text-muted">
+        {t(active === "semantic" ? "semantic_intro" : "cleanup_intro")}
+      </p>
       <div
         className="flex flex-wrap items-center gap-2 py-4"
         role="group"
@@ -142,7 +161,8 @@ function Review({
               setLimit(pageSize);
             }}
           >
-            {t(`cleanup_${k}`)} · {formatNumber(buckets[k].length)}
+            {t(k === "semantic" ? "semantic_tab" : `cleanup_${k}`)} ·{" "}
+            {formatNumber(suggestionCount(k))}
           </Button>
         ))}
         {group.length > 8 && (
@@ -168,7 +188,7 @@ function Review({
             role="status"
             className="rounded-xl border border-line bg-surface px-5 py-8 text-center text-muted"
           >
-            {t(query ? "folders_none" : "cleanup_none")}
+            {t(query ? "folders_none" : active === "semantic" ? "semantic_none" : "cleanup_none")}
           </p>
         ) : (
           <ul className="space-y-3">
@@ -178,22 +198,24 @@ function Review({
                 className="overflow-hidden rounded-xl border border-line bg-surface"
               >
                 <div className="space-y-2 px-4 py-3">
-                  <label className="flex items-center gap-2 text-caption font-medium">
-                    <input
-                      type="checkbox"
-                      checked={selected.has(row.source)}
-                      disabled={!!receipt || busy}
-                      onChange={() => {
-                        setSelected((current) => {
-                          const next = new Set(current);
-                          if (next.has(row.source)) next.delete(row.source);
-                          else next.add(row.source);
-                          return next;
-                        });
-                      }}
-                    />
-                    {t("cleanup_select")}
-                  </label>
+                  {row.kind !== "semantic" && (
+                    <label className="flex items-center gap-2 text-caption font-medium">
+                      <input
+                        type="checkbox"
+                        checked={selected.has(row.source)}
+                        disabled={!!receipt || busy}
+                        onChange={() => {
+                          setSelected((current) => {
+                            const next = new Set(current);
+                            if (next.has(row.source)) next.delete(row.source);
+                            else next.add(row.source);
+                            return next;
+                          });
+                        }}
+                      />
+                      {t("cleanup_select")}
+                    </label>
+                  )}
                   {sources.map((f) => (
                     <div key={f.id} className="flex items-center gap-2 font-medium">
                       <Icon name="folder" className="shrink-0 text-link" />
@@ -206,14 +228,30 @@ function Review({
                       )}
                     </div>
                   ))}
-                  <p className="text-caption text-muted">{t(`cleanup_${row.reason}`)}</p>
+                  {row.kind === "semantic" ? (
+                    <div className="flex flex-wrap items-center gap-2 text-caption text-muted">
+                      {row.topic && (
+                        <>
+                          <span>{t("semantic_topic")}</span>
+                          <strong className="break-words rounded-md bg-segment-on px-2 py-1 text-body text-segment-on-ink">
+                            {row.topic}
+                          </strong>
+                        </>
+                      )}
+                      <span className={row.topic ? "ms-auto" : ""}>
+                        {t(`semantic_${row.reason}`)}
+                      </span>
+                    </div>
+                  ) : (
+                    <p className="text-caption text-muted">{t(`cleanup_${row.reason}`)}</p>
+                  )}
                   {"related" in row && row.related && (
                     <p className="text-caption text-muted">
                       {t("cleanup_related")} ·{" "}
                       <bdi className="text-ink">{row.related.join(" · ")}</bdi>
                     </p>
                   )}
-                  {"clues" in row && (
+                  {"clues" in row && row.clues.length > 0 && (
                     <div className="flex flex-wrap items-center gap-1.5 text-caption">
                       <span className="me-1 text-muted">{t("cleanup_clues")}</span>
                       {row.clues.map((clue) => (
@@ -262,7 +300,25 @@ function Review({
         </p>
       )}
       <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line py-3">
-        <p className="me-auto text-caption text-muted">{t("cleanup_skipped")}</p>
+        <p className="me-auto text-caption text-muted">
+          {active === "semantic" ? (
+            <>
+              {t("semantic_count")} · {formatNumber(buckets.classified)}
+              <span className="ms-4">
+                {t("semantic_wait")} · {formatNumber(buckets.semantic.length - buckets.classified)}
+              </span>
+            </>
+          ) : (
+            <>
+              {active === "single" && (
+                <span className="me-3 font-medium text-ink">
+                  {t("cleanup_unchanged")} · {formatNumber(buckets.unchanged)}
+                </span>
+              )}
+              {t("cleanup_skipped")}
+            </>
+          )}
+        </p>
         {receipt ? (
           <Button disabled={busy} onClick={() => void undo()}>
             {t("bookmarks_toast_undo")}

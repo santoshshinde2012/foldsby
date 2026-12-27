@@ -1,5 +1,5 @@
 import type { ManagerData, ManagerFolder } from "../../lib/bookmarks/manager";
-import type { CleanupSuggestion } from "./cleanup";
+import type { ReviewRow } from "./cleanup";
 import { editable } from "./refactor-plan";
 
 export type CleanupOperation =
@@ -32,14 +32,14 @@ function assertEditable(folder: ManagerFolder | undefined): asserts folder is Ma
 /** Turn reviewed cleanup suggestions into native bookmark operations. */
 export function planCleanup(
   data: ManagerData,
-  rows: readonly CleanupSuggestion[],
+  rows: readonly ReviewRow[],
   selected: ReadonlySet<string>,
 ): CleanupPlan {
   const folders = folderMap(data);
   const operations: CleanupOperation[] = [];
   let removesEmpty = false;
   for (const row of rows) {
-    if (!selected.has(row.source)) continue;
+    if (row.kind === "semantic" || !selected.has(row.source)) continue;
     const source = folders.get(row.source);
     assertEditable(source);
     if (row.kind === "empty") {

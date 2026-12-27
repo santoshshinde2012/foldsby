@@ -1,3 +1,4 @@
+import { reviewTopics, type TopicReview } from "./semantic-review";
 import { suggestCollections, type Collection, type CollectionTitle } from "./cleanup-groups";
 import { cleanupProfiles, type CleanupLibrary } from "./cleanup-signals";
 import { contextualSingles, canReviewSingle, type ContextMove } from "./single-context";
@@ -15,12 +16,12 @@ export type CleanupSuggestion =
   | { kind: "single"; source: string; target: string; reason: "site" | "topic" | "parent" }
   | { kind: "empty"; source: string; reason: "vacant" };
 
-export async function analyzeCleanup(
+async function planCleanup(
   data: CleanupLibrary,
   title: CollectionTitle,
   learnedNames: readonly string[] = [],
   checkpoint?: () => Promise<void>,
-): Promise<CleanupSuggestion[]> {
+) {
   const parents = new Set(data.folders.map((f) => f.parentId));
   const all = await cleanupProfiles(data, learnedNames, checkpoint, { includeDestinations: true });
   const profiles = all.filter((p) => !data.contexts.has(p.folder.id));
@@ -76,5 +77,27 @@ export async function analyzeCleanup(
     if (!folder.count && !reserved.has(folder.id))
       rows.push({ kind: "empty", source: folder.id, reason: "vacant" });
   }
-  return rows;
+  return { rows, all, leaves };
+}
+
+export async function analyzeCleanup(
+  ...input: Parameters<typeof planCleanup>
+): Promise<CleanupSuggestion[]> {
+  return (await planCleanup(...input)).rows;
+}
+
+export type ReviewRow = CleanupSuggestion | TopicReview;
+export async function reviewCleanup(
+  data: CleanupLibrary,
+  title: CollectionTitle,
+  learnedNames: readonly string[] = [],
+  checkpoint?: () => Promise<void>,
+): Promise<ReviewRow[]> {
+  const { rows, all, leaves } = await planCleanup(data, title, learnedNames, checkpoint);
+  const covered = new Set(
+    rows.flatMap((row) => [row.source, ...("companions" in row ? row.companions : [])]),
+  );
+  const eligible = leaves.filter((p) => p.folder.count === 1 && !covered.has(p.folder.id));
+  const topics = await reviewTopics(data, all, eligible, checkpoint);
+  return [...rows, ...topics];
 }

@@ -911,5 +911,35 @@
   },
   "bookmarks_backup_imported": {
     "message": "Backup imported."
+  },
+  "semantic_tab": {
+    "message": "おすすめのトピック"
+  },
+  "semantic_intro": {
+    "message": "これらのフォルダにはブックマークが 1 件ずつあり、移動の提案はありません。フォルダや検索用キーワードを変更せずに、トピックの候補を確認できます。"
+  },
+  "semantic_topic": {
+    "message": "トピックの候補"
+  },
+  "semantic_none": {
+    "message": "ほかのトピックを提案するための十分な手がかりがありません。"
+  },
+  "semantic_related": {
+    "message": "関連する概念"
+  },
+  "semantic_recurring": {
+    "message": "ライブラリ内の似ているページ"
+  },
+  "semantic_known": {
+    "message": "特定できたテーマ"
+  },
+  "semantic_service": {
+    "message": "特定できたウェブサイト"
+  },
+  "semantic_wait": {
+    "message": "さらに手がかりが必要です"
+  },
+  "semantic_count": {
+    "message": "トピックの提案があるフォルダ"
   }
 }

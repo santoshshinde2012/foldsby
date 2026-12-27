@@ -959,5 +959,35 @@
   },
   "bookmarks_backup_imported": {
     "message": "Backup imported."
+  },
+  "semantic_tab": {
+    "message": "Предлагаемые темы"
+  },
+  "semantic_intro": {
+    "message": "В каждой из этих папок по одной закладке. Предложений по перемещению нет. Вы можете просмотреть возможные темы, не меняя папки и ключевые слова для поиска."
+  },
+  "semantic_topic": {
+    "message": "Возможная тема"
+  },
+  "semantic_none": {
+    "message": "Недостаточно данных, чтобы предложить другие темы."
+  },
+  "semantic_related": {
+    "message": "Связанные понятия"
+  },
+  "semantic_recurring": {
+    "message": "Похожие страницы в вашей библиотеке"
+  },
+  "semantic_known": {
+    "message": "Распознанная тема"
+  },
+  "semantic_service": {
+    "message": "Распознанный сайт"
+  },
+  "semantic_wait": {
+    "message": "Нужно больше данных"
+  },
+  "semantic_count": {
+    "message": "Папки с предложенной темой"
   }
 }

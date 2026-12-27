@@ -35,8 +35,13 @@ the toolbar icon.
   filtered URL paths, folder names, saved keywords and recurring terms in
   nearby bookmarks. Query strings and fragments are excluded from topic
   matching. Learned destinations are protected. Folders with keywords can
-  receive suggestions while staying in place. Applying a suggestion is a separate
-  confirmed action. Empty folders are removed only after an extra confirmation.
+  receive suggestions while staying in place. For pages without a clear
+  destination, Foldsby compares these clues with a built-in vocabulary and
+  patterns in neighboring folders. The comparison runs in memory. It never
+  loads the saved pages or downloads a model. Topic review cannot change
+  bookmarks, folders or search keywords. Applying a move, merge or empty-folder
+  suggestion is a separate confirmed action. Empty folders are removed only
+  after an extra confirmation.
 - **Search, notes and keywords.** Foldsby matches queries against bookmarks,
   notes and your folder keywords. Keywords help find bookmarks in a folder and
   its subfolders. Foldsby does not keep a search history.
