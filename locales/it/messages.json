@@ -760,5 +760,11 @@
   },
   "organize_after": {
     "message": "Dopo"
+  },
+  "organize_requires_move": {
+    "message": "Seleziona lo spostamento della cartella per abbreviare questo nome."
+  },
+  "organize_branch": {
+    "message": "Include le sottocartelle"
   }
 }

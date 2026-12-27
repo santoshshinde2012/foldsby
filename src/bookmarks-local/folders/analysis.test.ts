@@ -243,3 +243,171 @@ it("scans 10,000 pages in batches, including the last folder, and can stop on cl
   await expect(analyzeLibrary(library, "en", stop)).rejects.toThrow("Settings closed");
   expect(stop).toHaveBeenCalledOnce();
 });
+
+it("keeps the subject of direct links out of a mixed branch, even with an empty child", async () => {
+  const data = seed([folder("x", "Links", [...react(), folder("c", "Passports")])]);
+  expect(await analyzeLibrary(data, "en")).toEqual([]);
+});
+
+it("uses the shared subject of a version and a sibling without guessing from a number alone", async () => {
+  const data = seed([
+    folder("group", "Learning", [
+      folder("v", "Vue", [
+        link("1", "Vue guide", "https://vuejs.org/guide"),
+        link("2", "Vue forms", "https://vuejs.org/forms"),
+      ]),
+      folder("x", "Vue3", [
+        link("3", "Vue watch", "https://vuejs.org/watch"),
+        link("4", "Vue effects", "https://vuejs.org/effect"),
+        folder("c", "Examples"),
+      ]),
+      folder("other", "Project3", react()),
+    ]),
+  ]);
+  const rows = await analyzeLibrary(data, "en");
+  expect(rows.find((r) => r.id === "x")).toMatchObject({
+    name: "Vue 3",
+    parentId: "v",
+    subject: "Vue",
+    support: 2,
+  });
+  expect(rows.find((r) => r.id === "other")?.name).toBeUndefined();
+  const { edits } = editsFor(
+    data.folders,
+    data.contexts,
+    selectedDrafts(data, rows, new Set(["x:name"])),
+  );
+  const plan = planFolders(data.folders, edits);
+  expect(plan.error).toBeUndefined();
+  expect(plan.changes.find((c) => c.id === "c")?.after).toBe(
+    "Bookmarks bar / Learning / Vue / Vue3 / Examples",
+  );
+});
+
+it("only shortens a repeated subject if the matching parent move is selected", async () => {
+  const data = seed([
+    folder("guide", "Learning", [
+      folder("t", "React"),
+      folder("x", "React Form Validation", react()),
+    ]),
+  ]);
+  const rows = await analyzeLibrary(data, "en");
+  const row = rows.find((r) => r.id === "x");
+  expect(row).toMatchObject({ name: "Form Validation", parentId: "t" });
+  const partial = selectedDrafts(data, rows, new Set(["x:parentId"]));
+  expect(partial.get("x")?.name ?? "React Form Validation").toBe("React Form Validation");
+  expect(selectedDrafts(data, rows, new Set(["x:name"])).get("x")).toMatchObject({
+    name: "React Form Validation",
+    parentId: "t",
+  });
+  expect(selectedDrafts(data, rows, new Set()).get("x")).toMatchObject({
+    name: "Form Validation",
+    parentId: "t",
+  });
+});
+
+it("retains compound product and project names instead of blindly stripping prefixes", async () => {
+  const data = seed([folder("t", "React"), folder("x", "React Native", react())]);
+  const rows = await analyzeLibrary(data, "en");
+  expect(rows.find((r) => r.id === "x")?.name).toBeUndefined();
+});
+
+it("organizes technical references into a unique sibling without spreading direct API keywords to other folders", async () => {
+  const data = seed([
+    folder("docs", "Documentation", [
+      link("1", "API catalog", "https://library.test/api"),
+      link("2", "API methods", "https://library.test/methods"),
+    ]),
+    folder("x", "APIs", [
+      link("3", "API requests", "https://spec.test/client"),
+      link("4", "REST API", "https://spec.test/server"),
+    ]),
+  ]);
+  const rows = await analyzeLibrary(data, "en");
+  expect(rows.find((r) => r.id === "x")).toMatchObject({ parentId: "docs" });
+  expect(rows.find((r) => r.id === "docs")?.context).toBeUndefined();
+});
+
+it("adds a site's spelling and meaning only with corroboration and preserves user context", async () => {
+  const data = seed(
+    [
+      folder("x", "youtube", [
+        link("1", "A performance", "https://youtube.com/watch?v=abc"),
+        link("2", "A rehearsal", "https://youtube.com/watch?v=def"),
+      ]),
+    ],
+    "evening routine",
+  );
+  const row = (await analyzeLibrary(data, "en"))[0];
+  expect(row?.name).toBe("YouTube");
+  expect(row?.context).toMatch(/^evening routine, .*video/i);
+  expect(row?.context).not.toMatch(/entertainment|youtube\.com/i);
+  expect(row?.support).toBe(2);
+});
+
+it("does not attach a minority framework to an entire technical collection", async () => {
+  const data = seed([
+    folder(
+      "x",
+      "Git",
+      Array.from({ length: 9 }, (_, i) =>
+        link("b" + i, i < 2 ? "React" : "Project " + i, "https://github.com/org/" + i),
+      ),
+    ),
+  ]);
+  const row = (await analyzeLibrary(data, "en"))[0];
+  expect(row).toMatchObject({ name: "Git & GitHub" });
+  expect(row?.context).not.toMatch(/React|github\.com/i);
+});
+
+it("does not repeat a parent name on an evidence-backed stack under a learning folder", async () => {
+  const data = seed([
+    folder("l", "Learn", [
+      folder("x", "MernStack Learn", [
+        link("1", "MERN stack example", "https://course.test/1"),
+        link("2", "MERN stack guide", "https://course.test/2"),
+        folder("n", "Lessons"),
+      ]),
+    ]),
+  ]);
+  const row = (await analyzeLibrary(data, "en")).find((r) => r.id === "x");
+  expect(row?.name).toBe("MERN Stack");
+  expect(row?.context).toMatch(/MongoDB/i);
+});
+
+it("keeps tool shorthand inside a custom project, with local search synonyms", async () => {
+  const pages = ["blue", "green", "red"].map((id) =>
+    link(id, "Versions " + id, "https://gitlab.com/team/" + id),
+  );
+  const data = seed([folder("p", "Orchid launch", [folder("x", "git", pages)])]);
+  const [row] = await analyzeLibrary(data, "en");
+  expect(row?.context).toContain("source control");
+  expect(row?.name).toBeUndefined();
+});
+
+it("uses the package ecosystem as corroboration for a specific comparison-tool alias", async () => {
+  const pages = ["one", "two"].map((id) =>
+    link(id, "npm " + id, "https://" + id + ".test/compare"),
+  );
+  const [row] = await analyzeLibrary(seed([folder("x", "NPMTrend", pages)]), "en");
+  expect(row).toMatchObject({ name: "npm trends", support: 2 });
+  expect(row?.context).toContain("package comparison");
+  const [unrelated] = await analyzeLibrary(seed([folder("x", "NPM", pages)]), "en");
+  expect(unrelated?.name).toBeUndefined();
+});
+
+it("does not add a subject already searchable in the new parent after shortening a label", async () => {
+  const data = seed(
+    [folder("a", "React", [folder("x", "Form Validation", react())])],
+    "hooks, react.dev, Front End",
+  );
+  expect(await analyzeLibrary(data, "en")).toEqual([]);
+});
+
+it("excludes weak title fragments and subdomains that might identify a project", async () => {
+  const pages = ["one", "two", "three", "four", "five"].map((id, i) =>
+    link(id, i < 2 ? "Testing" : "Guide " + id, "https://tenant.example.com/" + id),
+  );
+  const [row] = await analyzeLibrary(seed([folder("x", "Logbook", pages)]), "en");
+  expect(row?.context ?? "").not.toMatch(/Testing|tenant/i);
+});

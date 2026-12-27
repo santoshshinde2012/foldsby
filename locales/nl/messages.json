@@ -744,5 +744,11 @@
   },
   "organize_after": {
     "message": "Na"
+  },
+  "organize_requires_move": {
+    "message": "Vink de verplaatsing aan om deze naam in te korten."
+  },
+  "organize_branch": {
+    "message": "Inclusief submappen"
   }
 }

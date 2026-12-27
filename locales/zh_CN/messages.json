@@ -728,5 +728,11 @@
   },
   "organize_after": {
     "message": "更改后"
+  },
+  "organize_requires_move": {
+    "message": "要缩短此名称，请勾选移动文件夹的选项。"
+  },
+  "organize_branch": {
+    "message": "包含子文件夹"
   }
 }

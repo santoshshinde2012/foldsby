@@ -1,11 +1,12 @@
-import { MAX_CONTEXT_CHARS } from "../../lib/bookmarks/folder-context";
+import { suggestionsForContext } from "./context-suggestions";
+import { apiReference, proposedName, recognize } from "./naming";
+import type { Vocabulary } from "./vocabulary";
 import type { ManagerData, ManagerFolder } from "../../lib/bookmarks/manager";
 import { BOOKMARK_LIMITS } from "../../shared/bookmark-settings";
-import { nodeChain, normalizeFolderName } from "../../shared/bookmarks";
-import { original, normalizeName, type Draft } from "./drafts";
-import { collectPatterns, type Pattern } from "./patterns";
+import { original, type Draft } from "./drafts";
+import { collectPatterns } from "./patterns";
 import { editable, siblingKey } from "./refactor-plan";
-import { suggestParents } from "./structure";
+import { suggestParents, type Signal } from "./structure";
 
 type Library = ManagerData & { contexts: ReadonlyMap<string, string> };
 export interface Recommendation {
@@ -15,66 +16,12 @@ export interface Recommendation {
   support?: number;
   name?: string;
   parentId?: string;
+  requiresMove?: true;
+  branch?: true;
   context?: string;
 }
 export const fields = ["name", "parentId", "context"] as const;
 export const selectionKey = (id: string, field: (typeof fields)[number]) => id + ":" + field;
-
-// Generic labels can take a subject. Keep the user's meaning in all other
-// names, including deliberate punctuation, acronyms and project identifiers.
-const placeholder =
-  /^(?:new folder|folder|collection|untitled(?: folder)?|stuff|misc(?:ellaneous)?|unsorted|links|bookmarks|other|temp|new|neuer ordner|nueva carpeta|carpeta nueva|nouveau dossier|nuova cartella|nieuwe map|nowy folder|nova pasta|новая папка|新しいフォルダ|新建文件夹|新資料夾|새 폴더|مجلد جديد|नया फ़ोल्डर)(?:[ \-_]*(?:\(\d+\)|\d+))?$/iu;
-
-function proposedName(folder: ManagerFolder, pattern: Pattern | undefined, language: string) {
-  const current = folder.name;
-  if (folder.untitled || placeholder.test(current.trim())) {
-    if (!pattern) return;
-    const subject = pattern.topic ?? pattern.word ?? pattern.category;
-    if (!subject) return;
-    return subject === pattern.word
-      ? normalizeName(subject.label, "case", language)
-      : subject.label;
-  }
-  if (!folder.totalCount) return;
-  // Fix obvious separator or spacing noise without losing words.
-  if (current.includes("_") || current !== current.trim() || /\s{2}/u.test(current)) {
-    return normalizeName(current, "case", language);
-  }
-  if (pattern?.topic && current.toLowerCase() === pattern.topic.label.toLowerCase())
-    return pattern.topic.label;
-  return undefined;
-}
-
-function suggestionsForContext(
-  pattern: Pattern | undefined,
-  current: string,
-  folderName: string,
-): string | undefined {
-  if (!pattern) return;
-  const candidates = pattern.terms.map((row) => row.label);
-  if (pattern.topic) candidates.push(...nodeChain(pattern.topic.label).slice(1, 2));
-  if (pattern.category) candidates.push(pattern.category.label);
-  // Limit the ranked pool before excluding saved words, so rerunning this
-  // analysis on an unchanged library cannot keep adding lower-ranked terms.
-  const existing = new Set([folderName, ...current.split(/[,;،、\n]/u)].map(normalizeFolderName));
-  const text =
-    " " +
-    (current + " " + folderName)
-      .normalize("NFKC")
-      .toLowerCase()
-      .replace(/[^\p{L}\p{M}\d.]+/gu, " ") +
-    " ";
-  let next = current;
-  for (const term of candidates.slice(0, 5)) {
-    const key = normalizeFolderName(term);
-    if (existing.has(key) || text.includes(" " + term.toLowerCase() + " ")) continue;
-    const value = next ? next + ", " + term : term;
-    if (value.length > MAX_CONTEXT_CHARS) continue;
-    existing.add(key);
-    next = value;
-  }
-  return next === current ? undefined : next;
-}
 
 // Reserve both original and proposed destinations. Any subset of changes
 // should be independently selectable, including moves without their renames.
@@ -104,10 +51,13 @@ function availableNames(folders: ManagerFolder[], rows: Recommendation[]) {
       parents.some(
         (parentId) =>
           occupied.get(siblingKey({ id: row.id, name, parentId })) !== row.id ||
-          normalizeFolderName(byId.get(parentId)?.name ?? "") === normalizeFolderName(name),
+          siblingKey({ id: row.id, name: byId.get(parentId)?.name ?? "", parentId }) ===
+            siblingKey({ id: row.id, name, parentId }),
       )
-    )
+    ) {
       delete row.name;
+      delete row.requiresMove;
+    }
   }
 }
 
@@ -122,21 +72,42 @@ export async function analyzeLibrary(
     new Set(folders.map((f) => f.id)),
     checkpoint,
   );
-  const signals = new Map<string, { topic?: string; category?: string }>();
+  const byId = new Map(data.folders.map((f) => [f.id, f]));
+  const branches = new Set(data.folders.map((f) => f.parentId));
+  const products = new Map<string, Vocabulary>();
+  const signals = new Map<string, Signal>();
   for (const [id, p] of patterns) {
+    const f = byId.get(id)!;
+    const product = recognize(f, byId.get(f.parentId)?.name ?? "", p);
+    if (product) products.set(id, product);
     const topic = p.topic ?? p.word;
-    if (topic || p.category)
+    const reference = product?.reference || apiReference(f.name, p);
+    if (topic || p.category || reference)
       signals.set(id, {
         ...(topic ? { topic: topic.label } : {}),
         ...(p.category ? { category: p.category.label } : {}),
+        pages: p.pages,
+        reference,
       });
   }
   const parents = suggestParents(data.folders, signals);
+  const receiving = new Set(parents.values());
   const rows: Recommendation[] = [];
   for (const f of folders) {
     const p = patterns.get(f.id);
     const row: Recommendation = { id: f.id, pages: p?.pages ?? 0 };
-    const name = proposedName(f, p, language);
+    const product = products.get(f.id);
+    const parentId = parents.get(f.id);
+    const branch = branches.has(f.id);
+    const proposed = proposedName({
+      folder: f,
+      branch: branch || receiving.has(f.id),
+      pattern: p,
+      product,
+      destination: parentId ? byId.get(parentId)?.name : undefined,
+      language,
+    });
+    const name = proposed?.name;
     if (
       name &&
       name !== f.name &&
@@ -144,15 +115,25 @@ export async function analyzeLibrary(
       !/[\p{Cc}\p{Cs}\p{Zl}\p{Zp}]/u.test(name)
     ) {
       row.name = name;
+      if (proposed?.requiresMove) row.requiresMove = true;
     }
-    const parentId = parents.get(f.id);
+    if (branch) row.branch = true;
     if (parentId) row.parentId = parentId;
     const evidence = p?.topic ?? p?.word ?? p?.category ?? p?.terms[0];
-    if (evidence) {
+    if (product) {
+      row.subject = product.label;
+      row.support = product.support;
+    } else if (evidence) {
       row.subject = evidence.label;
       row.support = evidence.count;
     }
-    const context = suggestionsForContext(p, data.contexts.get(f.id) ?? "", f.name);
+    const context = suggestionsForContext(
+      p,
+      data.contexts.get(f.id) ?? "",
+      f,
+      product,
+      branch || receiving.has(f.id),
+    );
     if (context) row.context = context;
     if (fields.some((field) => row[field] !== undefined)) rows.push(row);
   }
@@ -170,6 +151,8 @@ export function selectedDrafts(
   for (const row of rows) {
     const draft = original(byId.get(row.id)!, data.contexts);
     for (const field of fields) {
+      if (field === "name" && row.requiresMove && skipped.has(selectionKey(row.id, "parentId")))
+        continue;
       const value = row[field];
       if (value !== undefined && !skipped.has(selectionKey(row.id, field))) {
         draft[field] = value;

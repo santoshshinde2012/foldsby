@@ -808,5 +808,11 @@
   },
   "organize_after": {
     "message": "بعد"
+  },
+  "organize_requires_move": {
+    "message": "لتقصير هذا الاسم، حدّد خيار نقل المجلد."
+  },
+  "organize_branch": {
+    "message": "يشمل المجلدات الفرعية"
   }
 }

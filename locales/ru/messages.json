@@ -776,5 +776,11 @@
   },
   "organize_after": {
     "message": "После"
+  },
+  "organize_requires_move": {
+    "message": "Чтобы сократить название, отметьте перенос папки."
+  },
+  "organize_branch": {
+    "message": "Включая вложенные папки"
   }
 }

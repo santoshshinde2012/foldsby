@@ -94,6 +94,21 @@ two thirds of the folder’s eligible pages to replace a generic label.
 Moves need a clear match with an existing parent. When the evidence is
 thin, you can still organize folders by hand.
 
+### How suggestions work
+
+| What you already have                                      | What Foldsby can suggest                                                                       |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| A folder called **XD** with several Adobe XD pages         | Expand the name to **Adobe XD** and add terms such as `prototyping` and `interface design`.    |
+| **Vue3** and **Vue** side by side in a learning collection | Rename **Vue3** to **Vue 3** and move it under **Vue**, keeping any nested examples together.  |
+| **React Form Validation** beside **React**                 | Suggest **React / Form Validation**. Skipping the move also skips the shorter name.            |
+| Technical Q&A and an existing **Documentation** folder     | Group verified reference material under **Documentation**. Ambiguous destinations are skipped. |
+
+The analyzer checks for a match between the folder label and recurring
+titles or sites. It keeps a generic parent like **Links** when it contains
+subfolders, since a few direct pages could misrepresent an entire branch.
+Search terms come from repeated evidence and a built-in vocabulary.
+Saved keywords stay in place.
+
 ### Edit folders yourself
 
 ![Editing the search context for a folder](store/screenshots/02-folder-context.png)

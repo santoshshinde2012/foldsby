@@ -760,5 +760,11 @@
   },
   "organize_after": {
     "message": "Depois"
+  },
+  "organize_requires_move": {
+    "message": "Marque a opção de mover a pasta para encurtar este nome."
+  },
+  "organize_branch": {
+    "message": "Inclui subpastas"
   }
 }

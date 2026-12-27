@@ -728,5 +728,11 @@
   },
   "organize_after": {
     "message": "変更後"
+  },
+  "organize_requires_move": {
+    "message": "この名前を短くするには、フォルダの移動にチェックを入れてください。"
+  },
+  "organize_branch": {
+    "message": "サブフォルダを含む"
   }
 }

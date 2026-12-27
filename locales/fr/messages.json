@@ -760,5 +760,11 @@
   },
   "organize_after": {
     "message": "Après"
+  },
+  "organize_requires_move": {
+    "message": "Cochez le déplacement du dossier pour raccourcir ce nom."
+  },
+  "organize_branch": {
+    "message": "Sous-dossiers inclus"
   }
 }

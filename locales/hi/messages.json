@@ -744,5 +744,11 @@
   },
   "organize_after": {
     "message": "बाद में"
+  },
+  "organize_requires_move": {
+    "message": "यह नाम छोटा करने के लिए फ़ोल्डर को दूसरी जगह ले जाने का विकल्प चुनें।"
+  },
+  "organize_branch": {
+    "message": "सबफ़ोल्डर भी शामिल हैं"
   }
 }

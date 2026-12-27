@@ -744,5 +744,11 @@
   },
   "organize_after": {
     "message": "Nachher"
+  },
+  "organize_requires_move": {
+    "message": "Wählen Sie „Verschieben nach“ aus, um diesen Namen zu kürzen."
+  },
+  "organize_branch": {
+    "message": "Inklusive Unterordnern"
   }
 }

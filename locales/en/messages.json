@@ -744,5 +744,11 @@
   },
   "organize_after": {
     "message": "After"
+  },
+  "organize_requires_move": {
+    "message": "Select the move to shorten this name."
+  },
+  "organize_branch": {
+    "message": "Includes subfolders"
   }
 }

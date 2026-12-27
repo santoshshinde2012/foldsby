@@ -52,17 +52,28 @@ content, browsing history, remote model or persistent analysis cache is involved
   do not supply keywords.
 - A subject needs two or more distinct pages and at least two thirds support.
   A repeated two-word phrase must occur in that order in the titles. Tied
-  words alone cannot replace a folder name. Additional search terms need
-  two pages and at least one fifth support. The ranked pool is bounded to
-  five candidates, preserving saved context within its 300-character limit.
-- [Parent selection](../src/bookmarks-local/folders/structure.ts) follows
-  known broader subjects to an existing destination. Only loose leaf folders
-  move. Ambiguous targets, custom branches, conflicting names, managed
-  folders and cross-root or cross-sync moves are excluded.
+  words alone cannot replace a folder name. The collector retains candidate
+  terms with at least two votes and one fifth support for later matching.
+- [Vocabulary](../src/bookmarks-local/folders/vocabulary.ts) matches a
+  whole folder label against local product spellings. It checks hostnames
+  at domain boundaries. Overlapping title and hostname evidence is never
+  added together. [Naming](../src/bookmarks-local/folders/naming.ts) handles
+  version spacing and redundant words. Direct votes cannot specialize a
+  generic branch that has children or would receive them.
+- [Parent selection](../src/bookmarks-local/folders/structure.ts) can group
+  loose leaves under a broader subject or a single existing reference folder.
+  A versioned subject can move its subtree under its exact sibling, provided
+  there is no conflicting subject or protected descendant. Ambiguous targets,
+  competing moves and cross-root or cross-sync moves are skipped.
+- [Keyword selection](../src/bookmarks-local/folders/context-suggestions.ts)
+  requires at least half of eligible pages for literal terms. Confirmed
+  products and topics can contribute related vocabulary. Incidental direct
+  terms are suppressed on existing and proposed parents because descendants
+  inherit search context. The bounded pool preserves saved keywords within
+  the 300-character limit.
 - [Proposal assembly](../src/bookmarks-local/folders/analysis.ts) reserves
-  names in both old and new locations, so unchecking a rename or move cannot
-  silently introduce a new collision. A subject can replace a generic label.
-  Existing descriptive labels are eligible for formatting corrections only.
+  names at both locations. The review and draft builder both prevent a
+  shortened subject label from being selected without its matching move.
 
 ### Review and approval
 

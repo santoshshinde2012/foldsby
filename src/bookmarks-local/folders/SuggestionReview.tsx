@@ -24,10 +24,12 @@ export function SuggestionReview({ snapshot, rows, keys, skipped, change, paths,
     parentId: t("organize_location"),
     context: t("organize_keywords"),
   };
-  function toggle(key: string) {
+  function toggle(row: Recommendation, key: string) {
     const next = new Set(skipped);
     if (next.has(key)) next.delete(key);
     else next.add(key);
+    if (row.requiresMove && next.has(selectionKey(row.id, "parentId")))
+      next.add(selectionKey(row.id, "name"));
     change(next);
   }
   return (
@@ -78,6 +80,7 @@ export function SuggestionReview({ snapshot, rows, keys, skipped, change, paths,
                     title={row.subject ? t("organize_source") : undefined}
                     className="min-w-0 break-words text-caption text-muted"
                   >
+                    {row.branch && <>{t("organize_branch")} · </>}
                     {row.subject ? (
                       <>
                         <bdi>{row.subject}</bdi> · {t("organize_matches")}{" "}
@@ -93,6 +96,10 @@ export function SuggestionReview({ snapshot, rows, keys, skipped, change, paths,
                     const value = row[field];
                     if (value === undefined) return null;
                     const key = selectionKey(row.id, field);
+                    const locked =
+                      field === "name" &&
+                      row.requiresMove &&
+                      skipped.has(selectionKey(row.id, "parentId"));
                     const before =
                       field === "name"
                         ? folder.name
@@ -109,11 +116,18 @@ export function SuggestionReview({ snapshot, rows, keys, skipped, change, paths,
                           type="checkbox"
                           className="mt-0.5 h-4 w-4 shrink-0 accent-link"
                           checked={!skipped.has(key)}
-                          disabled={busy}
-                          onChange={() => toggle(key)}
+                          disabled={busy || !!locked}
+                          onChange={() => toggle(row, key)}
                         />
                         <span className="grid min-w-0 flex-1 items-baseline gap-x-3 gap-y-0.5 sm:grid-cols-[minmax(7rem,24%)_1fr]">
-                          <span className="break-words text-muted">{labels[field]}</span>
+                          <span className="break-words text-muted">
+                            {labels[field]}
+                            {locked && (
+                              <span className="block text-caption">
+                                {t("organize_requires_move")}
+                              </span>
+                            )}
+                          </span>
                           <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
                             {before && (
                               <>

@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Improved
+
+- Folder suggestions recognize common product names, technology stacks and versions using local evidence. They can group related folders under a shared subject or an existing reference folder.
+- Search suggestions include useful synonyms. Generic parent folders no longer inherit a proposed name or keywords from a handful of direct links.
+- The review marks folders with subfolders. Skipping a move also skips any shortening that would lose the subject outside the new parent.
+
+## [1.0.8]
+
 ### Added
 
 - Settings analyzes the current library locally and suggests folder names, moves into existing folders and search keywords.

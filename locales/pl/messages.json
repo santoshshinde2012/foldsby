@@ -776,5 +776,11 @@
   },
   "organize_after": {
     "message": "Po zmianie"
+  },
+  "organize_requires_move": {
+    "message": "Zaznacz opcję przeniesienia folderu, aby skrócić tę nazwę."
+  },
+  "organize_branch": {
+    "message": "Obejmuje podfoldery"
   }
 }

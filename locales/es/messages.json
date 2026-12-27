@@ -760,5 +760,11 @@
   },
   "organize_after": {
     "message": "Después"
+  },
+  "organize_requires_move": {
+    "message": "Marca la opción de mover la carpeta para acortar este nombre."
+  },
+  "organize_branch": {
+    "message": "Incluye subcarpetas"
   }
 }

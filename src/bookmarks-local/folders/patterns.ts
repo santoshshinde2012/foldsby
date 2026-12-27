@@ -20,6 +20,7 @@ export interface Pattern {
   category: Count | undefined;
   word: Count | undefined;
   terms: Count[];
+  sites: Count[];
 }
 
 // Build one reverse index from the same taxonomy used for native saves.
@@ -206,7 +207,8 @@ export async function collectPatterns(
     const hints = compound
       ? [compound, ...words.filter((word) => !parts.has(word.label.toLowerCase()))]
       : words;
-    const terms = [...hints, ...bucket.topic.values(), ...bucket.sites.values()]
+    const sites = [...bucket.sites.values()].filter((site) => site.count >= 2).sort(compare);
+    const terms = [...hints, ...bucket.topic.values(), ...sites]
       .filter((row) => row.count >= 2 && row.count * 5 >= pages)
       .sort(compare);
     // Tied title words are useful search hints, but not a clear new name.
@@ -220,6 +222,7 @@ export async function collectPatterns(
       category: majority(bucket.category, pages),
       word: compound ?? word,
       terms,
+      sites,
     });
   }
   return result;

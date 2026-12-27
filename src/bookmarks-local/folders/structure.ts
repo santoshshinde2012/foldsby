@@ -9,7 +9,7 @@ import {
 } from "../../shared/bookmarks";
 import { editable, siblingKey } from "./refactor-plan";
 
-type Signal = { topic?: string; category?: string };
+export type Signal = { topic?: string; category?: string; reference?: boolean; pages?: number };
 
 const label = (name: string) =>
   name
@@ -98,10 +98,29 @@ function conflicts(name: string, chain: readonly string[]): boolean {
   });
 }
 
+const learning = new Set(["learning", "learn", "education", "courses", "tutorials", "study"]);
+const referenceName =
+  /^(?:docs?|documentation|references?)(?:\s*(?:&|and|\+|\/)\s*(?:docs?|documentation|references?))?$/u;
+
+// Only exact topic names can absorb their own variants. "Vue3" can keep
+// its examples, while a qualified label such as "Vue components" must be
+// a leaf. No substring matches, guessed aliases or bare title-word matches.
+function variant(title: string, signal: Signal, branch: boolean): boolean {
+  if (!signal.topic || !topics.has(signal.topic)) return false;
+  const topic = label(signal.topic);
+  if (!title.startsWith(topic)) return false;
+  const suffix = title.slice(topic.length);
+  if (/^ *(?:v(?:ersion)? *)?\d{1,3}(?:\.\d{1,3}){0,2}$/u.test(suffix)) return true;
+  if (branch || !/^[ :/|–—]+\p{L}/u.test(suffix)) return false;
+  const words = tokenize(suffix);
+  return words.length >= 2 || (words.length === 1 && (signal.pages ?? 0) >= 2);
+}
+
 interface Scope {
   root: string;
   // The nearest intentional container. Empty for loose folders.
   container: string;
+  siblingsOnly?: true;
 }
 
 export function suggestParents(
@@ -117,7 +136,9 @@ export function suggestParents(
   const scopes = new Map<string, Scope | null>();
   function contradicted(id: string, node: string) {
     const signal = signals.get(id);
-    return signal && !evidence(signal).includes(node);
+    // A general reference folder is expected to span multiple subjects.
+    if (node === "Reference" || (!signal?.category && !signal?.topic)) return false;
+    return !evidence(signal).includes(node);
   }
   function resolve(folder: ManagerFolder): Scope | null {
     if (folder.unmodifiable || folder.folderType === "managed") return null;
@@ -130,61 +151,132 @@ export function suggestParents(
     if (!above) return null;
     const title = label(parent.name);
     if (parent.depth === 0 || parent.untitled || generic.has(title)) return above;
+    if (learning.has(title)) return { ...above, siblingsOnly: true };
     const container = names.get(title);
     if (!container || contradicted(parent.id, container)) return null;
     if (above.container && !lineage(container).includes(above.container)) return null;
-    return { root: above.root, container };
+    return { ...above, container };
   }
   function scope(folder: ManagerFolder): Scope | null {
     if (!scopes.has(folder.id)) scopes.set(folder.id, resolve(folder));
     return scopes.get(folder.id) ?? null;
   }
 
-  const parents = new Set(folders.map((folder) => folder.parentId));
+  const children = new Map<string, ManagerFolder[]>();
+  for (const f of folders) {
+    const list = children.get(f.parentId);
+    if (list) list.push(f);
+    else children.set(f.parentId, [f]);
+  }
+
+  // Only consider a whole version branch when the nested labels and
+  // strong subject votes also fit. Never infer agreement from silence
+  // on a named competing subject.
+  function mixedBranch(id: string, chain: readonly string[]) {
+    const pending = [...(children.get(id) ?? [])];
+    const seen = new Set([id]);
+    while (pending.length) {
+      const child = pending.pop()!;
+      if (seen.has(child.id) || conflicts(child.name, chain)) return true;
+      seen.add(child.id);
+      const topic = signals.get(child.id)?.topic;
+      if (
+        topic &&
+        topics.has(topic) &&
+        !chain.includes(topic) &&
+        !lineage(topic).includes(chain[0]!)
+      )
+        return true;
+      for (const next of children.get(child.id) ?? []) pending.push(next);
+    }
+    return false;
+  }
+  const protectedBranches = new Set<string>();
   const destinations = new Map<string, string | null>();
+  const siblings = new Map<string, string | null>();
   const taken = new Set<string>();
   const key = (id: string, name: string) => JSON.stringify([id, name]);
   for (const folder of folders) {
-    const title = label(folder.name);
     taken.add(siblingKey(folder));
+    // Reparenting a version folder moves its whole subtree. Mark ancestors
+    // once so no proposal carries a protected or cross-scope child along.
+    let parent = byId.get(folder.parentId);
+    if (parent && (!editable(folder) || parent.syncing !== folder.syncing)) {
+      while (parent && !protectedBranches.has(parent.id)) {
+        protectedBranches.add(parent.id);
+        parent = byId.get(parent.parentId);
+      }
+    }
     if (!editable(folder) || folder.untitled) continue;
-    const node = names.get(title);
+    const title = label(folder.name);
+    const node = referenceName.test(title) ? "Reference" : names.get(title);
     const location = scope(folder);
     if (!node || !location) continue;
     if (location.container && !lineage(node).includes(location.container)) continue;
-    const slot = key(location.root, node);
-    const ambiguous = destinations.has(slot) || contradicted(folder.id, node);
-    destinations.set(slot, ambiguous ? null : folder.id);
+    const candidate = contradicted(folder.id, node) ? null : folder.id;
+    if (topics.has(node) && title === label(node)) {
+      const slot = key(folder.parentId, node);
+      siblings.set(slot, siblings.has(slot) ? null : candidate);
+    }
+    if (!location.siblingsOnly) {
+      const slot = key(location.root, node);
+      destinations.set(slot, destinations.has(slot) ? null : candidate);
+    }
   }
 
+  function destination(folder: ManagerFolder, signal: Signal): string | null | undefined {
+    const location = scope(folder);
+    if (!location || (signal.pages !== undefined && signal.pages < 2)) return;
+    const title = label(folder.name);
+    if (referenceName.test(title)) return;
+    const chain = evidence(signal);
+    const conflict = conflicts(folder.name, chain);
+
+    // Direct siblings take priority, even inside a learning collection. An
+    // ambiguous match is terminal, never a reason to leave that collection.
+    const branch = children.has(folder.id);
+    if (!conflict && signal.topic && variant(title, signal, branch)) {
+      const sameParent = siblings.get(key(folder.parentId, signal.topic));
+      if (sameParent !== undefined)
+        return branch && mixedBranch(folder.id, chain) ? undefined : sameParent;
+    }
+    if (branch || location.siblingsOnly || location.container) return;
+
+    // The analyzer verifies reference names against their sites or API
+    // evidence. A word such as Ubuntu may independently suggest Linux.
+    const own = names.get(title);
+    if (signal.reference && (!own || topics.has(own))) {
+      const reference = destinations.get(key(location.root, "Reference"));
+      if (reference !== undefined) return reference;
+    }
+    if (conflict) return;
+    const choices = signal.topic && topics.has(signal.topic) ? chain.slice(1) : chain;
+    if (own && choices.includes(own)) return;
+    for (const subject of choices) {
+      if (subject === "Reference") continue;
+      const target = destinations.get(key(location.root, subject));
+      if (target !== undefined) return target;
+    }
+    return undefined;
+  }
+
+  // Reserve the original name even when the caller also proposes a rename.
+  // The reviewer can choose a move independently of any other field.
   const reserved = new Map<string, string>();
   const stationary = new Set<string>();
   for (const folder of folders) {
     const signal = signals.get(folder.id);
-    if (!signal || !editable(folder) || parents.has(folder.id)) continue;
-    const location = scope(folder);
-    if (!location || location.container) continue;
-    const chain = evidence(signal);
-    if (!chain.length || conflicts(folder.name, chain)) continue;
-    const choices = signal.topic && topics.has(signal.topic) ? chain.slice(1) : chain;
-    const title = label(folder.name);
-    if (choices.includes(names.get(title) ?? "")) continue;
-    for (const subject of choices) {
-      const target = destinations.get(key(location.root, subject));
-      if (target === undefined) continue;
-      // Ambiguous nearest matches and collisions never justify guessing a
-      // different destination. Competing moves lose together, in either order.
-      if (!target || target === folder.id || target === folder.parentId) break;
-      const slot = siblingKey({ id: folder.id, name: folder.name, parentId: target });
-      if (taken.has(slot)) break;
-      const competing = reserved.get(slot);
-      if (competing) proposals.delete(competing);
-      else {
-        proposals.set(folder.id, target);
-        reserved.set(slot, folder.id);
-        stationary.add(target);
-      }
-      break;
+    if (!signal || !editable(folder) || protectedBranches.has(folder.id)) continue;
+    const target = destination(folder, signal);
+    if (!target || target === folder.id || target === folder.parentId) continue;
+    const slot = siblingKey({ id: folder.id, name: folder.name, parentId: target });
+    if (taken.has(slot)) continue;
+    const competing = reserved.get(slot);
+    if (competing) proposals.delete(competing);
+    else {
+      proposals.set(folder.id, target);
+      reserved.set(slot, folder.id);
+      stationary.add(target);
     }
   }
   for (const id of stationary) proposals.delete(id);

@@ -728,5 +728,11 @@
   },
   "organize_after": {
     "message": "變更後"
+  },
+  "organize_requires_move": {
+    "message": "如要縮短這個名稱，請勾選移動資料夾的選項。"
+  },
+  "organize_branch": {
+    "message": "包含子資料夾"
   }
 }

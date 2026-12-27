@@ -1,6 +1,6 @@
 # Foldsby privacy policy
 
-**Last updated December 27, 2026** · Foldsby 1.0.8 for Chrome
+**Last updated December 27, 2026** · Foldsby 1.0.9 for Chrome
 
 Foldsby helps you find and organize your Chrome bookmarks. It processes your
 data in your browser. The extension sends no bookmarks, notes, folder keywords,
