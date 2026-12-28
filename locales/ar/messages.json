@@ -1158,5 +1158,32 @@
         "content": "$1"
       }
     }
+  },
+  "cleanup_visible": {
+    "message": "تحديد المعروض"
+  },
+  "cleanup_removals": {
+    "message": "المجلدات المراد حذفها"
+  },
+  "cleanup_done": {
+    "message": "تم التنظيف. يمكنك التراجع خلال جلسة المتصفح هذه أو الاحتفاظ بالتغييرات."
+  },
+  "bookmarks_bulk_failed": {
+    "message": "تعذر إكمال التغييرات. راجع إشاراتك المرجعية وتراجع عند الحاجة."
+  },
+  "bookmarks_restore_failed": {
+    "message": "تعذر إكمال استعادة الإشارات المرجعية. حاول التراجع مجددًا."
+  },
+  "bookmarks_backup_plain": {
+    "message": "تحتوي نسخة JSON على بيانات خاصة بنص واضح. احفظها بأمان."
+  },
+  "cleanup_bookmarks_affected": {
+    "message": "الإشارات المرجعية المتأثرة"
+  },
+  "bookmarks_backup_unmatched": {
+    "message": "تعذّرت مطابقة بعض الإشارات المرجعية أو المجلدات بأمان. تحقّق من الوجهات المفقودة أو المكرّرة."
+  },
+  "bookmarks_backup_restore_error": {
+    "message": "فشلت الاستعادة. تحقّق من بياناتك المحلية قبل المحاولة مرة أخرى."
   }
 }

@@ -35,6 +35,7 @@ export function Results({
   pendingId,
   onReview,
   selected,
+  selectionLocked,
   onToggle,
   focusedId,
   resetKey,
@@ -45,6 +46,7 @@ export function Results({
   pendingId: string | undefined;
   onReview: (review: ReviewTarget) => void;
   selected?: ReadonlySet<string>;
+  selectionLocked?: boolean;
   onToggle?: (id: string) => void;
   focusedId?: string | null;
   resetKey?: string;
@@ -176,7 +178,8 @@ export function Results({
                       <input
                         type="checkbox"
                         className={`mt-2 h-4 w-4 shrink-0 accent-link ${FOCUS}`}
-                        checked={selected?.has(bookmark.id) ?? false}
+                        disabled={!editable || selectionLocked}
+                        checked={!!editable && !!selected?.has(bookmark.id)}
                         aria-label={t("bookmarks_select_row", {
                           title: bookmarkDisplayTitle(bookmark),
                         })}

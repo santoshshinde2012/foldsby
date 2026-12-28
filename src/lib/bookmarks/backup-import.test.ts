@@ -1,5 +1,9 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { importBackup } from "./backup";
+import { exportBackup, importBackup } from "./backup";
+import { BOOKMARK_DATA_KEYS } from "./data-keys";
+import { idbCollectionStore } from "./idb-collection-store";
+
+vi.unmock("./private-collections");
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -52,9 +56,9 @@ it("imports a backup even when the pre-import snapshot cannot be read", async ()
     },
     storage: {
       local: {
-        get: async (key: string) => {
-          if (key === "bookmarks.knowledge") throw new Error("key missing");
-          return { [key]: local.get(key) };
+        get: async (key: string) => ({ [key]: local.get(key) }),
+        remove: async (key: string) => {
+          local.delete(key);
         },
         set: async (entries: Record<string, unknown>) => {
           for (const [key, value] of Object.entries(entries)) local.set(key, value);
@@ -62,6 +66,11 @@ it("imports a backup even when the pre-import snapshot cannot be read", async ()
       },
     },
   });
+  await idbCollectionStore.write(BOOKMARK_DATA_KEYS.knowledge, {
+    version: 1,
+    ciphertext: "unreadable",
+  });
+  await expect(exportBackup()).rejects.toThrow();
   const imported = await importBackup({
     version: 1,
     exportedAt: 1,
@@ -73,4 +82,5 @@ it("imports a backup even when the pre-import snapshot cannot be read", async ()
   });
   expect(imported.notes[0]).toMatchObject({ bookmarkId: "3", note: "pack" });
   expect(imported.contexts[0]).toMatchObject({ folderId: "2" });
+  expect(await exportBackup(1)).toEqual(imported);
 });

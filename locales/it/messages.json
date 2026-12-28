@@ -1110,5 +1110,32 @@
         "content": "$1"
       }
     }
+  },
+  "cleanup_visible": {
+    "message": "Seleziona visibili"
+  },
+  "cleanup_removals": {
+    "message": "Cartelle da eliminare"
+  },
+  "cleanup_done": {
+    "message": "Pulizia completata. Puoi annullare le modifiche durante questa sessione o mantenerle."
+  },
+  "bookmarks_bulk_failed": {
+    "message": "Modifiche incomplete. Controlla i preferiti e usa Annulla se necessario."
+  },
+  "bookmarks_restore_failed": {
+    "message": "Ripristino dei preferiti incompleto. Riprova con Annulla."
+  },
+  "bookmarks_backup_plain": {
+    "message": "Il backup JSON contiene dati privati in chiaro. Conservalo in un luogo sicuro."
+  },
+  "cleanup_bookmarks_affected": {
+    "message": "Preferiti interessati"
+  },
+  "bookmarks_backup_unmatched": {
+    "message": "Non è stato possibile associare con certezza alcuni preferiti o cartelle. Controlla se ci sono destinazioni mancanti o duplicate."
+  },
+  "bookmarks_backup_restore_error": {
+    "message": "Ripristino non riuscito. Controlla i dati locali prima di riprovare."
   }
 }

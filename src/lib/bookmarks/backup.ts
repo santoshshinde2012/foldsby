@@ -1,43 +1,78 @@
 import { z } from "zod";
-import { FilingRuleSchema } from "@/shared";
-import { BOOKMARK_DATA_KEYS } from "./data-keys";
-import { readContexts } from "./folder-context";
+import { BOOKMARK_LIMITS, FilingRuleSchema } from "@/shared";
+import { MAX_CONTEXT_CHARS, readContexts } from "./folder-context";
 import { getFilingRulesForRecovery } from "./db";
-import { getBookmarkKnowledgeReview } from "./knowledge";
+import {
+  BOOKMARK_KNOWLEDGE_MAX_SOURCES,
+  BOOKMARK_NOTE_MAX_CHARS,
+  getBookmarkKnowledgeReview,
+  isWebUrl,
+} from "./knowledge";
 import { getManagerData } from "./manager";
-import { PageMetadataRecordSchema, readPageMetadata, replacePageMetadata } from "./page-metadata";
-import { BookmarkTagRecordSchema, readBookmarkTags, replaceBookmarkTags } from "./tags";
-import { writeCollection } from "./private-collections";
-import { MAX_CONTEXT_CHARS } from "./folder-context";
+import {
+  PAGE_METADATA_MAX_SOURCES,
+  PageMetadataRecordSchema,
+  readPageMetadata,
+} from "./page-metadata";
+import {
+  BOOKMARK_TAGS_MAX_SOURCES,
+  BookmarkTagRecordSchema,
+  normalizeTags,
+  readBookmarkTags,
+} from "./tags";
+import { replaceCollections } from "./private-collections";
 import { withBookmarkOperation } from "./operation-lock";
-import { BookmarkRemapper, indexLiveLibrary } from "./backup-remap";
+import { BackupMatchError, BookmarkRemapper, indexLiveLibrary } from "./backup-remap";
 
+const id = z.string().min(1).max(256).regex(/^\S+$/u);
+const webUrl = z.string().refine(isWebUrl);
 const NoteSchema = z
   .object({
-    bookmarkId: z.string().min(1).max(256),
-    url: z.string().min(1).max(2048),
-    note: z.string().max(1200),
+    bookmarkId: id,
+    url: webUrl,
+    note: z.string().max(BOOKMARK_NOTE_MAX_CHARS),
     paused: z.literal(true).optional(),
   })
   .strict();
 
 const ContextSchema = z
   .object({
-    folderId: z.string().min(1).max(256),
+    folderId: id,
     context: z.string().trim().min(1).max(MAX_CONTEXT_CHARS),
-    folderPath: z.string().min(1).max(4096).optional(),
+    folderPath: z.string().max(4096).regex(/\S/u).optional(),
   })
   .strict();
+
+// A bulk tag can belong to a non-web Chrome bookmark. Notes and captured
+// metadata, in contrast, are only supported for HTTP(S) pages.
+const TagSchema = BookmarkTagRecordSchema.extend({
+  bookmarkId: id,
+  url: z.url().max(2048),
+}).transform((row) => ({ ...row, tags: normalizeTags(row.tags) }));
+const MetadataSchema = PageMetadataRecordSchema.extend({ bookmarkId: id, url: webUrl });
+
+function unique(values: readonly string[]): boolean {
+  return new Set(values).size === values.length;
+}
+
+function distinctBookmarks(rows: readonly { bookmarkId: string }[]): boolean {
+  return unique(rows.map((row) => row.bookmarkId));
+}
 
 export const BackupSchema = z
   .object({
     version: z.literal(1),
     exportedAt: z.number().int().nonnegative(),
-    notes: NoteSchema.array().max(50_000),
-    contexts: ContextSchema.array().max(50_000),
-    rules: FilingRuleSchema.array().max(300),
-    tags: BookmarkTagRecordSchema.array().max(50_000),
-    metadata: PageMetadataRecordSchema.array().max(50_000),
+    notes: NoteSchema.array().max(BOOKMARK_KNOWLEDGE_MAX_SOURCES).refine(distinctBookmarks),
+    contexts: ContextSchema.array()
+      .max(50_000)
+      .refine((rows) => unique(rows.map((row) => row.folderId))),
+    rules: FilingRuleSchema.refine((rule) => !!rule.key.trim() && !!rule.folderName.trim())
+      .array()
+      .max(BOOKMARK_LIMITS.MAX_FILING_RULES)
+      .refine((rows) => unique(rows.map((row) => row.scope + "\0" + row.key))),
+    tags: TagSchema.array().max(BOOKMARK_TAGS_MAX_SOURCES).refine(distinctBookmarks),
+    metadata: MetadataSchema.array().max(PAGE_METADATA_MAX_SOURCES).refine(distinctBookmarks),
   })
   .strict();
 
@@ -45,11 +80,6 @@ export type BookmarkBackup = z.infer<typeof BackupSchema>;
 
 export const LAST_BACKUP_KEY = "bookmarks.lastBackupAt";
 export const BACKUP_MAX_BYTES = 25_000_000;
-
-async function withNamedLock<T>(name: string, operation: () => Promise<T>): Promise<T> {
-  const locks = globalThis.navigator?.locks;
-  return locks ? locks.request(name, operation) : operation();
-}
 
 export async function exportBackup(now = Date.now()): Promise<BookmarkBackup> {
   const data = await getManagerData();
@@ -64,11 +94,11 @@ export async function exportBackup(now = Date.now()): Promise<BookmarkBackup> {
   return BackupSchema.parse({
     version: 1,
     exportedAt: now,
-    notes: notes.map(({ bookmarkId, url, note, paused }) => ({
+    notes: notes.map(({ bookmarkId, url, note, status }) => ({
       bookmarkId,
       url,
       note,
-      ...(paused ? { paused: true as const } : {}),
+      ...(status === "live" ? {} : { paused: true as const }),
     })),
     contexts: [...contexts].map(([folderId, context]) => ({
       folderId,
@@ -85,53 +115,52 @@ export function parseBackup(raw: unknown): BookmarkBackup {
   return BackupSchema.parse(raw);
 }
 
-async function writeBackup(backup: BookmarkBackup): Promise<void> {
-  await withNamedLock("foldsby-bookmark-knowledge", () =>
-    writeCollection(BOOKMARK_DATA_KEYS.knowledge, backup.notes),
-  );
-  await withNamedLock("foldsby-folder-contexts", () =>
-    writeCollection(
-      BOOKMARK_DATA_KEYS.contexts,
-      backup.contexts
-        .filter((row) => row.context)
-        .map(({ folderId, context }) => ({ folderId, context })),
-    ),
-  );
-  await withNamedLock("foldsby-bookmarks-store", () =>
-    writeCollection(BOOKMARK_DATA_KEYS.rules, backup.rules),
-  );
-  await replaceBookmarkTags(backup.tags);
-  await replacePageMetadata(backup.metadata);
-}
-
-async function remapForCurrentLibrary(backup: BookmarkBackup): Promise<BookmarkBackup> {
+async function resolveBackup(backup: BookmarkBackup): Promise<BookmarkBackup> {
   const data = await getManagerData();
-  return new BookmarkRemapper(indexLiveLibrary(data.bookmarks, data.folders)).remap(backup);
+  const remapper = new BookmarkRemapper(indexLiveLibrary(data.bookmarks, data.folders));
+  return parseBackup(remapper.remap(backup));
 }
 
-export async function importBackup(raw: unknown): Promise<BookmarkBackup> {
+export async function previewBackup(raw: unknown) {
+  const backup = parseBackup(raw);
+  return { backup, resolved: await resolveBackup(backup) };
+}
+
+// If Chrome's tree changed after the file was selected, require fresh
+// approval whenever the same records would reach different destinations.
+function sameTargets(before: BookmarkBackup, after: BookmarkBackup): boolean {
+  return (
+    before.contexts.every(
+      (row, i) =>
+        row.folderId === after.contexts[i]?.folderId &&
+        row.folderPath === after.contexts[i]?.folderPath,
+    ) &&
+    (["notes", "tags", "metadata"] as const).every((key) =>
+      before[key].every(
+        (row, i) => row.bookmarkId === after[key][i]?.bookmarkId && row.url === after[key][i]?.url,
+      ),
+    ) &&
+    before.notes.every((row, i) => row.paused === after.notes[i]?.paused)
+  );
+}
+
+export async function importBackup(
+  raw: unknown,
+  reviewed?: BookmarkBackup,
+): Promise<BookmarkBackup> {
   const backup = parseBackup(raw);
   return withBookmarkOperation(async () => {
-    let previous: BookmarkBackup | null = null;
-    try {
-      previous = await exportBackup();
-    } catch {
-      previous = null;
-    }
-    try {
-      const remapped = await remapForCurrentLibrary(backup);
-      await writeBackup(remapped);
-      return remapped;
-    } catch (cause) {
-      if (previous) {
-        try {
-          await writeBackup(previous);
-        } catch {
-          throw new Error("Backup import failed and the previous data could not be restored");
-        }
-      }
-      throw cause;
-    }
+    const remapped = await resolveBackup(backup);
+    if (reviewed && !sameTargets(reviewed, remapped))
+      throw new BackupMatchError("Backup destinations changed");
+    await replaceCollections({
+      knowledge: remapped.notes,
+      contexts: remapped.contexts.map(({ folderId, context }) => ({ folderId, context })),
+      rules: remapped.rules,
+      tags: remapped.tags,
+      metadata: remapped.metadata,
+    });
+    return remapped;
   });
 }
 

@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { IDB_COLLECTION_KEYS, type BOOKMARK_DATA_KEYS } from "./data-keys";
+import { BOOKMARK_DATA_KEYS, COLLECTION_LOCKS, IDB_COLLECTION_KEYS } from "./data-keys";
 import { collectionKey } from "./private-key";
 import type { CollectionStore } from "./collection-store";
-import { idbCollectionStore } from "./idb-collection-store";
+import { idbCollectionStore, writeIdbCollections } from "./idb-collection-store";
 import { localCollectionStore } from "./local-collection-store";
 
 type Collection = (typeof BOOKMARK_DATA_KEYS)[keyof typeof BOOKMARK_DATA_KEYS];
@@ -70,12 +70,70 @@ export async function readCollection<T>(
   { migrate = true } = {},
 ): Promise<T[]> {
   const store = storeFor(name);
-  const raw: unknown = await store.read(name);
+  const primary = await store.read(name);
+  // Only a successful read of a missing IDB key permits consulting the legacy
+  // store. Neither read may turn an error into an empty collection.
+  const legacy = primary === undefined && store === idbCollectionStore;
+  const raw = legacy ? await localCollectionStore.read(name) : primary;
   if (raw === undefined) return [];
   if (Array.isArray(raw)) {
     const validated = parse(raw);
     if (migrate) await writeCollection(name, raw);
     return validated;
   }
-  return parse(await open(name, raw));
+  const validated = parse(await open(name, raw));
+  if (migrate && legacy) await store.write(name, raw);
+  return validated;
+}
+
+type CollectionSnapshot = Record<keyof typeof BOOKMARK_DATA_KEYS, readonly unknown[]>;
+
+function withCollectionLocks(operation: () => Promise<void>): Promise<void> {
+  const locks = globalThis.navigator?.locks;
+  if (!locks) return operation();
+  // Keep every single-collection writer out through commit and any rollback.
+  const names = Object.values(COLLECTION_LOCKS);
+  function acquire(index: number): Promise<void> {
+    const name = names[index];
+    return name ? locks.request(name, () => acquire(index + 1)) : operation();
+  }
+  return acquire(0);
+}
+
+/** Replace a fully validated backup. Chrome local storage and IndexedDB have
+ * separate transactions. Stage all ciphertext before the first write and keep
+ * the exact old local values, including any unreadable envelopes, for rollback.
+ * This also permits an explicit restore when the previous key has been lost. */
+export async function replaceCollections(snapshot: CollectionSnapshot): Promise<void> {
+  await withCollectionLocks(async () => {
+    const idb = new Map<Collection, unknown>();
+    const local: Record<string, unknown> = {};
+    const previous: Record<string, unknown> = {};
+    const absent: Collection[] = [];
+    for (const field of Object.keys(BOOKMARK_DATA_KEYS) as (keyof CollectionSnapshot)[]) {
+      const name = BOOKMARK_DATA_KEYS[field];
+      const sealed = await seal(name, snapshot[field]);
+      if (IDB_COLLECTION_KEYS.has(name)) {
+        idb.set(name, sealed);
+      } else {
+        local[name] = sealed;
+        const value = await localCollectionStore.read(name);
+        if (value === undefined) absent.push(name);
+        else previous[name] = value;
+      }
+    }
+
+    await chrome.storage.local.set(local);
+    try {
+      await writeIdbCollections(idb);
+    } catch (cause) {
+      try {
+        for (const name of absent) await localCollectionStore.remove(name);
+        if (Object.keys(previous).length) await chrome.storage.local.set(previous);
+      } catch (rollback) {
+        throw new AggregateError([cause, rollback], "Could not restore previous bookmark data");
+      }
+      throw cause;
+    }
+  });
 }

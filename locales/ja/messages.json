@@ -1070,5 +1070,32 @@
         "content": "$1"
       }
     }
+  },
+  "cleanup_visible": {
+    "message": "表示中の項目を選択"
+  },
+  "cleanup_removals": {
+    "message": "削除するフォルダ"
+  },
+  "cleanup_done": {
+    "message": "整理しました。このブラウザセッション中は変更を元に戻すか確定できます。"
+  },
+  "bookmarks_bulk_failed": {
+    "message": "変更を完了できませんでした。ブックマークを確認し、必要に応じて元に戻してください。"
+  },
+  "bookmarks_restore_failed": {
+    "message": "ブックマークを復元できませんでした。もう一度「元に戻す」をお試しください。"
+  },
+  "bookmarks_backup_plain": {
+    "message": "JSON バックアップには個人データが平文で含まれます。安全な場所に保管してください。"
+  },
+  "cleanup_bookmarks_affected": {
+    "message": "対象のブックマーク"
+  },
+  "bookmarks_backup_unmatched": {
+    "message": "一部のブックマークやフォルダを確実に照合できませんでした。移行先に不足や重複がないか確認してください。"
+  },
+  "bookmarks_backup_restore_error": {
+    "message": "復元に失敗しました。再試行する前にローカルデータを確認してください。"
   }
 }

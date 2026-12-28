@@ -1,4 +1,4 @@
-import { BOOKMARK_DATA_KEYS } from "./data-keys";
+import { BOOKMARK_DATA_KEYS, COLLECTION_LOCKS } from "./data-keys";
 import { readCollection, writeCollection } from "./private-collections";
 import { getManagerData } from "./manager";
 import type { ManagerBookmark } from "./search";
@@ -138,7 +138,7 @@ export async function getBookmarkKnowledgeReview(
 // manager tabs and the extension worker on their shared origin; the promise
 // chain also orders writes when Web Locks are unavailable. Every mutation
 // re-reads the store while holding that lock.
-const WRITE_LOCK = "foldsby-bookmark-knowledge";
+const WRITE_LOCK = COLLECTION_LOCKS.knowledge;
 
 let writeChain: Promise<unknown> = Promise.resolve();
 

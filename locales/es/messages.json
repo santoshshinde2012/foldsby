@@ -1110,5 +1110,32 @@
         "content": "$1"
       }
     }
+  },
+  "cleanup_visible": {
+    "message": "Seleccionar visibles"
+  },
+  "cleanup_removals": {
+    "message": "Carpetas que se eliminarán"
+  },
+  "cleanup_done": {
+    "message": "Limpieza aplicada. Puedes deshacer los cambios durante esta sesión o conservarlos."
+  },
+  "bookmarks_bulk_failed": {
+    "message": "No se completaron los cambios. Revisa los marcadores y usa Deshacer si es necesario."
+  },
+  "bookmarks_restore_failed": {
+    "message": "No se pudieron restaurar todos los marcadores. Vuelve a usar Deshacer."
+  },
+  "bookmarks_backup_plain": {
+    "message": "La copia JSON contiene datos privados en texto sin cifrar. Guárdala en un lugar seguro."
+  },
+  "cleanup_bookmarks_affected": {
+    "message": "Marcadores afectados"
+  },
+  "bookmarks_backup_unmatched": {
+    "message": "No se pudieron asociar algunos marcadores o carpetas con seguridad. Comprueba si faltan destinos o si hay duplicados."
+  },
+  "bookmarks_backup_restore_error": {
+    "message": "No se pudo restaurar la copia. Revisa los datos locales antes de volver a intentarlo."
   }
 }

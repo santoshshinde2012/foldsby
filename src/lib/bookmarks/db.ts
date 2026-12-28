@@ -6,7 +6,7 @@ import {
   type FilingRule,
   type FilingRuleScope,
 } from "@/shared";
-import { BOOKMARK_DATA_KEYS } from "./data-keys";
+import { BOOKMARK_DATA_KEYS, COLLECTION_LOCKS } from "./data-keys";
 import { readCollection, writeCollection } from "./private-collections";
 
 const RULES_KEY = BOOKMARK_DATA_KEYS.rules;
@@ -32,7 +32,7 @@ let writeChain: Promise<unknown> = Promise.resolve();
 function serialize<T>(fn: () => Promise<T>): Promise<T> {
   const locked = (): Promise<T> =>
     typeof navigator !== "undefined" && navigator.locks
-      ? navigator.locks.request("foldsby-bookmarks-store", fn)
+      ? navigator.locks.request(COLLECTION_LOCKS.rules, fn)
       : fn();
   const run = writeChain.then(locked, locked);
   writeChain = run.catch(() => undefined);

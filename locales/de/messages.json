@@ -1094,5 +1094,32 @@
         "content": "$1"
       }
     }
+  },
+  "cleanup_visible": {
+    "message": "Sichtbare auswählen"
+  },
+  "cleanup_removals": {
+    "message": "Zu entfernende Ordner"
+  },
+  "cleanup_done": {
+    "message": "Aufräumen abgeschlossen. Du kannst die Änderungen in dieser Sitzung rückgängig machen oder behalten."
+  },
+  "bookmarks_bulk_failed": {
+    "message": "Änderungen unvollständig. Prüfe deine Lesezeichen und mache die Änderungen bei Bedarf rückgängig."
+  },
+  "bookmarks_restore_failed": {
+    "message": "Lesezeichen nur teilweise wiederhergestellt. Versuche es erneut mit „Rückgängig“."
+  },
+  "bookmarks_backup_plain": {
+    "message": "Die JSON-Sicherung enthält private Daten im Klartext. Bewahre sie sicher auf."
+  },
+  "cleanup_bookmarks_affected": {
+    "message": "Betroffene Lesezeichen"
+  },
+  "bookmarks_backup_unmatched": {
+    "message": "Einige Lesezeichen oder Ordner konnten nicht sicher zugeordnet werden. Prüfe, ob Ziele fehlen oder doppelt vorhanden sind."
+  },
+  "bookmarks_backup_restore_error": {
+    "message": "Wiederherstellung fehlgeschlagen. Prüfe vor einem neuen Versuch deine lokalen Daten."
   }
 }

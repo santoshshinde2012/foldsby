@@ -17,7 +17,10 @@ it("clips declared metadata and never needs article text", () => {
 });
 
 it("reads only description and keyword meta tags", () => {
+  const url = "https://example.test";
+  vi.stubGlobal("location", { href: url });
   vi.stubGlobal("document", {
+    visibilityState: "visible",
     querySelector(selector: string) {
       const values: Record<string, string> = {
         'meta[name="description"]': "Saved description",
@@ -27,7 +30,7 @@ it("reads only description and keyword meta tags", () => {
       return values[selector] ? { getAttribute: () => values[selector] } : null;
     },
   });
-  expect(readDeclaredPageMetadata()).toEqual({
+  expect(readDeclaredPageMetadata(url)).toEqual({
     description: "Saved description",
     ogDescription: "Open Graph",
     keywords: "alpha, beta",

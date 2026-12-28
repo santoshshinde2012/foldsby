@@ -1070,5 +1070,32 @@
         "content": "$1"
       }
     }
+  },
+  "cleanup_visible": {
+    "message": "选择可见项"
+  },
+  "cleanup_removals": {
+    "message": "将要删除的文件夹"
+  },
+  "cleanup_done": {
+    "message": "已完成清理。你可以在本次浏览器会话中撤销或保留更改。"
+  },
+  "bookmarks_bulk_failed": {
+    "message": "未能完成所有更改。请检查书签，必要时撤销操作。"
+  },
+  "bookmarks_restore_failed": {
+    "message": "未能恢复所有书签。请再次尝试撤销。"
+  },
+  "bookmarks_backup_plain": {
+    "message": "JSON 备份以明文形式包含私人数据。请妥善保管。"
+  },
+  "cleanup_bookmarks_affected": {
+    "message": "受影响的书签"
+  },
+  "bookmarks_backup_unmatched": {
+    "message": "部分书签或文件夹无法准确匹配。请检查目标是否缺失或重复。"
+  },
+  "bookmarks_backup_restore_error": {
+    "message": "恢复失败。请先检查本地数据，然后重试。"
   }
 }

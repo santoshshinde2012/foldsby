@@ -15,6 +15,7 @@ import {
 import { isSafeBookmarkUrl, parseTemporalQuery, searchBookmarks } from "../lib/bookmarks/search";
 import { BookmarkDialog, type ReviewTarget } from "./BookmarkDialog";
 import { useLibrary, type LibraryData } from "./library-data";
+import { canFileIn } from "./moves";
 import { useMoveReview } from "./useMoveReview";
 import { Results, Search, type ResultGroup } from "./Results";
 import { useDuplicateReview, useFilingReview } from "./review";
@@ -24,6 +25,8 @@ import { SaveReview } from "./suggestions/SaveReview";
 import { SavePopup } from "./suggestions/SavePopup";
 import { BackupPanel } from "./BackupPanel";
 import {
+  BULK_UNDO_KEY,
+  DUPLICATE_UNDO_KEY,
   readBulkUndo,
   readDeletedDuplicate,
   undoBulkDelete,
@@ -32,12 +35,12 @@ import {
 import { LibraryHeader } from "./LibraryHeader";
 import { TagFilterBar } from "./TagFilterBar";
 import { DuplicateUndoBanner } from "./DuplicateUndoBanner";
-import { BulkActionBar } from "./BulkActionBar";
+import { BulkActionBar, DuplicateActions, type DuplicatePreview } from "./BulkActionBar";
 import {
   bulkAddTag,
   bulkDeleteBookmarks,
   bulkMoveBookmarks,
-  duplicateKeepIds,
+  deleteDuplicates,
 } from "./bulk-triage";
 import { isOlderThanSixMonths, sortBookmarks, type LibrarySort } from "./library-sort";
 
@@ -135,8 +138,25 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
   const [settings, setSettings] = useState(false);
   const [target, setTarget] = useState<ReviewTarget | null>(null);
   const [tag, setTag] = useState<string | null>(null);
+  const [preview, setPreview] = useState<DuplicatePreview>();
   const [duplicateUndo, setDuplicateUndo] = useState(false);
   const [bulkUndo, setBulkUndo] = useState(false);
+  const [bulkBusy, setBulkBusy] = useState(false);
+  const [bulkError, setBulkError] = useState("");
+  async function runBulk(task: () => Promise<unknown>, restoring = false) {
+    if (bulkBusy) return;
+    setBulkBusy(true);
+    setBulkError("");
+    try {
+      await task();
+      setSelected(new Set());
+    } catch {
+      setBulkError(t(restoring ? "bookmarks_restore_failed" : "bookmarks_bulk_failed"));
+    } finally {
+      refresh();
+      setBulkBusy(false);
+    }
+  }
   const [selected, setSelected] = useState<ReadonlySet<string>>(() => new Set());
   const [focusedId, setFocusedId] = useState<string | null>(null);
   const [sort, setSort] = useState<LibrarySort>("relevance");
@@ -180,9 +200,30 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
     return ordered.map((bm) => ({ key: bm.id, members: [bm] }));
   }, [scope, query, view, duplicates, filing, sort]);
   const visibleBookmarks = useMemo(() => groups.flatMap((group) => group.members), [groups]);
+  const writable = useMemo(
+    () => new Set(data.folders.filter((f) => !f.unmodifiable).map((f) => f.id)),
+    [data.folders],
+  );
   const selectedBookmarks = useMemo(
-    () => visibleBookmarks.filter((bookmark) => selected.has(bookmark.id)),
-    [visibleBookmarks, selected],
+    () =>
+      visibleBookmarks.filter(
+        (bookmark) =>
+          selected.has(bookmark.id) && writable.has(bookmark.parentId) && bookmark.id !== pendingId,
+      ),
+    [visibleBookmarks, selected, writable, pendingId],
+  );
+  // Do not let a keep strategy silently remove a protected managed copy.
+  const duplicateGroups = useMemo(
+    () =>
+      duplicates?.groups.filter((group) =>
+        group.members.every((item) => writable.has(item.parentId) && item.id !== pendingId),
+      ),
+    [duplicates, writable, pendingId],
+  );
+  const activePreview = preview?.groups === duplicateGroups ? preview : undefined;
+  const checked = useMemo(
+    () => (activePreview ? new Set(activePreview.plan.remove.map((b) => b.id)) : selected),
+    [activePreview, selected],
   );
   const suggestions = useMemo(() => {
     if (view !== "library" || query.trim()) return [];
@@ -206,13 +247,26 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
     return () => window.removeEventListener("resize", onResize);
   }, []);
   useEffect(() => {
-    const read = () => {
-      void readDeletedDuplicate().then((record) => setDuplicateUndo(!!record));
-      void readBulkUndo().then((records) => setBulkUndo(!!records?.length));
+    let generation = 0;
+    const read = (changes?: Record<string, chrome.storage.StorageChange>) => {
+      if (changes && !(DUPLICATE_UNDO_KEY in changes || BULK_UNDO_KEY in changes)) return;
+      const current = ++generation;
+      void Promise.all([readDeletedDuplicate(), readBulkUndo()])
+        .then(([record, records]) => {
+          if (current !== generation) return;
+          setDuplicateUndo(!!record);
+          setBulkUndo(!!records?.length);
+        })
+        .catch(() => {
+          if (current === generation) setBulkError(t("bookmarks_restore_failed"));
+        });
     };
     chrome.storage.session.onChanged.addListener(read);
     read();
-    return () => chrome.storage.session.onChanged.removeListener(read);
+    return () => {
+      generation++;
+      chrome.storage.session.onChanged.removeListener(read);
+    };
   }, []);
   useEffect(() => {
     if (scopeId !== null && !folder) {
@@ -236,6 +290,10 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
       if (event.key === "Escape") {
         if (drawer) {
           setDrawer(false);
+          return;
+        }
+        if (activePreview) {
+          setPreview(undefined);
           return;
         }
         if (selected.size) {
@@ -264,21 +322,29 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
         window.open(current.url, "_blank", "noopener,noreferrer");
       }
       if (typingInField(event.target)) return;
-      if (event.key === "m")
+      const source = data.folders.find((folder) => folder.id === current.parentId);
+      if (!source || source.unmodifiable || current.id === pendingId) return;
+      if (event.key === "m" && canMove)
         setTarget({
           bookmark: current,
           kind: "move",
-          folders: data.folders.filter((dest) => {
-            const source = data.folders.find((folder) => folder.id === current.parentId);
-            return source ? dest.id !== source.id : false;
-          }),
+          folders: data.folders.filter((dest) => canFileIn(source, dest)),
         });
       if (event.key === "t") setTarget({ bookmark: current, kind: "tags" });
       if (event.key === "n") setTarget({ bookmark: current, kind: "note" });
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [visibleBookmarks, focusedId, data.folders, drawer, selected.size]);
+  }, [
+    visibleBookmarks,
+    focusedId,
+    data.folders,
+    drawer,
+    selected.size,
+    pendingId,
+    canMove,
+    activePreview,
+  ]);
 
   const views = [
     ["library", "search", t("bookmarks_assistant_find")],
@@ -482,88 +548,43 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
           </Button>
         </div>
         <TagFilterBar tags={tags} tag={tag} onTag={setTag} />
+        {bulkError && (
+          <p role="alert" className="mt-3 text-body text-danger-ink">
+            {bulkError}
+          </p>
+        )}
         {duplicateUndo && (
           <DuplicateUndoBanner
+            busy={bulkBusy}
             message={t("bookmarks_duplicate_undo")}
-            onUndo={() =>
-              void undoDeletedDuplicate()
-                .then((restored) => {
-                  if (!restored) return;
-                  setDuplicateUndo(false);
-                  refresh();
-                })
-                .catch(() => undefined)
-            }
+            onUndo={() => void runBulk(undoDeletedDuplicate, true)}
           />
         )}
         {bulkUndo && (
           <DuplicateUndoBanner
+            busy={bulkBusy}
             message={t("bookmarks_bulk_undo")}
-            onUndo={() =>
-              void undoBulkDelete()
-                .then((restored) => {
-                  if (!restored) return;
-                  setBulkUndo(false);
-                  refresh();
-                })
-                .catch(() => undefined)
-            }
+            onUndo={() => void runBulk(undoBulkDelete, true)}
           />
         )}
         <BulkActionBar
-          count={selectedBookmarks.length}
+          selection={selectedBookmarks}
+          busy={bulkBusy}
           folders={data.folders.filter((item) => !item.unmodifiable && !item.untitled)}
-          onMove={(folderId) =>
-            void bulkMoveBookmarks(selectedBookmarks, folderId)
-              .then(() => {
-                setSelected(new Set());
-                refresh();
-              })
-              .catch(() => undefined)
-          }
-          onTag={(value) =>
-            void bulkAddTag(selectedBookmarks, value)
-              .then(() => {
-                setSelected(new Set());
-                refresh();
-              })
-              .catch(() => undefined)
-          }
-          onDelete={() =>
-            void bulkDeleteBookmarks(selectedBookmarks)
-              .then(() => {
-                setSelected(new Set());
-                refresh();
-              })
-              .catch(() => undefined)
-          }
+          onMove={(folderId) => void runBulk(() => bulkMoveBookmarks(selectedBookmarks, folderId))}
+          onTag={(value) => void runBulk(() => bulkAddTag(selectedBookmarks, value))}
+          onDelete={() => void runBulk(() => bulkDeleteBookmarks(selectedBookmarks))}
           onClear={() => setSelected(new Set())}
         />
-        {view === "duplicates" && duplicates?.groups.length ? (
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Button
-              size="sm"
-              onClick={() => {
-                const { remove } = duplicateKeepIds(duplicates.groups, "oldest", data.folders);
-                void bulkDeleteBookmarks(remove)
-                  .then(refresh)
-                  .catch(() => undefined);
-              }}
-            >
-              {t("bookmarks_dupes_keep_oldest")}
-            </Button>
-            <Button
-              size="sm"
-              onClick={() => {
-                const { remove } = duplicateKeepIds(duplicates.groups, "organized", data.folders);
-                void bulkDeleteBookmarks(remove)
-                  .then(refresh)
-                  .catch(() => undefined);
-              }}
-            >
-              {t("bookmarks_dupes_keep_organized")}
-            </Button>
-          </div>
+        {duplicateGroups?.length && !selectedBookmarks.length ? (
+          <DuplicateActions
+            groups={duplicateGroups}
+            proposal={activePreview}
+            onPreview={setPreview}
+            folders={data.folders}
+            busy={bulkBusy}
+            onDelete={(plan) => void runBulk(() => deleteDuplicates(plan))}
+          />
         ) : null}
         {suggestions.length > 0 && (
           <section
@@ -695,7 +716,8 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
               canMove={canMove}
               pendingId={pendingId}
               onReview={setTarget}
-              selected={selected}
+              selected={checked}
+              selectionLocked={!!activePreview || bulkBusy}
               onToggle={(id) =>
                 setSelected((current) => {
                   const next = new Set(current);

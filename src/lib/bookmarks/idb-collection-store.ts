@@ -20,94 +20,65 @@ function openCollections(): Promise<IDBDatabase> {
   });
 }
 
-function run<T>(
+async function run<T>(
   mode: IDBTransactionMode,
   work: (store: IDBObjectStore) => IDBRequest<T>,
 ): Promise<T> {
-  return openCollections().then(
-    (db) =>
-      new Promise<T>((resolve, reject) => {
-        let settled = false;
-        const finish = (error?: unknown, value?: T) => {
-          if (settled) return;
-          settled = true;
-          db.close();
-          if (error) reject(error);
-          else resolve(value as T);
-        };
-        try {
-          const tx = db.transaction(
-            STORE,
-            mode,
-            mode === "readwrite" ? { durability: "strict" } : {},
-          );
-          const request = work(tx.objectStore(STORE));
-          tx.onabort = () => finish(tx.error ?? new Error("Collection storage aborted"));
-          tx.oncomplete = () => finish(undefined, request.result);
-          request.onerror = () => tx.abort();
-        } catch (cause) {
-          finish(cause);
-        }
-      }),
-  );
-}
-
-async function readLocal(name: string): Promise<unknown> {
+  const db = await openCollections();
   try {
-    return await localCollectionStore.read(name);
-  } catch {
-    return undefined;
+    return await new Promise<T>((resolve, reject) => {
+      const tx = db.transaction(STORE, mode, mode === "readwrite" ? { durability: "strict" } : {});
+      tx.onabort = () => reject(tx.error ?? new Error("Collection storage aborted"));
+      try {
+        // An asynchronous request error aborts the entire transaction by default.
+        // A synchronous error queuing a later put must also abort earlier puts.
+        const request = work(tx.objectStore(STORE));
+        tx.oncomplete = () => resolve(request.result);
+      } catch (cause) {
+        tx.abort();
+        reject(cause);
+      }
+    });
+  } finally {
+    db.close();
   }
 }
 
-/** IndexedDB adapter for larger encrypted collections, with local fallback in tests. */
-export const idbCollectionStore: CollectionStore = {
-  async read(name) {
-    if (typeof indexedDB === "undefined") return localCollectionStore.read(name);
-    try {
-      const stored = await run("readonly", (store) => store.get(name));
-      if (stored !== undefined) return stored;
-    } catch {
-      // A missing or blocked database still allows a local migration read.
-    }
-    return readLocal(name);
-  },
-  async write(name, value) {
-    if (typeof indexedDB === "undefined") {
-      await localCollectionStore.write(name, value);
-      return;
-    }
-    await run("readwrite", (store) => store.put(value, name));
+async function afterCommit(names: readonly string[]): Promise<void> {
+  for (const name of names) {
     try {
       await localCollectionStore.remove(name);
     } catch {
-      // The encrypted IndexedDB copy is authoritative after a successful write.
+      // The committed IndexedDB copy is authoritative, even if a legacy copy remains.
     }
-    try {
-      await bumpPrivateRevision();
-    } catch {
-      // Other views refresh on the next explicit reload if the revision write fails.
-    }
+  }
+  try {
+    await bumpPrivateRevision();
+  } catch {
+    // Other views refresh on the next explicit reload. The transaction already committed.
+  }
+}
+
+/** All puts share a transaction. No legacy copy is removed until it commits. */
+export async function writeIdbCollections(entries: ReadonlyMap<string, unknown>): Promise<void> {
+  await run("readwrite", (store) => {
+    let last: IDBRequest<IDBValidKey> | undefined;
+    for (const [name, value] of entries) last = store.put(value, name);
+    if (!last) throw new Error("Missing bookmark collections");
+    return last;
+  });
+  await afterCommit([...entries.keys()]);
+}
+
+export const idbCollectionStore: CollectionStore = {
+  read(name) {
+    return run("readonly", (store) => store.get(name));
+  },
+  write(name, value) {
+    return writeIdbCollections(new Map([[name, value]]));
   },
   async remove(name) {
-    if (typeof indexedDB === "undefined") {
-      await localCollectionStore.remove(name);
-      return;
-    }
     await run("readwrite", (store) => store.delete(name));
-    try {
-      await localCollectionStore.remove(name);
-    } catch {
-      /* already gone */
-    }
-    try {
-      await bumpPrivateRevision();
-    } catch {
-      /* ignore */
-    }
+    await afterCommit([name]);
   },
 };
-
-export function usesIndexedDbCollections(): boolean {
-  return typeof indexedDB !== "undefined";
-}

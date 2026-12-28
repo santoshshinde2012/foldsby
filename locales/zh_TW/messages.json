@@ -1070,5 +1070,32 @@
         "content": "$1"
       }
     }
+  },
+  "cleanup_visible": {
+    "message": "選取可見項目"
+  },
+  "cleanup_removals": {
+    "message": "將移除的資料夾"
+  },
+  "cleanup_done": {
+    "message": "已完成清理。你可以在本次瀏覽器工作階段中復原或保留變更。"
+  },
+  "bookmarks_bulk_failed": {
+    "message": "未能完成所有變更。請檢查書籤，必要時復原操作。"
+  },
+  "bookmarks_restore_failed": {
+    "message": "未能還原所有書籤。請再試一次復原。"
+  },
+  "bookmarks_backup_plain": {
+    "message": "JSON 備份以純文字儲存私人資料。請妥善保管。"
+  },
+  "cleanup_bookmarks_affected": {
+    "message": "受影響的書籤"
+  },
+  "bookmarks_backup_unmatched": {
+    "message": "無法準確配對部分書籤或資料夾。請檢查目標是否遺失或重複。"
+  },
+  "bookmarks_backup_restore_error": {
+    "message": "還原失敗。請先檢查本機資料再試一次。"
   }
 }

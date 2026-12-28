@@ -1094,5 +1094,32 @@
   },
   "bookmarks_backup_cancel": {
     "message": "Cancel"
+  },
+  "cleanup_visible": {
+    "message": "Select visible"
+  },
+  "cleanup_removals": {
+    "message": "Folders to remove"
+  },
+  "cleanup_done": {
+    "message": "Cleanup applied. You can undo this batch during this browser session or keep the changes."
+  },
+  "bookmarks_bulk_failed": {
+    "message": "Couldn’t finish the changes. Check your bookmarks and use Undo if needed."
+  },
+  "bookmarks_restore_failed": {
+    "message": "Couldn’t finish restoring bookmarks. Try Undo again."
+  },
+  "bookmarks_backup_plain": {
+    "message": "The JSON backup contains private data in plain text. Store it securely."
+  },
+  "cleanup_bookmarks_affected": {
+    "message": "Bookmarks affected"
+  },
+  "bookmarks_backup_unmatched": {
+    "message": "Some bookmarks or folders could not be matched safely. Check for missing or duplicate destinations."
+  },
+  "bookmarks_backup_restore_error": {
+    "message": "Restore failed. Check your local data before trying again."
   }
 }

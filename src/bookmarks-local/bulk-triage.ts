@@ -1,10 +1,10 @@
 import { withBookmarkOperation } from "../lib/bookmarks/operation-lock";
 import { peekTidyUndo } from "../lib/bookmarks/pending-undo";
-import { getManagerData, removeBookmark } from "../lib/bookmarks/manager";
+import { getManagerData } from "../lib/bookmarks/manager";
 import { setBookmarkTags, tagsForBookmark } from "../lib/bookmarks/tags";
 import type { ManagerBookmark } from "../lib/bookmarks/search";
 import { canFileIn } from "./moves";
-import { rememberBulkUndo, snapshotBookmarkForUndo, type DeletedDuplicate } from "./duplicate-undo";
+import { deleteReviewed, type DuplicatePlan } from "./deletion";
 
 export async function bulkMoveBookmarks(
   bookmarks: readonly ManagerBookmark[],
@@ -36,22 +36,12 @@ export async function bulkAddTag(
   }
 }
 
-export async function bulkDeleteBookmarks(bookmarks: readonly ManagerBookmark[]): Promise<void> {
-  return withBookmarkOperation(async () => {
-    if (await peekTidyUndo()) throw new Error("pending");
-    const snapshots: DeletedDuplicate[] = [];
-    for (const bookmark of bookmarks) {
-      const snapshot = await snapshotBookmarkForUndo(bookmark.id);
-      if (!snapshot) throw new Error("Could not snapshot bookmark for undo");
-      snapshots.push(snapshot);
-    }
-    for (const bookmark of bookmarks) {
-      if (!(await removeBookmark(bookmark.id, bookmark))) {
-        throw new Error("Bookmark removal refused");
-      }
-    }
-    await rememberBulkUndo(snapshots);
-  });
+export function bulkDeleteBookmarks(bookmarks: readonly ManagerBookmark[]): Promise<void> {
+  return deleteReviewed(bookmarks);
+}
+
+export function deleteDuplicates({ keep, remove }: DuplicatePlan): Promise<void> {
+  return deleteReviewed(remove, keep);
 }
 
 export function duplicateKeepIds(

@@ -1126,5 +1126,32 @@
         "content": "$1"
       }
     }
+  },
+  "cleanup_visible": {
+    "message": "Zaznacz widoczne"
+  },
+  "cleanup_removals": {
+    "message": "Foldery do usunięcia"
+  },
+  "cleanup_done": {
+    "message": "Porządkowanie zakończone. Możesz cofnąć zmiany w tej sesji przeglądarki lub je zachować."
+  },
+  "bookmarks_bulk_failed": {
+    "message": "Nie ukończono zmian. Sprawdź zakładki i w razie potrzeby cofnij zmiany."
+  },
+  "bookmarks_restore_failed": {
+    "message": "Nie udało się przywrócić zakładek. Ponownie wybierz Cofnij."
+  },
+  "bookmarks_backup_plain": {
+    "message": "Kopia JSON zawiera dane prywatne w postaci jawnej. Przechowuj ją bezpiecznie."
+  },
+  "cleanup_bookmarks_affected": {
+    "message": "Objęte zakładki"
+  },
+  "bookmarks_backup_unmatched": {
+    "message": "Nie udało się jednoznacznie dopasować części zakładek lub folderów. Sprawdź, czy miejsca docelowe istnieją i nie są zduplikowane."
+  },
+  "bookmarks_backup_restore_error": {
+    "message": "Nie udało się przywrócić danych. Przed kolejną próbą sprawdź dane lokalne."
   }
 }

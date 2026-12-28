@@ -1110,5 +1110,32 @@
         "content": "$1"
       }
     }
+  },
+  "cleanup_visible": {
+    "message": "Selecionar visíveis"
+  },
+  "cleanup_removals": {
+    "message": "Pastas a remover"
+  },
+  "cleanup_done": {
+    "message": "Limpeza concluída. Pode anular as alterações nesta sessão ou mantê-las."
+  },
+  "bookmarks_bulk_failed": {
+    "message": "Não foi possível concluir as alterações. Verifique os marcadores e use Anular se necessário."
+  },
+  "bookmarks_restore_failed": {
+    "message": "Não foi possível restaurar todos os marcadores. Volte a usar Anular."
+  },
+  "bookmarks_backup_plain": {
+    "message": "A cópia JSON contém dados privados em texto simples. Guarde-a num local seguro."
+  },
+  "cleanup_bookmarks_affected": {
+    "message": "Marcadores afetados"
+  },
+  "bookmarks_backup_unmatched": {
+    "message": "Não foi possível associar alguns marcadores ou pastas com segurança. Verifique se há destinos em falta ou duplicados."
+  },
+  "bookmarks_backup_restore_error": {
+    "message": "O restauro falhou. Verifique os dados locais antes de tentar novamente."
   }
 }

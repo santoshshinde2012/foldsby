@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BOOKMARK_DATA_KEYS } from "./data-keys";
+import { BOOKMARK_DATA_KEYS, COLLECTION_LOCKS } from "./data-keys";
 import { getManagerData } from "./manager";
 import { readCollection, writeCollection } from "./private-collections";
 
@@ -9,7 +9,7 @@ export const BOOKMARK_TAGS_MAX_SOURCES = 50_000;
 
 const MAX_BOOKMARK_ID_CHARS = 256;
 const MAX_BOOKMARK_URL_CHARS = 2048;
-const LOCK = "foldsby-bookmark-tags";
+const LOCK = COLLECTION_LOCKS.tags;
 
 const tagText = z
   .string()
@@ -113,13 +113,9 @@ export async function setBookmarkTags(
     }
     const next = records.filter((row) => row.bookmarkId !== bookmarkId);
     if (nextTags.length) next.push({ bookmarkId, url, tags: nextTags });
+    if (next.length > BOOKMARK_TAGS_MAX_SOURCES) {
+      throw new BookmarkTagError("invalid", "Too many tagged bookmarks");
+    }
     await writeCollection(BOOKMARK_DATA_KEYS.tags, next);
-  });
-}
-
-export async function replaceBookmarkTags(rows: readonly BookmarkTagRecord[]): Promise<void> {
-  const parsed = parseRecords(rows);
-  await withLock(async () => {
-    await writeCollection(BOOKMARK_DATA_KEYS.tags, parsed);
   });
 }

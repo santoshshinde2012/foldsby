@@ -1110,5 +1110,32 @@
         "content": "$1"
       }
     }
+  },
+  "cleanup_visible": {
+    "message": "Sélectionner les éléments visibles"
+  },
+  "cleanup_removals": {
+    "message": "Dossiers à supprimer"
+  },
+  "cleanup_done": {
+    "message": "Nettoyage effectué. Vous pouvez annuler ces modifications pendant cette session ou les conserver."
+  },
+  "bookmarks_bulk_failed": {
+    "message": "Modifications incomplètes. Vérifiez vos favoris et annulez si nécessaire."
+  },
+  "bookmarks_restore_failed": {
+    "message": "La restauration des favoris a échoué. Réessayez avec Annuler."
+  },
+  "bookmarks_backup_plain": {
+    "message": "La sauvegarde JSON contient des données privées en clair. Conservez-la en lieu sûr."
+  },
+  "cleanup_bookmarks_affected": {
+    "message": "Favoris concernés"
+  },
+  "bookmarks_backup_unmatched": {
+    "message": "Certains favoris ou dossiers n’ont pas pu être associés avec certitude. Vérifiez les destinations manquantes ou en double."
+  },
+  "bookmarks_backup_restore_error": {
+    "message": "Échec de la restauration. Vérifiez vos données locales avant de réessayer."
   }
 }

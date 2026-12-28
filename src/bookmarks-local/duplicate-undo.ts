@@ -1,10 +1,14 @@
 import { z } from "zod";
 import { getBookmarkKnowledgeReview, setBookmarkKnowledge } from "../lib/bookmarks/knowledge";
+import { getManagerData } from "../lib/bookmarks/manager";
+import { withBookmarkOperation } from "../lib/bookmarks/operation-lock";
 import { readPageMetadata, savePageMetadata } from "../lib/bookmarks/page-metadata";
+import type { ManagerBookmark } from "../lib/bookmarks/search";
 import { readBookmarkTags, setBookmarkTags } from "../lib/bookmarks/tags";
 
 export const DUPLICATE_UNDO_KEY = "bookmarks.deletedDuplicate";
 export const BULK_UNDO_KEY = "bookmarks.bulkUndo";
+type UndoKey = typeof DUPLICATE_UNDO_KEY | typeof BULK_UNDO_KEY;
 
 const MetadataSchema = z
   .object({
@@ -22,6 +26,7 @@ const DeletedDuplicateSchema = z
     parentId: z.string().min(1).max(256),
     index: z.number().int().nonnegative(),
     bookmarkId: z.string().min(1).max(256).optional(),
+    syncing: z.boolean().optional(),
     note: z.string().max(1200).optional(),
     tags: z.array(z.string()).max(12).optional(),
     metadata: MetadataSchema.optional(),
@@ -30,145 +35,193 @@ const DeletedDuplicateSchema = z
 
 export type DeletedDuplicate = z.infer<typeof DeletedDuplicateSchema>;
 
-async function clampIndex(parentId: string, index: number): Promise<number> {
-  try {
-    const children = await chrome.bookmarks.getChildren(parentId);
-    if (!Number.isFinite(index) || index < 0) return 0;
-    return Math.min(Math.floor(index), children.length);
-  } catch {
-    return 0;
-  }
+// Load the private collections once for a batch. A failed read must stop a
+// deletion before losing access to the notes attached to the original IDs.
+export async function snapshotter(bookmarks?: readonly ManagerBookmark[]) {
+  const [notes, tags, metadata] = await Promise.all([
+    getBookmarkKnowledgeReview(bookmarks),
+    readBookmarkTags(),
+    readPageMetadata(),
+  ]);
+  const byId = <T extends { bookmarkId: string }>(rows: readonly T[]) =>
+    new Map(rows.map((row) => [row.bookmarkId, row]));
+  const noteById = byId(notes);
+  const tagsById = byId(tags);
+  const metaById = byId(metadata);
+  return (node: chrome.bookmarks.BookmarkTreeNode): DeletedDuplicate => {
+    const { id, title, url, parentId, index, syncing } = node;
+    if (!url || !parentId || index === undefined || node.unmodifiable)
+      throw new Error("Invalid bookmark");
+    const note = noteById.get(id);
+    const tag = tagsById.get(id);
+    const meta = metaById.get(id);
+    return {
+      title,
+      url,
+      parentId,
+      index,
+      bookmarkId: id,
+      ...(syncing !== undefined ? { syncing } : {}),
+      ...(note?.url === url && note.status === "live" ? { note: note.note } : {}),
+      ...(tag?.url === url ? { tags: tag.tags } : {}),
+      ...(meta?.url === url
+        ? {
+            metadata: {
+              description: meta.description,
+              ogDescription: meta.ogDescription,
+              keywords: meta.keywords,
+              capturedAt: meta.capturedAt,
+            },
+          }
+        : {}),
+    };
+  };
 }
 
-async function attachPrivateData(
-  created: chrome.bookmarks.BookmarkTreeNode,
-  record: DeletedDuplicate,
-) {
-  if (!created.id || !created.url) return;
-  if (record.note) {
-    try {
-      await setBookmarkKnowledge(created.id, created.url, record.note);
-    } catch {
-      /* restore the bookmark even if the note cannot be reattached */
-    }
-  }
-  if (record.tags?.length) {
-    try {
-      await setBookmarkTags(created.id, created.url, record.tags);
-    } catch {
-      /* ignore */
-    }
-  }
-  if (record.metadata) {
-    try {
-      await savePageMetadata(created.id, created.url, record.metadata, record.metadata.capturedAt);
-    } catch {
-      /* ignore */
-    }
-  }
+async function attachPrivateData(id: string, row: DeletedDuplicate) {
+  if (row.note !== undefined) await setBookmarkKnowledge(id, row.url, row.note);
+  if (row.tags?.length) await setBookmarkTags(id, row.url, row.tags);
+  if (row.metadata) await savePageMetadata(id, row.url, row.metadata, row.metadata.capturedAt);
 }
 
-export async function rememberDeletedDuplicate(record: DeletedDuplicate): Promise<void> {
-  await chrome.storage.session.set({ [DUPLICATE_UNDO_KEY]: DeletedDuplicateSchema.parse(record) });
-}
+// Keep the existing session formats readable. A short separate cursor lets a
+// large Undo checkpoint progress without rewriting all the private data.
+const cursor = z
+  .object({
+    next: z.number().int().nonnegative(),
+    before: z.array(z.string()).optional(),
+    created: z.string().optional(),
+  })
+  .strict();
+const progress = (key: UndoKey) => key + ".progress";
+const read = async (key: string): Promise<unknown> => (await chrome.storage.session.get(key))[key];
 
 export async function readDeletedDuplicate(): Promise<DeletedDuplicate | null> {
-  const raw = (await chrome.storage.session.get(DUPLICATE_UNDO_KEY))[DUPLICATE_UNDO_KEY];
-  if (raw === undefined) return null;
-  return DeletedDuplicateSchema.parse(raw);
-}
-
-export async function clearDeletedDuplicate(): Promise<void> {
-  await chrome.storage.session.remove(DUPLICATE_UNDO_KEY);
-}
-
-async function restoreRecord(record: DeletedDuplicate): Promise<chrome.bookmarks.BookmarkTreeNode> {
-  const index = await clampIndex(record.parentId, record.index);
-  const created = await chrome.bookmarks.create({
-    parentId: record.parentId,
-    index,
-    title: record.title,
-    url: record.url,
-  });
-  await attachPrivateData(created, record);
-  return created;
-}
-
-export async function undoDeletedDuplicate(): Promise<boolean> {
-  const record = await readDeletedDuplicate();
-  if (!record) return false;
-  await restoreRecord(record);
-  await clearDeletedDuplicate();
-  return true;
-}
-
-export async function snapshotBookmarkForUndo(id: string): Promise<DeletedDuplicate | null> {
-  try {
-    const [node] = await chrome.bookmarks.get(id);
-    if (!node?.url || !node.parentId || node.index === undefined) return null;
-    let note: string | undefined;
-    let tags: string[] | undefined;
-    let metadata:
-      | { description: string; ogDescription: string; keywords: string; capturedAt: number }
-      | undefined;
-    try {
-      const [notes, tagRows, metaRows] = await Promise.all([
-        getBookmarkKnowledgeReview(),
-        readBookmarkTags(),
-        readPageMetadata(),
-      ]);
-      note = notes.find((row) => row.bookmarkId === id && row.url === node.url && row.note)?.note;
-      const tagRow = tagRows.find((row) => row.bookmarkId === id && row.url === node.url);
-      const meta = metaRows.find((row) => row.bookmarkId === id && row.url === node.url);
-      if (tagRow?.tags.length) tags = [...tagRow.tags];
-      if (meta) {
-        metadata = {
-          description: meta.description,
-          ogDescription: meta.ogDescription,
-          keywords: meta.keywords,
-          capturedAt: meta.capturedAt,
-        };
-      }
-    } catch {
-      /* native snapshot still restores the bookmark */
-    }
-    return {
-      title: node.title ?? "",
-      url: node.url,
-      parentId: node.parentId,
-      index: node.index,
-      bookmarkId: node.id,
-      ...(note ? { note } : {}),
-      ...(tags ? { tags } : {}),
-      ...(metadata ? { metadata } : {}),
-    };
-  } catch {
-    return null;
-  }
-}
-
-export async function rememberBulkUndo(records: readonly DeletedDuplicate[]): Promise<void> {
-  await chrome.storage.session.set({
-    [BULK_UNDO_KEY]: records.map((record) => DeletedDuplicateSchema.parse(record)),
-  });
+  const raw = await read(DUPLICATE_UNDO_KEY);
+  return raw === undefined ? null : DeletedDuplicateSchema.parse(raw);
 }
 
 export async function readBulkUndo(): Promise<DeletedDuplicate[] | null> {
-  const raw = (await chrome.storage.session.get(BULK_UNDO_KEY))[BULK_UNDO_KEY];
-  if (!Array.isArray(raw) || !raw.length) return null;
-  return raw.map((row) => DeletedDuplicateSchema.parse(row));
+  const raw = await read(BULK_UNDO_KEY);
+  return raw === undefined ? null : DeletedDuplicateSchema.array().parse(raw);
 }
 
-export async function clearBulkUndo(): Promise<void> {
-  await chrome.storage.session.remove(BULK_UNDO_KEY);
+export async function pendingDeletionParents(): Promise<ReadonlySet<string>> {
+  const [one, many] = await Promise.all([readDeletedDuplicate(), readBulkUndo()]);
+  const parents = new Set(many?.map((row) => row.parentId));
+  if (one) parents.add(one.parentId);
+  return parents;
 }
 
-export async function undoBulkDelete(): Promise<boolean> {
-  const records = await readBulkUndo();
-  if (!records) return false;
-  for (const record of [...records].reverse()) {
-    await restoreRecord(record);
+async function clear(key: UndoKey) {
+  await chrome.storage.session.remove(key);
+  await chrome.storage.session.remove(progress(key));
+}
+
+// Caller holds the bookmark operation lock. Reserve the entire session record
+// before the first native write. If Chrome refuses a later removal, keep just
+// the committed prefix. Undo also skips live original IDs after interruptions.
+export async function journalDeletion(
+  key: UndoKey,
+  records: readonly DeletedDuplicate[],
+  remove: (index: number) => Promise<void>,
+) {
+  if (!records.length) return;
+  const previous = await read(key);
+  const oldProgress = await read(progress(key));
+  const rows = DeletedDuplicateSchema.array().parse(records);
+  await chrome.storage.session.set({
+    [key]: key === BULK_UNDO_KEY ? rows : rows[0],
+    [progress(key)]: { next: 0 },
+  });
+  let done = 0;
+  try {
+    for (; done < rows.length; done++) await remove(done);
+  } catch (error) {
+    if (done) await chrome.storage.session.set({ [key]: rows.slice(0, done) });
+    else if (previous !== undefined)
+      await chrome.storage.session.set({
+        [key]: previous,
+        [progress(key)]: oldProgress ?? { next: 0 },
+      });
+    else await clear(key);
+    throw error;
   }
-  await clearBulkUndo();
-  return true;
 }
+
+const identity = (row: Pick<DeletedDuplicate, "parentId" | "title" | "url">) =>
+  JSON.stringify([row.parentId, row.title, row.url]);
+
+function restore(key: UndoKey): Promise<boolean> {
+  return withBookmarkOperation(async () => {
+    const records =
+      key === BULK_UNDO_KEY
+        ? await readBulkUndo()
+        : [await readDeletedDuplicate()].filter((r) => r !== null);
+    if (!records?.length) return false;
+    // The positions were captured before *any* removals. Fill lower gaps first.
+    records.sort((a, b) => a.index - b.index);
+    const state = cursor.parse((await read(progress(key))) ?? { next: 0 });
+    const data = await getManagerData();
+    const byId = new Map(data.folders.map((folder) => [folder.id, folder]));
+    const live = new Map(data.bookmarks.map((item) => [item.id, item]));
+    const peers = new Map<string, string[]>();
+    for (const item of data.bookmarks) {
+      const k = identity(item);
+      const ids = peers.get(k) ?? [];
+      ids.push(item.id);
+      peers.set(k, ids);
+    }
+    const pending = records.slice(state.next);
+    for (const row of pending) {
+      if (row.bookmarkId && live.has(row.bookmarkId)) continue;
+      const parent = byId.get(row.parentId);
+      if (
+        !parent ||
+        parent.unmodifiable ||
+        (row.syncing !== undefined && parent.syncing !== row.syncing)
+      )
+        throw new Error("Original bookmark folder is unavailable");
+    }
+    const save = (value: z.infer<typeof cursor>) =>
+      chrome.storage.session.set({ [progress(key)]: value });
+    for (const [offset, row] of pending.entries()) {
+      const next = state.next + offset;
+      if (row.bookmarkId && live.has(row.bookmarkId)) continue;
+      const k = identity(row);
+      const same = peers.get(k) ?? [];
+      let id = offset === 0 ? state.created : undefined;
+      if (id && !same.includes(id)) throw new Error("Restored bookmark changed");
+      if (!id && offset === 0 && state.before) {
+        // Creation can finish just before a tab closes or a checkpoint fails.
+        const before = new Set(state.before);
+        const additions = same.filter((other) => !before.has(other));
+        if (additions.length > 1) throw new Error("Ambiguous bookmark recovery");
+        id = additions[0];
+      }
+      if (!id) {
+        const children = await chrome.bookmarks.getChildren(row.parentId);
+        await save({ next, before: same });
+        const created = await chrome.bookmarks.create({
+          parentId: row.parentId,
+          index: Math.min(row.index, children.length),
+          title: row.title,
+          url: row.url,
+        });
+        id = created.id;
+        same.push(id);
+        peers.set(k, same);
+      }
+      if (row.note !== undefined || row.tags?.length || row.metadata) {
+        await save({ next, created: id });
+        await attachPrivateData(id, row);
+      }
+      await save({ next: next + 1 });
+    }
+    await clear(key);
+    return true;
+  });
+}
+
+export const undoDeletedDuplicate = () => restore(DUPLICATE_UNDO_KEY);
+export const undoBulkDelete = () => restore(BULK_UNDO_KEY);

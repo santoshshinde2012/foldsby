@@ -10,7 +10,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it("migrates encrypted notes from local storage into IndexedDB", async () => {
+it("encrypts legacy plaintext notes while migrating from local storage into IndexedDB", async () => {
   loadKey.mockResolvedValue(
     await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, false, [
       "encrypt",

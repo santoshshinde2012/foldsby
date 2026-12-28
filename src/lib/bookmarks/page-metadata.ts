@@ -1,12 +1,12 @@
 import { z } from "zod";
-import { BOOKMARK_DATA_KEYS } from "./data-keys";
+import { BOOKMARK_DATA_KEYS, COLLECTION_LOCKS } from "./data-keys";
 import { readCollection, writeCollection } from "./private-collections";
 
 export const PAGE_METADATA_MAX_CHARS = 500;
 export const PAGE_METADATA_MAX_SOURCES = 50_000;
 export const METADATA_KEY = "bookmarks.capturePageMetadata";
 
-const LOCK = "foldsby-page-metadata";
+const LOCK = COLLECTION_LOCKS.metadata;
 const MAX_BOOKMARK_ID_CHARS = 256;
 const MAX_BOOKMARK_URL_CHARS = 2048;
 const field = z.string().max(PAGE_METADATA_MAX_CHARS);
@@ -91,6 +91,7 @@ export async function savePageMetadata(
   url: string,
   captured: CapturedPageMetadata,
   now = Date.now(),
+  canCommit?: () => Promise<boolean>,
 ): Promise<void> {
   const record = PageMetadataRecordSchema.parse({
     bookmarkId,
@@ -103,14 +104,11 @@ export async function savePageMetadata(
   if (!record.description && !record.ogDescription && !record.keywords) return;
   await withLock(async () => {
     const records = (await readStored()).filter((row) => row.bookmarkId !== bookmarkId);
+    if (records.length >= PAGE_METADATA_MAX_SOURCES) {
+      throw new PageMetadataError("invalid", "Too many page descriptions");
+    }
+    if (canCommit && !(await canCommit())) return;
     records.push(record);
     await writeCollection(BOOKMARK_DATA_KEYS.metadata, records);
-  });
-}
-
-export async function replacePageMetadata(rows: readonly PageMetadataRecord[]): Promise<void> {
-  const parsed = parseRecords(rows);
-  await withLock(async () => {
-    await writeCollection(BOOKMARK_DATA_KEYS.metadata, parsed);
   });
 }

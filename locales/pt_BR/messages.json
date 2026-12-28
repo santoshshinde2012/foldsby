@@ -1110,5 +1110,32 @@
         "content": "$1"
       }
     }
+  },
+  "cleanup_visible": {
+    "message": "Selecionar visíveis"
+  },
+  "cleanup_removals": {
+    "message": "Pastas a remover"
+  },
+  "cleanup_done": {
+    "message": "Limpeza aplicada. Você pode desfazer as alterações nesta sessão ou mantê-las."
+  },
+  "bookmarks_bulk_failed": {
+    "message": "Não foi possível concluir as alterações. Confira os favoritos e use Desfazer se necessário."
+  },
+  "bookmarks_restore_failed": {
+    "message": "Não foi possível restaurar todos os favoritos. Tente usar Desfazer novamente."
+  },
+  "bookmarks_backup_plain": {
+    "message": "O backup JSON contém dados pessoais em texto simples. Guarde-o em local seguro."
+  },
+  "cleanup_bookmarks_affected": {
+    "message": "Favoritos afetados"
+  },
+  "bookmarks_backup_unmatched": {
+    "message": "Não foi possível associar alguns favoritos ou pastas com segurança. Verifique se há destinos ausentes ou duplicados."
+  },
+  "bookmarks_backup_restore_error": {
+    "message": "Falha na restauração. Confira os dados locais antes de tentar novamente."
   }
 }

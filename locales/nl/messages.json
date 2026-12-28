@@ -1094,5 +1094,32 @@
         "content": "$1"
       }
     }
+  },
+  "cleanup_visible": {
+    "message": "Zichtbare items selecteren"
+  },
+  "cleanup_removals": {
+    "message": "Te verwijderen mappen"
+  },
+  "cleanup_done": {
+    "message": "Opgeruimd. Je kunt de wijzigingen tijdens deze browsersessie ongedaan maken of behouden."
+  },
+  "bookmarks_bulk_failed": {
+    "message": "Wijzigingen niet voltooid. Controleer je bladwijzers en maak wijzigingen zo nodig ongedaan."
+  },
+  "bookmarks_restore_failed": {
+    "message": "Herstel van bladwijzers niet voltooid. Probeer opnieuw ongedaan te maken."
+  },
+  "bookmarks_backup_plain": {
+    "message": "De JSON-back-up bevat privégegevens als platte tekst. Bewaar deze veilig."
+  },
+  "cleanup_bookmarks_affected": {
+    "message": "Betrokken bladwijzers"
+  },
+  "bookmarks_backup_unmatched": {
+    "message": "Sommige bladwijzers of mappen konden niet met zekerheid worden gekoppeld. Controleer of er bestemmingen ontbreken of dubbel voorkomen."
+  },
+  "bookmarks_backup_restore_error": {
+    "message": "Herstellen is mislukt. Controleer je lokale gegevens voordat je het opnieuw probeert."
   }
 }
