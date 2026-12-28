@@ -51,3 +51,27 @@ it("leaves unrelated queries, date boosts and empty-query sort unchanged", () =>
     expect(rank(edited)).toEqual(rank(plain));
   }
 });
+
+it("filters by a complete collection term even when unrelated pages match a normal search", () => {
+  const pages = [
+    { ...base, id: "title", title: "Visual arts" },
+    { ...base, id: "long", folderContext: "Visual arts classes" },
+    { ...base, id: "split", folderContext: "Visual, Arts" },
+    { ...base, id: "old", folderContext: "Photography, Visual arts\nTutorials" },
+    { ...base, id: "recent", folderContext: "Design、Visual arts", dateAdded: 150 },
+  ];
+  const exact = "collection:Visual arts";
+  expect(searchBookmarks(pages, "Visual arts").length).toBeGreaterThan(2);
+  expect(searchBookmarks(pages, exact).map((hit) => hit.bm.id)).toEqual(["recent", "old"]);
+  expect(searchBookmarks(pages, " COLLECTION:  VISUAL   ARTS ", { limit: 1 })[0]?.bm.id).toBe(
+    "recent",
+  );
+  expect(searchBookmarks(pages, "collection:")).toEqual([]);
+  expect(searchBookmarks(pages, "collection:visual")).toHaveLength(1);
+  expect(
+    searchBookmarks(
+      [{ ...base, folderContext: "Photos, Café & travel" }],
+      "collection:cafe\u0301 & travel",
+    ),
+  ).toHaveLength(1);
+});

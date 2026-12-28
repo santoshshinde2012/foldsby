@@ -1,7 +1,8 @@
 import type { ManagerFolder } from "../../lib/bookmarks/manager";
 import type { ManagerBookmark } from "../../lib/bookmarks/search";
 import { anchorFolder, normalizeFolderName } from "../../shared/bookmarks";
-import { eligibleDestination, eligibleSaveUrl } from "../suggestions/eligibility";
+import { singletonPathAllowed } from "./singleton-path";
+import { eligibleSaveUrl } from "../suggestions/eligibility";
 
 // One page may expand a label the owner already chose. It cannot invent a
 // brand or supply a new parent. The only text we add comes from this table.
@@ -87,34 +88,6 @@ function expansion(name: string, page: ManagerBookmark) {
   return { name: name + " " + sector.label, context: sector.terms, subject: sector.label };
 }
 
-// Check both the current and expanded names against the name-based filing
-// ledger. A personal keyword or learned ancestor protects that entire path.
-export function brandPathAllowed(
-  byId: ReadonlyMap<string, ManagerFolder>,
-  contexts: ReadonlyMap<string, string>,
-  learnedNames: readonly string[],
-) {
-  const protectedNames = new Set(learnedNames.map(normalizeFolderName));
-  return (id: string, proposed: string) => {
-    let node = byId.get(id);
-    if (!node || !eligibleDestination(node) || protectedNames.has(normalizeFolderName(proposed)))
-      return false;
-    while (node.depth > 0) {
-      if (
-        node.unmodifiable ||
-        contexts.has(node.id) ||
-        protectedNames.has(normalizeFolderName(node.name))
-      )
-        return false;
-      const parent = byId.get(node.parentId);
-      if (!parent || parent.depth + 1 !== node.depth || parent.syncing !== node.syncing)
-        return false;
-      node = parent;
-    }
-    return node.parentId === "0" && !node.unmodifiable && node.folderType !== "managed";
-  };
-}
-
 export async function brandExpansions(
   folders: ReadonlyMap<string, ManagerFolder>,
   pages: readonly ManagerBookmark[],
@@ -123,7 +96,7 @@ export async function brandExpansions(
   checkpoint?: () => Promise<void>,
 ) {
   const suggestions = new Map<string, NonNullable<ReturnType<typeof expansion>>>();
-  const allowed = brandPathAllowed(folders, contexts, learnedNames);
+  const allowed = singletonPathAllowed(folders, contexts, learnedNames);
   for (const [i, page] of pages.entries()) {
     if (checkpoint && i % 256 === 0) await checkpoint();
     const f = folders.get(page.parentId);

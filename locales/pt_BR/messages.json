@@ -950,8 +950,92 @@
   "semantic_tab": {
     "message": "Temas sugeridos"
   },
+  "smart_collections_title": {
+    "message": "Coleções inteligentes"
+  },
+  "smart_collections_intro": {
+    "message": "Escolha uma coleção para ver uma prévia das palavras-chave de pesquisa em comum. Pesquise pelo nome da coleção para encontrar todos os favoritos dela de uma só vez. As pastas continuam no mesmo lugar."
+  },
+  "native_collections_title": {
+    "message": "Pastas do Chrome"
+  },
+  "native_collections_intro": {
+    "message": "Veja como as pastas relacionadas podem ser agrupadas em uma nova pasta no Chrome. Cada favorito continua na própria pasta."
+  },
+  "native_collections_roots": {
+    "message": "As pastas serão movidas entre as pastas principais de favoritos do Chrome. Isso pode mudar o que aparece na barra de favoritos."
+  },
+  "native_analysis": {
+    "message": "Análise"
+  },
+  "native_choose": {
+    "message": "Escolher grupos"
+  },
+  "native_review": {
+    "message": "Revisar"
+  },
+  "native_done": {
+    "message": "Concluído"
+  },
+  "native_next": {
+    "message": "Avançar"
+  },
+  "native_back": {
+    "message": "Voltar"
+  },
+  "native_scan_time": {
+    "message": "Tempo de análise (ms)"
+  },
+  "native_singletons": {
+    "message": "Pastas com um só favorito"
+  },
+  "native_benchmark": {
+    "message": "Comparação local"
+  },
+  "native_benchmark_hint": {
+    "message": "Em cada pasta elegível, ocultamos a localização de um favorito e testamos se era possível prever sua pasta com base nos demais favoritos. O teste mede a precisão dessa previsão. Ele não avalia a qualidade dos novos grupos."
+  },
+  "native_benchmark_empty": {
+    "message": "A comparação requer mais pastas com favoritos distintos."
+  },
+  "native_by_site": {
+    "message": "Só o site"
+  },
+  "native_by_graph": {
+    "message": "Site e rede de temas"
+  },
+  "native_hits": {
+    "message": "Previsões corretas"
+  },
+  "native_sites": {
+    "message": "Sites"
+  },
+  "native_topics": {
+    "message": "Temas"
+  },
+  "native_crossings": {
+    "message": "Entre pastas principais"
+  },
+  "native_new_folders": {
+    "message": "Novas pastas"
+  },
+  "native_moving": {
+    "message": "Pastas que serão movidas"
+  },
+  "native_no_groups": {
+    "message": "Nenhum grupo atende aos critérios de segurança para mover pastas."
+  },
+  "native_evidence_hint": {
+    "message": "Os grupos se baseiam em temas de sites independentes. Cada pasta mantém o nome e os favoritos originais."
+  },
+  "native_move_notice": {
+    "message": "Só as pastas da lista serão movidas. Os nomes e o conteúdo delas não mudam. O Chrome pode sincronizar essas alterações."
+  },
+  "native_details": {
+    "message": "Como funciona"
+  },
   "semantic_intro": {
-    "message": "Estas pastas têm um favorito cada e não há sugestão de mudança de pasta. Confira os possíveis temas sem alterar as pastas nem as palavras-chave de pesquisa."
+    "message": "Selecione os temas para visualizá-los como palavras-chave de pesquisa neste dispositivo antes de salvar. Os nomes e os locais das pastas não mudam."
   },
   "semantic_topic": {
     "message": "Possível tema"

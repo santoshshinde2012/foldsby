@@ -4,7 +4,7 @@ import {
   undoFilingLearning,
   type FilingLearningChange,
 } from "../../lib/bookmarks/db";
-import { brandPathAllowed } from "./brand-folders";
+import { singletonPathAllowed } from "./singleton-path";
 import { isRuleLive } from "../../shared/bookmarks";
 import { readContexts, saveContexts } from "../../lib/bookmarks/folder-context";
 import { getManagerData, type ManagerFolder } from "../../lib/bookmarks/manager";
@@ -111,7 +111,7 @@ export function applyBatch(batch: FolderBatch): Promise<AppliedBatch> {
       const before = new Map([...keywords.keys()].map((id) => [id, contexts.get(id) ?? ""]));
       const ledger = edits.length || singletons.size ? await getFilingRulesForRecovery() : [];
       if (singletons.size) {
-        const allowed = brandPathAllowed(
+        const allowed = singletonPathAllowed(
           new Map(snapshot.map((f) => [f.id, f])),
           await readContexts(snapshot),
           ledger.filter(isRuleLive).map((rule) => rule.folderName),

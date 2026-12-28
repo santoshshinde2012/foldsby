@@ -4,7 +4,12 @@
 
 ### Improved
 
-- Related one-bookmark folders can share a collection when distinct sites and complementary subjects support it. Cleanup lists the subjects and keeps each original folder intact.
+- **Analysis → Choose groups → Review → Done** guides Chrome folder changes. Compare before-and-after totals, inspect the paths in light or dark mode, and go back without losing your choices.
+- A temporary graph ranks eligible groups by moves between roots, topic similarity and site coverage. A separate local benchmark compares predictions from site and topic features with a site-only baseline and shows the sample size.
+- **Chrome folders** in Review cleanup can place related one-bookmark folders from different branches under a shared parent. It previews each path, flags moves between the bookmarks bar and Other bookmarks, and supports Undo.
+- **Smart collections** and **Suggested topics** offer editable local search keywords while keeping folders in place. Exact searches such as `collection:Visual arts` match native folder names and complete keywords.
+- Offline cleanup recognizes more combinations of related subjects, including APIs and HTTP, web development and developer reference materials. It checks learned names and protected ancestors before creating a parent.
+- Filing checks complete keyword phrases to reduce unrelated suggestions.
 - Folder suggestions can expand an abbreviated brand and add matching search terms based on a confirmed landing page. Both suggestions start unchecked.
 - Cleanup recognizes more one-bookmark folders using local title clues and known websites. Matching homepages can share a Site shortcuts collection. Less certain labels remain read-only topic ideas.
 - Review filing keeps a bookmark in each populated user folder, even across filters. Folder organization and empty-folder cleanup also protect the last child of a folder.

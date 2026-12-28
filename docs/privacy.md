@@ -1,6 +1,6 @@
 # Foldsby privacy policy
 
-**Last updated December 28, 2026** · Foldsby 1.1.1 for Chrome
+**Last updated December 29, 2026** · Foldsby 1.1.1 for Chrome
 
 Foldsby helps you find and organize your Chrome bookmarks. It processes your
 data in your browser. The extension sends no bookmarks, notes, folder keywords,
@@ -22,7 +22,8 @@ the toolbar icon.
   tree and listen for changes. It uses titles, full URLs, folder paths, IDs,
   positions, save dates, sync status and editing restrictions to search, suggest
   folders, find related pages and identify duplicates. Foldsby asks before
-  moving, renaming or deleting bookmarks, or renaming or moving folders.
+  moving, renaming or deleting bookmarks or creating, renaming, moving or
+  removing folders.
 - **Folder suggestions in Settings.** When you open Settings, Foldsby checks
   the bookmark library on this device for recurring topics, title words and
   hostnames. It uses URLs to avoid counting common tracking copies twice.
@@ -37,10 +38,24 @@ the toolbar icon.
   matching. Learned destinations are protected. Folders with keywords can
   receive suggestions while staying in place. For pages without a clear
   destination, Foldsby compares these clues with a built-in vocabulary and
-  patterns in neighboring folders. The comparison runs in memory. Topic
-  review is read-only. Cleanup starts with nothing selected. Changing the
-  filter or group clears the selection. Foldsby asks for a second confirmation
-  before removing any folder, including one emptied by a move or merge.
+  patterns in neighboring folders. The comparison runs in memory.
+  Cleanup starts with nothing selected. Changing the filter or group
+  clears the selection. Foldsby asks for a second confirmation before
+  removing any folder, including one emptied by a move or merge.
+- **Local analysis.** During cleanup, Foldsby uses the sites, topics and
+  filtered title and path words of saved pages to order proposed groups.
+  When enough folders qualify, it sets aside one bookmark per folder and
+  tests how often a local classifier and a site-only comparison can predict
+  the original folder. This test leaves every bookmark in place. It excludes
+  private addresses, sensitive paths, duplicate pages and protected folders.
+  Foldsby keeps the graph, classifier, scores and elapsed time in memory
+  only. It does not save them, send them anywhere or contact the saved sites.
+- **Collections and topics.** In **Chrome folders**, select **Next**, choose
+  groups and select **Review changes** to see the proposed paths. Only
+  **Move selected** creates new parent folders and moves the listed folders
+  in Chrome. Chrome may sync these edits. In **Suggested topics** and **Smart
+  collections**, Foldsby saves only the folder keywords you approve in
+  this browser profile. These keyword edits leave the Chrome tree intact.
 - **Search, notes and keywords.** Foldsby matches queries against bookmarks,
   notes, tags, folder keywords and saved page descriptions. Keywords help
   find bookmarks in a folder and its subfolders. Foldsby does not keep a
@@ -143,10 +158,14 @@ session, unless you finish or replace it. Foldsby removes expired recovery
 records when it next checks them. Chrome clears session storage on browser
 restart and when the extension is disabled, reloaded, updated or removed.
 
-**Folder edits** can be undone while their confirmation is open in Settings.
-**Cleanup** keeps one session record with folder names, IDs, positions and
-identity checks for moved items. Reopen **Review cleanup** in the same session
-to undo the batch. **Keep changes** clears its recovery record.
+**Folder edits**, including keywords approved through **Suggested topics**
+or **Smart collections**, can be undone while their confirmation is open
+in Settings.
+
+**Chrome folder cleanup** keeps one session record with folder names, IDs,
+positions and identity checks for moved items. Reopen **Review cleanup**
+in the same session to undo the batch, including newly created parent
+folders. **Keep changes** clears its recovery record.
 
 **Deletion recovery** keeps the latest single deletion and the latest batch
 in session storage. They can include original titles, URLs, folder positions,

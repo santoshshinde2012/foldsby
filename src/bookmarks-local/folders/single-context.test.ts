@@ -310,3 +310,24 @@ it("uses a help subdomain only when a matching reference title confirms its purp
     }),
   ]);
 });
+
+it("does not refile a page on a generic fragment of a proposed search phrase", async () => {
+  const create = (title: string) =>
+    tree([note("x", "Links", title, "https://compiler.test/programming/intro"), target()], {
+      z: "API, application programming interface",
+    });
+  expect(await analyzeCleanup(create("Functional programming"), t)).toEqual([]);
+  expect(await analyzeCleanup(create("Application programming interface"), t)).toContainEqual(
+    expect.objectContaining({ source: "x", target: "z", reason: "context" }),
+  );
+});
+
+it("does not let a single API term pull a different subject into a one-page destination", async () => {
+  const pages = [
+    note("a", "Links", "MEAN stack API implementation", "https://guide.test/api/mean-stack"),
+    note("b", "Shelf", "API introduction", "https://studio.test/api"),
+  ];
+  expect(
+    await analyzeCleanup(tree(pages, { b: "API, application programming interface" }), t),
+  ).toEqual([]);
+});

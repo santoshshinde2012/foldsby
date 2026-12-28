@@ -934,8 +934,92 @@
   "semantic_tab": {
     "message": "Themenvorschläge"
   },
+  "smart_collections_title": {
+    "message": "Intelligente Sammlungen"
+  },
+  "smart_collections_intro": {
+    "message": "Wählen Sie eine Sammlung aus, um die gemeinsamen Suchbegriffe in der Vorschau zu sehen. Suchen Sie nach dem Namen der Sammlung, um alle zugehörigen Lesezeichen auf einmal zu finden. Die Ordner bleiben an ihrem Platz."
+  },
+  "native_collections_title": {
+    "message": "Chrome-Ordner"
+  },
+  "native_collections_intro": {
+    "message": "Prüfen Sie, wie sich verwandte Ordner in Chrome unter einem neuen übergeordneten Ordner gruppieren lassen. Jedes Lesezeichen bleibt in seinem Ordner."
+  },
+  "native_collections_roots": {
+    "message": "Ordner werden zwischen den obersten Lesezeichenordnern in Chrome verschoben. Dadurch kann sich ändern, was in der Lesezeichenleiste angezeigt wird."
+  },
+  "native_analysis": {
+    "message": "Analyse"
+  },
+  "native_choose": {
+    "message": "Gruppen auswählen"
+  },
+  "native_review": {
+    "message": "Prüfen"
+  },
+  "native_done": {
+    "message": "Fertig"
+  },
+  "native_next": {
+    "message": "Weiter"
+  },
+  "native_back": {
+    "message": "Zurück"
+  },
+  "native_scan_time": {
+    "message": "Analysedauer (ms)"
+  },
+  "native_singletons": {
+    "message": "Ordner mit einem Lesezeichen"
+  },
+  "native_benchmark": {
+    "message": "Lokaler Vergleich"
+  },
+  "native_benchmark_hint": {
+    "message": "In jedem geeigneten Ordner haben wir bei einem Lesezeichen die Ordnerzuordnung ausgeblendet und geprüft, ob sie sich anhand der übrigen Lesezeichen vorhersagen lässt. Der Test misst die Treffergenauigkeit der Ordnervorhersage. Die Qualität der neuen Gruppen wird dabei nicht bewertet."
+  },
+  "native_benchmark_empty": {
+    "message": "Für den Vergleich werden mehr Ordner mit unterschiedlichen Lesezeichen benötigt."
+  },
+  "native_by_site": {
+    "message": "Nur Website"
+  },
+  "native_by_graph": {
+    "message": "Website und Themennetz"
+  },
+  "native_hits": {
+    "message": "Richtige Vorhersagen"
+  },
+  "native_sites": {
+    "message": "Websites"
+  },
+  "native_topics": {
+    "message": "Themen"
+  },
+  "native_crossings": {
+    "message": "Zwischen Hauptordnern"
+  },
+  "native_new_folders": {
+    "message": "Neue Ordner"
+  },
+  "native_moving": {
+    "message": "Zu verschiebende Ordner"
+  },
+  "native_no_groups": {
+    "message": "Keine Gruppe erfüllt die Sicherheitskriterien für das Verschieben von Ordnern."
+  },
+  "native_evidence_hint": {
+    "message": "Die Gruppen basieren auf Themen unabhängiger Websites. Jeder Ordner behält seinen Namen und seine Lesezeichen."
+  },
+  "native_move_notice": {
+    "message": "Nur die aufgeführten Ordner werden verschoben. Namen und Inhalte bleiben gleich. Chrome kann diese Änderungen synchronisieren."
+  },
+  "native_details": {
+    "message": "So funktioniert’s"
+  },
   "semantic_intro": {
-    "message": "Für diese Ordner mit jeweils einem Lesezeichen wird keine Verschiebung vorgeschlagen. Prüfen Sie mögliche Themen, ohne Ordner oder Suchbegriffe zu ändern."
+    "message": "Wählen Sie Themen aus, um sie in der Vorschau als lokale Suchbegriffe zu sehen. Namen und Speicherorte der Ordner bleiben unverändert."
   },
   "semantic_topic": {
     "message": "Mögliches Thema"

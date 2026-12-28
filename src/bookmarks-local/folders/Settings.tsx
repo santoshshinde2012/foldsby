@@ -8,7 +8,7 @@ import { initiallySkipped, selectedDrafts } from "./analysis";
 import { useSuggestions } from "./useSuggestions";
 import { FolderEditor } from "./FolderEditor";
 import { applyBatch, undoBatch, type AppliedBatch } from "./changes";
-import { editsFor, type Draft } from "./drafts";
+import { editsFor, original, type Draft } from "./drafts";
 import { planFolders } from "./refactor";
 
 const SuggestionReview = lazy(() =>
@@ -55,7 +55,9 @@ export function Settings({
   const [snapshot, setSnapshot] = useState(data);
   const { rows, keys, loading, failed } = useSuggestions(snapshot);
   const [skipped, setSkipped] = useState<ReadonlySet<string>>(() => new Set());
-  const [assisted, setAssisted] = useState(false);
+  // Capture the reviewed one-page sources with the draft, independently
+  // of the background organizer scan and any subsequent manual edits.
+  const [assisted, setAssisted] = useState<{ singletons: ReadonlyMap<string, string> }>();
   const selected = keys.length - skipped.size;
   const [drafts, setDrafts] = useState<ReadonlyMap<string, Draft>>(() => new Map());
   const [page, setPage] = useState<Page>("edit");
@@ -92,12 +94,36 @@ export function Settings({
   function choose(skip: ReadonlySet<string>) {
     setError("");
     setSkipped(skip);
-    setAssisted(true);
-    setDrafts(selectedDrafts(snapshot, rows, skip));
+    const next = selectedDrafts(snapshot, rows, skip);
+    const singletons = new Map<string, string>();
+    for (const row of rows) {
+      if (row.pages === 1 && row.name && next.has(row.id)) singletons.set(row.id, row.name);
+    }
+    setAssisted({ singletons });
+    setDrafts(next);
+  }
+  function previewTopics(topics: ReadonlyMap<string, string>) {
+    if (page !== "cleanup" || busy || dirty || !topics.size) return;
+    const next = new Map<string, Draft>();
+    const singletons = new Map<string, string>();
+    for (const folder of snapshot.folders) {
+      const context = topics.get(folder.id);
+      if (!context || snapshot.contexts.has(folder.id)) continue;
+      next.set(folder.id, { ...original(folder, snapshot.contexts), context });
+      singletons.set(folder.id, folder.name);
+    }
+    if (next.size !== topics.size) {
+      setError(t("folders_stale"));
+      return;
+    }
+    setError("");
+    setDrafts(next);
+    setAssisted({ singletons });
+    setPage("review");
   }
   function clear() {
     setError("");
-    setAssisted(false);
+    setAssisted(undefined);
     setDrafts(new Map());
   }
   function close() {
@@ -122,13 +148,7 @@ export function Settings({
           await applyBatch({
             snapshot: snapshot.folders,
             evidence: assisted ? snapshot.bookmarks : undefined,
-            singletons: new Map(
-              rows.flatMap((row) =>
-                assisted && row.pages === 1 && row.name && drafts.has(row.id)
-                  ? [[row.id, row.name] as const]
-                  : [],
-              ),
-            ),
+            ...assisted,
             edits,
             contexts: snapshot.contexts,
             keywords,
@@ -192,6 +212,21 @@ export function Settings({
               {t(preferences ? "folders_title" : "folders_preferences")}
             </Button>
           )}
+          {page === "cleanup" && (
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-label={t("folders_back")}
+              title={t("folders_back")}
+              leadingIcon={<Icon name="chevron-right" className="rotate-180" />}
+              onClick={() => {
+                setError("");
+                setPage("edit");
+              }}
+            >
+              <span className="hidden sm:inline">{t("folders_back")}</span>
+            </Button>
+          )}
           <IconButton
             size="sm"
             aria-label={t("options_bookmarks_close_button")}
@@ -214,7 +249,7 @@ export function Settings({
           />
         ) : page === "cleanup" ? (
           <Suspense fallback={<p className="p-6 text-body text-muted">{t("common_working")}</p>}>
-            <CleanupReview snapshot={snapshot} onChange={onChange} />
+            <CleanupReview snapshot={snapshot} onChange={onChange} previewTopics={previewTopics} />
           </Suspense>
         ) : page === "suggest" ? (
           <Suspense fallback={<p className="p-6 text-body text-muted">{t("common_working")}</p>}>
@@ -232,7 +267,9 @@ export function Settings({
                   ? "folders_done"
                   : page === "undone"
                     ? "folders_undone"
-                    : "folders_warning",
+                    : edits.length
+                      ? "folders_warning"
+                      : "folders_help",
               )}
             </p>
             {page !== "undone" && (
@@ -277,117 +314,117 @@ export function Settings({
             {t("folders_warning")}
           </p>
         )}
-        <footer
-          className={`flex flex-wrap items-center justify-end gap-2 border-line px-5 py-4 md:px-7 ${page === "suggest" && rows.length ? "pt-0" : "border-t"}`}
-        >
-          {page === "cleanup" ? (
-            <Button onClick={() => setPage("edit")}>{t("folders_back")}</Button>
-          ) : preferences ? (
-            <Button onClick={() => setPreferences(false)}>{t("folders_back")}</Button>
-          ) : page === "edit" ? (
-            <>
-              {!dirty && (
-                <Button leadingIcon={<Icon name="folder" />} onClick={() => setPage("cleanup")}>
-                  {t("cleanup_review")}
-                </Button>
-              )}
-              {dirty ? (
-                <Button variant="ghost" onClick={clear}>
-                  {t("folders_clear")}
-                </Button>
-              ) : loading || failed ? (
-                <span role="status" className="text-caption text-muted">
-                  {t(loading ? "organize_scanning" : "organize_failed")}
-                </span>
-              ) : (
-                <Button
-                  variant={keys.length ? "primary" : "secondary"}
-                  leadingIcon={<Icon name="sparkles" />}
-                  onClick={() => {
-                    choose(initiallySkipped(rows));
-                    setPage("suggest");
-                  }}
-                >
-                  {t("organize_action")}
-                  {keys.length ? " · " + formatNumber(keys.length) : ""}
-                </Button>
-              )}
-              {dirty && (
-                <Button
-                  variant="primary"
-                  disabled={!dirty || !!plan.error}
-                  onClick={() => setPage("review")}
-                >
-                  {t("folders_preview")}
-                  {preview.length ? " · " + preview.length : ""}
-                </Button>
-              )}
-            </>
-          ) : page === "suggest" ? (
-            <>
-              <Button
-                variant="ghost"
-                className="me-auto"
-                disabled={busy}
-                onClick={() => {
-                  clear();
-                  setPage("edit");
-                }}
-              >
-                {t("folders_back")}
-              </Button>
-              {!!rows.length && (
-                <>
-                  <Button disabled={busy || !dirty} onClick={() => setPage("edit")}>
-                    {t("organize_edit")}
+        {page !== "cleanup" && (
+          <footer
+            className={`flex flex-wrap items-center justify-end gap-2 border-line px-5 py-4 md:px-7 ${page === "suggest" && rows.length ? "pt-0" : "border-t"}`}
+          >
+            {preferences ? (
+              <Button onClick={() => setPreferences(false)}>{t("folders_back")}</Button>
+            ) : page === "edit" ? (
+              <>
+                {!dirty && (
+                  <Button leadingIcon={<Icon name="folder" />} onClick={() => setPage("cleanup")}>
+                    {t("cleanup_review")}
                   </Button>
+                )}
+                {dirty ? (
+                  <Button variant="ghost" onClick={clear}>
+                    {t("folders_clear")}
+                  </Button>
+                ) : loading || failed ? (
+                  <span role="status" className="text-caption text-muted">
+                    {t(loading ? "organize_scanning" : "organize_failed")}
+                  </span>
+                ) : (
+                  <Button
+                    variant={keys.length ? "primary" : "secondary"}
+                    leadingIcon={<Icon name="sparkles" />}
+                    onClick={() => {
+                      choose(initiallySkipped(rows));
+                      setPage("suggest");
+                    }}
+                  >
+                    {t("organize_action")}
+                    {keys.length ? " · " + formatNumber(keys.length) : ""}
+                  </Button>
+                )}
+                {dirty && (
                   <Button
                     variant="primary"
-                    disabled={busy || !dirty || !!plan.error}
-                    onClick={() => void perform()}
+                    disabled={!dirty || !!plan.error}
+                    onClick={() => setPage("review")}
                   >
-                    {busy
-                      ? t("common_working")
-                      : t("organize_apply") + " · " + formatNumber(selected)}
+                    {t("folders_preview")}
+                    {preview.length ? " · " + preview.length : ""}
                   </Button>
-                </>
-              )}
-            </>
-          ) : page === "discard" ? (
-            <>
-              <Button onClick={() => setPage("edit")}>{t("folders_back")}</Button>
-              <Button variant="danger" onClick={onClose}>
-                {t("folders_discard")}
-              </Button>
-            </>
-          ) : page === "review" ? (
-            <>
-              <Button
-                disabled={busy}
-                onClick={() => {
-                  setError("");
-                  setPage("edit");
-                }}
-              >
-                {t("folders_back")}
-              </Button>
-              <Button variant="primary" disabled={busy} onClick={() => void perform()}>
-                {t(busy ? "common_working" : "folders_apply")}
-              </Button>
-            </>
-          ) : (
-            <>
-              {page === "saved" && (
-                <Button disabled={busy} onClick={() => void perform()}>
-                  {t("bookmarks_toast_undo")}
+                )}
+              </>
+            ) : page === "suggest" ? (
+              <>
+                <Button
+                  variant="ghost"
+                  className="me-auto"
+                  disabled={busy}
+                  onClick={() => {
+                    clear();
+                    setPage("edit");
+                  }}
+                >
+                  {t("folders_back")}
                 </Button>
-              )}
-              <Button variant="primary" disabled={busy} onClick={onClose}>
-                {t(page === "saved" ? "folders_keep" : "options_bookmarks_close_button")}
-              </Button>
-            </>
-          )}
-        </footer>
+                {!!rows.length && (
+                  <>
+                    <Button disabled={busy || !dirty} onClick={() => setPage("edit")}>
+                      {t("organize_edit")}
+                    </Button>
+                    <Button
+                      variant="primary"
+                      disabled={busy || !dirty || !!plan.error}
+                      onClick={() => void perform()}
+                    >
+                      {busy
+                        ? t("common_working")
+                        : t("organize_apply") + " · " + formatNumber(selected)}
+                    </Button>
+                  </>
+                )}
+              </>
+            ) : page === "discard" ? (
+              <>
+                <Button onClick={() => setPage("edit")}>{t("folders_back")}</Button>
+                <Button variant="danger" onClick={onClose}>
+                  {t("folders_discard")}
+                </Button>
+              </>
+            ) : page === "review" ? (
+              <>
+                <Button
+                  disabled={busy}
+                  onClick={() => {
+                    setError("");
+                    setPage("edit");
+                  }}
+                >
+                  {t("folders_back")}
+                </Button>
+                <Button variant="primary" disabled={busy} onClick={() => void perform()}>
+                  {t(busy ? "common_working" : "folders_apply")}
+                </Button>
+              </>
+            ) : (
+              <>
+                {page === "saved" && (
+                  <Button disabled={busy} onClick={() => void perform()}>
+                    {t("bookmarks_toast_undo")}
+                  </Button>
+                )}
+                <Button variant="primary" disabled={busy} onClick={onClose}>
+                  {t(page === "saved" ? "folders_keep" : "options_bookmarks_close_button")}
+                </Button>
+              </>
+            )}
+          </footer>
+        )}
       </div>
     </dialog>
   );

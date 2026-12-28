@@ -1,7 +1,10 @@
 import { afterEach, expect, it, vi } from "vitest";
+import { BOOKMARK_DATA_KEYS } from "../../lib/bookmarks/data-keys";
 import { projectTree } from "../../lib/bookmarks/manager";
+import { DUPLICATE_UNDO_KEY } from "../duplicate-undo";
 import { CONSENT_KEY } from "../consent";
-import { applyCleanup } from "./cleanup-apply";
+import { planCleanup, type CleanupOperation } from "./cleanup-plan";
+import { applyCleanup, finishCleanup } from "./cleanup-apply";
 import { invertCleanup } from "./cleanup-undo";
 import type { CleanupReceipt } from "./cleanup-receipt";
 
@@ -37,6 +40,18 @@ it("recreates nested empty folders parent-first and clamps restore indexes", asy
   expect(created[1]?.parentId).toBe("new-parent");
 });
 
+function stubLocks() {
+  vi.stubGlobal("navigator", {
+    locks: {
+      request: (
+        _name: string,
+        call: object | (() => Promise<unknown>),
+        callback?: (lock: object) => Promise<unknown>,
+      ) => (typeof call === "function" ? call() : callback!({})),
+    },
+  });
+}
+
 function nestedRemovals() {
   const old = { id: "old", title: "Old", parentId: "user", syncing: false };
   const other = { ...old, id: "other", title: "Other" };
@@ -63,15 +78,7 @@ function nestedRemovals() {
     ...details,
     id: "restored",
   }));
-  vi.stubGlobal("navigator", {
-    locks: {
-      request: (
-        _name: string,
-        call: object | (() => Promise<unknown>),
-        callback?: (lock: object) => Promise<unknown>,
-      ) => (typeof call === "function" ? call() : callback!({})),
-    },
-  });
+  stubLocks();
   vi.stubGlobal("chrome", {
     bookmarks: {
       getTree: async () => tree,
@@ -112,4 +119,330 @@ it("allows the approved batch to remove two siblings under the same parent", asy
   const receipt = await run();
   expect(receipt.removed.map(({ id }) => id)).toEqual(["old", "other"]);
   expect(siblings.map(({ id }) => id)).toEqual(["kept"]);
+});
+
+function collection(family: boolean) {
+  type Node = chrome.bookmarks.BookmarkTreeNode;
+  const folder = (id: string, title: string, children: Node[]): Node => {
+    for (const child of children) child.parentId = id;
+    return { id, title, children, syncing: false };
+  };
+  const link = (id: string): Node => ({
+    id,
+    title: id,
+    url: "https://photo.test/" + id,
+    syncing: false,
+  });
+  const left = folder("left", "Unsplash", [link("dunes")]);
+  const right = folder("right", "Pexels", family ? [link("lake"), link("forest")] : [link("lake")]);
+  const parent = folder("parent", "Image library", [left, right]);
+  const ancestor = folder("ancestor", "Hobbies", [parent]);
+  const bar = folder("bar", "Bar", [ancestor]);
+  bar.parentId = "0";
+  const review = { ...projectTree([bar]), contexts: new Map<string, string>() };
+  const sources = { source: left.id, companions: [right.id] };
+  const plan = planCleanup(
+    review,
+    [
+      family
+        ? { ...sources, kind: "merge", reason: "family", name: "Stock photos" }
+        : { ...sources, kind: "single", reason: "subject", name: "Photography", clues: ["title"] },
+    ],
+    new Set([left.id]),
+  );
+  const create = vi.fn(async () => ({ id: "wrapper" }));
+  const move = vi.fn();
+  const set = vi.fn();
+  const local: Record<string, unknown> = { [CONSENT_KEY]: true };
+  stubLocks();
+  vi.stubGlobal("chrome", {
+    bookmarks: {
+      getTree: async () => [bar],
+      get: async (id: string) =>
+        [bar, ancestor, parent, left, right].filter((node) => node.id === id),
+      getChildren: async () => parent.children,
+      create,
+      move,
+    },
+    storage: {
+      local: { get: async () => local },
+      session: { get: async () => ({}), set },
+    },
+  });
+  return {
+    create,
+    move,
+    set,
+    applyAfterLearning(folderName: string) {
+      local[BOOKMARK_DATA_KEYS.rules] = [
+        {
+          scope: "host",
+          key: "photo.test",
+          folderName,
+          hits: 1,
+          misses: 0,
+          lastUsed: 5,
+          taught: true,
+        },
+      ];
+      return applyCleanup(plan.operations, review);
+    },
+  };
+}
+
+it.each([
+  [false, "photography"],
+  [false, "Image Library"],
+  [true, "stock photos"],
+  [true, "HOBBIES"],
+  [true, "Pexels"],
+] as const)(
+  "refuses a reviewed collection (family %s) after learning %s, before native writes",
+  async (family, name) => {
+    const { create, move, set, applyAfterLearning } = collection(family);
+    await expect(applyAfterLearning(name)).rejects.toThrow("stale");
+    expect(create).not.toHaveBeenCalled();
+    expect(move).not.toHaveBeenCalled();
+    expect(set).not.toHaveBeenCalled();
+  },
+);
+
+it.each([true, false])(
+  "allows a reviewed collection (family %s) after learning an unrelated name",
+  async (family) => {
+    const { create, move, applyAfterLearning } = collection(family);
+    const receipt = await applyAfterLearning("Recipes");
+    expect(create).toHaveBeenCalledOnce();
+    expect(move.mock.calls).toEqual([
+      ["left", { parentId: "wrapper" }],
+      ["right", { parentId: "wrapper" }],
+    ]);
+    expect(receipt.removed).toEqual([]);
+  },
+);
+
+function nativeCollection({ nested = false, crossRoot = false } = {}) {
+  type Node = chrome.bookmarks.BookmarkTreeNode;
+  const nodes = new Map<string, Node>();
+  const children = (id: string) => nodes.get(id)!.children!;
+  const positions = (parentId: string) => {
+    children(parentId).forEach((node, index) => Object.assign(node, { parentId, index }));
+  };
+  function add(id: string, title: string, items: Node[] | string): Node {
+    const node: Node = {
+      id,
+      title,
+      syncing: false,
+      ...(typeof items === "string" ? { url: items } : { children: items }),
+    };
+    nodes.set(id, node);
+    if (node.children) positions(id);
+    return node;
+  }
+  const a = add("a", "Links", [
+    add("camera", "Aperture and shutter speed", "https://studio.test/lens/exposure"),
+  ]);
+  const b = add("b", "Saved", [
+    add("chart", "Flowchart diagram with connectors", "https://chart.test/diagram"),
+  ]);
+  const north = add("north", "North", [add("journal", "Journal", "https://journal.test/"), a]);
+  const papers = add("papers", "Papers", "https://papers.test/");
+  const south = add("south", "South", [b, nested ? add("branch", "Branch", [papers]) : papers]);
+  const other = add("other", "Other bookmarks", crossRoot ? [south] : [north, south]);
+  other.folderType = "other";
+  const roots = [other];
+  if (crossRoot) {
+    const bar = add("bar", "Bookmarks bar", [north]);
+    bar.folderType = "bookmarks-bar";
+    roots.unshift(bar);
+  }
+  const tree = [add("0", "", roots)];
+  const review = { ...projectTree(tree), contexts: new Map<string, string>() };
+  const operations: CleanupOperation[] = [
+    { type: "create", key: "native:a", title: "Visual arts", parentId: "other", native: true },
+    { type: "move", id: "a", parentId: "native:a" },
+    { type: "move", id: "b", parentId: "native:a" },
+  ];
+  const ids = (parentId: string) => children(parentId).map((child) => child.id);
+  const detach = (id: string) => {
+    const node = nodes.get(id)!;
+    children(node.parentId!).splice(node.index!, 1);
+    positions(node.parentId!);
+    return node;
+  };
+  const create = vi.fn(async ({ title, parentId }: chrome.bookmarks.CreateDetails) => {
+    const created = add("wrapper", title!, []);
+    children(parentId!).push(created);
+    positions(parentId!);
+    return structuredClone(created);
+  });
+  const move = vi.fn(async (id: string, { parentId, index }: chrome.bookmarks.MoveDestination) => {
+    const node = detach(id);
+    children(parentId!).splice(index ?? children(parentId!).length, 0, node);
+    positions(parentId!);
+    return structuredClone(node);
+  });
+  const remove = vi.fn(async (id: string) => {
+    detach(id);
+    nodes.delete(id);
+  });
+  const storage: Record<string, unknown> = {};
+  const rules: Record<string, unknown> = { [CONSENT_KEY]: true };
+  stubLocks();
+  vi.stubGlobal("chrome", {
+    bookmarks: {
+      getTree: async () => structuredClone(tree),
+      get: async (id: string) => structuredClone(nodes.has(id) ? [nodes.get(id)] : []),
+      getChildren: async (id: string) =>
+        structuredClone(children(id).map(({ children: _, ...node }) => node)),
+      getSubTree: async (id: string) => structuredClone([nodes.get(id)]),
+      create,
+      move,
+      remove,
+    },
+    storage: {
+      local: { get: async () => rules },
+      session: {
+        get: async () => structuredClone(storage),
+        set: async (next: Record<string, unknown>) => Object.assign(storage, structuredClone(next)),
+        remove: async (key: string) => delete storage[key],
+      },
+    },
+  });
+  return {
+    run: () => applyCleanup(operations, review),
+    operations,
+    storage,
+    create,
+    move,
+    remove,
+    detach,
+    ids,
+    nodes,
+  };
+}
+
+it("groups cross-branch singleton folders intact and undoes them at their original sibling indexes", async () => {
+  const { run, ids, storage } = nativeCollection();
+  const receipt = await run();
+  expect(ids("wrapper")).toEqual(["a", "b"]);
+  expect(ids("a")).toEqual(["camera"]);
+  expect(ids("b")).toEqual(["chart"]);
+  expect(ids("north")).toEqual(["journal"]);
+  expect(ids("south")).toEqual(["papers"]);
+  expect(receipt.removed).toEqual([]);
+  await finishCleanup(receipt, true);
+  expect(ids("north")).toEqual(["journal", "a"]);
+  expect(ids("south")).toEqual(["b", "papers"]);
+  expect(ids("other")).toEqual(["north", "south"]);
+  expect(storage).toEqual({});
+});
+
+it("refuses cross-parent moves without a reviewed native collection", async () => {
+  const { operations, run, create } = nativeCollection();
+  operations[0] = { type: "create", key: "native:a", title: "Visual arts", parentId: "other" };
+  await expect(run()).rejects.toThrow("stale");
+  expect(create).not.toHaveBeenCalled();
+});
+
+it("revalidates a native collection inside the operation lock before creating anything", async () => {
+  const { operations, run, create } = nativeCollection();
+  operations.push({ type: "remove", id: "north" });
+  await expect(run()).rejects.toThrow("stale");
+  expect(create).not.toHaveBeenCalled();
+});
+
+it.each(["member", "page", "sibling", "nested", "target", "collision", "sourcePath"] as const)(
+  "rolls back an earlier native move if the next %s changes during apply",
+  async (change) => {
+    const { run, ids, nodes, move, remove, detach, storage } = nativeCollection({
+      nested: change === "nested",
+    });
+    const original = move.getMockImplementation()!;
+    move.mockImplementationOnce(async (id, destination) => {
+      const result = await original(id, destination);
+      if (change === "member")
+        nodes
+          .get("b")!
+          .children!.push({ id: "extra", parentId: "b", title: "Extra", syncing: false });
+      if (change === "page") nodes.get("chart")!.title = "Unreviewed";
+      if (change === "sibling" || change === "nested") detach("papers");
+      if (change === "collision") nodes.get("north")!.title = "  VISUAL arts  ";
+      if (change === "sourcePath") nodes.get("south")!.title = "Another branch";
+      if (change === "target") nodes.get("other")!.title = "Renamed";
+      return result;
+    });
+    await expect(run()).rejects.toThrow("stale");
+    expect(move.mock.calls.map(([id]) => id)).toEqual(["a", "a"]);
+    expect(ids("north")).toEqual(["journal", "a"]);
+    expect(ids("south")).toContain("b");
+    expect(remove).toHaveBeenCalledWith("wrapper");
+    expect(storage).toEqual({});
+  },
+);
+
+it("restores native members across desktop roots with a nested retained bookmark", async () => {
+  const { run, ids } = nativeCollection({ nested: true, crossRoot: true });
+  const receipt = await run();
+  expect(ids("other")).toEqual(["south", "wrapper"]);
+  expect(ids("branch")).toEqual(["papers"]);
+  await finishCleanup(receipt, true);
+  expect(ids("north")).toEqual(["journal", "a"]);
+  expect(ids("south")).toEqual(["b", "branch"]);
+  expect(ids("bar")).toEqual(["north"]);
+  expect(ids("other")).toEqual(["south"]);
+});
+
+it("preserves the parent of a pending deleted bookmark before a native collection", async () => {
+  const { run, storage, create } = nativeCollection();
+  storage[DUPLICATE_UNDO_KEY] = {
+    parentId: "b",
+    title: "Earlier page",
+    url: "https://example.test/path",
+    index: 0,
+  };
+  await expect(run()).rejects.toThrow("pending");
+  expect(create).not.toHaveBeenCalled();
+});
+
+it("keeps a manually renamed wrapper and its remaining recovery record on rollback", async () => {
+  const { run, nodes, move, ids, remove, storage } = nativeCollection();
+  const original = move.getMockImplementation()!;
+  move.mockImplementationOnce(async (id, destination) => {
+    const result = await original(id, destination);
+    nodes.get("wrapper")!.title = "My collection";
+    return result;
+  });
+  await expect(run()).rejects.toThrow("rollback-incomplete");
+  expect(move.mock.calls.map(([id]) => id)).toEqual(["a", "a"]);
+  expect(ids("north")).toEqual(["journal", "a"]);
+  expect(ids("wrapper")).toEqual([]);
+  expect(remove).not.toHaveBeenCalled();
+  expect(Object.values(storage)).toEqual([
+    expect.objectContaining({
+      moved: [],
+      created: [{ id: "wrapper", title: "Visual arts", parentId: "other" }],
+    }),
+  ]);
+});
+
+it("refuses a folder move into a pre-existing branch without an approved group", async () => {
+  const { run, move, operations } = nativeCollection();
+  operations.splice(0, operations.length, { type: "move", id: "a", parentId: "south" });
+  await expect(run()).rejects.toThrow("stale");
+  expect(move).not.toHaveBeenCalled();
+});
+
+it("stops before creating a duplicate when a moved member is renamed during the batch", async () => {
+  const { run, move, nodes, ids } = nativeCollection();
+  const original = move.getMockImplementation()!;
+  move.mockImplementationOnce(async (id, destination) => {
+    const result = await original(id, destination);
+    nodes.get("a")!.title = "Saved";
+    return result;
+  });
+  await expect(run()).rejects.toThrow("rollback-incomplete");
+  expect(ids("wrapper")).toEqual(["a"]);
+  expect(ids("south")).toEqual(["b", "papers"]);
+  expect(move).toHaveBeenCalledOnce();
 });

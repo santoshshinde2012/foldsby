@@ -6,6 +6,7 @@ const position = z.object({ id, parentId: id, index: z.number().int().nonnegativ
 const receiptSchema = z
   .object({
     token: id,
+    native: z.literal(true).optional(),
     created: z.array(z.object({ id, parentId: id, title: z.string() }).strict()),
     moved: z.array(position.extend({ destination: id, identity: id }).strict()),
     removed: z.array(

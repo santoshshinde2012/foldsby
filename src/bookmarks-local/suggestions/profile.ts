@@ -2,6 +2,7 @@ import type { ManagerFolder } from "../../lib/bookmarks/manager";
 import type { ManagerBookmark } from "../../lib/bookmarks/search";
 import { tokenize } from "../../shared/bookmarks";
 import { pageContext, routeKey, pathPrefix, type PageContext } from "./context";
+import { keywordPhrases, supportedKeywords } from "./keyword-evidence";
 import { eligibleDestination } from "./eligibility";
 
 export interface FolderProfile {
@@ -35,6 +36,7 @@ export function buildLibraryIndex(
   bookmarks: readonly ManagerBookmark[],
   excludeId?: string,
   excludeKey?: string,
+  evidence?: ReadonlySet<string>,
 ): LibraryIndex {
   const destinations = new Map(
     folders.filter((folder) => eligibleDestination(folder)).map((folder) => [folder.id, folder]),
@@ -70,7 +72,7 @@ export function buildLibraryIndex(
       tf: new Map(),
       length: 0,
       nameTerms: tokenize(folder.name),
-      keywordTerms: tokenize(keywords.get(folder.id) ?? ""),
+      keywordTerms: [...supportedKeywords(keywordPhrases(keywords.get(folder.id) ?? ""), evidence)],
       newest: 0,
     });
   }

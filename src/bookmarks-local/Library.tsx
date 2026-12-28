@@ -5,16 +5,18 @@ import { Button, IconButton } from "../components/ui/Button";
 import { ConfirmActions, useTwoStepConfirm } from "../components/ui/confirm";
 import { formatDateTime, t, tp } from "../i18n";
 import { useTheme } from "../lib/theme";
-import { BOOKMARK_ASSISTANT_LIMITS, bookmarksInScope } from "../lib/bookmarks/assistant";
 import {
   isWebUrl as supportsNote,
   reapproveBookmarkKnowledge,
   setBookmarkKnowledge,
   type BookmarkKnowledgeReviewItem,
 } from "../lib/bookmarks/knowledge";
+import { bookmarksInScope } from "../lib/bookmarks/scope";
 import { isSafeBookmarkUrl, parseTemporalQuery, searchBookmarks } from "../lib/bookmarks/search";
+import { BOOKMARK_ASSISTANT_LIMITS } from "./assistant";
 import { BookmarkDialog, type ReviewTarget } from "./BookmarkDialog";
-import { useLibrary, type LibraryData } from "./library-data";
+import type { LibraryData } from "./library-data";
+import { useLibrary } from "./useLibrary";
 import { canFileIn } from "./moves";
 import { useMoveReview } from "./useMoveReview";
 import { Results, Search, type ResultGroup } from "./Results";
@@ -24,14 +26,8 @@ import { editable } from "./folders/refactor";
 import { SaveReview } from "./suggestions/SaveReview";
 import { SavePopup } from "./suggestions/SavePopup";
 import { BackupPanel } from "./BackupPanel";
-import {
-  BULK_UNDO_KEY,
-  DUPLICATE_UNDO_KEY,
-  readBulkUndo,
-  readDeletedDuplicate,
-  undoBulkDelete,
-  undoDeletedDuplicate,
-} from "./duplicate-undo";
+import { undoBulkDelete, undoDeletedDuplicate } from "./duplicate-undo";
+import { watchDeletionAvailability } from "./deletion-availability";
 import { LibraryHeader } from "./LibraryHeader";
 import { TagFilterBar } from "./TagFilterBar";
 import { DuplicateUndoBanner } from "./DuplicateUndoBanner";
@@ -139,8 +135,7 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
   const [target, setTarget] = useState<ReviewTarget | null>(null);
   const [tag, setTag] = useState<string | null>(null);
   const [preview, setPreview] = useState<DuplicatePreview>();
-  const [duplicateUndo, setDuplicateUndo] = useState(false);
-  const [bulkUndo, setBulkUndo] = useState(false);
+  const [deletionUndo, setDeletionUndo] = useState({ single: false, bulk: false });
   const [bulkBusy, setBulkBusy] = useState(false);
   const [bulkError, setBulkError] = useState("");
   async function runBulk(task: () => Promise<unknown>, restoring = false) {
@@ -246,28 +241,11 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
-  useEffect(() => {
-    let generation = 0;
-    const read = (changes?: Record<string, chrome.storage.StorageChange>) => {
-      if (changes && !(DUPLICATE_UNDO_KEY in changes || BULK_UNDO_KEY in changes)) return;
-      const current = ++generation;
-      void Promise.all([readDeletedDuplicate(), readBulkUndo()])
-        .then(([record, records]) => {
-          if (current !== generation) return;
-          setDuplicateUndo(!!record);
-          setBulkUndo(!!records?.length);
-        })
-        .catch(() => {
-          if (current === generation) setBulkError(t("bookmarks_restore_failed"));
-        });
-    };
-    chrome.storage.session.onChanged.addListener(read);
-    read();
-    return () => {
-      generation++;
-      chrome.storage.session.onChanged.removeListener(read);
-    };
-  }, []);
+  useEffect(
+    () =>
+      watchDeletionAvailability(setDeletionUndo, () => setBulkError(t("bookmarks_restore_failed"))),
+    [],
+  );
   useEffect(() => {
     if (scopeId !== null && !folder) {
       setScopeId(null);
@@ -553,14 +531,14 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
             {bulkError}
           </p>
         )}
-        {duplicateUndo && (
+        {deletionUndo.single && (
           <DuplicateUndoBanner
             busy={bulkBusy}
             message={t("bookmarks_duplicate_undo")}
             onUndo={() => void runBulk(undoDeletedDuplicate, true)}
           />
         )}
-        {bulkUndo && (
+        {deletionUndo.bulk && (
           <DuplicateUndoBanner
             busy={bulkBusy}
             message={t("bookmarks_bulk_undo")}

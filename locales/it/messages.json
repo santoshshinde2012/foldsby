@@ -950,8 +950,92 @@
   "semantic_tab": {
     "message": "Argomenti suggeriti"
   },
+  "smart_collections_title": {
+    "message": "Raccolte intelligenti"
+  },
+  "smart_collections_intro": {
+    "message": "Scegli una raccolta per vedere in anteprima le parole chiave di ricerca comuni. Cerca il nome della raccolta per trovare tutti i suoi preferiti insieme. Le cartelle restano al loro posto."
+  },
+  "native_collections_title": {
+    "message": "Cartelle di Chrome"
+  },
+  "native_collections_intro": {
+    "message": "Guarda come raggruppare le cartelle correlate in una nuova cartella principale di Chrome. Ogni preferito resta nella sua cartella."
+  },
+  "native_collections_roots": {
+    "message": "Le cartelle verranno spostate tra le cartelle principali dei preferiti di Chrome. Questo potrebbe cambiare ciò che appare nella barra dei preferiti."
+  },
+  "native_analysis": {
+    "message": "Analisi"
+  },
+  "native_choose": {
+    "message": "Scegli i gruppi"
+  },
+  "native_review": {
+    "message": "Verifica"
+  },
+  "native_done": {
+    "message": "Fatto"
+  },
+  "native_next": {
+    "message": "Avanti"
+  },
+  "native_back": {
+    "message": "Indietro"
+  },
+  "native_scan_time": {
+    "message": "Tempo di analisi (ms)"
+  },
+  "native_singletons": {
+    "message": "Cartelle con un solo preferito"
+  },
+  "native_benchmark": {
+    "message": "Confronto locale"
+  },
+  "native_benchmark_hint": {
+    "message": "Per ogni cartella idonea abbiamo nascosto la posizione di un preferito e verificato se era possibile prevederne la cartella in base agli altri preferiti. Il test misura la precisione della previsione. Non valuta la qualità dei nuovi gruppi."
+  },
+  "native_benchmark_empty": {
+    "message": "Per il confronto servono più cartelle con preferiti distinti."
+  },
+  "native_by_site": {
+    "message": "Solo sito"
+  },
+  "native_by_graph": {
+    "message": "Sito e rete di argomenti"
+  },
+  "native_hits": {
+    "message": "Previsioni corrette"
+  },
+  "native_sites": {
+    "message": "Siti"
+  },
+  "native_topics": {
+    "message": "Argomenti"
+  },
+  "native_crossings": {
+    "message": "Tra cartelle principali"
+  },
+  "native_new_folders": {
+    "message": "Nuove cartelle"
+  },
+  "native_moving": {
+    "message": "Cartelle da spostare"
+  },
+  "native_no_groups": {
+    "message": "Nessun gruppo soddisfa i requisiti di sicurezza per lo spostamento delle cartelle."
+  },
+  "native_evidence_hint": {
+    "message": "I gruppi si basano su argomenti tratti da siti indipendenti. Ogni cartella conserva il nome e i preferiti originali."
+  },
+  "native_move_notice": {
+    "message": "Verranno spostate solo le cartelle elencate. I nomi e i contenuti resteranno invariati. Chrome potrebbe sincronizzare queste modifiche."
+  },
+  "native_details": {
+    "message": "Come funziona"
+  },
   "semantic_intro": {
-    "message": "Per queste cartelle con un solo preferito non sono stati proposti spostamenti. Puoi esaminare i possibili argomenti senza modificare le cartelle o le parole chiave di ricerca."
+    "message": "Seleziona gli argomenti per visualizzarli in anteprima come parole chiave per la ricerca locale. I nomi e le posizioni delle cartelle restano invariati."
   },
   "semantic_topic": {
     "message": "Possibile argomento"

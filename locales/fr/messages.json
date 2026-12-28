@@ -950,8 +950,92 @@
   "semantic_tab": {
     "message": "Thèmes suggérés"
   },
+  "smart_collections_title": {
+    "message": "Collections intelligentes"
+  },
+  "smart_collections_intro": {
+    "message": "Choisissez une collection pour voir un aperçu des mots-clés de recherche communs. Recherchez le nom de la collection pour retrouver tous ses favoris en une seule fois. Les dossiers restent à leur place."
+  },
+  "native_collections_title": {
+    "message": "Dossiers Chrome"
+  },
+  "native_collections_intro": {
+    "message": "Voyez comment regrouper des dossiers apparentés dans un nouveau dossier parent dans Chrome. Chaque favori reste dans son dossier."
+  },
+  "native_collections_roots": {
+    "message": "Des dossiers seront déplacés entre les dossiers de favoris de premier niveau de Chrome. Le contenu de la barre de favoris peut changer."
+  },
+  "native_analysis": {
+    "message": "Analyse"
+  },
+  "native_choose": {
+    "message": "Choisir les groupes"
+  },
+  "native_review": {
+    "message": "Vérifier"
+  },
+  "native_done": {
+    "message": "Terminé"
+  },
+  "native_next": {
+    "message": "Suivant"
+  },
+  "native_back": {
+    "message": "Retour"
+  },
+  "native_scan_time": {
+    "message": "Durée de l’analyse (ms)"
+  },
+  "native_singletons": {
+    "message": "Dossiers avec un seul favori"
+  },
+  "native_benchmark": {
+    "message": "Comparaison locale"
+  },
+  "native_benchmark_hint": {
+    "message": "Dans chaque dossier admissible, nous avons masqué l’emplacement d’un favori pour vérifier si les autres favoris permettaient de prédire son dossier. Ce test mesure la précision des prédictions. Il n’évalue pas la qualité des nouveaux groupes."
+  },
+  "native_benchmark_empty": {
+    "message": "La comparaison nécessite davantage de dossiers contenant des favoris distincts."
+  },
+  "native_by_site": {
+    "message": "Site seul"
+  },
+  "native_by_graph": {
+    "message": "Site et réseau de thèmes"
+  },
+  "native_hits": {
+    "message": "Prédictions correctes"
+  },
+  "native_sites": {
+    "message": "Sites"
+  },
+  "native_topics": {
+    "message": "Thèmes"
+  },
+  "native_crossings": {
+    "message": "Entre dossiers de premier niveau"
+  },
+  "native_new_folders": {
+    "message": "Nouveaux dossiers"
+  },
+  "native_moving": {
+    "message": "Dossiers à déplacer"
+  },
+  "native_no_groups": {
+    "message": "Aucun groupe ne répond aux critères de sécurité requis pour déplacer les dossiers."
+  },
+  "native_evidence_hint": {
+    "message": "Les groupes reposent sur des thèmes issus de sites indépendants. Chaque dossier conserve son nom et ses favoris."
+  },
+  "native_move_notice": {
+    "message": "Seuls les dossiers de la liste seront déplacés. Leurs noms et leur contenu restent inchangés. Chrome peut synchroniser ces modifications."
+  },
+  "native_details": {
+    "message": "Comment ça marche"
+  },
   "semantic_intro": {
-    "message": "Aucun déplacement n’est proposé pour ces dossiers qui contiennent chacun un seul favori. Examinez les thèmes possibles sans modifier les dossiers ni les mots-clés de recherche."
+    "message": "Sélectionnez des thèmes pour les prévisualiser comme mots-clés de recherche sur cet appareil. Les dossiers gardent leur nom et leur emplacement."
   },
   "semantic_topic": {
     "message": "Thème possible"

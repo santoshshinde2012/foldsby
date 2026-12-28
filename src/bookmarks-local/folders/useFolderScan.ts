@@ -3,11 +3,11 @@ import type { LibraryData } from "../library-data";
 
 /** Both reviews use the same immutable Settings snapshot. Cancel on exit
  * and yield periodically so large imports never hold the dialog open. */
-export function useFolderScan<Row>(
+export function useFolderScan<Result>(
   snapshot: LibraryData,
-  analyze: (data: LibraryData, checkpoint: () => Promise<void>) => Promise<Row[]>,
+  analyze: (data: LibraryData, checkpoint: () => Promise<void>) => Promise<Result>,
 ) {
-  const [result, setResult] = useState<{ snapshot: LibraryData; rows: Row[] | "failed" } | null>(
+  const [result, setResult] = useState<{ snapshot: LibraryData; rows: Result | "failed" } | null>(
     null,
   );
   useEffect(() => {

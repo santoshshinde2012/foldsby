@@ -918,8 +918,92 @@
   "semantic_tab": {
     "message": "おすすめのトピック"
   },
+  "smart_collections_title": {
+    "message": "スマートコレクション"
+  },
+  "smart_collections_intro": {
+    "message": "コレクションを選ぶと、共通の検索キーワードをプレビューできます。コレクション名で検索すると、含まれるブックマークをまとめて見つけられます。フォルダは移動しません。"
+  },
+  "native_collections_title": {
+    "message": "Chrome のフォルダ"
+  },
+  "native_collections_intro": {
+    "message": "関連するフォルダを Chrome の新しい親フォルダにまとめた場合の構成を確認できます。各ブックマークは元のフォルダに残ります。"
+  },
+  "native_collections_roots": {
+    "message": "Chrome のブックマークの最上位フォルダ間でフォルダを移動します。ブックマーク バーの表示内容が変わる場合があります。"
+  },
+  "native_analysis": {
+    "message": "分析"
+  },
+  "native_choose": {
+    "message": "グループを選択"
+  },
+  "native_review": {
+    "message": "確認"
+  },
+  "native_done": {
+    "message": "完了"
+  },
+  "native_next": {
+    "message": "次へ"
+  },
+  "native_back": {
+    "message": "戻る"
+  },
+  "native_scan_time": {
+    "message": "分析時間（ミリ秒）"
+  },
+  "native_singletons": {
+    "message": "ブックマークが 1 件のフォルダ"
+  },
+  "native_benchmark": {
+    "message": "このデバイスでの比較"
+  },
+  "native_benchmark_hint": {
+    "message": "対象の各フォルダからブックマークを 1 件ずつ選び、保存先の情報を伏せて、残りのブックマークから元のフォルダを予測できるか調べました。測定するのはフォルダの予測精度です。新しいグループの品質は評価しません。"
+  },
+  "native_benchmark_empty": {
+    "message": "比較するには、異なるブックマークを含むフォルダがもっと必要です。"
+  },
+  "native_by_site": {
+    "message": "サイトのみ"
+  },
+  "native_by_graph": {
+    "message": "サイトとトピックの関連グラフ"
+  },
+  "native_hits": {
+    "message": "正しく予測できた件数"
+  },
+  "native_sites": {
+    "message": "サイト"
+  },
+  "native_topics": {
+    "message": "トピック"
+  },
+  "native_crossings": {
+    "message": "最上位フォルダ間の移動"
+  },
+  "native_new_folders": {
+    "message": "新しいフォルダ"
+  },
+  "native_moving": {
+    "message": "移動するフォルダ"
+  },
+  "native_no_groups": {
+    "message": "フォルダを安全に移動するための条件を満たすグループはありません。"
+  },
+  "native_evidence_hint": {
+    "message": "複数の独立したサイトに共通するトピックをもとにグループを作ります。各フォルダの名前と中のブックマークはそのままです。"
+  },
+  "native_move_notice": {
+    "message": "移動するのは一覧にあるフォルダだけです。名前や中身は変わりません。Chrome がこれらの変更を同期する場合があります。"
+  },
+  "native_details": {
+    "message": "仕組み"
+  },
   "semantic_intro": {
-    "message": "これらのフォルダにはブックマークが 1 件ずつあり、移動の提案はありません。フォルダや検索用キーワードを変更せずに、トピックの候補を確認できます。"
+    "message": "トピックを選ぶと、このデバイスで使う検索キーワードとしてプレビューできます。フォルダの名前や場所は変わりません。"
   },
   "semantic_topic": {
     "message": "トピックの候補"

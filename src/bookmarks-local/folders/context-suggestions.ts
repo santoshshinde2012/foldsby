@@ -1,5 +1,5 @@
 import type { ManagerFolder } from "../../lib/bookmarks/manager";
-import { MAX_CONTEXT_CHARS } from "../../lib/bookmarks/folder-context";
+import { MAX_CONTEXT_CHARS } from "../../lib/bookmarks/folder-limits";
 import { nodeChain, normalizeFolderName } from "../../shared/bookmarks";
 import { apiReference, versionedName } from "./naming";
 import type { Pattern } from "./patterns";

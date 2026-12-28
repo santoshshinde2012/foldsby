@@ -918,8 +918,92 @@
   "semantic_tab": {
     "message": "建议的主题"
   },
+  "smart_collections_title": {
+    "message": "智能合集"
+  },
+  "smart_collections_intro": {
+    "message": "选择一个合集，预览共用的搜索关键词。搜索合集名称，即可一次找到其中的所有书签。文件夹位置保持不变。"
+  },
+  "native_collections_title": {
+    "message": "Chrome 文件夹"
+  },
+  "native_collections_intro": {
+    "message": "查看如何在 Chrome 中将相关文件夹归入一个新的上级文件夹。每个书签仍保留在原来的文件夹中。"
+  },
+  "native_collections_roots": {
+    "message": "这会在 Chrome 的不同顶层书签文件夹之间移动文件夹，可能会改变书签栏中显示的内容。"
+  },
+  "native_analysis": {
+    "message": "分析"
+  },
+  "native_choose": {
+    "message": "选择分组"
+  },
+  "native_review": {
+    "message": "检查"
+  },
+  "native_done": {
+    "message": "完成"
+  },
+  "native_next": {
+    "message": "下一步"
+  },
+  "native_back": {
+    "message": "上一步"
+  },
+  "native_scan_time": {
+    "message": "分析耗时（毫秒）"
+  },
+  "native_singletons": {
+    "message": "只有一个书签的文件夹"
+  },
+  "native_benchmark": {
+    "message": "本机对比测试"
+  },
+  "native_benchmark_hint": {
+    "message": "我们从每个符合条件的文件夹中选取一个书签，隐藏其所在文件夹的信息，再测试能否根据其余书签预测出原文件夹。这项测试只衡量文件夹预测的准确性，不评估新分组的质量。"
+  },
+  "native_benchmark_empty": {
+    "message": "需要更多包含不同书签的文件夹才能进行对比。"
+  },
+  "native_by_site": {
+    "message": "仅依据网站"
+  },
+  "native_by_graph": {
+    "message": "网站和主题关系图"
+  },
+  "native_hits": {
+    "message": "预测正确次数"
+  },
+  "native_sites": {
+    "message": "网站"
+  },
+  "native_topics": {
+    "message": "主题"
+  },
+  "native_crossings": {
+    "message": "跨顶层文件夹移动"
+  },
+  "native_new_folders": {
+    "message": "新文件夹"
+  },
+  "native_moving": {
+    "message": "将移动的文件夹"
+  },
+  "native_no_groups": {
+    "message": "没有分组符合移动文件夹的安全条件。"
+  },
+  "native_evidence_hint": {
+    "message": "根据多个独立网站的主题进行分组。每个文件夹都保留原来的名称和其中的书签。"
+  },
+  "native_move_notice": {
+    "message": "只会移动列表中的文件夹。文件夹的名称和内容保持不变。Chrome 可能会同步这些更改。"
+  },
+  "native_details": {
+    "message": "工作原理"
+  },
   "semantic_intro": {
-    "message": "这些文件夹各有一个书签，暂无移动建议。您可以查看可能的主题，而无需更改文件夹或搜索关键词。"
+    "message": "选择主题，预览将其用作本机搜索关键词的效果。文件夹名称和位置保持不变。"
   },
   "semantic_topic": {
     "message": "可能的主题"

@@ -998,8 +998,92 @@
   "semantic_tab": {
     "message": "مواضيع مقترحة"
   },
+  "smart_collections_title": {
+    "message": "مجموعات ذكية"
+  },
+  "smart_collections_intro": {
+    "message": "اختر مجموعة لمعاينة كلمات البحث المشتركة. ابحث باسم المجموعة لتجد إشاراتها المرجعية معًا. تبقى المجلدات في أماكنها."
+  },
+  "native_collections_title": {
+    "message": "مجلدات Chrome"
+  },
+  "native_collections_intro": {
+    "message": "راجع كيف يمكن جمع المجلدات ذات الصلة داخل مجلد جديد في Chrome. تبقى كل إشارة مرجعية في مجلدها."
+  },
+  "native_collections_roots": {
+    "message": "ستنقل هذه العملية المجلدات بين المجلدات الرئيسية للإشارات المرجعية في Chrome. قد يتغيّر ما يظهر على شريط الإشارات المرجعية."
+  },
+  "native_analysis": {
+    "message": "التحليل"
+  },
+  "native_choose": {
+    "message": "اختيار المجموعات"
+  },
+  "native_review": {
+    "message": "المراجعة"
+  },
+  "native_done": {
+    "message": "تم"
+  },
+  "native_next": {
+    "message": "التالي"
+  },
+  "native_back": {
+    "message": "رجوع"
+  },
+  "native_scan_time": {
+    "message": "مدة التحليل (مللي ثانية)"
+  },
+  "native_singletons": {
+    "message": "مجلدات تضم إشارة مرجعية واحدة"
+  },
+  "native_benchmark": {
+    "message": "اختبار محلي للمقارنة"
+  },
+  "native_benchmark_hint": {
+    "message": "اخترنا إشارة مرجعية واحدة من كل مجلد مؤهل وأخفينا المجلد الذي تنتمي إليه. ثم اختبرنا إمكانية توقّع مجلدها بالاستناد إلى بقية الإشارات المرجعية. يقيس الاختبار دقة توقّع المجلد ولا يقيّم جودة المجموعات الجديدة."
+  },
+  "native_benchmark_empty": {
+    "message": "تتطلب المقارنة مزيدًا من المجلدات التي تضم إشارات مرجعية مختلفة."
+  },
+  "native_by_site": {
+    "message": "الموقع وحده"
+  },
+  "native_by_graph": {
+    "message": "الموقع وشبكة المواضيع"
+  },
+  "native_hits": {
+    "message": "التوقّعات الصحيحة"
+  },
+  "native_sites": {
+    "message": "المواقع"
+  },
+  "native_topics": {
+    "message": "المواضيع"
+  },
+  "native_crossings": {
+    "message": "بين المجلدات الرئيسية"
+  },
+  "native_new_folders": {
+    "message": "مجلدات جديدة"
+  },
+  "native_moving": {
+    "message": "مجلدات ستُنقل"
+  },
+  "native_no_groups": {
+    "message": "لا توجد مجموعات تستوفي شروط الأمان لنقل المجلدات."
+  },
+  "native_evidence_hint": {
+    "message": "تستند المجموعات إلى مواضيع من مواقع مستقلة. يحتفظ كل مجلد باسمه وإشاراته المرجعية."
+  },
+  "native_move_notice": {
+    "message": "ستُنقل المجلدات المدرجة فقط. لن تتغيّر أسماؤها أو محتوياتها. قد يزامن Chrome هذه التغييرات."
+  },
+  "native_details": {
+    "message": "كيف تعمل الميزة"
+  },
   "semantic_intro": {
-    "message": "يحتوي كل مجلد من هذه المجلدات على إشارة مرجعية واحدة، ولا توجد اقتراحات بالنقل. يمكنك استعراض المواضيع المحتملة دون تغيير المجلدات أو كلمات البحث."
+    "message": "حدّد المواضيع لمعاينتها ككلمات بحث على هذا الجهاز. ستبقى أسماء المجلدات ومواقعها كما هي."
   },
   "semantic_topic": {
     "message": "موضوع محتمل"

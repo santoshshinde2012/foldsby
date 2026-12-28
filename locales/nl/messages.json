@@ -934,8 +934,92 @@
   "semantic_tab": {
     "message": "Voorgestelde onderwerpen"
   },
+  "smart_collections_title": {
+    "message": "Slimme collecties"
+  },
+  "smart_collections_intro": {
+    "message": "Kies een collectie om de gemeenschappelijke zoekwoorden vooraf te bekijken. Zoek op de naam van de collectie om alle bijbehorende bladwijzers in één keer te vinden. De mappen blijven op hun plek."
+  },
+  "native_collections_title": {
+    "message": "Chrome-mappen"
+  },
+  "native_collections_intro": {
+    "message": "Bekijk hoe je verwante mappen in Chrome onder een nieuwe bovenliggende map kunt groeperen. Elke bladwijzer blijft in de eigen map."
+  },
+  "native_collections_roots": {
+    "message": "Mappen worden van de ene hoofdmap voor bladwijzers in Chrome naar de andere verplaatst. Hierdoor kan de inhoud van de bladwijzerbalk veranderen."
+  },
+  "native_analysis": {
+    "message": "Analyse"
+  },
+  "native_choose": {
+    "message": "Groepen kiezen"
+  },
+  "native_review": {
+    "message": "Controleren"
+  },
+  "native_done": {
+    "message": "Klaar"
+  },
+  "native_next": {
+    "message": "Volgende"
+  },
+  "native_back": {
+    "message": "Terug"
+  },
+  "native_scan_time": {
+    "message": "Analysetijd (ms)"
+  },
+  "native_singletons": {
+    "message": "Mappen met één bladwijzer"
+  },
+  "native_benchmark": {
+    "message": "Lokale vergelijking"
+  },
+  "native_benchmark_hint": {
+    "message": "Per geschikte map hebben we van één bladwijzer de locatie verborgen. Daarna hebben we getest of de juiste map te voorspellen was op basis van de overige bladwijzers. Deze test meet hoe nauwkeurig de map wordt voorspeld. De kwaliteit van de nieuwe groepen wordt niet beoordeeld."
+  },
+  "native_benchmark_empty": {
+    "message": "Voor een vergelijking zijn meer mappen met verschillende bladwijzers nodig."
+  },
+  "native_by_site": {
+    "message": "Alleen de website"
+  },
+  "native_by_graph": {
+    "message": "Website en thematisch netwerk"
+  },
+  "native_hits": {
+    "message": "Juiste voorspellingen"
+  },
+  "native_sites": {
+    "message": "Websites"
+  },
+  "native_topics": {
+    "message": "Onderwerpen"
+  },
+  "native_crossings": {
+    "message": "Tussen hoofdmappen"
+  },
+  "native_new_folders": {
+    "message": "Nieuwe mappen"
+  },
+  "native_moving": {
+    "message": "Te verplaatsen mappen"
+  },
+  "native_no_groups": {
+    "message": "Geen enkele groep voldoet aan de veiligheidseisen voor het verplaatsen van mappen."
+  },
+  "native_evidence_hint": {
+    "message": "De groepen zijn gebaseerd op onderwerpen van onafhankelijke websites. Elke map behoudt de eigen naam en bladwijzers."
+  },
+  "native_move_notice": {
+    "message": "Alleen de mappen in de lijst worden verplaatst. De namen en inhoud blijven hetzelfde. Chrome kan deze wijzigingen synchroniseren."
+  },
+  "native_details": {
+    "message": "Hoe het werkt"
+  },
   "semantic_intro": {
-    "message": "Voor deze mappen met elk één bladwijzer is geen verplaatsing voorgesteld. Bekijk mogelijke onderwerpen zonder de mappen of zoekwoorden te wijzigen."
+    "message": "Selecteer onderwerpen om te zien hoe ze er als lokale zoekwoorden uitzien. De namen en locaties van de mappen blijven hetzelfde."
   },
   "semantic_topic": {
     "message": "Mogelijk onderwerp"

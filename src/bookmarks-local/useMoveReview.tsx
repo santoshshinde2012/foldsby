@@ -4,7 +4,7 @@ import { Button } from "../components/ui/Button";
 import { Toast, useToastTimer } from "../components/ui/Toast";
 import { t } from "../i18n";
 import type { ManagerData } from "../lib/bookmarks/manager";
-import { useRecovery } from "./library-data";
+import { useRecovery } from "./useLibrary";
 import { keepMove, undoMove } from "./moves";
 
 // One recovery journal is shared by the full library and the toolbar popup.

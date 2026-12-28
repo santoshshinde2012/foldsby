@@ -1,12 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  runBookmarkAssistantCooperatively,
-  type BookmarkAssistantReport,
-} from "../lib/bookmarks/assistant";
 import { getFilingRulesForRecovery } from "../lib/bookmarks/db";
 import { findDuplicateBookmarks } from "../lib/bookmarks/dupes";
 import type { ManagerData } from "../lib/bookmarks/manager";
 import { searchBookmarks, type ManagerBookmark } from "../lib/bookmarks/search";
+import { runBookmarkAssistantCooperatively, type BookmarkAssistantReport } from "./assistant";
 
 // Normalize every URL once per scope. Filtering an existing scan must not
 // redo the whole duplicate index on every keystroke.

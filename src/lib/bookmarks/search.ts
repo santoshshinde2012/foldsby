@@ -48,6 +48,8 @@ export interface ManagerBookmark {
   folderName: string;
   /** Human path from the root, e.g. "Bookmarks Bar / Dev / Tools". */
   folderPath: string;
+  /** Original path components. A Chrome folder name can itself include " / ". */
+  folderNames?: readonly string[];
   /** Optional user-authored reason or excerpt, stored only for opted-in sources. */
   note?: string;
   /** User tags stored encrypted with the bookmark. */
@@ -101,6 +103,18 @@ export function typoCandidatesForQuery(
   return map;
 }
 
+// An exact collection can be a native ancestor or a whole context phrase.
+// Standard queries can still match titles, synonyms and typos.
+export const COLLECTION_PREFIX = "collection:";
+function collectionTerm(value: string) {
+  return value.normalize("NFC").trim().toLowerCase().replace(/\s+/gu, " ");
+}
+
+export function hasCollectionFolder(bm: ManagerBookmark, label: string): boolean {
+  const term = collectionTerm(label);
+  return (bm.folderNames ?? [bm.folderName]).some((name) => collectionTerm(name) === term);
+}
+
 /**
  * Rank `items` for `query`. An empty query returns everything ordered by
  * recency (the manager shows this as the default/"Recent" view). A non-empty
@@ -114,8 +128,18 @@ export function searchBookmarks(
   const now = opts.now ?? Date.now();
   const trimmed = query.trim();
 
-  if (!trimmed) {
-    const ranked = [...items]
+  const exact = trimmed.slice(0, COLLECTION_PREFIX.length).toLowerCase() === COLLECTION_PREFIX;
+  if (!trimmed || exact) {
+    const term = collectionTerm(trimmed.slice(COLLECTION_PREFIX.length));
+    if (exact && !term) return [];
+    const matches = exact
+      ? items.filter(
+          (bm) =>
+            hasCollectionFolder(bm, term) ||
+            bm.folderContext?.split(/[,，،、;\n]/u).some((part) => collectionTerm(part) === term),
+        )
+      : [...items];
+    const ranked = matches
       .sort((a, b) => b.dateAdded - a.dateAdded)
       .map((bm) => ({ bm, score: recencyBoost(bm.dateAdded, now) }));
     return opts.limit ? ranked.slice(0, opts.limit) : ranked;

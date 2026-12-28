@@ -918,8 +918,92 @@
   "semantic_tab": {
     "message": "추천 주제"
   },
+  "smart_collections_title": {
+    "message": "스마트 컬렉션"
+  },
+  "smart_collections_intro": {
+    "message": "컬렉션을 선택하면 공통 검색 키워드를 미리 볼 수 있습니다. 컬렉션 이름으로 검색하면 그 안의 북마크를 한 번에 찾을 수 있습니다. 폴더는 원래 위치에 그대로 유지됩니다."
+  },
+  "native_collections_title": {
+    "message": "Chrome 폴더"
+  },
+  "native_collections_intro": {
+    "message": "관련 폴더를 Chrome의 새 상위 폴더 아래에 어떻게 묶을 수 있는지 확인하세요. 각 북마크는 원래 폴더에 그대로 남습니다."
+  },
+  "native_collections_roots": {
+    "message": "Chrome의 최상위 북마크 폴더 간에 폴더를 이동합니다. 북마크바에 표시되는 항목이 달라질 수 있습니다."
+  },
+  "native_analysis": {
+    "message": "분석"
+  },
+  "native_choose": {
+    "message": "그룹 선택"
+  },
+  "native_review": {
+    "message": "검토"
+  },
+  "native_done": {
+    "message": "완료"
+  },
+  "native_next": {
+    "message": "다음"
+  },
+  "native_back": {
+    "message": "뒤로"
+  },
+  "native_scan_time": {
+    "message": "분석 시간(ms)"
+  },
+  "native_singletons": {
+    "message": "북마크가 하나인 폴더"
+  },
+  "native_benchmark": {
+    "message": "이 기기에서 비교"
+  },
+  "native_benchmark_hint": {
+    "message": "대상 폴더마다 북마크를 하나씩 골라 저장 위치를 숨기고, 나머지 북마크를 바탕으로 원래 폴더를 예측할 수 있는지 확인했습니다. 이 테스트는 폴더 예측의 정확도를 측정합니다. 새 그룹의 품질은 평가하지 않습니다."
+  },
+  "native_benchmark_empty": {
+    "message": "비교하려면 서로 다른 북마크가 있는 폴더가 더 필요합니다."
+  },
+  "native_by_site": {
+    "message": "사이트만 사용"
+  },
+  "native_by_graph": {
+    "message": "사이트 및 주제 연결망"
+  },
+  "native_hits": {
+    "message": "정확한 예측 수"
+  },
+  "native_sites": {
+    "message": "사이트"
+  },
+  "native_topics": {
+    "message": "주제"
+  },
+  "native_crossings": {
+    "message": "최상위 폴더 간 이동"
+  },
+  "native_new_folders": {
+    "message": "새 폴더"
+  },
+  "native_moving": {
+    "message": "이동할 폴더"
+  },
+  "native_no_groups": {
+    "message": "폴더 이동에 필요한 안전 기준을 충족하는 그룹이 없습니다."
+  },
+  "native_evidence_hint": {
+    "message": "서로 독립적인 사이트의 주제를 바탕으로 그룹을 구성합니다. 각 폴더의 이름과 그 안의 북마크는 그대로 유지됩니다."
+  },
+  "native_move_notice": {
+    "message": "목록에 있는 폴더만 이동합니다. 폴더 이름과 내용은 그대로 유지됩니다. Chrome에서 변경사항을 동기화할 수 있습니다."
+  },
+  "native_details": {
+    "message": "작동 방식"
+  },
   "semantic_intro": {
-    "message": "각 폴더에 북마크가 하나씩 있으며 이동 제안은 없습니다. 폴더나 검색 키워드를 변경하지 않고 주제 후보를 검토할 수 있습니다."
+    "message": "주제를 선택하면 이 기기에서 사용할 검색 키워드로 미리 볼 수 있습니다. 폴더 이름과 위치는 그대로 유지됩니다."
   },
   "semantic_topic": {
     "message": "주제 후보"

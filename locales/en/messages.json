@@ -958,8 +958,92 @@
   "semantic_tab": {
     "message": "Suggested topics"
   },
+  "smart_collections_title": {
+    "message": "Smart collections"
+  },
+  "smart_collections_intro": {
+    "message": "Choose a collection to preview shared search keywords. Search for the collection name to find its bookmarks together. Folders stay in place."
+  },
+  "native_collections_title": {
+    "message": "Chrome folders"
+  },
+  "native_collections_intro": {
+    "message": "Review how related folders could fit under a new parent in Chrome. Each bookmark stays in its folder."
+  },
+  "native_collections_roots": {
+    "message": "Moves folders between Chrome bookmark roots. This may change what appears on the bookmarks bar."
+  },
+  "native_analysis": {
+    "message": "Analysis"
+  },
+  "native_choose": {
+    "message": "Choose groups"
+  },
+  "native_review": {
+    "message": "Review"
+  },
+  "native_done": {
+    "message": "Done"
+  },
+  "native_next": {
+    "message": "Next"
+  },
+  "native_back": {
+    "message": "Back"
+  },
+  "native_scan_time": {
+    "message": "Analysis time (ms)"
+  },
+  "native_singletons": {
+    "message": "One-bookmark folders"
+  },
+  "native_benchmark": {
+    "message": "Local benchmark"
+  },
+  "native_benchmark_hint": {
+    "message": "We hid the folder of one bookmark per eligible folder and tested whether it could be predicted from the remaining bookmarks. This measures folder prediction, not the quality of new groups."
+  },
+  "native_benchmark_empty": {
+    "message": "More folders with distinct bookmarks are needed for a comparison."
+  },
+  "native_by_site": {
+    "message": "Site alone"
+  },
+  "native_by_graph": {
+    "message": "Site and topic graph"
+  },
+  "native_hits": {
+    "message": "Correct predictions"
+  },
+  "native_sites": {
+    "message": "Sites"
+  },
+  "native_topics": {
+    "message": "Topics"
+  },
+  "native_crossings": {
+    "message": "Between roots"
+  },
+  "native_new_folders": {
+    "message": "New folders"
+  },
+  "native_moving": {
+    "message": "Folders moving"
+  },
+  "native_no_groups": {
+    "message": "No groups meet the safety checks for moving folders."
+  },
+  "native_evidence_hint": {
+    "message": "Groups use topics from independent sites. Existing folder names and bookmarks stay together."
+  },
+  "native_move_notice": {
+    "message": "Only the listed folders will move. Their names and contents stay the same. Chrome may sync these changes."
+  },
+  "native_details": {
+    "message": "How it works"
+  },
   "semantic_intro": {
-    "message": "These one-bookmark folders have no proposed move. Review possible topics without changing folders or search keywords."
+    "message": "Select topics to preview them as local search keywords. Folder names and locations stay the same."
   },
   "semantic_topic": {
     "message": "Possible topic"

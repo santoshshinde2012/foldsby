@@ -1,9 +1,10 @@
 import type { FilingRule } from "@/shared";
-import { filingMatches } from "../../bookmarks-local/suggestions/filing";
-import { reason as suggestionReason } from "../../bookmarks-local/suggestions/presentation";
-import { findDuplicateBookmarks } from "./dupes";
-import type { ManagerData, ManagerFolder } from "./manager";
-import { searchBookmarks, type ManagerBookmark } from "./search";
+import { findDuplicateBookmarks } from "../lib/bookmarks/dupes";
+import type { ManagerData, ManagerFolder } from "../lib/bookmarks/manager";
+import { bookmarksInScope } from "../lib/bookmarks/scope";
+import { searchBookmarks, type ManagerBookmark } from "../lib/bookmarks/search";
+import { filingMatches } from "./suggestions/filing";
+import { reason as suggestionReason } from "./suggestions/presentation";
 
 export const BOOKMARK_ASSISTANT_LIMITS = { scan: 50_000, folders: 10_000, results: 20 } as const;
 
@@ -36,24 +37,6 @@ export type BookmarkAssistantReport = {
     }
   | { skill: "filing"; recommendations: FilingRecommendation[]; matchCount: number }
 );
-
-export function bookmarksInScope(
-  data: ManagerData,
-  scopeFolderId: string | null,
-): ManagerBookmark[] {
-  if (scopeFolderId === null) return data.bookmarks;
-  const parents = new Map(data.folders.map((folder) => [folder.id, folder.parentId]));
-  return data.bookmarks.filter((bookmark) => {
-    let id: string | undefined = bookmark.parentId;
-    const seen = new Set<string>();
-    while (id && !seen.has(id)) {
-      if (id === scopeFolderId) return true;
-      seen.add(id);
-      id = parents.get(id);
-    }
-    return false;
-  });
-}
 
 /** Filing can compare many folder names. Yield between small local batches so
  * the manager stays usable and a newer tree or request cancels stale analysis. */

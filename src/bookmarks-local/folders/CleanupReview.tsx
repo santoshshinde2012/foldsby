@@ -1,93 +1,72 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { FOCUS } from "../../bookmarks/components";
 import { Icon } from "../../components/icons";
 import { Button } from "../../components/ui/Button";
 import { formatNumber, t } from "../../i18n";
-import { learnedFolderNames } from "../../lib/bookmarks/db";
 import type { LibraryData } from "../library-data";
-import { reviewCleanup, type ReviewRow } from "./cleanup";
-import { applyCleanup, finishCleanup } from "./cleanup-apply";
-import { readCleanupReceipt, type CleanupReceipt } from "./cleanup-receipt";
-import { planCleanup } from "./cleanup-plan";
-import { useFolderScan } from "./useFolderScan";
+import type { ReviewRow } from "./cleanup";
+import type { NativeCollection } from "./native-collections";
+import { NativeCollections, NativeSteps } from "./NativeCollections";
+import type { CollectionScan } from "./collection-analysis";
+import { SmartCollections } from "./SmartCollections";
+import { useCleanupReview } from "./useCleanupReview";
+import { cleanupBuckets, cleanupSelection } from "./cleanup-buckets";
 
-const groups = ["merge", "single", "semantic", "empty"] as const;
+const groups = ["merge", "single", "native", "semantic", "empty", "smart"] as const;
+const labels = {
+  merge: "cleanup_merge",
+  single: "cleanup_single",
+  semantic: "semantic_tab",
+  empty: "cleanup_empty",
+  native: "native_collections_title",
+  smart: "smart_collections_title",
+} as const;
+const introductions = {
+  smart: "smart_collections_intro",
+  semantic: "semantic_intro",
+} as const;
 type Group = (typeof groups)[number];
 const pageSize = 24;
 
-async function scan(data: LibraryData, checkpoint: () => Promise<void>) {
-  const names = await learnedFolderNames();
-  return reviewCleanup(data, t, names, checkpoint);
-}
+type PreviewTopics = (keywords: ReadonlyMap<string, string>) => void;
 
 export function CleanupReview({
   snapshot,
   onChange,
+  previewTopics,
 }: {
   snapshot: LibraryData;
   onChange: () => void;
+  previewTopics: PreviewTopics;
 }) {
-  const result = useFolderScan(snapshot, scan);
+  const { result, receipt, busy, error, clearError, finish, applyNative, apply } = useCleanupReview(
+    snapshot,
+    onChange,
+  );
   // The library can refresh more than once after a native batch. Preserve
   // the user's tab across rescans, but never carry approvals into new rows.
   const [tab, setTab] = useState<Group>();
-  const [receipt, setReceipt] = useState<CleanupReceipt | null>();
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  useEffect(() => {
-    let active = true;
-    const load = () =>
-      void readCleanupReceipt().then(
-        (saved) => {
-          if (active) setReceipt(saved);
-        },
-        () => {
-          if (active) setError(t("folders_failed"));
-        },
-      );
-    load();
-    return () => {
-      active = false;
-    };
-  }, []);
-  async function run(action: () => Promise<CleanupReceipt | null>) {
-    if (busy) return;
-    setBusy(true);
-    setError("");
-    try {
-      setReceipt(await action());
-      onChange();
-    } catch (reason) {
-      const code = reason instanceof Error ? reason.message : "";
-      setError(
-        t(
-          code === "pending"
-            ? "folders_pending"
-            : code === "stale"
-              ? "folders_stale"
-              : "folders_failed",
-        ),
-      );
-      try {
-        setReceipt(await readCleanupReceipt());
-      } catch {
-        setReceipt(undefined);
-      }
-    } finally {
-      setBusy(false);
-    }
-  }
-  async function finish(undo: boolean) {
-    if (!receipt) return;
-    await run(async () => {
-      await finishCleanup(receipt, undo);
-      return null;
-    });
-  }
-
   if (receipt)
     return (
-      <section className="space-y-4 p-6">
+      <section className="min-h-0 space-y-4 overflow-y-auto p-6">
+        {receipt.native && (
+          <>
+            <NativeSteps step={4} />
+            <dl className="grid grid-cols-2 gap-3">
+              {(
+                [
+                  ["native_new_folders", receipt.created.length],
+                  ["native_moving", receipt.moved.length],
+                ] as const
+              ).map(([key, count]) => (
+                <div className="rounded-xl bg-raised p-4" key={key}>
+                  <dt className="text-caption text-muted">{t(key)}</dt>
+                  <dd className="text-xl font-semibold tabular-nums">{formatNumber(count)}</dd>
+                </div>
+              ))}
+            </dl>
+          </>
+        )}
         <p role="status">{t("cleanup_done")}</p>
         {error && (
           <p role="alert" className="text-danger-ink">
@@ -104,7 +83,7 @@ export function CleanupReview({
         </div>
       </section>
     );
-  if (!Array.isArray(result) || receipt === undefined)
+  if (result === null || result === "failed" || receipt === undefined)
     return (
       <p className="p-6 text-body text-muted" role={error ? "alert" : "status"}>
         {error || t(result === "failed" ? "organize_failed" : "organize_scanning")}
@@ -113,38 +92,40 @@ export function CleanupReview({
   return (
     <Review
       data={snapshot}
-      rows={result}
+      scanResult={result}
       tab={tab}
-      setActive={setTab}
+      setActive={(next) => {
+        clearError();
+        setTab(next);
+      }}
       busy={busy}
       error={error}
-      apply={(chosen) =>
-        void run(() =>
-          applyCleanup(
-            planCleanup(snapshot, chosen, new Set(chosen.map((row) => row.source))).operations,
-            snapshot,
-          ),
-        )
-      }
+      previewTopics={previewTopics}
+      applyNative={applyNative}
+      apply={apply}
     />
   );
 }
 
 function Review({
   data,
-  rows,
+  scanResult,
   tab,
   setActive,
   busy,
   error,
+  previewTopics,
+  applyNative,
   apply,
 }: {
   data: LibraryData;
-  rows: ReviewRow[];
+  scanResult: CollectionScan;
   tab: Group | undefined;
   setActive: (tab: Group) => void;
   busy: boolean;
   error: string;
+  previewTopics: PreviewTopics;
+  applyNative: (chosen: readonly NativeCollection[]) => void;
   apply: (chosen: ReviewRow[]) => void;
 }) {
   const [limit, setLimit] = useState(pageSize);
@@ -155,99 +136,41 @@ function Review({
     setSelected(ids);
     setConfirmEmpty(false);
   }
-  const buckets = useMemo(() => {
-    const folders = new Map(data.folders.map((f) => [f.id, f]));
-    const items = rows.flatMap((row) => {
-      const first = folders.get(row.source);
-      if (!first) return [];
-      const sources = [
-        first,
-        ...("companions" in row
-          ? row.companions.flatMap((id) => {
-              const folder = folders.get(id);
-              return folder ? [folder] : [];
-            })
-          : []),
-      ];
-      const parent = first.parentId ? folders.get(first.parentId) : undefined;
-      const target =
-        "name" in row
-          ? (parent?.path ?? first.path) + " / " + row.name
-          : "target" in row
-            ? (folders.get(row.target)?.path ?? "")
-            : "";
-      const text = [
-        ...sources.map((f) => f.path),
-        target,
-        row.kind === "semantic" ? (row.topic ?? t("semantic_wait")) : "",
-      ]
-        .join(" ")
-        .toLocaleLowerCase();
-      return [{ row, sources, target, text }];
-    });
-    const parents = new Set(data.folders.map((f) => f.parentId));
-    const used = new Set(
-      items
-        .filter((item) => item.row.kind !== "semantic")
-        .flatMap((item) => item.sources.map((f) => f.id)),
-    );
-    const unchanged = data.folders.filter(
-      (f) => f.depth > 0 && f.count === 1 && !parents.has(f.id) && !used.has(f.id),
-    ).length;
-    return {
-      unchanged,
-      semantic: items.filter((item) => item.row.kind === "semantic"),
-      classified: items.filter((item) => item.row.kind === "semantic" && item.row.topic).length,
-      merge: items.filter((r) => r.row.kind === "merge"),
-      single: items.filter((r) => r.row.kind === "single"),
-      empty: items.filter((r) => r.row.kind === "empty"),
-    };
-  }, [data, rows]);
-  const suggestionCount = (k: (typeof groups)[number]) =>
-    k === "semantic" ? buckets.classified : buckets[k].length;
+  const buckets = useMemo(
+    () => cleanupBuckets(data.folders, scanResult, t("semantic_wait")),
+    [data.folders, scanResult],
+  );
+  const suggestionCount = (k: Group) => (k === "semantic" ? buckets.classified : buckets[k].length);
+  const tabs = groups.filter((k) => k !== "smart" || suggestionCount(k) > 0);
   // Show uncertain topics first only when no group has a suggestion.
   const active =
-    tab ??
-    groups.find((k) => suggestionCount(k) > 0) ??
+    (tab && tabs.includes(tab) ? tab : undefined) ??
+    tabs.find((k) => suggestionCount(k) > 0) ??
     (buckets.semantic.length ? "semantic" : "merge");
-  const group = buckets[active];
-  const query = filter.trim().toLocaleLowerCase();
-  const visible = query ? group.filter((item) => item.text.includes(query)) : group;
-  const shown = visible.slice(0, limit);
-  // Approval is scoped to the actual page of results. Hidden rows never
-  // enter the plan, even during a refresh with a previously selected ID.
-  const chosen = shown.filter(
-    (item) => item.row.kind !== "semantic" && selected.has(item.row.source),
-  );
-  const bookmarks = chosen.reduce(
-    (total, item) => total + item.sources.reduce((sum, f) => sum + f.totalCount, 0),
-    0,
-  );
-  const removed = chosen.filter((item) => !("name" in item.row)).length;
-  function submit() {
-    if (!chosen.length || busy) return;
-    if (removed && !confirmEmpty) {
-      setConfirmEmpty(true);
-      return;
-    }
-    setConfirmEmpty(false);
-    apply(chosen.map((item) => item.row));
-  }
-  return (
-    <section className="flex min-h-0 flex-col overflow-y-auto px-5 text-body md:px-7">
-      <p className="pt-4 text-muted">
-        {t(active === "semantic" ? "semantic_intro" : "cleanup_intro")}
-      </p>
+  const layout = "flex min-h-0 flex-col overflow-y-auto px-5 text-body md:px-7";
+  const header = (
+    <>
+      {active !== "native" && (
+        <p className="pt-4 text-muted">
+          {t(active === "smart" || active === "semantic" ? introductions[active] : "cleanup_intro")}
+        </p>
+      )}
       <div
-        className="flex flex-wrap items-center gap-2 py-4"
+        className="my-4 flex flex-wrap items-center gap-1 rounded-xl bg-raised p-1"
         role="group"
         aria-label={t("cleanup_title")}
       >
-        {groups.map((k) => (
+        {tabs.map((k) => (
           <Button
             size="sm"
-            variant={active === k ? "primary" : "secondary"}
+            variant="ghost"
+            className={
+              "!h-auto min-h-8 min-w-0 max-w-full grow !whitespace-normal !px-2 py-1 " +
+              (active === k ? "bg-surface !font-semibold !text-link shadow-sm" : "")
+            }
+            aria-label={t(labels[k]) + " · " + formatNumber(suggestionCount(k))}
             key={k}
+            disabled={busy}
             aria-pressed={active === k}
             onClick={() => {
               select(new Set());
@@ -256,11 +179,18 @@ function Review({
               setLimit(pageSize);
             }}
           >
-            {t(k === "semantic" ? "semantic_tab" : `cleanup_${k}`)} ·{" "}
-            {formatNumber(suggestionCount(k))}
+            <span className="min-w-0 break-words">{t(labels[k])}</span>
+            <span
+              className={
+                "shrink-0 rounded-md px-1.5 tabular-nums " +
+                (active === k ? "bg-segment-on text-segment-on-ink" : "bg-line/60")
+              }
+            >
+              {formatNumber(suggestionCount(k))}
+            </span>
           </Button>
         ))}
-        {group.length > 8 && (
+        {active !== "native" && active !== "smart" && buckets[active].length > 8 && (
           <input
             type="search"
             aria-label={t("folders_filter")}
@@ -278,20 +208,65 @@ function Review({
           />
         )}
       </div>
-      {active !== "semantic" && shown.length > 1 && (
+    </>
+  );
+  // Switching panels unmounts their approvals. A keyword selection
+  // can never enter either Chrome cleanup planner.
+  if (active === "native")
+    return (
+      <section className={layout}>
+        {header}
+        <NativeCollections
+          analysis={scanResult.analysis}
+          collections={buckets.native}
+          folders={buckets.folders}
+          busy={busy}
+          error={error}
+          apply={applyNative}
+        />
+      </section>
+    );
+  if (active === "smart")
+    return (
+      <section className={layout}>
+        {header}
+        <SmartCollections
+          collections={buckets.smart}
+          folders={buckets.folders}
+          busy={busy}
+          previewTopics={previewTopics}
+        />
+      </section>
+    );
+  const group = buckets[active];
+  const { query, visible, shown, selectable, picked, keywords, chosen, bookmarks, removed } =
+    cleanupSelection(group, filter, limit, selected);
+  function submit() {
+    if (!chosen.length || busy) return;
+    if (removed && !confirmEmpty) {
+      setConfirmEmpty(true);
+      return;
+    }
+    setConfirmEmpty(false);
+    apply(chosen.map((item) => item.row));
+  }
+  return (
+    <section className={layout}>
+      {header}
+      {selectable.length > 1 && (
         <div className="flex flex-wrap items-center gap-2 pb-2">
           <Button
             size="sm"
             disabled={busy}
             onClick={() =>
               select(
-                chosen.length === shown.length
+                picked.length === selectable.length
                   ? new Set()
-                  : new Set(shown.map((item) => item.row.source)),
+                  : new Set(selectable.map((item) => item.row.source)),
               )
             }
           >
-            {t(chosen.length === shown.length ? "bookmarks_bulk_clear" : "cleanup_visible")}
+            {t(picked.length === selectable.length ? "bookmarks_bulk_clear" : "cleanup_visible")}
           </Button>
         </div>
       )}
@@ -311,15 +286,19 @@ function Review({
                 className="overflow-hidden rounded-xl border border-line bg-surface"
               >
                 <div className="space-y-2 px-4 py-3">
-                  {row.kind !== "semantic" && (
+                  {(row.kind !== "semantic" || row.keyword) && (
                     <label className="flex items-center gap-2 text-caption font-medium">
                       <input
                         type="checkbox"
                         checked={selected.has(row.source)}
                         disabled={busy}
-                        aria-label={
-                          t("cleanup_select") + " · " + sources.map((f) => f.path).join(", ")
-                        }
+                        aria-label={[
+                          row.keyword ? t("folders_context") : t("cleanup_select"),
+                          row.keyword,
+                          sources.map((f) => f.path).join(", "),
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}
                         onChange={() => {
                           const next = new Set(selected);
                           if (next.has(row.source)) next.delete(row.source);
@@ -327,7 +306,13 @@ function Review({
                           select(next);
                         }}
                       />
-                      {t("cleanup_select")}
+                      {row.keyword ? (
+                        <span className="min-w-0 break-words">
+                          {t("folders_context")} · <bdi className="text-link">{row.keyword}</bdi>
+                        </span>
+                      ) : (
+                        t("cleanup_select")
+                      )}
                     </label>
                   )}
                   {sources.map((f) => (
@@ -459,6 +444,15 @@ function Review({
             </>
           )}
         </p>
+        {active === "semantic" && !!selectable.length && (
+          <Button
+            variant="primary"
+            disabled={busy || !keywords.size}
+            onClick={() => previewTopics(keywords)}
+          >
+            {t("folders_preview")} · {formatNumber(keywords.size)}
+          </Button>
+        )}
         {active !== "semantic" && (
           <Button
             variant={confirmEmpty ? "danger" : "primary"}

@@ -1,4 +1,5 @@
-import { normalizeFolderName, tokenize } from "../../shared/bookmarks";
+import { normalizeFolderName, tokenize, TOPIC_LEXICON } from "../../shared/bookmarks";
+import { keywordPhrases, supportedKeywords } from "../suggestions/keyword-evidence";
 import type { CleanupProfile } from "./cleanup-signals";
 import type { SingleSignals } from "./single-signals";
 import {
@@ -24,6 +25,7 @@ export interface Candidate {
   topic: Subject | undefined;
   page: SingleSignals;
   words: Set<string>;
+  wrapOnly?: true;
 }
 
 const placeholder =
@@ -61,16 +63,42 @@ export function canReviewSingle({ folder, page }: CleanupProfile) {
     ![...page.title].some((word) => sensitive.has(word))
   );
 }
+// Numeric project identifiers are private labels. Only exact numbered
+// terms from the shared subject vocabulary can qualify as technology names.
+const numberedTerms = new Map(
+  TOPIC_LEXICON.flatMap(({ topic, keywords }) =>
+    keywords.filter((word) => /\d/u.test(word)).map((word) => [word, topic] as const),
+  ),
+);
 function candidate(profile: CleanupProfile): Candidate | undefined {
   const { page, folder } = profile;
+  if (!page || folder.count !== 1) return;
+  const topic = subjectOf(page);
+  const result = { profile, page, topic, words: pageWords(page) };
+  if (placeholder.test(folder.name.trim()) || siteLabel(folder.name, page)) return result;
+
+  // A short, independently corroborated label can travel intact inside a
+  // collection. Never turn that extra evidence into a page move.
   if (
-    !page ||
-    folder.count !== 1 ||
-    (!placeholder.test(folder.name.trim()) && !siteLabel(folder.name, page))
+    !topic ||
+    page.redactedPath ||
+    !topic.clues.includes("title") ||
+    topic.clues.length < 2 ||
+    /[+#]/u.test(folder.name) ||
+    (/\p{N}/u.test(folder.name) &&
+      numberedTerms.get(folder.name.trim().toLowerCase()) !== topic.name)
   )
     return;
-
-  return { profile, page, topic: subjectOf(page), words: pageWords(page) };
+  const words = tokenize(folder.name);
+  if (
+    !words.length ||
+    words.length > 3 ||
+    words.some((w) => !page.title.has(w) && !page.host.has(w))
+  )
+    return;
+  const subject = tokenize(topic.name);
+  if (!words.some((w) => subject.includes(w) || page.host.has(w))) return;
+  return { ...result, wrapOnly: true };
 }
 
 const genericDestination =
@@ -79,12 +107,15 @@ function destination(profile: CleanupProfile, context: string | undefined) {
   const { folder, evidence, urls } = profile;
   const common = new Set<string>();
   for (const [word, n] of evidence ?? []) if (n >= 2 && n * 3 >= urls.size * 2) common.add(word);
-  const keywords = new Set(tokenize(context ?? "").filter(usefulWord));
+  const phrases = keywordPhrases(context ?? "");
+  const keywords = new Set(phrases.flat().filter(usefulWord));
   const label = tokenize(folder.name);
   const named = new Set(label.filter(usefulWord));
   return {
     profile,
     keywords,
+    phrases,
+    subject: profile.page && folder.totalCount === 1 ? subjectOf(profile.page)?.name : undefined,
     named,
     common,
     label: normalizeFolderName(destinationLabel(folder.name)),
@@ -96,13 +127,13 @@ function matches(words: ReadonlySet<string>, keys: ReadonlySet<string>) {
   return [...words].filter((k) => keys.has(k));
 }
 
-function rank(source: Candidate, d: Destination) {
+function rank(source: Candidate, d: Destination, evidence: ReadonlySet<string>) {
   const { page, profile: p, words, topic } = source;
   const a = p.folder,
     b = d.profile.folder;
   if (a.id === b.id || a.syncing !== b.syncing || d.profile.urls.has(p.urls.values().next().value!))
     return;
-  const keyword = matches(words, d.keywords);
+  const keyword = matches(words, supportedKeywords(d.phrases, evidence));
   const named = matches(words, d.named);
   const recurring = matches(words, d.common);
   const exact = !!topic && key(destinationLabel(b.name)) === key(topic.name);
@@ -116,7 +147,13 @@ function rank(source: Candidate, d: Destination) {
   const supporting = new Set([...keyword, ...recurring, ...(fullName ? named : [])]);
   const fields = matchingChannels(page, supporting);
   const strong = fields.length >= 2 || (fields.includes("title") && supporting.size >= 2);
-  const explicit = keyword.length > 0 && strong;
+  // A new keyword on one page cannot establish a whole collection.
+  // Require a shared subject or multiple matching words before retiring
+  // another folder, even if a broad term repeats in both title and path.
+  const loneTarget = b.totalCount === 1 && b.count === 1;
+  const agreed = topic && d.subject === topic.name;
+  const explicit =
+    keyword.length > 0 && strong && (!loneTarget || !!agreed || supporting.size >= 2);
   const label =
     exact ||
     broader ||
@@ -212,10 +249,8 @@ export async function contextualSingles(
     if (checkpoint && i % 64 === 0) await checkpoint();
     const src = candidate(p);
     if (duplicate.has(siblingPage(p, p.urls.values().next().value!))) continue;
-    if (!src) {
-      fallback.push(p);
-      continue;
-    }
+    if (!src || src.wrapOnly) fallback.push(p);
+    if (!src) continue;
     const choices = new Set<Destination>();
     const parent = byId.get(p.folder.parentId);
     if (parent) choices.add(parent);
@@ -236,10 +271,11 @@ export async function contextualSingles(
       for (const d of bucket ?? []) choices.add(d);
     }
     if (crowded) continue;
+    const evidence = new Set([...src.page.title, ...src.page.path, ...src.page.host]);
     let best: ReturnType<typeof rank>;
     let second = 0;
     for (const d of choices) {
-      const match = rank(src, d);
+      const match = rank(src, d, evidence);
       if (!match) continue;
       if (!best || match.score > best.score) {
         second = best?.score ?? 0;
@@ -248,8 +284,8 @@ export async function contextualSingles(
     }
     if (!best) {
       unplaced.push(src);
-      fallback.push(p);
-    } else if (best.score - second >= 2) {
+      if (!src.wrapOnly) fallback.push(p);
+    } else if (!src.wrapOnly && best.score - second >= 2) {
       winners.push(best.row);
       targets.add(best.row.target);
     }

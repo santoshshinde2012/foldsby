@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { loadLibrary } from "../../bookmarks-local/library-data";
 import { BOOKMARK_DATA_KEYS } from "./data-keys";
-import { MAX_CONTEXT_CHARS, saveContexts } from "./folder-context";
+import { saveContexts } from "./folder-context";
+import { MAX_CONTEXT_CHARS } from "./folder-limits";
 import { setBookmarkKnowledge } from "./knowledge";
 import { searchBookmarks } from "./search";
 

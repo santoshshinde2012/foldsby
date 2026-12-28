@@ -1,4 +1,4 @@
-import { uiLanguage, uiProductLanguage } from "@/i18n";
+import { browserLanguage, uiLanguage, uiProductLanguage } from "@/i18n/runtime";
 import type { LanguageId } from "@/shared";
 
 /** A window relative to today that a phrase names on its own. */
@@ -650,18 +650,6 @@ export function isSouthernHemisphere(tags: readonly string[]): boolean {
     if (region) return SOUTHERN_REGIONS.has(region.toUpperCase());
   }
   return false;
-}
-
-/** The browser's own language tag, which carries the region the interface
- *  catalog may not (`en-AU` is shown the English catalog). "" when unknown. */
-function browserLanguage(): string {
-  try {
-    const api = (globalThis as { chrome?: { i18n?: { getUILanguage?: () => string } } }).chrome
-      ?.i18n;
-    return api?.getUILanguage?.() ?? "";
-  } catch {
-    return ""; // an orphaned context throws from every chrome.* call
-  }
 }
 
 /** Which table search should read right now, and which way its seasons face. */

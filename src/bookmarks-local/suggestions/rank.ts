@@ -382,7 +382,13 @@ function rank(bookmark: ManagerBookmark, data: ManagerData, rules: readonly Fili
   let voted = history(bookmark, data.bookmarks, destinations, context, topic);
   if (voted === "ambiguous") return { ranked: [] };
 
-  const index = buildLibraryIndex(folders, data.bookmarks, bookmark.id, page.key);
+  const index = buildLibraryIndex(
+    folders,
+    data.bookmarks,
+    bookmark.id,
+    page.key,
+    new Set(page.terms),
+  );
   const ranked = [...index.profiles.values()]
     .map((profile) => scoreProfile(index, profile, page, topic, context))
     .filter((row): row is RankedFolder => row !== null)

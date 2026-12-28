@@ -10,6 +10,7 @@ import {
   type FilingRule,
 } from "../../shared/bookmarks";
 import { pageContext } from "./context";
+import { keywordPhrases, supportedKeywords } from "./keyword-evidence";
 import { eligibleDestination } from "./eligibility";
 import { canSuggestFrom, withinSource } from "./filing-source";
 import {
@@ -36,6 +37,7 @@ function scopeIndex() {
     names: new Map<string, ManagerFolder | null>(),
     labels: new Map<string, Set<ManagerFolder>>(),
     keywords: new Map<string, Set<ManagerFolder>>(),
+    phrases: new Map<ManagerFolder, string[][]>(),
     pages: new Map<string, Page | null>(),
     counts: new Map<string, Map<ManagerFolder, number>>(),
   };
@@ -82,13 +84,21 @@ function match(
   if (vote) return vote === "ambiguous" ? null : vote;
 
   let keyword: FolderSuggestion | undefined;
+  const words = new Set(page.terms);
+  const checked = new Map<ManagerFolder, Set<string>>();
   for (const term of historyWords(page.terms)) {
     const matches = index.keywords.get(term);
     if (!matches) continue;
-    if (matches.size !== 1) return null;
-    const [destination] = matches;
-    if (!destination || (keyword && keyword.destination !== destination)) return null;
-    keyword = { destination, reason: "keywords", evidence: term, count: 1, score: 1 };
+    if (matches.size > MAX_MATCHES) return null;
+    for (const destination of matches) {
+      if (!checked.has(destination)) {
+        if (checked.size >= MAX_MATCHES) return null;
+        checked.set(destination, supportedKeywords(index.phrases.get(destination)!, words));
+      }
+      if (!checked.get(destination)!.has(term)) continue;
+      if (keyword && keyword.destination !== destination) return null;
+      keyword = { destination, reason: "keywords", evidence: term, count: 1, score: 1 };
+    }
   }
   // The shared name matcher permits prefixes at least three characters long.
   // Retrieve all possible matches, then let it enforce coverage and ambiguity.
@@ -161,8 +171,10 @@ export function* filingMatches(
     if (!index || !folder || !eligibleDestination(folder)) continue;
     const item = evidence(bookmark);
     if (!item) continue;
-    if (bookmark.folderContext) {
-      for (const word of tokenize(bookmark.folderContext)) add(index.keywords, word, folder);
+    if (bookmark.folderContext && !index.phrases.has(folder)) {
+      const phrases = keywordPhrases(bookmark.folderContext);
+      index.phrases.set(folder, phrases);
+      for (const word of phrases.flat()) add(index.keywords, word, folder);
     }
     const key = item.page.key;
     const prior = index.pages.get(key);

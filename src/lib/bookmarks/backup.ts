@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { BOOKMARK_LIMITS, FilingRuleSchema } from "@/shared";
-import { MAX_CONTEXT_CHARS, readContexts } from "./folder-context";
+import { readContexts } from "./folder-context";
+import { MAX_CONTEXT_CHARS } from "./folder-limits";
 import { getFilingRulesForRecovery } from "./db";
 import {
   BOOKMARK_KNOWLEDGE_MAX_SOURCES,

@@ -92,6 +92,21 @@
   scale: -1 1;
 }
 
+/* Preserve native progress semantics and system colors in high contrast. */
+@media (forced-colors: none) {
+  progress.folder-score {
+    appearance: none;
+  }
+
+  progress.folder-score::-webkit-progress-bar {
+    @apply rounded-full bg-line;
+  }
+
+  progress.folder-score::-webkit-progress-value {
+    @apply rounded-full bg-current;
+  }
+}
+
 @media (forced-colors: active) {
   .bg-brand-cta {
     border: theme("borderWidth.2") solid ButtonText;

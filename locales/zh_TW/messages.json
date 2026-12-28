@@ -918,8 +918,92 @@
   "semantic_tab": {
     "message": "建議主題"
   },
+  "smart_collections_title": {
+    "message": "智慧型收藏集"
+  },
+  "smart_collections_intro": {
+    "message": "選取一個收藏集，即可預覽共用的搜尋關鍵字。搜尋收藏集名稱，就能一次找到其中的所有書籤。資料夾會保留在原位。"
+  },
+  "native_collections_title": {
+    "message": "Chrome 資料夾"
+  },
+  "native_collections_intro": {
+    "message": "查看如何在 Chrome 中將相關資料夾歸入新的上層資料夾。每個書籤都會留在原本的資料夾中。"
+  },
+  "native_collections_roots": {
+    "message": "這會在 Chrome 的不同頂層書籤資料夾之間移動資料夾，可能會改變書籤列顯示的內容。"
+  },
+  "native_analysis": {
+    "message": "分析"
+  },
+  "native_choose": {
+    "message": "選擇群組"
+  },
+  "native_review": {
+    "message": "檢查"
+  },
+  "native_done": {
+    "message": "完成"
+  },
+  "native_next": {
+    "message": "下一步"
+  },
+  "native_back": {
+    "message": "上一步"
+  },
+  "native_scan_time": {
+    "message": "分析時間（毫秒）"
+  },
+  "native_singletons": {
+    "message": "只有一個書籤的資料夾"
+  },
+  "native_benchmark": {
+    "message": "本機比較測試"
+  },
+  "native_benchmark_hint": {
+    "message": "我們從每個符合條件的資料夾中各選一個書籤，隱藏其所在資料夾的資訊，再測試能否根據其餘書籤預測出原本的資料夾。這項測試只衡量預測資料夾的準確度，不評估新群組的品質。"
+  },
+  "native_benchmark_empty": {
+    "message": "需要更多包含不同書籤的資料夾才能進行比較。"
+  },
+  "native_by_site": {
+    "message": "僅依據網站"
+  },
+  "native_by_graph": {
+    "message": "網站與主題關聯圖"
+  },
+  "native_hits": {
+    "message": "預測正確次數"
+  },
+  "native_sites": {
+    "message": "網站"
+  },
+  "native_topics": {
+    "message": "主題"
+  },
+  "native_crossings": {
+    "message": "跨頂層資料夾移動"
+  },
+  "native_new_folders": {
+    "message": "新資料夾"
+  },
+  "native_moving": {
+    "message": "將移動的資料夾"
+  },
+  "native_no_groups": {
+    "message": "沒有群組符合移動資料夾的安全條件。"
+  },
+  "native_evidence_hint": {
+    "message": "系統會依據多個獨立網站的主題建立群組。每個資料夾都會保留原本的名稱和其中的書籤。"
+  },
+  "native_move_notice": {
+    "message": "只會移動清單中的資料夾。資料夾的名稱和內容不會變更。Chrome 可能會同步這些變更。"
+  },
+  "native_details": {
+    "message": "運作方式"
+  },
   "semantic_intro": {
-    "message": "這些資料夾各有一個書籤，目前沒有移動建議。您可以查看可能的主題，不必變更資料夾或搜尋關鍵字。"
+    "message": "選取主題，即可預覽這些主題作為本機搜尋關鍵字的效果。資料夾名稱和位置不會變更。"
   },
   "semantic_topic": {
     "message": "可能的主題"

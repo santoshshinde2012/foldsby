@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { runBookmarkAssistant, runBookmarkAssistantCooperatively } from "./assistant";
-import { type ManagerFolder } from "./manager";
-import { type ManagerBookmark } from "./search";
+import { type ManagerFolder } from "../lib/bookmarks/manager";
+import { type ManagerBookmark } from "../lib/bookmarks/search";
 
 function folder(id: string, name: string, parentId = "1"): ManagerFolder {
   return {
@@ -108,6 +108,21 @@ describe("filing review", () => {
     };
     expect(runBookmarkAssistant(data, q, rules)).toMatchObject({ matchCount: 0 });
     expect(runBookmarkAssistant(data, q)).toMatchObject({ matchCount: 0 });
+  });
+
+  it("requires a full context phrase for filing and treats inherited lines independently", () => {
+    const keyword = {
+      ...page("s", target, "Welcome", "x.test"),
+      folderContext: "pottery wheel, stoneware\nclay firing",
+    };
+    const q = { ...request, scopeFolderId: inbox.id };
+    const check = (title: string) =>
+      runBookmarkAssistant({ folders, bookmarks: [{ ...probe, title }, stationary, keyword] }, q)
+        .matchCount;
+    expect(check("Pottery")).toBe(0);
+    expect(check("Pottery wheel")).toBe(1);
+    expect(check("Stoneware")).toBe(1);
+    expect(check("Clay firing")).toBe(1);
   });
 
   it("only uses declared keywords if they identify one folder", () => {

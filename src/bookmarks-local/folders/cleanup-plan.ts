@@ -5,7 +5,7 @@ import { editable } from "./refactor-plan";
 
 export type CleanupOperation =
   | { type: "move"; id: string; parentId: string }
-  | { type: "create"; key: string; parentId: string; title: string }
+  | { type: "create"; key: string; parentId: string; title: string; native?: true }
   | { type: "remove"; id: string };
 
 export interface CleanupPlan {

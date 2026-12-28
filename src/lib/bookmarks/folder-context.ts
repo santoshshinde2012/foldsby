@@ -1,9 +1,9 @@
 import { z } from "zod";
 import { BOOKMARK_DATA_KEYS, COLLECTION_LOCKS } from "./data-keys";
+import { MAX_CONTEXT_CHARS } from "./folder-limits";
 import { getManagerData, type ManagerFolder } from "./manager";
 import { readCollection, writeCollection } from "./private-collections";
 
-export const MAX_CONTEXT_CHARS = 300;
 const LOCK = COLLECTION_LOCKS.contexts;
 const key = BOOKMARK_DATA_KEYS.contexts;
 const id = z.string().min(1).max(256);

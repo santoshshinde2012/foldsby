@@ -66,6 +66,11 @@ test("a stale filing proposal cannot empty a folder, but another explicit destin
       await chrome.bookmarks.create({ parentId: source!.parentId!, title: "Manual destination" })
     ).id;
   }, ids.inbox);
+  // Wait for the new destination to enter the library snapshot before
+  // opening a dialog that intentionally freezes the reviewed choices.
+  await expect(
+    library.locator("option").filter({ hasText: "Manual destination" }).first(),
+  ).toBeAttached();
   const parent = () =>
     library.evaluate(async (id) => (await chrome.bookmarks.get(id))[0]?.parentId, ids.first);
   await button(library, "Review filing").click();

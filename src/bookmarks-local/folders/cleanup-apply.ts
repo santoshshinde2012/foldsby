@@ -9,7 +9,9 @@ import { hasConsent } from "../consent";
 import { withSaveLock } from "../suggestions/session";
 import type { CleanupOperation } from "./cleanup-plan";
 import type { CleanupLibrary } from "./cleanup-signals";
+import { validateNativeOperations } from "./native-collections";
 import { checkReviewedTree } from "./refactor";
+import { singletonPathAllowed } from "./singleton-path";
 import { checkUndo, currentNode, invertCleanup } from "./cleanup-undo";
 import { identity, readCleanupReceipt, saveReceipt, type CleanupReceipt } from "./cleanup-receipt";
 
@@ -20,6 +22,30 @@ function exclusive<T>(action: () => Promise<T>) {
       return action();
     }),
   );
+}
+
+type Node = chrome.bookmarks.BookmarkTreeNode;
+
+function sameChildren(nodes: readonly Node[], expected?: ReadonlySet<string>) {
+  return nodes.length === expected?.size && nodes.every((node) => expected.has(node.id));
+}
+
+function hasCollection(children: readonly Node[], name: string, except?: string) {
+  const key = normalizeFolderName(name);
+  return children.some(
+    (child) =>
+      child.id !== except && child.url === undefined && normalizeFolderName(child.title) === key,
+  );
+}
+
+// A remaining empty folder is not an anchor for a previously populated
+// branch. Read the subtree only when no direct page can prove it.
+async function retainsPage(parentId: string, leaving: string, siblings: readonly Node[]) {
+  if (siblings.length < 2) return false;
+  if (siblings.some((sibling) => sibling.url)) return true;
+  const [parent] = await chrome.bookmarks.getSubTree(parentId);
+  const populated = (node: Node): boolean => !!node.url || !!node.children?.some(populated);
+  return parent?.children?.some((child) => child.id !== leaving && populated(child));
 }
 
 async function prepare(review: CleanupLibrary, operations: readonly CleanupOperation[]) {
@@ -39,20 +65,43 @@ async function prepare(review: CleanupLibrary, operations: readonly CleanupOpera
     [...contexts].some(([id, value]) => value !== review.contexts.get(id))
   )
     throw new Error("stale");
+  const native = operations.some((step) => step.type === "create" && step.native);
+  if (native) validateNativeOperations({ ...live, contexts }, operations, names);
   const learned = new Set(names.map(normalizeFolderName));
+  // A new rule can protect a proposed collection or any ancestor without
+  // changing the native tree. Validate the entire plan before creating it.
+  const pathAllowed = singletonPathAllowed(folders, contexts, names);
+  const collections = new Map<string, Extract<CleanupOperation, { type: "create" }>>();
   const memberships = new Map<string, Set<string>>();
   for (const step of operations) {
-    if (step.type === "create") continue;
-    if (step.type === "remove" && parents.has(step.id)) throw new Error("pending");
+    if (step.type === "create") {
+      collections.set(step.key, step);
+      if (step.native) memberships.set(step.parentId, new Set());
+      continue;
+    }
+    if ((native || step.type === "remove") && parents.has(step.id)) throw new Error("pending");
     const folder = folders.get(step.id);
+    const collection = step.type === "move" && collections.get(step.parentId);
+    if (collection && collection.native && folder) {
+      memberships.set(folder.parentId, new Set());
+      memberships.set(folder.id, new Set());
+    } else if (
+      collection &&
+      (folder?.parentId !== collection.parentId || !pathAllowed(step.id, collection.title))
+    ) {
+      throw new Error("stale");
+    } else if (!collection && folder && step.type === "move") {
+      // Only individual pages can move directly into an existing folder.
+      throw new Error("stale");
+    }
     if (step.type === "remove" && folder && folder.depth > 1)
       memberships.set(folder.parentId, new Set());
     if (folder && (contexts.has(step.id) || learned.has(normalizeFolderName(folder.name))))
       throw new Error("stale");
   }
 
-  // Only track parents at risk of losing their last child. Advance their
-  // expected membership with each successful operation in this batch.
+  // Track the affected branches, advancing the expected membership only
+  // after successful writes so our own changes do not count as conflicts.
   if (memberships.size) {
     for (const child of folders.values()) memberships.get(child.parentId)?.add(child.id);
     for (const child of pages.values()) memberships.get(child.parentId)?.add(child.id);
@@ -77,7 +126,8 @@ async function prepare(review: CleanupLibrary, operations: readonly CleanupOpera
         node.url !== undefined ||
         node.parentId !== folder.parentId ||
         node.title !== (folder.untitled ? "" : folder.name) ||
-        node.syncing !== folder.syncing
+        node.syncing !== folder.syncing ||
+        (native && node.folderType !== folder.folderType)
       )
         throw new Error("stale");
     } else if (
@@ -94,22 +144,79 @@ async function prepare(review: CleanupLibrary, operations: readonly CleanupOpera
       peers: peers && peers.length > 1 ? peers.filter((peer) => peer !== node.id) : undefined,
     };
   };
-  return { checked, memberships };
+  const checkNative = async (node: Node, key: string, destination: string) => {
+    const collection = collections.get(key);
+    if (!collection?.native || !node.parentId) throw new Error("stale");
+    const parent = folders.get(node.parentId)!;
+    const path = new Set<string>();
+    for (const id of [parent.id, collection.parentId]) {
+      let cursor = folders.get(id);
+      while (cursor && !path.has(cursor.id)) {
+        path.add(cursor.id);
+        cursor = folders.get(cursor.parentId);
+      }
+    }
+    const sourceChildren = chrome.bookmarks.getChildren(parent.id);
+    const [wrapper, siblings, members, children, targets] = await Promise.all([
+      currentNode(destination),
+      sourceChildren,
+      chrome.bookmarks.getChildren(destination),
+      chrome.bookmarks.getChildren(node.id),
+      parent.id === collection.parentId
+        ? sourceChildren
+        : chrome.bookmarks.getChildren(collection.parentId),
+      ...Array.from(path, checked),
+    ]);
+    if (
+      wrapper.parentId !== collection.parentId ||
+      wrapper.title !== collection.title ||
+      wrapper.url !== undefined ||
+      wrapper.folderType ||
+      wrapper.syncing !== node.syncing ||
+      !sameChildren(targets, memberships.get(collection.parentId)) ||
+      hasCollection(targets, collection.title, destination) ||
+      !sameChildren(members, memberships.get(destination)) ||
+      members.some((member) => member.title !== folders.get(member.id)?.name)
+    )
+      throw new Error("stale");
+
+    // Validate the live singleton and the branch it is about to leave.
+    if (
+      !sameChildren(children, memberships.get(node.id)) ||
+      !sameChildren(siblings, memberships.get(parent.id)) ||
+      siblings[node.index ?? 0]?.id !== node.id ||
+      !children[0]?.url ||
+      (parent.depth > 0 &&
+        parent.id !== collection.parentId &&
+        !(await retainsPage(parent.id, node.id, siblings)))
+    )
+      throw new Error("stale");
+    await checked(children[0].id);
+  };
+  return { checked, memberships, checkNative: native ? checkNative : undefined };
 }
 
 async function execute(
   step: CleanupOperation,
   receipt: CleanupReceipt,
   created: Map<string, string>,
-  { checked, memberships }: Awaited<ReturnType<typeof prepare>>,
+  { checked, memberships, checkNative }: Awaited<ReturnType<typeof prepare>>,
 ) {
   if (step.type === "create") {
     await checked(step.parentId);
     const children = await chrome.bookmarks.getChildren(step.parentId);
-    if (children.some((child) => !child.url && child.title === step.title))
+    if (step.native) {
+      if (
+        !sameChildren(children, memberships.get(step.parentId)) ||
+        hasCollection(children, step.title)
+      )
+        throw new Error("stale");
+    } else if (children.some((child) => !child.url && child.title === step.title)) {
       throw new Error("stale");
+    }
     const folder = await chrome.bookmarks.create({ parentId: step.parentId, title: step.title });
     memberships.get(step.parentId)?.add(folder.id);
+    if (step.native) memberships.set(folder.id, new Set());
     created.set(step.key, folder.id);
     receipt.created.push({ id: folder.id, parentId: step.parentId, title: step.title });
     return;
@@ -122,6 +229,7 @@ async function execute(
   if (step.type === "move") {
     const destination = target ?? step.parentId;
     const signature = await identity(node);
+    if (checkNative) await checkNative(node, step.parentId, destination);
     await chrome.bookmarks.move(node.id, { parentId: destination });
     memberships.get(destination)?.add(node.id);
     receipt.moved.push({ ...previous, destination, identity: signature });
@@ -131,12 +239,7 @@ async function execute(
     const expected = memberships.get(node.parentId);
     if (expected) {
       const siblings = await chrome.bookmarks.getChildren(node.parentId);
-      if (
-        expected.size < 2 ||
-        !expected.has(node.id) ||
-        siblings.length !== expected.size ||
-        siblings.some((child) => !expected.has(child.id))
-      )
+      if (expected.size < 2 || !expected.has(node.id) || !sameChildren(siblings, expected))
         throw new Error("stale");
     }
     await chrome.bookmarks.remove(node.id);
@@ -149,8 +252,9 @@ export function applyCleanup(
   operations: readonly CleanupOperation[],
   review: CleanupLibrary,
 ): Promise<CleanupReceipt> {
+  const steps = operations.map((step) => ({ ...step }));
   return exclusive(async () => {
-    const prepared = await prepare(review, operations);
+    const prepared = await prepare(review, steps);
     const receipt: CleanupReceipt = {
       token: crypto.randomUUID(),
       created: [],
@@ -159,9 +263,10 @@ export function applyCleanup(
     };
     const created = new Map<string, string>();
     try {
-      for (const step of operations) await execute(step, receipt, created, prepared);
-      await saveReceipt(receipt);
-      return receipt;
+      for (const step of steps) await execute(step, receipt, created, prepared);
+      const completed = prepared.checkNative ? { ...receipt, native: true as const } : receipt;
+      await saveReceipt(completed);
+      return completed;
     } catch (cause) {
       try {
         await invertCleanup(receipt);

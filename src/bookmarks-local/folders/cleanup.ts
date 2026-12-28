@@ -1,3 +1,4 @@
+import { singletonPathAllowed } from "./singleton-path";
 import { retainedChildren } from "./retain-children";
 import { reviewTopics, type TopicReview } from "./semantic-review";
 import { suggestCollections, type Collection, type CollectionTitle } from "./cleanup-groups";
@@ -43,7 +44,14 @@ async function planCleanup(
   const available = leaves.filter(
     (p) => !reserved.has(p.folder.id) && (p.folder.count !== 1 || canReviewSingle(p)),
   );
-  const families = suggestCollections(available, data.folders, title);
+  const allowed = singletonPathAllowed(
+    new Map(data.folders.map((f) => [f.id, f])),
+    data.contexts,
+    learnedNames,
+  );
+  const families = suggestCollections(available, data.folders, title).filter((row) =>
+    [row.source, ...row.companions].every((id) => allowed(id, row.name)),
+  );
   for (const row of families) {
     for (const id of [row.source, ...row.companions]) reserved.add(id);
     rows.push(row);
@@ -74,6 +82,7 @@ async function planCleanup(
     data.folders,
     families,
     new Map(topics.map((row) => [row.source, row])),
+    allowed,
   );
   const grouped = new Set(groups.flatMap((group) => [group.source, ...group.companions]));
   rows.push(...groups);

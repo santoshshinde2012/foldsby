@@ -20,3 +20,13 @@ function locale() {
 export const uiLanguage = () => locale().bcp47;
 export const uiProductLanguage = () => locale().language;
 export const uiDirection = () => (locale().language === "ar" ? "rtl" : "ltr");
+
+/** The browser's own language tag, which carries the region the interface
+ *  catalog may not (`en-AU` is shown the English catalog). "" when unknown. */
+export function browserLanguage(): string {
+  try {
+    return globalThis.chrome?.i18n?.getUILanguage?.() ?? "";
+  } catch {
+    return ""; // an orphaned context throws from every chrome.* call
+  }
+}

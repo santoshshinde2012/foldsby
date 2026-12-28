@@ -19,6 +19,31 @@ flowchart LR
     Journal --> Rules[Local filing rules]
 ```
 
+## Source boundaries
+
+The worker, library and settings screen have different lifecycles. The
+[worker](../src/bookmarks-local/worker.ts) registers events synchronously
+and uses the [snapshot loader](../src/bookmarks-local/library-data.ts)
+without importing React. The [library hooks](../src/bookmarks-local/useLibrary.ts)
+subscribe to changes and discard outdated reads. The
+[deletion monitor](../src/bookmarks-local/deletion-availability.ts)
+exposes the availability of Undo through a read and subscribe interface.
+Its tests supply the same interface without Chrome.
+
+The [cleanup coordinator](../src/bookmarks-local/folders/useCleanupReview.ts)
+loads learned names, schedules the scan and handles apply and recovery.
+[Review selection](../src/bookmarks-local/folders/cleanup-buckets.ts) derives
+the visible rows, eligible selections and affected counts from values alone.
+Views pass selected suggestions to the coordinator. The planner builds
+operations and the apply adapter rechecks live state before writing.
+
+[Dependency tests](../tests/boundaries.test.ts) resolve TypeScript imports,
+re-exports and literal dynamic imports. They check layer direction, look for
+runtime cycles and follow dependencies from the worker and decision modules.
+Language and message lookup stays in the [locale adapter](../src/i18n/runtime.ts).
+These checks cover module dependencies. Behavior tests separately exercise
+approval, cancellation, failed writes and recovery.
+
 ## Setup and storage
 
 The worker installs its listeners synchronously. On first install it opens
@@ -117,8 +142,9 @@ starts a separate scan on demand. It reads live filing destinations without
 migrating legacy rules. The [policy](../src/bookmarks-local/folders/cleanup.ts)
 accepts values, a localized collection label function and a cancellation
 checkpoint. It emits IDs, reason codes and optional new collection names.
-Scanning does not write to the bookmark tree. **Suggested topics** is always
-read-only. The other groups use a separate cleanup planner.
+Scanning does not write to the bookmark tree. Structural suggestions pass
+through the cleanup planner. **Suggested topics** uses a separate opt-in
+keyword preview in the folder editor.
 
 - The [profiles](../src/bookmarks-local/folders/cleanup-signals.ts) reuse page
   classification. One ineligible direct URL excludes the folder. A folder with
@@ -148,7 +174,7 @@ read-only. The other groups use a separate cleanup planner.
   rule requires a matching folder name, site label, short title and bare
   homepage URL. A query, fragment or deep link disqualifies it.
 - [Complementary subjects](../src/bookmarks-local/folders/complementary-groups.ts)
-  get a final pass after specific and broader collections. Two different
+  get a final pass after specific, broader and independently supported collections. Two different
   subjects from a fixed group and independent sites must agree in one
   parent and sync scope. An existing collection, reserved destination or
   ambiguous page cannot supply the missing evidence. A hosting environment
@@ -158,6 +184,16 @@ read-only. The other groups use a separate cleanup planner.
   identify what a project does. The planner can only wrap these siblings
   in a new collection, leaving the individual pages in place.
 
+- A repeated, approved activity such as cloud storage can form a collection
+  when separate sites corroborate the topic. A sibling with a matching
+  label can join a planned subject group within the same parent and sync
+  scope. Only unplaced candidates participate. An ambiguous destination,
+  duplicate page or crowded index stays out. A short custom label must
+  agree with the saved title or host, and the subject must have a second
+  independent clue. This additional path can wrap a folder intact. It
+  cannot authorize moving its page. Both subject and product collections
+  check ancestor protections and learned names during the scan and again
+  before applying a reviewed batch.
 - [Topic review](../src/bookmarks-local/folders/semantic-review.ts) considers
   only eligible singletons left after placement. The review type carries a
   source ID, reason, clues and an optional label. There is no edit target.
@@ -174,6 +210,121 @@ read-only. The other groups use a separate cleanup planner.
   excludes the source URL, ignores site names and caps common-word lookups.
   Conflicting matches can leave a page unclassified. The index is discarded
   after the review. No external model, training service or page fetch is used.
+
+- [Topic keywords](../src/bookmarks-local/folders/topic-keywords.ts) takes
+  eligible fixed labels and compact aliases into an unchecked preview.
+  Inherited and direct keywords, learned destinations and managed paths are
+  protected. Hosting hints, neighbor-only matches and unresolved topics have
+  no checkbox. The batch coordinator checks the reviewed pages, current
+  path, saved context and learned rules under the existing locks before
+  writing folder context. The native cleanup planner ignores topic rows.
+- [Smart collections](../src/bookmarks-local/folders/smart-collections.ts)
+  partition leftover keyword drafts by sync scope and a bundled topic
+  family. A family needs two independent site suffixes. Canonical copies
+  among the candidates do not count. The review only passes checked
+  groups to the context editor. Switching tabs, filtering and refreshing
+  the snapshot clear approval. Large groups must be fully displayed
+  before they can be selected.
+- [Collection search](../src/lib/bookmarks/search.ts) recognizes an explicit
+  `collection:` prefix. It compares each native ancestor name and delimited
+  context phrase as a whole, ignoring case, Unicode composition and
+  repeated whitespace. The manager retains the original path components
+  because a folder name can contain the display separator.
+  Ordinary queries still use the existing relevance scoring. There is no
+  second saved membership list to update when a context changes.
+- [Keyword evidence](../src/bookmarks-local/suggestions/keyword-evidence.ts)
+  is shared by the save ranker, bulk filing and one-page cleanup. Each
+  delimited phrase needs all its tokens. Older space-separated lists
+  and separate inherited lines retain their own interpretation. A single
+  keyword alone cannot justify retiring a folder into another one-page
+  folder with a different subject.
+
+### Native folder collections
+
+[Topic families](../src/bookmarks-local/folders/collection-topics.ts) supply
+the shared vocabulary. The [native planner](../src/bookmarks-local/folders/native-collections.ts)
+checks groups of eligible singletons from independent public sites. It
+discards search drafts when building native proposals. The two review
+panels have separate selections and separate confirmation actions.
+
+The planner compares ancestor IDs. Within a root, it uses the deepest
+common ancestor. Across the bookmarks bar and Other bookmarks it minimizes
+crossings, favoring Other bookmarks on ties. The entire group must share
+a sync scope. The plan rejects a name collision, protected path, duplicate
+page or non-leaf member. A child moving under a new parent in the same
+branch leaves a replacement behind. For other moves, the child retention
+check considers all outgoing folders together and never depends on
+another proposal being selected.
+
+#### Analysis and review
+
+The [analysis pass](../src/bookmarks-local/folders/collection-analysis.ts)
+uses one Settings snapshot. **Analysis** counts all bookmarks and non-root
+folders. The empty and one-bookmark counts cover leaf folders only.
+**Analysis time (ms)** measures elapsed time with `performance.now()` from
+the start of cleanup through grouping, ranking, the benchmark and counting.
+It includes time yielded to the browser. Loading the tree and learned names,
+rendering the review and writing approved changes fall outside that interval.
+
+The [collection graph](../src/bookmarks-local/folders/collection-graph.ts)
+links each proposed group to its folders, pages, sites and topics. It builds
+a sparse TF-IDF vector per page from its topic and distinct filtered title
+and path words. Document frequencies come from candidate pages in the same
+sync scope. A running sum of unit vectors gives the mean pairwise cosine
+similarity without storing every pair. Groups with fewer moves between
+roots come first, followed by higher similarity and then more distinct
+site suffixes. Sites count separately from similarity. Ranking can reorder
+validated groups only.
+
+The [guided review](../src/bookmarks-local/folders/NativeCollections.tsx)
+starts with nothing selected. When proposals exist, **Next** opens **Choose
+groups**. Each group shows its site, topic and root-crossing counts. Users
+must reveal all members before choosing a group. **Review changes** shows
+the selected paths and totals. Only **Move selected** submits the batch.
+**Done** offers **Undo** or **Keep changes**.
+
+A native batch contains only marked parent creations and moves of the
+listed folders. The apply coordinator revalidates the plan under the
+existing locks, then checks live membership, path and page evidence
+before each move. Chrome provides separate asynchronous writes. If a
+step fails, the session receipt supports reverse-order rollback and
+recovery. Undo restores the original folder positions, then removes the
+empty parents created by the batch.
+
+#### Local prediction benchmark
+
+The [benchmark](../src/bookmarks-local/folders/folder-prediction.ts) measures
+how often two methods recover existing placements. It cannot assess the
+quality of proposed groups or approve an edit.
+
+1. Exclude protected paths, including learned destinations and ancestors
+   with keywords or learned names. Skip private or unsupported addresses,
+   sensitive paths, managed items and every copy of a repeated canonical
+   URL. Each sync scope needs at least two eligible folders with three or
+   more distinct direct pages each.
+2. Hold out each folder’s newest eligible page, breaking date ties by
+   native ID. Fit both methods on up to 32 earlier pages per folder.
+   The graph uses hostname, topic and distinct title and path terms.
+   Only training pages contribute to document frequencies and folder
+   centroids. Folder names and saved annotations supply no features.
+3. Predict the nearest TF-IDF centroid by cosine similarity. The inverted
+   index drops features present in every training page or in more than
+   128 folders. The site baseline chooses the folder with the most training
+   pages on the exact normalized hostname. Both methods test the same
+   pages. Ties and missing evidence count as misses.
+
+#### Why the graph lives in memory
+
+The [Chrome bookmark API](https://developer.chrome.com/docs/extensions/reference/api/bookmarks)
+already supplies the native tree and stable IDs. Sparse maps support a
+cancellable pass over that snapshot. Discarding them avoids keeping another
+copy in sync after edits. A bundled SQLite Wasm implementation is feasible
+with changes to the [extension policy](../vite.config.ts). It would require
+enabling Wasm under [Chrome CSP](https://developer.chrome.com/docs/extensions/reference/manifest/content-security-policy).
+A persistent index would also require choosing a backend for
+[SQLite browser storage](https://sqlite.org/wasm/doc/trunk/persistence.md)
+and deciding when to invalidate and delete derived data. Foldsby rebuilds
+the graph for each review and discards the fitted model.
 
 ### Cleanup and recovery
 

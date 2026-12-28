@@ -48,6 +48,20 @@ describe("buildLibraryIndex", () => {
     expect(bm25(index, travel, ["missing"])).toBe(0);
   });
 
+  it("omits partial keyword phrases from the save-time score", () => {
+    const book = {
+      ...page("s", "travel", "Welcome", "https://one.test/"),
+      folderContext: "rail tickets, itinerary",
+    };
+    const build = (...words: string[]) =>
+      buildLibraryIndex(folders, [book], undefined, undefined, new Set(words)).profiles.get(
+        "travel",
+      )!;
+    expect(build("rail").tf.has("rail")).toBe(false);
+    expect(build("ticket", "rail").keywordTerms).toEqual(["rail", "ticket"]);
+    expect(build("itinerary").keywordTerms).toEqual(["itinerary"]);
+  });
+
   it("records folder keywords in the profile", () => {
     const index = buildLibraryIndex(folders, [
       {

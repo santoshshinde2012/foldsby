@@ -950,8 +950,92 @@
   "semantic_tab": {
     "message": "Temas sugeridos"
   },
+  "smart_collections_title": {
+    "message": "Colecciones inteligentes"
+  },
+  "smart_collections_intro": {
+    "message": "Elige una colección para previsualizar las palabras clave que tienen en común sus marcadores. Busca el nombre de la colección para encontrarlos todos juntos. Las carpetas se quedan donde están."
+  },
+  "native_collections_title": {
+    "message": "Carpetas de Chrome"
+  },
+  "native_collections_intro": {
+    "message": "Revisa cómo quedarían las carpetas relacionadas dentro de una nueva carpeta principal en Chrome. Cada marcador permanece en su carpeta."
+  },
+  "native_collections_roots": {
+    "message": "Se moverán carpetas entre las carpetas principales de marcadores de Chrome. Esto puede cambiar lo que aparece en la barra de marcadores."
+  },
+  "native_analysis": {
+    "message": "Análisis"
+  },
+  "native_choose": {
+    "message": "Elegir grupos"
+  },
+  "native_review": {
+    "message": "Revisar"
+  },
+  "native_done": {
+    "message": "Listo"
+  },
+  "native_next": {
+    "message": "Siguiente"
+  },
+  "native_back": {
+    "message": "Atrás"
+  },
+  "native_scan_time": {
+    "message": "Tiempo de análisis (ms)"
+  },
+  "native_singletons": {
+    "message": "Carpetas con un solo marcador"
+  },
+  "native_benchmark": {
+    "message": "Comparación local"
+  },
+  "native_benchmark_hint": {
+    "message": "En cada carpeta apta, ocultamos la ubicación de un marcador y comprobamos si se podía predecir su carpeta a partir de los demás marcadores. La prueba mide la precisión de esa predicción. No evalúa la calidad de los grupos nuevos."
+  },
+  "native_benchmark_empty": {
+    "message": "Para comparar se necesitan más carpetas con marcadores distintos."
+  },
+  "native_by_site": {
+    "message": "Solo el sitio"
+  },
+  "native_by_graph": {
+    "message": "Sitio y red de temas"
+  },
+  "native_hits": {
+    "message": "Predicciones correctas"
+  },
+  "native_sites": {
+    "message": "Sitios"
+  },
+  "native_topics": {
+    "message": "Temas"
+  },
+  "native_crossings": {
+    "message": "Entre carpetas principales"
+  },
+  "native_new_folders": {
+    "message": "Carpetas nuevas"
+  },
+  "native_moving": {
+    "message": "Carpetas que se moverán"
+  },
+  "native_no_groups": {
+    "message": "Ningún grupo cumple los requisitos de seguridad para mover carpetas."
+  },
+  "native_evidence_hint": {
+    "message": "Los grupos se basan en temas de sitios independientes. Cada carpeta conserva su nombre y sus marcadores."
+  },
+  "native_move_notice": {
+    "message": "Solo se moverán las carpetas de la lista. Conservarán sus nombres y su contenido. Chrome puede sincronizar estos cambios."
+  },
+  "native_details": {
+    "message": "Cómo funciona"
+  },
   "semantic_intro": {
-    "message": "No se propone ningún traslado para estas carpetas con un solo marcador. Puedes revisar los posibles temas sin cambiar las carpetas ni las palabras clave de búsqueda."
+    "message": "Selecciona temas para ver cómo quedarían como palabras clave de búsqueda en este dispositivo. Los nombres y las ubicaciones de las carpetas no cambian."
   },
   "semantic_topic": {
     "message": "Posible tema"

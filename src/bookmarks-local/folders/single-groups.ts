@@ -2,7 +2,7 @@ import type { ManagerFolder } from "../../lib/bookmarks/manager";
 import { normalizeFolderName } from "../../shared/bookmarks";
 import type { Collection } from "./cleanup-groups";
 import { activity, conflictingSubjects } from "./semantic-anchors";
-import { complementarySubject } from "./complementary-groups";
+import { supportedSubject } from "./complementary-groups";
 import type { TopicReview } from "./semantic-review";
 import type { Candidate } from "./single-context";
 import { parentTopic, destinationLabel, type Clue } from "./single-topics";
@@ -18,7 +18,7 @@ export interface SubjectGroup {
 }
 
 // Promote only distinctive activities with corroborating sibling sites.
-// Broad words like "productivity" stay in the read-only topic review.
+// Broad words like "productivity" stay in topic review.
 const shortcuts = "Site shortcuts";
 const groupActivities = new Set([
   "Code repositories",
@@ -51,6 +51,29 @@ function groupingSubject({ topic, profile, page }: Candidate): Candidate["topic"
   return { name: shortcuts, clues: ["title", "host"] };
 }
 
+const passes = ["specific", "broader", "supported", "complementary"] as const;
+
+// Keep projections separate from the shared parent, occupancy and site
+// checks. A supported topic can never outrank an earlier specific match.
+function groupLabel(
+  pass: (typeof passes)[number],
+  topic: Candidate["topic"],
+  supported: ReturnType<typeof supportedSubject>,
+) {
+  switch (pass) {
+    case "supported":
+      return supported?.repeatable ? { name: supported.name, topic: supported } : undefined;
+    case "complementary":
+      return supported?.parent ? { name: supported.parent, topic: supported } : undefined;
+    default: {
+      if (!topic || (!topic.verified && !topic.clues.includes("title") && topic.clues.length < 2))
+        return;
+      const name = pass === "broader" ? parentTopic(topic.name) : topic.name;
+      return name ? { name, topic } : undefined;
+    }
+  }
+}
+
 // Only a fixed, on-device subject can become a name. Two independent
 // sites are required, even when several subdomains vote for that subject.
 export function groupSubjects(
@@ -58,6 +81,7 @@ export function groupSubjects(
   folders: readonly ManagerFolder[],
   families: readonly Collection[],
   topics: ReadonlyMap<string, TopicReview>,
+  allowed: (id: string, proposed: string) => boolean,
 ) {
   const byId = new Map(folders.map((f) => [f.id, f]));
   const key = (parent: string, label: string) =>
@@ -66,9 +90,14 @@ export function groupSubjects(
   for (const row of families) occupied.add(key(byId.get(row.source)!.parentId, row.name));
   const used = new Set<string>();
   const proposals: SubjectGroup[] = [];
-  const classified = candidates.map((c) => ({ ...c, topic: groupingSubject(c) }));
-  for (const pass of ["specific", "broader", "complementary"] as const) {
-    const broader = pass !== "specific";
+  const classified = candidates.map((c) => ({
+    ...c,
+    topic: c.wrapOnly ? undefined : groupingSubject(c),
+    supported: supportedSubject(c, topics.get(c.profile.folder.id)),
+  }));
+  const planned = new Map<string, SubjectGroup>();
+  for (const pass of passes) {
+    const broader = pass === "broader" || pass === "complementary";
     const groups = new Map<string, { name: string; members: Candidate[] }>();
     for (const candidate of classified) {
       const f = candidate.profile.folder;
@@ -81,16 +110,24 @@ export function groupSubjects(
         parent.syncing !== f.syncing
       )
         continue;
-      const extra =
-        pass === "complementary" ? complementarySubject(candidate, topics.get(f.id)) : undefined;
-      const topic: Candidate["topic"] = pass === "complementary" ? extra : candidate.topic;
-      if (!topic) continue;
-      if (!extra && !topic.verified && !topic.clues.includes("title") && topic.clues.length < 2)
-        continue;
-      if (extra && occupied.has(key(f.parentId, topic.name))) continue;
-      const name = extra?.parent ?? (broader ? parentTopic(topic.name) : topic.name);
-      if (!name) continue;
+      const label = groupLabel(pass, candidate.topic, candidate.supported);
+      if (!label || !allowed(f.id, label.name)) continue;
+      const { name, topic } = label;
+      if (pass === "complementary" && occupied.has(key(f.parentId, topic.name))) continue;
       const path = key(f.parentId, name);
+      // A confirmed topic can join an already supported collection. An
+      // existing native folder or a reserved product family never qualifies.
+      const existing =
+        pass === "supported" || pass === "complementary" ? planned.get(path) : undefined;
+      if (existing && existing.name === name && byId.get(existing.source)!.syncing === f.syncing) {
+        existing.companions.push(f.id);
+        existing.clues = [...new Set([...existing.clues, ...topic.clues])];
+        if (existing.reason === "subject" && existing.clues.length > 1) existing.reason = "cluster";
+        if (existing.related && !existing.related.includes(topic.name))
+          existing.related.push(topic.name);
+        used.add(f.id);
+        continue;
+      }
       if (
         occupied.has(path) ||
         normalizeFolderName(destinationLabel(parent.name)) === normalizeFolderName(name)
@@ -113,7 +150,7 @@ export function groupSubjects(
       for (const { topic } of members) for (const field of topic!.clues) clues.add(field);
       occupied.add(path);
       for (const id of ids) used.add(id);
-      proposals.push({
+      const proposal: SubjectGroup = {
         ...(broader ? { related } : {}),
         kind: "single",
         reason:
@@ -128,7 +165,9 @@ export function groupSubjects(
         companions: ids.slice(1),
         name,
         clues: [...clues],
-      });
+      };
+      proposals.push(proposal);
+      planned.set(path, proposal);
     }
   }
   return proposals;

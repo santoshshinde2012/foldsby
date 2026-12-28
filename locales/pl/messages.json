@@ -966,8 +966,92 @@
   "semantic_tab": {
     "message": "Proponowane tematy"
   },
+  "smart_collections_title": {
+    "message": "Inteligentne kolekcje"
+  },
+  "smart_collections_intro": {
+    "message": "Wybierz kolekcję, aby zobaczyć podgląd wspólnych słów kluczowych. Wyszukaj nazwę kolekcji, aby znaleźć wszystkie jej zakładki naraz. Foldery pozostają na swoim miejscu."
+  },
+  "native_collections_title": {
+    "message": "Foldery Chrome"
+  },
+  "native_collections_intro": {
+    "message": "Sprawdź, jak można pogrupować powiązane foldery w nowym folderze nadrzędnym w Chrome. Każda zakładka zostanie w swoim folderze."
+  },
+  "native_collections_roots": {
+    "message": "Foldery zostaną przeniesione między głównymi folderami zakładek w Chrome. Może to zmienić zawartość paska zakładek."
+  },
+  "native_analysis": {
+    "message": "Analiza"
+  },
+  "native_choose": {
+    "message": "Wybierz grupy"
+  },
+  "native_review": {
+    "message": "Sprawdź"
+  },
+  "native_done": {
+    "message": "Gotowe"
+  },
+  "native_next": {
+    "message": "Dalej"
+  },
+  "native_back": {
+    "message": "Wstecz"
+  },
+  "native_scan_time": {
+    "message": "Czas analizy (ms)"
+  },
+  "native_singletons": {
+    "message": "Foldery z jedną zakładką"
+  },
+  "native_benchmark": {
+    "message": "Porównanie lokalne"
+  },
+  "native_benchmark_hint": {
+    "message": "W każdym folderze spełniającym kryteria ukryliśmy lokalizację jednej zakładki i sprawdziliśmy, czy na podstawie pozostałych zakładek da się przewidzieć jej folder. Test mierzy trafność przewidywania folderów. Nie ocenia jakości nowych grup."
+  },
+  "native_benchmark_empty": {
+    "message": "Do porównania potrzeba więcej folderów z różnymi zakładkami."
+  },
+  "native_by_site": {
+    "message": "Tylko witryna"
+  },
+  "native_by_graph": {
+    "message": "Witryna i sieć powiązań tematycznych"
+  },
+  "native_hits": {
+    "message": "Trafne przewidywania"
+  },
+  "native_sites": {
+    "message": "Witryny"
+  },
+  "native_topics": {
+    "message": "Tematy"
+  },
+  "native_crossings": {
+    "message": "Między folderami głównymi"
+  },
+  "native_new_folders": {
+    "message": "Nowe foldery"
+  },
+  "native_moving": {
+    "message": "Foldery do przeniesienia"
+  },
+  "native_no_groups": {
+    "message": "Żadna grupa nie spełnia warunków bezpiecznego przenoszenia folderów."
+  },
+  "native_evidence_hint": {
+    "message": "Grupy powstają na podstawie tematów z niezależnych witryn. Każdy folder zachowuje swoją nazwę i zakładki."
+  },
+  "native_move_notice": {
+    "message": "Przeniesione zostaną tylko foldery z listy. Ich nazwy i zawartość pozostaną bez zmian. Chrome może zsynchronizować te zmiany."
+  },
+  "native_details": {
+    "message": "Jak to działa"
+  },
   "semantic_intro": {
-    "message": "W tych folderach jest po jednej zakładce, dla której Foldsby nie proponuje zmiany miejsca. Możesz przejrzeć możliwe tematy bez zmieniania folderów ani słów kluczowych."
+    "message": "Wybierz tematy i sprawdź w podglądzie, jak będą wyglądać jako lokalne słowa kluczowe. Nazwy i położenie folderów nie zmienią się."
   },
   "semantic_topic": {
     "message": "Możliwy temat"

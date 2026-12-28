@@ -77,6 +77,7 @@ export function projectTree(tree: readonly chrome.bookmarks.BookmarkTreeNode[]):
         parentId: node.parentId ?? "",
         folderName: parentName,
         folderPath: parentParts.join(" / ") || parentName,
+        folderNames: parentParts,
 
         dateAdded: node.dateAdded ?? 0,
       });
