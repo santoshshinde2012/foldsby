@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { invertCleanup, type CleanupReceipt } from "./cleanup-apply";
+import { invertCleanup } from "./cleanup-undo";
+import type { CleanupReceipt } from "./cleanup-receipt";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -19,6 +20,7 @@ it("recreates nested empty folders parent-first and clamps restore indexes", asy
     },
   });
   const receipt: CleanupReceipt = {
+    token: "sample",
     created: [],
     moved: [],
     removed: [
@@ -26,7 +28,7 @@ it("recreates nested empty folders parent-first and clamps restore indexes", asy
       { id: "parent-old", title: "Parent", parentId: "parent", index: 9 },
     ],
   };
-  await invertCleanup(receipt, true);
+  await invertCleanup(receipt);
   expect(created.map((row) => row.title)).toEqual(["Parent", "Child"]);
   expect(created[0]?.index).toBe(1);
   expect(created[1]?.parentId).toBe("new-parent");

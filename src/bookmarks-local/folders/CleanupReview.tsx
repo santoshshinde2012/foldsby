@@ -6,16 +6,13 @@ import { formatNumber, t } from "../../i18n";
 import { learnedFolderNames } from "../../lib/bookmarks/db";
 import type { LibraryData } from "../library-data";
 import { reviewCleanup, type ReviewRow } from "./cleanup";
-import {
-  applyCleanup,
-  readCleanupReceipt,
-  undoCleanup,
-  type CleanupReceipt,
-} from "./cleanup-apply";
+import { applyCleanup, finishCleanup } from "./cleanup-apply";
+import { readCleanupReceipt, type CleanupReceipt } from "./cleanup-receipt";
 import { planCleanup } from "./cleanup-plan";
 import { useFolderScan } from "./useFolderScan";
 
 const groups = ["merge", "single", "semantic", "empty"] as const;
+type Group = (typeof groups)[number];
 const pageSize = 24;
 
 async function scan(data: LibraryData, checkpoint: () => Promise<void>) {
@@ -31,60 +28,104 @@ export function CleanupReview({
   onChange: () => void;
 }) {
   const result = useFolderScan(snapshot, scan);
-  const [receipt, setReceipt] = useState<CleanupReceipt>();
+  // The library can refresh more than once after a native batch. Preserve
+  // the user's tab across rescans, but never carry approvals into new rows.
+  const [tab, setTab] = useState<Group>();
+  const [receipt, setReceipt] = useState<CleanupReceipt | null>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   useEffect(() => {
-    void readCleanupReceipt().then((saved) => {
-      if (saved) setReceipt(saved);
-    });
+    let active = true;
+    const load = () =>
+      void readCleanupReceipt().then(
+        (saved) => {
+          if (active) setReceipt(saved);
+        },
+        () => {
+          if (active) setError(t("folders_failed"));
+        },
+      );
+    load();
+    return () => {
+      active = false;
+    };
   }, []);
-  async function undo() {
-    if (!receipt || busy) return;
+  async function run(action: () => Promise<CleanupReceipt | null>) {
+    if (busy) return;
     setBusy(true);
     setError("");
     try {
-      await undoCleanup(receipt);
-      setReceipt(undefined);
+      setReceipt(await action());
       onChange();
-    } catch {
-      setError(t("folders_failed"));
+    } catch (reason) {
+      const code = reason instanceof Error ? reason.message : "";
+      setError(
+        t(
+          code === "pending"
+            ? "folders_pending"
+            : code === "stale"
+              ? "folders_stale"
+              : "folders_failed",
+        ),
+      );
+      try {
+        setReceipt(await readCleanupReceipt());
+      } catch {
+        setReceipt(undefined);
+      }
     } finally {
       setBusy(false);
     }
   }
-  if (!Array.isArray(result))
+  async function finish(undo: boolean) {
+    if (!receipt) return;
+    await run(async () => {
+      await finishCleanup(receipt, undo);
+      return null;
+    });
+  }
+
+  if (receipt)
     return (
-      <div className="p-6">
-        <p className="text-body text-muted" role="status">
-          {t(result === "failed" ? "organize_failed" : "organize_scanning")}
-        </p>
-        {receipt && (
-          <div className="mt-4 flex justify-end">
-            <Button disabled={busy} onClick={() => void undo()}>
-              {t("bookmarks_toast_undo")}
-            </Button>
-          </div>
-        )}
+      <section className="space-y-4 p-6">
+        <p role="status">{t("cleanup_done")}</p>
         {error && (
-          <p role="alert" className="mt-3 text-danger-ink">
+          <p role="alert" className="text-danger-ink">
             {error}
           </p>
         )}
-      </div>
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button disabled={busy} onClick={() => void finish(true)}>
+            {t("bookmarks_toast_undo")}
+          </Button>
+          <Button disabled={busy} variant="primary" onClick={() => void finish(false)}>
+            {t("folders_keep")}
+          </Button>
+        </div>
+      </section>
+    );
+  if (!Array.isArray(result) || receipt === undefined)
+    return (
+      <p className="p-6 text-body text-muted" role={error ? "alert" : "status"}>
+        {error || t(result === "failed" ? "organize_failed" : "organize_scanning")}
+      </p>
     );
   return (
     <Review
       data={snapshot}
       rows={result}
-      onChange={onChange}
-      receipt={receipt}
-      setReceipt={setReceipt}
+      tab={tab}
+      setActive={setTab}
       busy={busy}
-      setBusy={setBusy}
       error={error}
-      setError={setError}
-      undo={undo}
+      apply={(chosen) =>
+        void run(() =>
+          applyCleanup(
+            planCleanup(snapshot, chosen, new Set(chosen.map((row) => row.source))).operations,
+            snapshot,
+          ),
+        )
+      }
     />
   );
 }
@@ -92,32 +133,28 @@ export function CleanupReview({
 function Review({
   data,
   rows,
-  onChange,
-  receipt,
-  setReceipt,
+  tab,
+  setActive,
   busy,
-  setBusy,
   error,
-  setError,
-  undo,
+  apply,
 }: {
   data: LibraryData;
   rows: ReviewRow[];
-  onChange: () => void;
-  receipt: CleanupReceipt | undefined;
-  setReceipt: (receipt: CleanupReceipt | undefined) => void;
+  tab: Group | undefined;
+  setActive: (tab: Group) => void;
   busy: boolean;
-  setBusy: (busy: boolean) => void;
   error: string;
-  setError: (error: string) => void;
-  undo: () => Promise<void>;
+  apply: (chosen: ReviewRow[]) => void;
 }) {
   const [limit, setLimit] = useState(pageSize);
   const [filter, setFilter] = useState("");
-  const [selected, setSelected] = useState<ReadonlySet<string>>(
-    () => new Set(rows.filter((row) => row.kind !== "semantic").map((row) => row.source)),
-  );
+  const [selected, setSelected] = useState<ReadonlySet<string>>(() => new Set());
   const [confirmEmpty, setConfirmEmpty] = useState(false);
+  function select(ids: ReadonlySet<string>) {
+    setSelected(ids);
+    setConfirmEmpty(false);
+  }
   const buckets = useMemo(() => {
     const folders = new Map(data.folders.map((f) => [f.id, f]));
     const items = rows.flatMap((row) => {
@@ -169,33 +206,32 @@ function Review({
   const suggestionCount = (k: (typeof groups)[number]) =>
     k === "semantic" ? buckets.classified : buckets[k].length;
   // Show uncertain topics first only when no group has a suggestion.
-  const [active, setActive] = useState(
-    () =>
-      groups.find((k) => suggestionCount(k) > 0) ??
-      (buckets.semantic.length ? "semantic" : "merge"),
-  );
+  const active =
+    tab ??
+    groups.find((k) => suggestionCount(k) > 0) ??
+    (buckets.semantic.length ? "semantic" : "merge");
   const group = buckets[active];
   const query = filter.trim().toLocaleLowerCase();
   const visible = query ? group.filter((item) => item.text.includes(query)) : group;
-  const chosen = rows.filter((row) => row.kind !== "semantic" && selected.has(row.source));
-  async function apply() {
-    if (busy || !chosen.length) return;
-    setBusy(true);
-    setError("");
-    try {
-      const plan = planCleanup(data, rows, selected);
-      if (plan.removesEmpty && !confirmEmpty) {
-        setConfirmEmpty(true);
-        return;
-      }
-      setReceipt(await applyCleanup(plan.operations));
-      setConfirmEmpty(false);
-      onChange();
-    } catch {
-      setError(t("folders_failed"));
-    } finally {
-      setBusy(false);
+  const shown = visible.slice(0, limit);
+  // Approval is scoped to the actual page of results. Hidden rows never
+  // enter the plan, even during a refresh with a previously selected ID.
+  const chosen = shown.filter(
+    (item) => item.row.kind !== "semantic" && selected.has(item.row.source),
+  );
+  const bookmarks = chosen.reduce(
+    (total, item) => total + item.sources.reduce((sum, f) => sum + f.totalCount, 0),
+    0,
+  );
+  const removed = chosen.filter((item) => !("name" in item.row)).length;
+  function submit() {
+    if (!chosen.length || busy) return;
+    if (removed && !confirmEmpty) {
+      setConfirmEmpty(true);
+      return;
     }
+    setConfirmEmpty(false);
+    apply(chosen.map((item) => item.row));
   }
   return (
     <section className="flex min-h-0 flex-col overflow-y-auto px-5 text-body md:px-7">
@@ -214,6 +250,7 @@ function Review({
             key={k}
             aria-pressed={active === k}
             onClick={() => {
+              select(new Set());
               setActive(k);
               setFilter("");
               setLimit(pageSize);
@@ -234,12 +271,30 @@ function Review({
             }
             value={filter}
             onChange={(e) => {
+              select(new Set());
               setFilter(e.target.value);
               setLimit(pageSize);
             }}
           />
         )}
       </div>
+      {active !== "semantic" && shown.length > 1 && (
+        <div className="flex flex-wrap items-center gap-2 pb-2">
+          <Button
+            size="sm"
+            disabled={busy}
+            onClick={() =>
+              select(
+                chosen.length === shown.length
+                  ? new Set()
+                  : new Set(shown.map((item) => item.row.source)),
+              )
+            }
+          >
+            {t(chosen.length === shown.length ? "bookmarks_bulk_clear" : "cleanup_visible")}
+          </Button>
+        </div>
+      )}
       <div key={active + query} className="min-h-24 overflow-y-auto pb-4">
         {!visible.length ? (
           <p
@@ -250,7 +305,7 @@ function Review({
           </p>
         ) : (
           <ul className="space-y-3">
-            {visible.slice(0, limit).map(({ row, sources, target }) => (
+            {shown.map(({ row, sources, target }) => (
               <li
                 key={row.source}
                 className="overflow-hidden rounded-xl border border-line bg-surface"
@@ -261,14 +316,15 @@ function Review({
                       <input
                         type="checkbox"
                         checked={selected.has(row.source)}
-                        disabled={!!receipt || busy}
+                        disabled={busy}
+                        aria-label={
+                          t("cleanup_select") + " · " + sources.map((f) => f.path).join(", ")
+                        }
                         onChange={() => {
-                          setSelected((current) => {
-                            const next = new Set(current);
-                            if (next.has(row.source)) next.delete(row.source);
-                            else next.add(row.source);
-                            return next;
-                          });
+                          const next = new Set(selected);
+                          if (next.has(row.source)) next.delete(row.source);
+                          else next.add(row.source);
+                          select(next);
                         }}
                       />
                       {t("cleanup_select")}
@@ -347,6 +403,32 @@ function Review({
           </Button>
         )}
       </div>
+      {!!chosen.length && (
+        <details className="my-2 max-h-36 overflow-y-auto text-caption">
+          <summary className="cursor-pointer font-medium">
+            {t("organize_selected")} · {formatNumber(chosen.length)} &nbsp;{" "}
+            {t("cleanup_bookmarks_affected")} · {formatNumber(bookmarks)} &nbsp;{" "}
+            {t("cleanup_removals")} · {formatNumber(removed)}
+          </summary>
+          <ul className="space-y-1 py-2">
+            {chosen.map(({ row, sources, target }) => (
+              <li key={row.source} className="break-words">
+                {sources.map((f) => (
+                  <div key={f.id}>
+                    <bdi>{f.path}</bdi>
+                    {target && (
+                      <>
+                        {" "}
+                        → <bdi>{target}</bdi>
+                      </>
+                    )}
+                  </div>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       {confirmEmpty && (
         <p role="alert" className="mb-3 rounded-xl bg-warn-soft p-3 text-warn-ink">
           {t("cleanup_confirm_empty")}
@@ -377,12 +459,12 @@ function Review({
             </>
           )}
         </p>
-        {receipt ? (
-          <Button disabled={busy} onClick={() => void undo()}>
-            {t("bookmarks_toast_undo")}
-          </Button>
-        ) : (
-          <Button variant="primary" disabled={busy || !chosen.length} onClick={() => void apply()}>
+        {active !== "semantic" && (
+          <Button
+            variant={confirmEmpty ? "danger" : "primary"}
+            disabled={busy || !chosen.length}
+            onClick={submit}
+          >
             {confirmEmpty ? t("cleanup_confirm_apply") : t("cleanup_apply")}
           </Button>
         )}

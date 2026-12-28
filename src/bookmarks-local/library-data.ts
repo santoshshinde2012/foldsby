@@ -76,8 +76,41 @@ async function readPrivate(
   return { notes, contexts, tags, metadata };
 }
 
+// A delayed native notification can arrive after an explicit refresh has
+// already loaded the same tree. Keep the review and its selections mounted
+// in that case. Private storage changes always bypass this fast path.
+function sameNativeTree(before: ManagerData, next: ManagerData): boolean {
+  return (
+    before.folders.length === next.folders.length &&
+    before.bookmarks.length === next.bookmarks.length &&
+    next.folders.every((folder, i) => {
+      const old = before.folders[i]!;
+      return (
+        folder.id === old.id &&
+        folder.parentId === old.parentId &&
+        folder.name === old.name &&
+        folder.untitled === old.untitled &&
+        folder.syncing === old.syncing &&
+        folder.unmodifiable === old.unmodifiable &&
+        folder.folderType === old.folderType
+      );
+    }) &&
+    next.bookmarks.every((page, i) => {
+      const old = before.bookmarks[i]!;
+      return (
+        page.id === old.id &&
+        page.parentId === old.parentId &&
+        page.title === old.title &&
+        page.url === old.url &&
+        page.dateAdded === old.dateAdded
+      );
+    })
+  );
+}
+
 export async function loadLibrary(previous?: LibraryData | null): Promise<LibraryData> {
   const data = await getManagerData();
+  if (previous && snapshots.has(previous) && sameNativeTree(previous, data)) return previous;
   const snapshot = await readPrivate(data, previous);
   const { notes, contexts, tags, metadata } = snapshot;
   const inherited = inheritedContexts(data.folders, contexts);
@@ -116,6 +149,12 @@ export async function loadLibrary(previous?: LibraryData | null): Promise<Librar
   return library;
 }
 
+export function libraryChanged(changes: Record<string, chrome.storage.StorageChange>): boolean {
+  return (
+    !!changes[PRIVATE_REVISION_KEY] || Object.values(BOOKMARK_DATA_KEYS).some((key) => changes[key])
+  );
+}
+
 // Tree and local edit events can overlap. A slow older read cannot restore a stale
 // proposal, or attach a note to the URL that replaced its reviewed bookmark.
 export function useLibrary() {
@@ -125,7 +164,10 @@ export function useLibrary() {
   const current = useRef<LibraryData | null>(null);
   const refresh = useCallback((invalidate = false) => {
     const own = ++generation.current;
-    void loadLibrary(invalidate ? null : current.current).then(
+    // A later native refresh must not resurrect a cached private snapshot
+    // while an invalidating storage read is still in flight.
+    if (invalidate) current.current = null;
+    void loadLibrary(current.current).then(
       (next) => {
         if (own !== generation.current) return;
         current.current = next;
@@ -140,11 +182,7 @@ export function useLibrary() {
   useEffect(() => {
     const unsubscribe = onBookmarkTreeChanged(() => refresh(false));
     const changed = (changes: Record<string, chrome.storage.StorageChange>) => {
-      if (
-        Object.values(BOOKMARK_DATA_KEYS).some((key) => changes[key]) ||
-        changes[PRIVATE_REVISION_KEY]
-      )
-        refresh(true);
+      if (libraryChanged(changes)) refresh(true);
     };
     chrome.storage.local.onChanged.addListener(changed);
     refresh(true);

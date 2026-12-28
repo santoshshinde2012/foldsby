@@ -1,166 +1,170 @@
+import { getManagerData } from "../../lib/bookmarks/manager";
+import { readContexts } from "../../lib/bookmarks/folder-context";
+import { learnedFolderNames } from "../../lib/bookmarks/db";
+import { normalizeFolderName } from "../../shared/bookmarks";
 import { withBookmarkOperation } from "../../lib/bookmarks/operation-lock";
 import { peekTidyUndo } from "../../lib/bookmarks/pending-undo";
+import { pendingDeletionParents } from "../duplicate-undo";
 import { hasConsent } from "../consent";
 import { withSaveLock } from "../suggestions/session";
 import type { CleanupOperation } from "./cleanup-plan";
+import type { CleanupLibrary } from "./cleanup-signals";
+import { checkReviewedTree } from "./refactor";
+import { checkUndo, currentNode, invertCleanup } from "./cleanup-undo";
+import { identity, readCleanupReceipt, saveReceipt, type CleanupReceipt } from "./cleanup-receipt";
 
-interface RemovedFolder {
-  id: string;
-  title: string;
-  parentId: string;
-  index: number;
-}
-
-interface MovedNode {
-  id: string;
-  parentId: string;
-  index: number;
-}
-
-export interface CleanupReceipt {
-  created: { key: string; id: string }[];
-  moved: MovedNode[];
-  removed: RemovedFolder[];
-}
-
-export const CLEANUP_RECEIPT_KEY = "bookmarks.cleanupReceipt";
-
-async function currentNode(id: string) {
-  const [node] = await chrome.bookmarks.get(id);
-  if (!node) throw new Error("stale");
-  return node;
-}
-
-export async function clampBookmarkIndex(parentId: string, index: number): Promise<number> {
-  try {
-    const children = await chrome.bookmarks.getChildren(parentId);
-    if (!Number.isFinite(index) || index < 0) return 0;
-    return Math.min(Math.floor(index), children.length);
-  } catch {
-    return 0;
-  }
-}
-
-async function applyOperation(
-  operation: CleanupOperation,
-  created: Map<string, string>,
-  receipt: CleanupReceipt,
-): Promise<void> {
-  if (operation.type === "create") {
-    const folder = await chrome.bookmarks.create({
-      parentId: operation.parentId,
-      title: operation.title,
-    });
-    created.set(operation.key, folder.id);
-    receipt.created.push({ key: operation.key, id: folder.id });
-    return;
-  }
-  if (operation.type === "move") {
-    const node = await currentNode(operation.id);
-    receipt.moved.push({
-      id: node.id,
-      parentId: node.parentId!,
-      index: node.index ?? 0,
-    });
-    const parentId = created.get(operation.parentId) ?? operation.parentId;
-    await chrome.bookmarks.move(operation.id, { parentId });
-    return;
-  }
-  const node = await currentNode(operation.id);
-  const children = await chrome.bookmarks.getChildren(operation.id);
-  if (children.length) throw new Error("stale");
-  receipt.removed.push({
-    id: node.id,
-    title: node.title,
-    parentId: node.parentId!,
-    index: node.index ?? 0,
-  });
-  await chrome.bookmarks.remove(operation.id);
-}
-
-/** Reverse a cleanup receipt: parents first, then original positions. */
-export async function invertCleanup(receipt: CleanupReceipt, strict = false): Promise<void> {
-  const restored = new Map<string, string>();
-  for (const folder of [...receipt.removed].reverse()) {
-    const parentId = restored.get(folder.parentId) ?? folder.parentId;
-    const index = await clampBookmarkIndex(parentId, folder.index);
-    const created = await chrome.bookmarks.create({
-      parentId,
-      index,
-      title: folder.title,
-    });
-    restored.set(folder.id, created.id);
-  }
-  for (const node of [...receipt.moved].reverse()) {
-    try {
-      const parentId = restored.get(node.parentId) ?? node.parentId;
-      const index = await clampBookmarkIndex(parentId, node.index);
-      await chrome.bookmarks.move(node.id, { parentId, index });
-    } catch (cause) {
-      if (strict) throw cause;
-    }
-  }
-  for (const folder of [...receipt.created].reverse()) {
-    try {
-      const children = await chrome.bookmarks.getChildren(folder.id);
-      if (children.length) {
-        if (strict) throw new Error("stale");
-        continue;
-      }
-      await chrome.bookmarks.remove(folder.id);
-    } catch (cause) {
-      if (strict) throw cause;
-    }
-  }
-}
-
-export async function persistCleanupReceipt(receipt: CleanupReceipt | null): Promise<void> {
-  if (!receipt) {
-    await chrome.storage.session.remove(CLEANUP_RECEIPT_KEY);
-    return;
-  }
-  await chrome.storage.session.set({ [CLEANUP_RECEIPT_KEY]: receipt });
-}
-
-export async function readCleanupReceipt(): Promise<CleanupReceipt | null> {
-  const raw = (await chrome.storage.session.get(CLEANUP_RECEIPT_KEY))[CLEANUP_RECEIPT_KEY];
-  if (!raw || typeof raw !== "object") return null;
-  const receipt = raw as CleanupReceipt;
-  if (
-    !Array.isArray(receipt.created) ||
-    !Array.isArray(receipt.moved) ||
-    !Array.isArray(receipt.removed)
-  ) {
-    return null;
-  }
-  return receipt;
-}
-
-export function applyCleanup(operations: readonly CleanupOperation[]): Promise<CleanupReceipt> {
+function exclusive<T>(action: () => Promise<T>) {
   return withSaveLock(() =>
     withBookmarkOperation(async () => {
       if (!(await hasConsent())) throw new Error("stale");
-      if (await peekTidyUndo()) throw new Error("pending");
-      const created = new Map<string, string>();
-      const receipt: CleanupReceipt = { created: [], moved: [], removed: [] };
-      try {
-        for (const operation of operations) await applyOperation(operation, created, receipt);
-        await persistCleanupReceipt(receipt);
-        return receipt;
-      } catch (cause) {
-        await invertCleanup(receipt, false);
-        throw cause;
-      }
+      return action();
     }),
   );
 }
 
-export function undoCleanup(receipt: CleanupReceipt): Promise<void> {
-  return withSaveLock(() =>
-    withBookmarkOperation(async () => {
+async function prepare(review: CleanupLibrary, operations: readonly CleanupOperation[]) {
+  if (!operations.length || (await peekTidyUndo()) || (await readCleanupReceipt()))
+    throw new Error("pending");
+  const folders = new Map(review.folders.map((folder) => [folder.id, folder]));
+  const pages = new Map(review.bookmarks.map((page) => [page.id, page]));
+  const [live, contexts, parents, names] = await Promise.all([
+    getManagerData(),
+    readContexts(review.folders),
+    pendingDeletionParents(),
+    learnedFolderNames(),
+  ]);
+  checkReviewedTree(live, folders, review.bookmarks);
+  if (
+    contexts.size !== review.contexts.size ||
+    [...contexts].some(([id, value]) => value !== review.contexts.get(id))
+  )
+    throw new Error("stale");
+  const learned = new Set(names.map(normalizeFolderName));
+  for (const step of operations) {
+    if (step.type === "create") continue;
+    if (step.type === "remove" && parents.has(step.id)) throw new Error("pending");
+    const folder = folders.get(step.id);
+    if (folder && (contexts.has(step.id) || learned.has(normalizeFolderName(folder.name))))
+      throw new Error("stale");
+  }
+
+  // Chrome permits siblings with identical titles. A merge must be able
+  // to restore that exact state without accepting a later name collision.
+  const groups = new Map<string, string[]>();
+  for (const f of folders.values()) {
+    const key = JSON.stringify([f.parentId, f.untitled ? "" : f.name]);
+    const peers = groups.get(key) ?? [];
+    peers.push(f.id);
+    groups.set(key, peers);
+  }
+
+  return async (id: string) => {
+    const node = await currentNode(id);
+    const folder = folders.get(id);
+    const page = pages.get(id);
+    if (folder) {
+      if (
+        node.url !== undefined ||
+        node.parentId !== folder.parentId ||
+        node.title !== (folder.untitled ? "" : folder.name) ||
+        node.syncing !== folder.syncing
+      )
+        throw new Error("stale");
+    } else if (
+      !page ||
+      page.url !== node.url ||
+      page.title !== node.title ||
+      page.parentId !== node.parentId ||
+      page.dateAdded !== (node.dateAdded ?? 0)
+    )
+      throw new Error("stale");
+    const peers = folder ? groups.get(JSON.stringify([node.parentId, node.title])) : undefined;
+    return {
+      node,
+      peers: peers && peers.length > 1 ? peers.filter((peer) => peer !== node.id) : undefined,
+    };
+  };
+}
+
+async function execute(
+  step: CleanupOperation,
+  receipt: CleanupReceipt,
+  created: Map<string, string>,
+  checked: Awaited<ReturnType<typeof prepare>>,
+) {
+  if (step.type === "create") {
+    await checked(step.parentId);
+    const children = await chrome.bookmarks.getChildren(step.parentId);
+    if (children.some((child) => !child.url && child.title === step.title))
+      throw new Error("stale");
+    const folder = await chrome.bookmarks.create({ parentId: step.parentId, title: step.title });
+    created.set(step.key, folder.id);
+    receipt.created.push({ id: folder.id, parentId: step.parentId, title: step.title });
+    return;
+  }
+  const target = step.type === "move" ? created.get(step.parentId) : undefined;
+  if (step.type === "move" && !target) await checked(step.parentId);
+  const { node, peers } = await checked(step.id);
+  if (!node.parentId || node.parentId === "0" || node.folderType) throw new Error("protected");
+  const previous = { id: node.id, parentId: node.parentId, index: node.index ?? 0 };
+  if (step.type === "move") {
+    const destination = target ?? step.parentId;
+    const signature = await identity(node);
+    await chrome.bookmarks.move(node.id, { parentId: destination });
+    receipt.moved.push({ ...previous, destination, identity: signature });
+  } else {
+    if (node.url !== undefined || (await chrome.bookmarks.getChildren(node.id)).length)
+      throw new Error("stale");
+    await chrome.bookmarks.remove(node.id);
+    receipt.removed.push({ ...previous, title: node.title, ...(peers ? { peers } : {}) });
+  }
+}
+
+export function applyCleanup(
+  operations: readonly CleanupOperation[],
+  review: CleanupLibrary,
+): Promise<CleanupReceipt> {
+  return exclusive(async () => {
+    const checked = await prepare(review, operations);
+    const receipt: CleanupReceipt = {
+      token: crypto.randomUUID(),
+      created: [],
+      removed: [],
+      moved: [],
+    };
+    const created = new Map<string, string>();
+    try {
+      for (const step of operations) await execute(step, receipt, created, checked);
+      await saveReceipt(receipt);
+      return receipt;
+    } catch (cause) {
+      try {
+        await invertCleanup(receipt);
+      } catch (rollback) {
+        await saveReceipt(receipt);
+        throw new Error("rollback-incomplete", { cause: rollback });
+      }
+      throw cause;
+    }
+  });
+}
+
+// A receipt is owned by the whole browser session. A stale library tab
+// cannot undo a different batch or discard its recovery information.
+export function finishCleanup(expected: CleanupReceipt, undo: boolean): Promise<void> {
+  return exclusive(async () => {
+    const receipt = await readCleanupReceipt();
+    if (!receipt || receipt.token !== expected.token) throw new Error("stale");
+    if (undo) {
       if (await peekTidyUndo()) throw new Error("pending");
-      await invertCleanup(receipt, true);
-      await persistCleanupReceipt(null);
-    }),
-  );
+      await checkUndo(receipt);
+      try {
+        await invertCleanup(receipt);
+      } catch (cause) {
+        await saveReceipt(receipt);
+        throw cause;
+      }
+    }
+    await saveReceipt(null);
+  });
 }

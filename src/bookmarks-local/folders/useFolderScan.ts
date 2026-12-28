@@ -7,7 +7,9 @@ export function useFolderScan<Row>(
   snapshot: LibraryData,
   analyze: (data: LibraryData, checkpoint: () => Promise<void>) => Promise<Row[]>,
 ) {
-  const [result, setResult] = useState<Row[] | "failed" | null>(null);
+  const [result, setResult] = useState<{ snapshot: LibraryData; rows: Row[] | "failed" } | null>(
+    null,
+  );
   useEffect(() => {
     let active = true;
     let lastYield = performance.now();
@@ -22,10 +24,10 @@ export function useFolderScan<Row>(
     const timer = window.setTimeout(() => {
       void analyze(snapshot, checkpoint).then(
         (rows) => {
-          if (active) setResult(rows);
+          if (active) setResult({ snapshot, rows });
         },
         () => {
-          if (active) setResult("failed");
+          if (active) setResult({ snapshot, rows: "failed" });
         },
       );
     }, 0);
@@ -34,5 +36,6 @@ export function useFolderScan<Row>(
       clearTimeout(timer);
     };
   }, [snapshot, analyze]);
-  return result;
+  // Never render an earlier scan against a newer set of native IDs.
+  return result?.snapshot === snapshot ? result.rows : null;
 }

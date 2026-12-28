@@ -16,13 +16,14 @@ function folderMap(data: ManagerData): Map<string, ManagerFolder> {
   return new Map(data.folders.map((folder) => [folder.id, folder]));
 }
 
-function childrenOf(data: ManagerData, folderId: string): string[] {
-  return [
-    ...data.folders.filter((folder) => folder.parentId === folderId).map((folder) => folder.id),
-    ...data.bookmarks
-      .filter((bookmark) => bookmark.parentId === folderId)
-      .map((bookmark) => bookmark.id),
-  ];
+function childIndex(data: ManagerData) {
+  const byParent = new Map<string, string[]>();
+  for (const item of [...data.folders, ...data.bookmarks]) {
+    const ids = byParent.get(item.parentId) ?? [];
+    ids.push(item.id);
+    byParent.set(item.parentId, ids);
+  }
+  return (id: string) => byParent.get(id) ?? [];
 }
 
 function assertEditable(folder: ManagerFolder | undefined): asserts folder is ManagerFolder {
@@ -36,6 +37,7 @@ export function planCleanup(
   selected: ReadonlySet<string>,
 ): CleanupPlan {
   const folders = folderMap(data);
+  const childrenOf = childIndex(data);
   const operations: CleanupOperation[] = [];
   let removesEmpty = false;
   for (const row of rows) {
@@ -43,18 +45,27 @@ export function planCleanup(
     const source = folders.get(row.source);
     assertEditable(source);
     if (row.kind === "empty") {
-      if (source.count || childrenOf(data, source.id).length) throw new Error("stale");
+      if (source.count || childrenOf(source.id).length) throw new Error("stale");
       operations.push({ type: "remove", id: source.id });
       removesEmpty = true;
       continue;
     }
     if ("name" in row) {
       const parent = folders.get(source.parentId);
-      if (!parent) throw new Error("stale");
+      if (
+        !parent ||
+        parent.syncing !== source.syncing ||
+        parent.unmodifiable ||
+        parent.folderType === "managed"
+      )
+        throw new Error("stale");
       const key = `new:${row.source}`;
       operations.push({ type: "create", key, parentId: source.parentId, title: row.name });
       for (const id of [row.source, ...row.companions]) {
-        assertEditable(folders.get(id));
+        const companion = folders.get(id);
+        assertEditable(companion);
+        if (companion.parentId !== parent.id || companion.syncing !== source.syncing)
+          throw new Error("stale");
         operations.push({ type: "move", id, parentId: key });
       }
       continue;
@@ -62,20 +73,25 @@ export function planCleanup(
     if ("target" in row) {
       const target = folders.get(row.target);
       assertEditable(target);
-      if (row.kind === "merge") {
-        for (const id of childrenOf(data, source.id))
-          operations.push({ type: "move", id, parentId: target.id });
-        operations.push({ type: "remove", id: source.id });
-        removesEmpty = true;
-        continue;
-      }
-      for (const bookmark of data.bookmarks.filter((item) => item.parentId === source.id)) {
-        operations.push({ type: "move", id: bookmark.id, parentId: target.id });
-      }
-      if (!data.folders.some((folder) => folder.parentId === source.id)) {
-        operations.push({ type: "remove", id: source.id });
-        removesEmpty = true;
-      }
+      const parentTarget = row.kind !== "merge" && target.id === source.parentId;
+      if (
+        target.id === source.id ||
+        target.syncing !== source.syncing ||
+        (!parentTarget && target.parentId !== source.parentId)
+      )
+        throw new Error("stale");
+      const children = childrenOf(source.id);
+      // Every source offered by the engine is a leaf. Never move an
+      // unreviewed subtree or additional pages under a one-page approval.
+      if (
+        !children.length ||
+        children.some((id) => folders.has(id)) ||
+        (row.kind !== "merge" && children.length !== 1)
+      )
+        throw new Error("stale");
+      for (const id of children) operations.push({ type: "move", id, parentId: target.id });
+      operations.push({ type: "remove", id: source.id });
+      removesEmpty = true;
     }
   }
   return { operations, removesEmpty };

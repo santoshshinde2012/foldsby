@@ -60,4 +60,11 @@ it("joins tags and metadata by bookmark id without scanning the whole library pe
   expect(performance.now() - started).toBeLessThan(250);
   expect(library.bookmarks[0]?.tags).toEqual(["alpha"]);
   expect(library.bookmarks[0]?.pageMeta).toContain("flora");
+  // Coalesced native events should not interrupt a review of the same tree.
+  expect(await loadLibrary(library)).toBe(library);
+  bookmarks[0]!.title = "Recently edited";
+  expect((await loadLibrary(library)).bookmarks[0]?.title).toBe("Recently edited");
+  bookmarks[0]!.title = "Page 0";
+  Object.assign(tree[0]!.children[0]!, { unmodifiable: "managed" });
+  expect((await loadLibrary(library)).folders[0]?.unmodifiable).toBe("managed");
 });

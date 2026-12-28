@@ -17,7 +17,7 @@ function snapshot(page: Page) {
 }
 
 async function previewOnly(dialog: Locator) {
-  await expect(dialog.getByRole("button", { name: "Apply selected" })).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Apply selected" })).toBeDisabled();
   if (await dialog.getByRole("checkbox").count())
     await expect(dialog.getByRole("checkbox").first()).toBeVisible();
 }
@@ -174,7 +174,8 @@ test("open empty folders before a topic review that only needs more evidence", a
   await dialog.getByRole("button", { name: "Suggested topics · 0", exact: true }).click();
   const row = dialog.getByRole("listitem").filter({ hasText: "Other bookmarks / Links" });
   await expect(row.getByText("Needs more evidence", { exact: true })).toBeVisible();
-  await previewOnly(dialog);
+  await expect(dialog.getByRole("button", { name: "Apply selected" })).toHaveCount(0);
+  await expect(dialog.getByRole("checkbox")).toHaveCount(0);
   expect(await snapshot(library)).toEqual(before);
 });
 
@@ -198,7 +199,115 @@ test("preview Photography for a lone bookmark without proposing a move", async (
   await expect(dialog.getByRole("button", { name: "One bookmark · 0", exact: true })).toBeVisible();
   await expect(dialog.getByText("Other bookmarks / Links", { exact: true })).toBeVisible();
   await expect(dialog.getByText("Photography", { exact: true })).toBeVisible();
-  await previewOnly(dialog);
+  await expect(dialog.getByRole("button", { name: "Apply selected" })).toHaveCount(0);
+  await expect(dialog.getByRole("checkbox")).toHaveCount(0);
   await dialog.getByRole("button", { name: "Back to editing" }).click();
   expect(await snapshot(library)).toEqual(before);
+});
+
+test("approval covers only checked visible rows and is reset when the filter changes", async ({
+  library,
+}) => {
+  await library.evaluate(async () => {
+    const other = (await chrome.bookmarks.getTree())[0]!.children!.find(
+      (f) => f.folderType === "other",
+    )!;
+    for (let i = 1; i <= 9; i++)
+      await chrome.bookmarks.create({ parentId: other.id, title: "Shelf " + i });
+  });
+  await library.reload();
+  const dialog = await openCleanup(library);
+  await dialog.getByRole("button", { name: /^Empty folders/ }).click();
+  const filter = dialog.getByRole("searchbox", { name: "Filter folders" });
+  const apply = dialog.getByRole("button", { name: "Apply selected" });
+  await expect(apply).toBeDisabled();
+  await dialog.getByRole("button", { name: "Select visible" }).click();
+  await apply.click();
+  await expect(dialog.getByRole("alert")).toContainText("empty folders");
+  await filter.fill("Shelf 7");
+  await expect(apply).toBeDisabled();
+  await expect(dialog.getByRole("alert")).toHaveCount(0);
+  const choice = dialog.getByRole("checkbox", { name: /Shelf 7/ });
+  await choice.check();
+  await apply.click();
+  await choice.uncheck();
+  await expect(apply).toBeDisabled();
+  await choice.check();
+  await expect(dialog.locator("summary")).toContainText("Folders to remove · 1");
+  await apply.click();
+  await dialog.getByRole("button", { name: "Confirm empty folder removal" }).click();
+  const shelfNames = () =>
+    library.evaluate(async () =>
+      (await chrome.bookmarks.search("Shelf")).map((f) => f.title).sort(),
+    );
+  const left = [
+    "Shelf 1",
+    "Shelf 2",
+    "Shelf 3",
+    "Shelf 4",
+    "Shelf 5",
+    "Shelf 6",
+    "Shelf 8",
+    "Shelf 9",
+  ];
+  await expect.poll(shelfNames).toEqual(left);
+  await dialog.getByRole("button", { name: "Keep changes" }).click();
+  await expect(dialog.getByRole("button", { name: /Empty folders · 8/ })).toBeVisible();
+  await expect.poll(shelfNames).toEqual(left);
+});
+
+test("merging same-named folders and grouping related folders both round-trip through Undo", async ({
+  library,
+}) => {
+  const root = await library.evaluate(async () => {
+    const other = (await chrome.bookmarks.getTree())[0]!.children!.find(
+      (f) => f.folderType === "other",
+    )!;
+    for (const [title, links] of [
+      ["Docs", ["https://react.dev/learn/effects"]],
+      ["Docs", ["https://react.dev/learn/forms", "https://react.dev/learn/state"]],
+      ["Unsplash", ["https://unsplash.com/photos/dunes"]],
+      ["Pexels", ["https://pexels.com/photo/lake"]],
+    ] as const) {
+      const folder = await chrome.bookmarks.create({ parentId: other.id, title });
+      for (const url of links)
+        await chrome.bookmarks.create({ parentId: folder.id, title: new URL(url).pathname, url });
+    }
+    return other.id;
+  });
+  await library.reload();
+  const tree = () =>
+    library.evaluate(async (id) => {
+      function shape(node: chrome.bookmarks.BookmarkTreeNode): unknown {
+        return node.url ?? [node.title, node.children?.map(shape)];
+      }
+      return (await chrome.bookmarks.getSubTree(id))[0]!.children!.map(shape);
+    }, root);
+  const before = await tree();
+  const dialog = await openCleanup(library);
+  await dialog.getByRole("button", { name: /^Similar folders · 1/ }).click();
+  await dialog.getByRole("checkbox").check();
+  await dialog.getByRole("button", { name: "Apply selected" }).click();
+  await dialog.getByRole("button", { name: "Confirm empty folder removal" }).click();
+  await expect
+    .poll(tree)
+    .toEqual([
+      [
+        "Docs",
+        [
+          "https://react.dev/learn/forms",
+          "https://react.dev/learn/state",
+          "https://react.dev/learn/effects",
+        ],
+      ],
+      ...before.slice(2),
+    ]);
+  await dialog.getByRole("button", { name: "Undo", exact: true }).click();
+  await expect.poll(tree).toEqual(before);
+  await dialog.getByRole("button", { name: /^One bookmark · 1/ }).click();
+  await dialog.getByRole("checkbox").check();
+  await dialog.getByRole("button", { name: "Apply selected" }).click();
+  await expect.poll(tree).toEqual([...before.slice(0, 2), ["Stock photos", before.slice(2)]]);
+  await dialog.getByRole("button", { name: "Undo", exact: true }).click();
+  await expect.poll(tree).toEqual(before);
 });
