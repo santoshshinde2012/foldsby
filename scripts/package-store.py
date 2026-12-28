@@ -70,7 +70,9 @@ def package() -> None:
     for name, data in files.items():
         if name.endswith((".js", ".html", ".css")):
             require(b"foldsby-eval-fixture-do-not-ship" not in data, f"Eval fixture leaked into {name}")
+            require(b"foldsby-independent-eval-do-not-ship" not in data, f"Independent eval fixture leaked into {name}")
             require(b"foldsby-search-fixture-do-not-ship" not in data, f"Search fixture leaked into {name}")
+            require(b"foldsby-search-hard-fixture-do-not-ship" not in data, f"Hard search fixture leaked into {name}")
     require(sum(k.startswith("assets/") and k.endswith(".js") for k in files) >= 1, "Missing script chunk")
     for size in (16, 32, 48, 128):
         path = manifest["icons"][str(size)]
