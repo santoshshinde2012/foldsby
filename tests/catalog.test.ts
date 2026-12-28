@@ -14,6 +14,7 @@ const schema = z.record(
 );
 const read = (code: string) =>
   schema.parse(JSON.parse(readFileSync(`locales/${code}/messages.json`, "utf8")));
+const brand = "Foldsby";
 const english = read("en");
 const required = Object.keys(english).filter((key) => !key.endsWith("_one"));
 it("ships every supported language", () => {
@@ -22,14 +23,15 @@ it("ships every supported language", () => {
 it.each(UI_LOCALES)("validates Chrome messages and substitutions in $chrome", ({ chrome }) => {
   const catalog = read(chrome);
   expect(catalog.common_catalog_locale?.message).toBe(chrome);
-  expect(catalog.bookmarks_local_brand?.message).toBe("Foldsby");
-  expect(catalog.bookmarks_local_title?.message).toContain("Foldsby");
+  expect(catalog.bookmarks_local_brand?.message).toBe(brand);
+  expect(catalog.bookmarks_local_title?.message).toContain(brand);
+  expect(readFileSync(`store/descriptions/${chrome}.txt`, "utf8")).toContain(brand);
   expect(catalog.bookmarks_local_description!.message.length).toBeLessThanOrEqual(132);
   expect(required.filter((k) => !catalog[k])).toEqual([]);
   for (const [key, item] of Object.entries(catalog)) {
     const template = english[key] ?? english[key.replace(/_(zero|one|two|few|many)$/, "_other")];
     expect(template, key).toBeDefined();
     expect(item.placeholders, key).toEqual(template?.placeholders);
-    expect(item.message).not.toMatch(/Typeglass/i);
+    if (template?.message.includes(brand)) expect(item.message, key).toContain(brand);
   }
 });

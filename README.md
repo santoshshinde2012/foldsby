@@ -234,11 +234,9 @@ dialog, focus and filing behavior in a temporary profile.
 | [`src/lib/bookmarks/`](src/lib/bookmarks/)           | Search, duplicate detection, bookmark moves and recovery |
 | [`src/shared/bookmarks.ts`](src/shared/bookmarks.ts) | Topic matching and filing preferences                    |
 
-## Project notes
+## Package Foldsby for the Chrome Web Store
 
-Foldsby uses the Typeglass icon and its local bookmark matching engine.
-The build includes its own source, design tokens and language catalogs.
-It runs independently of the Typeglass writing extension.
-
-To prepare the upload and separate listing kit, see the [store guide](store/).
-The packaging step uses Python 3.10 or newer and only the standard library.
+After `pnpm check`, run `python3 scripts/package-store.py` with Python 3.10
+or later. The script creates the extension ZIP and a separate kit with the
+listing, screenshots and review instructions. Upload only the extension ZIP.
+See the [store guide](store/) for the submission checklist.
