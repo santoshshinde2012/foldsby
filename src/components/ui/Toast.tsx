@@ -24,8 +24,8 @@ export interface ToastAction {
  *  needs to stand out is the moment it looks most ordinary.
  *
  *  The tints are opacity steps of the status colour rather than the `-soft`
- *  tokens: those are light tints for light surfaces, and this pill is ink in
- *  both themes. Every step here is on Tailwind's default opacity scale. */
+ *  tokens: those are light tints for light surfaces. Every step here is on
+ *  Tailwind's default opacity scale. */
 export const TOAST_TONES: Record<
   ToastTone,
   { tile: string; icon: string; ring: string; glyph: IconName; role: "status" | "alert" }
@@ -33,7 +33,7 @@ export const TOAST_TONES: Record<
   success: {
     tile: "bg-success/20",
     icon: "text-success",
-    ring: "ring-white/10",
+    ring: "ring-line",
     glyph: "check",
     role: "status",
   },
@@ -45,9 +45,9 @@ export const TOAST_TONES: Record<
     role: "alert",
   },
   info: {
-    tile: "bg-canvas/20",
-    icon: "text-canvas",
-    ring: "ring-white/10",
+    tile: "bg-control",
+    icon: "text-ink",
+    ring: "ring-line",
     glyph: "info",
     role: "status",
   },
@@ -65,13 +65,10 @@ interface ToastProps {
 export function Toast({ message, tone = "success", action, onDismiss }: ToastProps): JSX.Element {
   const look = TOAST_TONES[tone];
   const announced = useAnnouncedLate(message);
-  // The label colour is `text-canvas` because the pill is `bg-ink`: on the
-  // light theme that is paper-on-charcoal, on the dark theme charcoal-on-paper.
-  // Either way the pill inverts its surface, which is what makes it float.
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center">
       <div
-        className={`pointer-events-auto inline-flex items-center gap-2 rounded-full bg-ink/95 px-4 py-2 text-caption font-medium text-canvas shadow-float ring-1 backdrop-blur motion-safe:animate-rise ${look.ring}`}
+        className={`pointer-events-auto inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-caption font-medium text-ink shadow-float ring-1 backdrop-blur motion-safe:animate-rise ${look.ring}`}
       >
         <span
           className={`inline-flex h-5 w-5 items-center justify-center rounded-full ${look.tile}`}
@@ -97,7 +94,7 @@ export function Toast({ message, tone = "success", action, onDismiss }: ToastPro
           <button
             type="button"
             onClick={action.onAction}
-            className="rounded font-semibold text-canvas underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="rounded font-semibold text-ink underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {action.label}
           </button>
@@ -107,7 +104,7 @@ export function Toast({ message, tone = "success", action, onDismiss }: ToastPro
             type="button"
             onClick={onDismiss}
             aria-label={t("components_toast_dismiss")}
-            className="-me-1 inline-flex h-5 w-5 items-center justify-center rounded-full text-canvas/60 hover:text-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="-me-1 inline-flex h-5 w-5 items-center justify-center rounded-full text-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <Icon name="x" size={12} />
           </button>

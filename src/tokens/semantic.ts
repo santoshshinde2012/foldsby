@@ -49,8 +49,12 @@ export const LIGHT = {
    * The quiet tile behind an icon, an avatar's initials or a step number —
    * neutral, so a page of cards is not a page of coloured squares.
    */
-  tint: STONE[100],
-  tintInk: INK[700],
+  tint: STONE[150],
+  tintInk: INK[910],
+  /** Resting fill for chips, tag pills, and secondary buttons. */
+  chip: STONE[150],
+  /** Hover and pressed fill for controls sitting on canvas, sidebar, or chips. */
+  control: STONE[175],
   /**
    * The logo tile's ground: the graphite the rendered brand assets are drawn
    * on (LOGO_TILE), the same in both themes, so the two-colour mark reads on
@@ -76,7 +80,7 @@ export const LIGHT = {
    * accent for focus and selection too, leaving violet decorative only.
    */
   cta: BRAND.coral,
-  ctaInk: INK[900],
+  ctaInk: INK[910],
   ctaHover: BRAND.deepCoral,
   /**
    * A text link — deep coral, as the brand asks, darkened on light until it
@@ -103,16 +107,17 @@ export const LIGHT = {
   dangerInk: RED[700],
   dangerLine: RED[200],
   dangerSoft: RED[50],
-  /** Captions and placeholders: 4.80:1 on `raised`, the lightest ground. */
-  faint: INK[550],
+  /** Captions and placeholders: ≥4.5:1 on canvas, sidebar, and chips. */
+  faint: INK[575],
   glass: INK.white,
-  ink: INK[900],
+  ink: INK[910],
   line: STONE[200],
   lineStrong: STONE[300],
   markCursor: BRAND.coral,
   markLavender: BRAND.violet,
   markRefract: CORAL[300],
-  muted: INK[600],
+  /** Secondary labels, nav, and metadata: ≥7:1 on canvas, sidebar, and chips. */
+  muted: INK[625],
   overlay: INK.white,
   raised: STONE[100],
   shadow: STONE.shade,
@@ -154,9 +159,13 @@ export const DARK = {
    *  Not coral 300 — that is the mark's refraction, and the logo's colours
    *  stay on the logo. */
   segmentOn: CORAL[950],
-  segmentOnInk: CORAL[400],
+  segmentOnInk: CORAL[200],
   tint: STONE[800],
-  tintInk: INK[300],
+  tintInk: INK[25],
+  /** Resting fill for chips, tag pills, and secondary buttons. */
+  chip: STONE[875],
+  /** Hover and pressed fill for controls sitting on canvas, sidebar, or chips. */
+  control: STONE[800],
   tile: LOGO_TILE.ground,
   brandFrom: VIOLET[300],
   brandTail: CORAL[300],
@@ -165,12 +174,11 @@ export const DARK = {
   /** The same coral primary on graphite, ink label (6.90:1); it hovers LIGHTER
    *  here (8.66:1), the direction a hover moves on a dark ground. */
   cta: BRAND.coral,
-  ctaInk: INK[900],
+  ctaInk: INK[910],
   ctaHover: CORAL[300],
-  /** The brand's deep coral as a link, exactly: 5.11:1 on `surface`, 4.52:1
-   *  on `raised`, 5.74:1 on the canvas. Hovered, a lighter coral (8.66:1). */
-  link: BRAND_LINK.dark,
-  linkHover: BRAND_LINK.darkHover,
+  /** Lifted coral so links stay AA on elevated chips and hover fills. */
+  link: CORAL[400],
+  linkHover: CORAL[300],
   chartViolet: VIOLET[400],
   chartCoral: CORAL[400],
   chartTeal: TEAL[400],
@@ -181,16 +189,17 @@ export const DARK = {
   dangerInk: RED[300],
   dangerLine: RED[950],
   dangerSoft: RED[925],
-  /** 4.82:1 on `raised`, 6.13:1 on the canvas. */
-  faint: INK[450],
+  /** Captions and placeholders: ≥4.5:1 on canvas, panel, chip, and hover. */
+  faint: INK[425],
   glass: STONE[875],
-  ink: INK[50],
+  ink: INK[25],
   line: STONE[750],
-  lineStrong: STONE[700],
+  lineStrong: STONE[650],
   markCursor: BRAND.coral,
   markLavender: BRAND.violet,
   markRefract: CORAL[300],
-  muted: INK[400],
+  /** Secondary labels, nav, and metadata: ≥7:1 on canvas, panel, chip, and hover. */
+  muted: INK[350],
   overlay: STONE[875],
   raised: STONE[850],
   shadow: INK.black,

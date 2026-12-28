@@ -157,7 +157,7 @@ export function Settings({
   return (
     <dialog
       ref={dialog}
-      className="m-auto w-full max-w-4xl overflow-hidden rounded-2xl border border-line bg-canvas p-0 text-ink shadow-float backdrop:bg-ink/30"
+      className="m-auto w-full max-w-4xl overflow-hidden rounded-2xl border border-line bg-surface p-0 text-ink shadow-float backdrop:bg-scrim/60"
       aria-label={t("popup_tile_settings_title")}
       onCancel={(event) => {
         event.preventDefault();

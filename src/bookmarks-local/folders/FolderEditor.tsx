@@ -81,7 +81,7 @@ export function FolderEditor({
                 key={f.id}
                 aria-pressed={f.id === id}
                 title={f.path}
-                className={`flex w-full items-center gap-2 rounded-xl px-3 py-2 text-start text-body ${FOCUS} ${f.id === id ? "bg-segment-on text-segment-on-ink" : "hover:bg-surface"}`}
+                className={`flex w-full items-center gap-2 rounded-xl px-3 py-2 text-start text-body ${FOCUS} ${f.id === id ? "bg-segment-on text-segment-on-ink" : "hover:bg-control"}`}
                 onClick={() => setSelected(f.id)}
               >
                 <Icon name="folder" className="shrink-0" />

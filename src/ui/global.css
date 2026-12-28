@@ -8,10 +8,53 @@
     height: 100%;
   }
 
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
     @apply bg-canvas text-ink antialiased;
     font-feature-settings: "kern", "liga", "calt";
     text-rendering: optimizeLegibility;
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: rgb(var(--line));
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    color-scheme: inherit;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+  select,
+  textarea {
+    background-color: rgb(var(--surface));
+    color: rgb(var(--ink));
+  }
+
+  option {
+    background-color: rgb(var(--surface));
+    color: rgb(var(--ink));
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: rgb(var(--accent));
+  }
+
+  ::placeholder {
+    color: rgb(var(--muted));
+    opacity: 1;
   }
 
   :lang(ja) {

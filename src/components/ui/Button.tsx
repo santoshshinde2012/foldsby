@@ -5,7 +5,7 @@ type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 export type ButtonSize = "sm" | "md";
 
 export const BUTTON_BASE =
-  "inline-flex items-center justify-center whitespace-nowrap font-medium select-none " +
+  "inline-flex appearance-none items-center justify-center whitespace-nowrap font-medium select-none " +
   // `filter` is in the list for the press (`active:brightness-95`); the hover
   // of a filled variant is a background colour, which is also in the list.
   "transition-[transform,box-shadow,background-color,border-color,color,filter] duration-150 " +
@@ -25,13 +25,13 @@ export const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   // and only reached ink on hover, which reads as a disabled button until you
   // point at it.
   secondary:
-    "border border-line bg-surface text-ink enabled:hover:bg-raised enabled:hover:border-line-strong",
-  ghost: "text-muted enabled:hover:bg-surface enabled:hover:text-ink",
+    "border border-line bg-chip text-ink enabled:hover:bg-control enabled:hover:border-line-strong",
+  ghost: "text-muted enabled:hover:bg-control enabled:hover:text-ink",
   // The shipping destructive treatment, taken from `.iw-btn-danger`: red at
   // rest. This variant had no call sites at all and carried a neutral-at-rest
   // model that contradicted every Delete button the product actually shows, so
   // the one users see is the one that won.
-  danger: "border border-danger/40 bg-surface text-danger enabled:hover:bg-danger-soft",
+  danger: "border border-danger/40 bg-chip text-danger-ink enabled:hover:bg-danger-soft",
 };
 
 // (`BUTTON_GLOW` was here: a coloured glow shadow under each filled

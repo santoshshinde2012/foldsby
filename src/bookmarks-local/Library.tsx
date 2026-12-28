@@ -309,7 +309,7 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
           type="button"
           aria-current={view === id ? "page" : undefined}
           onClick={() => changeView(id)}
-          className={`flex min-w-0 items-center gap-2.5 rounded-xl p-2.5 text-start text-body font-medium transition-colors ${FOCUS} ${view === id ? "bg-segment-on text-segment-on-ink" : "text-muted hover:bg-surface hover:text-ink"}`}
+          className={`flex min-w-0 items-center gap-2.5 rounded-xl p-2.5 text-start text-body font-medium transition-colors ${FOCUS} ${view === id ? "bg-segment-on text-segment-on-ink" : "text-muted hover:bg-control hover:text-ink"}`}
         >
           <Icon className="shrink-0" name={icon} />
           <span>{label}</span>
@@ -326,7 +326,7 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
       <button
         type="button"
         aria-haspopup="dialog"
-        className={`flex w-full items-center gap-2.5 rounded-xl border border-line bg-canvas px-3 py-2.5 text-body font-medium hover:border-line-strong ${FOCUS}`}
+        className={`flex w-full items-center gap-2.5 rounded-xl border border-line bg-chip px-3 py-2.5 text-body font-medium hover:border-line-strong hover:bg-control ${FOCUS}`}
         onClick={() => setSettings(true)}
       >
         <Icon name="settings" />
@@ -364,7 +364,7 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
         <button
           type="button"
           aria-label={t("options_bookmarks_close_button")}
-          className="fixed inset-0 z-40 bg-ink/30 md:hidden"
+          className="fixed inset-0 z-40 bg-scrim/60 md:hidden"
           onClick={() => setDrawer(false)}
         />
       )}
@@ -389,7 +389,7 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
         <div
           className={`min-h-0 flex-1 overflow-y-auto p-1 ${compact ? "block" : "hidden md:block"}`}
         >
-          <h2 className="mb-2 px-2 text-micro font-semibold uppercase tracking-wide text-faint">
+          <h2 className="mb-2 px-2 text-micro font-semibold uppercase tracking-wide text-muted">
             {t("bookmarks_folders_nav_label")}
           </h2>
           <FolderRail
@@ -414,7 +414,7 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
                 type="button"
                 aria-haspopup="dialog"
                 aria-label={t("popup_tile_settings_title")}
-                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-canvas hover:border-line-strong ${FOCUS}`}
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-chip hover:border-line-strong hover:bg-control ${FOCUS}`}
                 onClick={() => setSettings(true)}
               >
                 <Icon name="settings" />

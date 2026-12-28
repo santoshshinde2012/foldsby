@@ -136,11 +136,11 @@ export function pageStyles(): string {
       color: var(--iw-muted);
     }
     .close svg { inline-size: var(--tg-icon-md); block-size: var(--tg-icon-md); }
-    .close:hover:not(:disabled) { color: var(--iw-ink); background: var(--iw-raised); }
-    .secondary, .finish, .folders { border-color: var(--iw-line); background: var(--iw-surface); }
+    .close:hover:not(:disabled) { color: var(--iw-ink); background: var(--iw-control); }
+    .secondary, .finish, .folders { border-color: var(--iw-line); background: var(--iw-chip); }
     .secondary:hover:not(:disabled), .finish:hover:not(:disabled), .folders:hover:not(:disabled) {
       border-color: var(--iw-line-strong);
-      background: var(--iw-raised);
+      background: var(--iw-control);
     }
     .primary, .undo { color: var(--iw-cta-ink); background: var(--iw-cta); }
     .primary:hover:not(:disabled), .undo:hover:not(:disabled) { background: var(--iw-cta-hover); }

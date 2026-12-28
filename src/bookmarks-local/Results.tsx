@@ -167,8 +167,8 @@ export function Results({
                   aria-label={bookmarkDisplayTitle(bookmark)}
                   data-bookmark-id={bookmark.id}
                   tabIndex={focused ? 0 : -1}
-                  className={`group rounded-xl px-2 py-3 hover:bg-raised focus-within:bg-raised ${
-                    focused ? "bg-raised ring-2 ring-accent" : ""
+                  className={`group rounded-xl px-2 py-3 hover:bg-control focus-within:bg-control ${
+                    focused ? "bg-control ring-2 ring-accent" : ""
                   }`}
                 >
                   <div className="flex items-start gap-2">
@@ -218,7 +218,7 @@ export function Results({
                       {bookmark.tags && bookmark.tags.length > 0 && (
                         <p className="mt-1 flex flex-wrap gap-1 text-caption text-muted">
                           {bookmark.tags.map((item) => (
-                            <span key={item} className="rounded-md bg-raised px-1.5 py-0.5">
+                            <span key={item} className="rounded-md bg-chip px-1.5 py-0.5 text-ink">
                               {item}
                             </span>
                           ))}
@@ -226,7 +226,7 @@ export function Results({
                       )}
                     </div>
                     {bookmark.dateAdded > 0 && (
-                      <span className="hidden text-caption tabular-nums text-faint lg:block">
+                      <span className="hidden text-caption tabular-nums text-muted lg:block">
                         {formatDateTime(bookmark.dateAdded, "date")}
                       </span>
                     )}
@@ -366,10 +366,10 @@ export function Search({
             onBrowse(event.key === "Enter");
           } else if (event.key === "Escape") onQuery("");
         }}
-        className={`h-12 w-full rounded-xl border border-line bg-raised pe-4 ps-11 text-lead text-ink placeholder:text-faint focus:bg-surface ${FOCUS}`}
+        className={`h-12 w-full rounded-xl border border-line bg-surface pe-4 ps-11 text-lead text-ink placeholder:text-muted focus:bg-surface ${FOCUS}`}
       />
       {!query && (
-        <span className="pointer-events-none absolute end-4 hidden text-caption text-faint md:block">
+        <span className="pointer-events-none absolute end-4 hidden text-caption text-muted md:block">
           {t("bookmarks_search_hint")}
         </span>
       )}

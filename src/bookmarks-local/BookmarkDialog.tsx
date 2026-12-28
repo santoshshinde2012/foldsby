@@ -145,7 +145,7 @@ export function BookmarkDialog({
         event.preventDefault();
         if (!busy) onClose();
       }}
-      className="m-auto w-full max-w-lg rounded-2xl border border-line bg-canvas p-5 text-ink shadow-float backdrop:bg-ink/30"
+      className="m-auto w-full max-w-lg rounded-2xl border border-line bg-surface p-5 text-ink shadow-float backdrop:bg-scrim/60"
     >
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-title font-semibold">{heading}</h2>

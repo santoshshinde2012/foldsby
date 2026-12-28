@@ -24,12 +24,12 @@ export function BulkActionBar({
   const [confirmDelete, setConfirmDelete] = useState(false);
   if (!count) return null;
   return (
-    <div className="sticky bottom-3 z-20 mt-3 space-y-2 rounded-xl border border-line bg-raised/95 p-3 shadow-float backdrop-blur">
+    <div className="sticky bottom-3 z-20 mt-3 space-y-2 rounded-xl border border-line bg-surface/95 p-3 shadow-float backdrop-blur">
       <div className="flex flex-wrap items-center gap-2">
         <p className="text-caption font-medium text-ink">{tp("bookmarks_bulk_selected", count)}</p>
         <select
           aria-label={t("bookmarks_bulk_move")}
-          className={`min-w-0 max-w-full flex-1 rounded-lg border border-line bg-surface px-2 py-1 text-caption ${FOCUS}`}
+          className={`min-w-[10rem] max-w-full flex-1 rounded-lg border border-line bg-chip px-2 py-1 text-caption ${FOCUS}`}
           value={folderId}
           onChange={(event) => setFolderId(event.target.value)}
         >
@@ -46,7 +46,7 @@ export function BulkActionBar({
       <div className="flex flex-wrap items-center gap-2">
         <input
           aria-label={t("bookmarks_bulk_tag")}
-          className={`h-8 min-w-0 flex-1 rounded-lg border border-line bg-surface px-2 text-caption ${FOCUS}`}
+          className={`h-8 min-w-[12rem] flex-1 basis-full rounded-lg border border-line bg-chip px-2 text-caption sm:basis-auto ${FOCUS}`}
           value={tag}
           onChange={(event) => setTag(event.target.value)}
           placeholder={t("bookmarks_tags_placeholder")}
