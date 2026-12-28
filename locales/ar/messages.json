@@ -381,7 +381,7 @@
     }
   },
   "bookmarks_search_hint": {
-    "message": "↓ للتصفح · Enter للفتح"
+    "message": "/ أو Ctrl+K · ↓ للتصفح · Enter للفتح"
   },
   "bookmarks_search_label": {
     "message": "البحث في الإشارات المرجعية"
@@ -1128,5 +1128,11 @@
   },
   "bookmarks_site_access_revoked": {
     "message": "تم إلغاء الوصول إلى المواقع."
+  },
+  "bookmarks_site_access_status_off": {
+    "message": "الوصول إلى المواقع متوقف."
+  },
+  "bookmarks_backup_cancel": {
+    "message": "إلغاء"
   }
 }

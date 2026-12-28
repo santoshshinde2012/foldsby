@@ -1,4 +1,5 @@
 import { useState, type JSX } from "react";
+import { FOCUS } from "../bookmarks/components";
 import { Button } from "../components/ui/Button";
 import { t } from "../i18n";
 
@@ -11,20 +12,21 @@ export function TagFilterBar({
   tag: string | null;
   onTag: (tag: string | null) => void;
 }): JSX.Element | null {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(tags.length <= 8);
   if (!tags.length) return null;
   return (
     <section aria-label={t("bookmarks_tags")} className="mt-3">
       <button
         type="button"
-        className="mb-2 text-caption font-medium text-muted"
+        className={`mb-2 rounded-lg text-caption font-medium text-muted hover:text-ink ${FOCUS}`}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
       >
         {t("bookmarks_tags")}
+        {tag ? ` · ${tag}` : ""}
       </button>
       {open && (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex max-h-24 flex-wrap gap-2 overflow-y-auto">
           {tags.map((item) => (
             <Button
               key={item}

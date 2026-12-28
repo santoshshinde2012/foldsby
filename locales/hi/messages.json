@@ -317,7 +317,7 @@
     }
   },
   "bookmarks_search_hint": {
-    "message": "ब्राउज़ करने के लिए ↓ · खोलने के लिए Enter"
+    "message": "/ या Ctrl+K · ↓ ब्राउज़ · Enter खोलें"
   },
   "bookmarks_search_label": {
     "message": "बुकमार्क खोजें"
@@ -1064,5 +1064,11 @@
   },
   "bookmarks_site_access_revoked": {
     "message": "साइट पहुँच रद्द कर दी गई।"
+  },
+  "bookmarks_site_access_status_off": {
+    "message": "साइट पहुँच बंद है।"
+  },
+  "bookmarks_backup_cancel": {
+    "message": "रद्द करें"
   }
 }

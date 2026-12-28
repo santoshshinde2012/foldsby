@@ -246,11 +246,10 @@ export function Preferences(): JSX.Element {
           {t("bookmarks_revoke_site_access")}
         </button>
       )}
-      {accessNote && (
-        <p role="status" className="text-caption text-muted">
-          {accessNote}
-        </p>
-      )}
+      <p role="status" className="text-caption text-muted">
+        {accessNote ||
+          t(blocked ? "bookmarks_site_access_status_off" : "bookmarks_site_access_granted")}
+      </p>
       {error && (
         <p role="alert" className="text-danger-ink">
           {error}

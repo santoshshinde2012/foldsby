@@ -301,7 +301,7 @@
     }
   },
   "bookmarks_search_hint": {
-    "message": "↓ で一覧へ移動 · Enter で開く"
+    "message": "/ または Ctrl+K · ↓ で移動 · Enter で開く"
   },
   "bookmarks_search_label": {
     "message": "ブックマークを検索"
@@ -1040,5 +1040,11 @@
   },
   "bookmarks_site_access_revoked": {
     "message": "サイトへのアクセスを取り消しました。"
+  },
+  "bookmarks_site_access_status_off": {
+    "message": "サイトへのアクセスはオフです。"
+  },
+  "bookmarks_backup_cancel": {
+    "message": "キャンセル"
   }
 }

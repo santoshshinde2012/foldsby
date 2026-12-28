@@ -301,7 +301,7 @@
     }
   },
   "bookmarks_search_hint": {
-    "message": "按 ↓ 瀏覽 · 按 Enter 開啟"
+    "message": "/ 或 Ctrl+K · ↓ 瀏覽 · Enter 開啟"
   },
   "bookmarks_search_label": {
     "message": "搜尋書籤"
@@ -1040,5 +1040,11 @@
   },
   "bookmarks_site_access_revoked": {
     "message": "已撤銷網站存取權。"
+  },
+  "bookmarks_site_access_status_off": {
+    "message": "網站存取已關閉。"
+  },
+  "bookmarks_backup_cancel": {
+    "message": "取消"
   }
 }

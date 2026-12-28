@@ -301,7 +301,7 @@
     }
   },
   "bookmarks_search_hint": {
-    "message": "按 ↓ 浏览 · 按 Enter 打开"
+    "message": "/ 或 Ctrl+K · ↓ 浏览 · Enter 打开"
   },
   "bookmarks_search_label": {
     "message": "搜索书签"
@@ -1040,5 +1040,11 @@
   },
   "bookmarks_site_access_revoked": {
     "message": "已撤销网站访问权限。"
+  },
+  "bookmarks_site_access_status_off": {
+    "message": "网站访问已关闭。"
+  },
+  "bookmarks_backup_cancel": {
+    "message": "取消"
   }
 }

@@ -74,6 +74,12 @@ export function Results({
       end: Math.min(groups.length, windowed ? WINDOW_THRESHOLD : groups.length),
     });
   }, [resetKey, groups.length, windowed]);
+  useEffect(() => {
+    if (!focusedId) return;
+    document
+      .querySelector(`[data-bookmark-id="${CSS.escape(focusedId)}"]`)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [focusedId]);
 
   useEffect(() => {
     if (!windowed) {
@@ -165,11 +171,11 @@ export function Results({
                     focused ? "bg-raised ring-2 ring-accent" : ""
                   }`}
                 >
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 sm:flex-nowrap">
+                  <div className="flex items-start gap-2">
                     {onToggle && (
                       <input
                         type="checkbox"
-                        className={`mt-1 h-4 w-4 shrink-0 accent-link ${FOCUS}`}
+                        className={`mt-2 h-4 w-4 shrink-0 accent-link ${FOCUS}`}
                         checked={selected?.has(bookmark.id) ?? false}
                         aria-label={t("bookmarks_select_row", {
                           title: bookmarkDisplayTitle(bookmark),
@@ -179,13 +185,13 @@ export function Results({
                     )}
                     <span
                       aria-hidden="true"
-                      className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-tint text-heading font-semibold text-tint-ink sm:flex"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-tint text-body font-semibold text-tint-ink"
                     >
                       {Array.from(bookmark.host || bookmark.title)[0]?.toUpperCase() || (
                         <Icon name="bookmark" />
                       )}
                     </span>
-                    <div className="min-w-0 basis-full text-lead sm:ms-1 sm:flex-1">
+                    <div className="min-w-0 flex-1 text-lead">
                       <BookmarkLink bookmark={bookmark} />
                       {reason && <p className="mt-1 text-caption text-warn-ink">{reason}</p>}
                       <div className="mt-1 flex items-center gap-2 text-caption text-muted">
@@ -220,20 +226,22 @@ export function Results({
                       )}
                     </div>
                     {bookmark.dateAdded > 0 && (
-                      <span className="me-auto text-caption tabular-nums text-faint sm:me-2 sm:hidden lg:block">
+                      <span className="hidden text-caption tabular-nums text-faint lg:block">
                         {formatDateTime(bookmark.dateAdded, "date")}
                       </span>
                     )}
-                    <div className="ms-auto flex gap-0.5">
+                    <div className="flex shrink-0 gap-0.5">
                       {!reason && (
-                        <IconButton
-                          size="sm"
-                          aria-label={t("bookmarks_local_related")}
-                          title={t("bookmarks_local_related")}
-                          onClick={() => onReview({ bookmark, kind: "related" })}
-                        >
-                          <Icon name="link" />
-                        </IconButton>
+                        <span className="hidden sm:inline-flex">
+                          <IconButton
+                            size="sm"
+                            aria-label={t("bookmarks_local_related")}
+                            title={t("bookmarks_local_related")}
+                            onClick={() => onReview({ bookmark, kind: "related" })}
+                          >
+                            <Icon name="link" />
+                          </IconButton>
+                        </span>
                       )}
                       {supportsNote(bookmark.url) && !paused.has(bookmark.id) && (
                         <IconButton
@@ -361,7 +369,7 @@ export function Search({
         className={`h-12 w-full rounded-xl border border-line bg-raised pe-4 ps-11 text-lead text-ink placeholder:text-faint focus:bg-surface ${FOCUS}`}
       />
       {!query && (
-        <span className="pointer-events-none absolute end-4 hidden text-caption text-faint lg:block">
+        <span className="pointer-events-none absolute end-4 hidden text-caption text-faint md:block">
           {t("bookmarks_search_hint")}
         </span>
       )}

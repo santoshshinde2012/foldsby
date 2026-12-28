@@ -317,7 +317,7 @@
     }
   },
   "bookmarks_search_hint": {
-    "message": "↓ om te bladeren · Enter om te openen"
+    "message": "/ of Ctrl+K · ↓ bladeren · Enter openen"
   },
   "bookmarks_search_label": {
     "message": "Bladwijzers zoeken"
@@ -1064,5 +1064,11 @@
   },
   "bookmarks_site_access_revoked": {
     "message": "Sitetoegang is ingetrokken."
+  },
+  "bookmarks_site_access_status_off": {
+    "message": "Sitetoegang staat uit."
+  },
+  "bookmarks_backup_cancel": {
+    "message": "Annuleren"
   }
 }

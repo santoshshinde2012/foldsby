@@ -317,7 +317,7 @@
     }
   },
   "bookmarks_search_hint": {
-    "message": "↓ to browse · Enter to open"
+    "message": "/ or Ctrl+K · ↓ to browse · Enter to open"
   },
   "bookmarks_search_label": {
     "message": "Search bookmarks"
@@ -1064,5 +1064,11 @@
   },
   "bookmarks_site_access_revoked": {
     "message": "Site access was revoked."
+  },
+  "bookmarks_site_access_status_off": {
+    "message": "Site access is off."
+  },
+  "bookmarks_backup_cancel": {
+    "message": "Cancel"
   }
 }

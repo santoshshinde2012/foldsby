@@ -233,6 +233,16 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
         search.current?.focus();
         return;
       }
+      if (event.key === "Escape") {
+        if (drawer) {
+          setDrawer(false);
+          return;
+        }
+        if (selected.size) {
+          setSelected(new Set());
+          return;
+        }
+      }
       if (typingInField(event.target) && event.target !== results.current) return;
       const ids = visibleBookmarks.map((bookmark) => bookmark.id);
       if (!ids.length) return;
@@ -268,7 +278,7 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [visibleBookmarks, focusedId, data.folders]);
+  }, [visibleBookmarks, focusedId, data.folders, drawer, selected.size]);
 
   const views = [
     ["library", "search", t("bookmarks_assistant_find")],
@@ -350,17 +360,35 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
 
   return (
     <div className="mx-auto min-h-screen max-w-7xl md:flex">
-      <aside
-        className={`${compact && !drawer ? "hidden" : "flex"} flex-col gap-5 border-line bg-raised px-4 py-5 md:sticky md:top-0 md:flex md:h-screen md:w-64 md:shrink-0 md:border-e lg:w-72 lg:px-5 lg:py-7`}
-      >
-        <LibraryHeader
-          count={data.bookmarks.length}
-          compact={compact}
-          drawerOpen={drawer}
-          onToggleDrawer={() => setDrawer((open) => !open)}
+      {compact && drawer && (
+        <button
+          type="button"
+          aria-label={t("options_bookmarks_close_button")}
+          className="fixed inset-0 z-40 bg-ink/30 md:hidden"
+          onClick={() => setDrawer(false)}
         />
+      )}
+      <aside
+        className={`${
+          compact
+            ? drawer
+              ? "fixed inset-y-0 start-0 z-50 flex w-[min(20rem,88vw)] overflow-y-auto shadow-float md:static md:z-auto md:w-64 md:shadow-none lg:w-72"
+              : "hidden md:flex"
+            : "flex"
+        } flex-col gap-5 border-line bg-raised px-4 py-5 md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0 md:border-e lg:w-72 lg:px-5 lg:py-7`}
+      >
+        {!compact && (
+          <LibraryHeader
+            count={data.bookmarks.length}
+            compact={false}
+            drawerOpen={drawer}
+            onToggleDrawer={() => setDrawer((open) => !open)}
+          />
+        )}
         {nav}
-        <div className="hidden min-h-0 flex-1 overflow-y-auto p-1 md:block">
+        <div
+          className={`min-h-0 flex-1 overflow-y-auto p-1 ${compact ? "block" : "hidden md:block"}`}
+        >
           <h2 className="mb-2 px-2 text-micro font-semibold uppercase tracking-wide text-faint">
             {t("bookmarks_folders_nav_label")}
           </h2>
@@ -373,9 +401,9 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
         </div>
         {tools}
       </aside>
-      <main className="min-w-0 flex-1 px-4 pb-12 pt-5 sm:px-6 lg:px-10 lg:pt-7">
+      <main className="min-w-0 flex-1 px-3 pb-16 pt-3 sm:px-6 sm:pt-5 lg:px-10 lg:pt-7">
         {compact && (
-          <div className="mb-3 flex items-center gap-2">
+          <div className="mb-3">
             <LibraryHeader
               count={data.bookmarks.length}
               compact
@@ -385,11 +413,11 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
               <button
                 type="button"
                 aria-haspopup="dialog"
-                className={`ms-auto flex items-center gap-2 rounded-xl border border-line bg-canvas px-3 py-2 text-body font-medium hover:border-line-strong ${FOCUS}`}
+                aria-label={t("popup_tile_settings_title")}
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-canvas hover:border-line-strong ${FOCUS}`}
                 onClick={() => setSettings(true)}
               >
                 <Icon name="settings" />
-                {t("popup_tile_settings_title")}
               </button>
             </LibraryHeader>
           </div>
@@ -421,7 +449,7 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
             </option>
           ))}
         </select>
-        <div className="mt-3 flex flex-wrap items-center gap-2">
+        <div className="mt-3 flex items-center gap-2 overflow-x-auto pb-1">
           <label className="flex items-center gap-2 text-caption text-muted">
             {t("bookmarks_sort_label")}
             <select

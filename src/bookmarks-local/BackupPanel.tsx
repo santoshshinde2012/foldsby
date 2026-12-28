@@ -87,7 +87,11 @@ export function BackupPanel({ onChange }: { onChange: () => void }): JSX.Element
           : t("bookmarks_backup_never")}
       </p>
       {confirmImport && (
-        <div role="alertdialog" aria-label={t("bookmarks_backup_confirm")} className="space-y-2">
+        <div
+          role="alertdialog"
+          aria-label={t("bookmarks_backup_confirm")}
+          className="space-y-2 rounded-xl border border-line bg-warn-soft p-3"
+        >
           <p className="text-caption text-warn-ink">{t("bookmarks_backup_confirm")}</p>
           <div className="flex flex-wrap gap-2">
             <Button
@@ -99,7 +103,7 @@ export function BackupPanel({ onChange }: { onChange: () => void }): JSX.Element
               {t("bookmarks_backup_confirm_apply")}
             </Button>
             <Button size="sm" disabled={busy} onClick={() => setConfirmImport(null)}>
-              {t("bookmarks_bulk_clear")}
+              {t("bookmarks_backup_cancel")}
             </Button>
           </div>
         </div>

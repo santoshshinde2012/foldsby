@@ -258,7 +258,7 @@ export function BookmarkDialog({
             />
           )}
           <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-            {(target.kind === "manage" || bookmark.note) && (
+            {(target.kind === "manage" || (target.kind === "note" && bookmark.note)) && (
               <ConfirmActions
                 armed={remove.armed}
                 busy={busy}
@@ -309,7 +309,7 @@ export function BookmarkDialog({
                         )
                 }
               >
-                {target.kind === "note" ? t("bookmarks_local_save") : t("bookmarks_rename")}
+                {target.kind === "manage" ? t("bookmarks_rename") : t("bookmarks_local_save")}
               </Button>
             )}
           </div>

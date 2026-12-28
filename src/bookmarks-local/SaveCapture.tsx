@@ -23,11 +23,12 @@ export function SaveCapture({
     const read = () => {
       void recentSave().then((value) => setBookmarkId(value?.id ?? null));
     };
-    chrome.storage.session.onChanged.addListener((changes) => {
+    const onStorage = (changes: Record<string, chrome.storage.StorageChange>) => {
       if (changes[SAVE_KEY]) read();
-    });
+    };
+    chrome.storage.session.onChanged.addListener(onStorage);
     read();
-    return () => undefined;
+    return () => chrome.storage.session.onChanged.removeListener(onStorage);
   }, []);
   const bookmark = data.bookmarks.find((item) => item.id === bookmarkId);
   if (!bookmark || !isWebUrl(bookmark.url)) return null;
@@ -49,30 +50,35 @@ export function SaveCapture({
     }
   }
   return (
-    <section aria-label={t("bookmarks_save_capture")} className="space-y-2">
+    <section
+      aria-label={t("bookmarks_save_capture")}
+      className="space-y-2 rounded-xl border border-line bg-raised p-3"
+    >
       <p className="text-caption font-medium text-ink">{t("bookmarks_save_capture")}</p>
       <input
         aria-label={t("bookmarks_save_note")}
-        className={`w-full rounded-xl border border-line bg-surface p-2 text-body ${FOCUS}`}
+        className={`h-9 w-full rounded-lg border border-line bg-surface px-2 text-caption ${FOCUS}`}
         value={note}
         maxLength={1200}
         placeholder={t("bookmarks_save_note")}
         onChange={(event) => setNote(event.target.value)}
       />
-      <input
-        aria-label={t("bookmarks_tags")}
-        className={`w-full rounded-xl border border-line bg-surface p-2 text-body ${FOCUS}`}
-        value={tags}
-        placeholder={t("bookmarks_tags_placeholder")}
-        onChange={(event) => setTags(event.target.value)}
-      />
-      <Button
-        size="sm"
-        disabled={busy || (!note.trim() && !tags.trim())}
-        onClick={() => void save()}
-      >
-        {t("bookmarks_save_capture_save")}
-      </Button>
+      <div className="flex gap-2">
+        <input
+          aria-label={t("bookmarks_tags")}
+          className={`h-9 min-w-0 flex-1 rounded-lg border border-line bg-surface px-2 text-caption ${FOCUS}`}
+          value={tags}
+          placeholder={t("bookmarks_tags_placeholder")}
+          onChange={(event) => setTags(event.target.value)}
+        />
+        <Button
+          size="sm"
+          disabled={busy || (!note.trim() && !tags.trim())}
+          onClick={() => void save()}
+        >
+          {t("bookmarks_save_capture_save")}
+        </Button>
+      </div>
       {saved && (
         <p role="status" className="text-caption text-muted">
           {t("components_flash_saved")}

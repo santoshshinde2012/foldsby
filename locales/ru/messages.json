@@ -349,7 +349,7 @@
     }
   },
   "bookmarks_search_hint": {
-    "message": "↓ — просмотр · Enter — открыть"
+    "message": "/ или Ctrl+K · ↓ листать · Enter открыть"
   },
   "bookmarks_search_label": {
     "message": "Поиск закладок"
@@ -1096,5 +1096,11 @@
   },
   "bookmarks_site_access_revoked": {
     "message": "Доступ к сайтам отозван."
+  },
+  "bookmarks_site_access_status_off": {
+    "message": "Доступ к сайтам выключен."
+  },
+  "bookmarks_backup_cancel": {
+    "message": "Отмена"
   }
 }

@@ -333,7 +333,7 @@
     }
   },
   "bookmarks_search_hint": {
-    "message": "↓ para explorar · Intro para abrir"
+    "message": "/ o Ctrl+K · ↓ para recorrer · Intro para abrir"
   },
   "bookmarks_search_label": {
     "message": "Buscar marcadores"
@@ -1080,5 +1080,11 @@
   },
   "bookmarks_site_access_revoked": {
     "message": "Se revocó el acceso a sitios."
+  },
+  "bookmarks_site_access_status_off": {
+    "message": "El acceso a sitios está desactivado."
+  },
+  "bookmarks_backup_cancel": {
+    "message": "Cancelar"
   }
 }

@@ -317,7 +317,7 @@
     }
   },
   "bookmarks_search_hint": {
-    "message": "↓ zum Durchblättern · Enter zum Öffnen"
+    "message": "/ oder Strg+K · ↓ zum Blättern · Eingabe zum Öffnen"
   },
   "bookmarks_search_label": {
     "message": "Lesezeichen durchsuchen"
@@ -1064,5 +1064,11 @@
   },
   "bookmarks_site_access_revoked": {
     "message": "Website-Zugriff wurde widerrufen."
+  },
+  "bookmarks_site_access_status_off": {
+    "message": "Website-Zugriff ist aus."
+  },
+  "bookmarks_backup_cancel": {
+    "message": "Abbrechen"
   }
 }

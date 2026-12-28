@@ -349,7 +349,7 @@
     }
   },
   "bookmarks_search_hint": {
-    "message": "↓ – przeglądaj · Enter – otwórz"
+    "message": "/ lub Ctrl+K · ↓ przeglądaj · Enter otwórz"
   },
   "bookmarks_search_label": {
     "message": "Szukaj zakładek"
@@ -1096,5 +1096,11 @@
   },
   "bookmarks_site_access_revoked": {
     "message": "Dostęp do witryn został cofnięty."
+  },
+  "bookmarks_site_access_status_off": {
+    "message": "Dostęp do witryn jest wyłączony."
+  },
+  "bookmarks_backup_cancel": {
+    "message": "Anuluj"
   }
 }
