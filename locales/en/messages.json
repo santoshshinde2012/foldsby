@@ -263,6 +263,22 @@
   "bookmarks_save_keep": {
     "message": "Keep here"
   },
+  "bookmarks_save_content": {
+    "message": "Other bookmarks here mention “$term$”.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_keywords": {
+    "message": "This folder’s keywords include “$term$”.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
   "bookmarks_save_learned": {
     "message": "Based on your previous choices."
   },
@@ -285,6 +301,14 @@
   },
   "bookmarks_save_name": {
     "message": "The folder name matches this page."
+  },
+  "bookmarks_save_path": {
+    "message": "Other bookmarks here share the path “$path$”.",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
   },
   "bookmarks_save_replace_undo": {
     "message": "Keep my previous move and replace its Undo."

@@ -1102,5 +1102,29 @@
   },
   "bookmarks_backup_cancel": {
     "message": "Anuluj"
+  },
+  "bookmarks_save_content": {
+    "message": "Inne zakładki tutaj wspominają „$term$”.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_keywords": {
+    "message": "Słowa kluczowe tego folderu zawierają „$term$”.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_path": {
+    "message": "Inne zakładki tutaj mają wspólną ścieżkę „$path$”.",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -1070,5 +1070,29 @@
   },
   "bookmarks_backup_cancel": {
     "message": "Annuleren"
+  },
+  "bookmarks_save_content": {
+    "message": "Andere bladwijzers hier vermelden “$term$”.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_keywords": {
+    "message": "De trefwoorden van deze map bevatten “$term$”.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_path": {
+    "message": "Andere bladwijzers hier delen het pad “$path$”.",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
   }
 }

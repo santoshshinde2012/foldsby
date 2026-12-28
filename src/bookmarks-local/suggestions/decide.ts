@@ -1,7 +1,7 @@
 import type { TidyUndo } from "../../lib/bookmarks/tidy";
 import { fileBookmark } from "../moves";
 import { applyDecision, type Decision } from "./approval";
-import { learnChoice } from "./learning";
+import { learnChoice, missChoice } from "./learning";
 import { recentSave, rememberSave, suggestionsEnabled, withSaveLock, type Review } from "./session";
 
 export type { Decision } from "./approval";
@@ -11,6 +11,7 @@ const operations = {
   current: recentSave,
   enabled: suggestionsEnabled,
   learn: learnChoice,
+  miss: missChoice,
   move: fileBookmark,
   clear: () => rememberSave(null),
 };

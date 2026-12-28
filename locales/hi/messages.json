@@ -1070,5 +1070,29 @@
   },
   "bookmarks_backup_cancel": {
     "message": "रद्द करें"
+  },
+  "bookmarks_save_content": {
+    "message": "यहाँ के अन्य बुकमार्क में “$term$” का उल्लेख है।",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_keywords": {
+    "message": "इस फ़ोल्डर के कीवर्ड में “$term$” शामिल है।",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_path": {
+    "message": "यहाँ के अन्य बुकमार्क पथ “$path$” साझा करते हैं।",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
   }
 }

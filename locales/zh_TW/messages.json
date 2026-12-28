@@ -1046,5 +1046,29 @@
   },
   "bookmarks_backup_cancel": {
     "message": "取消"
+  },
+  "bookmarks_save_content": {
+    "message": "此資料夾中的其他書籤提到了「$term$」。",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_keywords": {
+    "message": "此資料夾的關鍵字包含「$term$」。",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_path": {
+    "message": "此資料夾中的其他書籤共用路徑「$path$」。",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -1070,5 +1070,29 @@
   },
   "bookmarks_backup_cancel": {
     "message": "Abbrechen"
+  },
+  "bookmarks_save_content": {
+    "message": "Andere Lesezeichen hier erwähnen „$term$“.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_keywords": {
+    "message": "Die Stichwörter dieses Ordners enthalten „$term$“.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_path": {
+    "message": "Andere Lesezeichen hier teilen den Pfad „$path$“.",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
   }
 }

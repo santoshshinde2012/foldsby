@@ -1134,5 +1134,29 @@
   },
   "bookmarks_backup_cancel": {
     "message": "إلغاء"
+  },
+  "bookmarks_save_content": {
+    "message": "تشير إشارات مرجعية أخرى هنا إلى «$term$».",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_keywords": {
+    "message": "تتضمن كلمات هذا المجلد المفتاحية «$term$».",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_path": {
+    "message": "تشترك إشارات مرجعية أخرى هنا في المسار «$path$».",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
   }
 }

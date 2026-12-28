@@ -1102,5 +1102,29 @@
   },
   "bookmarks_backup_cancel": {
     "message": "Отмена"
+  },
+  "bookmarks_save_content": {
+    "message": "Другие закладки здесь упоминают «$term$».",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_keywords": {
+    "message": "Ключевые слова этой папки включают «$term$».",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_path": {
+    "message": "Другие закладки здесь используют путь «$path$».",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
   }
 }

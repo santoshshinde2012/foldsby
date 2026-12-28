@@ -1046,5 +1046,29 @@
   },
   "bookmarks_backup_cancel": {
     "message": "キャンセル"
+  },
+  "bookmarks_save_content": {
+    "message": "このフォルダの他のブックマークに「$term$」が含まれています。",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_keywords": {
+    "message": "このフォルダのキーワードに「$term$」が含まれています。",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_path": {
+    "message": "このフォルダの他のブックマークがパス「$path$」を共有しています。",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
   }
 }

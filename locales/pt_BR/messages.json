@@ -1086,5 +1086,29 @@
   },
   "bookmarks_backup_cancel": {
     "message": "Cancelar"
+  },
+  "bookmarks_save_content": {
+    "message": "Outros favoritos daqui mencionam “$term$”.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_keywords": {
+    "message": "As palavras-chave desta pasta incluem “$term$”.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_path": {
+    "message": "Outros favoritos daqui compartilham o caminho “$path$”.",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
   }
 }

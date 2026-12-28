@@ -36,12 +36,16 @@ export function suggestedSearches(recent: readonly ManagerBookmark[]): string[] 
     seen.add(key);
 
     const title = bookmark.title.slice(0, 256).replace(/https?:\/\/\S+/gi, "");
-    const context = deriveBookmarkContext(title, url.origin);
+    const context = deriveBookmarkContext(
+      `${title} ${(bookmark.tags ?? []).join(" ")}`,
+      bookmark.url,
+    );
     const page: ManagerBookmark = {
       id: bookmark.id,
       title,
       host: context.host,
-      url: url.origin,
+      url: `${url.origin}${url.pathname}`,
+      ...(bookmark.tags?.length ? { tags: bookmark.tags } : {}),
       folderName: "",
       folderPath: "",
       parentId: "",

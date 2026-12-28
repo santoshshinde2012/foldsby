@@ -1086,5 +1086,29 @@
   },
   "bookmarks_backup_cancel": {
     "message": "Annulla"
+  },
+  "bookmarks_save_content": {
+    "message": "Altri segnalibri qui menzionano “$term$”.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_keywords": {
+    "message": "Le parole chiave di questa cartella includono “$term$”.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_path": {
+    "message": "Altri segnalibri qui condividono il percorso “$path$”.",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
   }
 }

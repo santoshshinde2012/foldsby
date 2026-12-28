@@ -37,8 +37,10 @@ the toolbar icon.
   matching. Learned destinations are protected. Folders with keywords can
   receive suggestions while staying in place. For pages without a clear
   destination, Foldsby compares these clues with a built-in vocabulary and
-  patterns in neighboring folders. The comparison runs in memory. It never
-  loads the saved pages or downloads a model. Topic review cannot change
+  patterns in neighboring folders. A leftover one-bookmark folder can also
+  use the same local folder ranker as a new save, including notes, tags, and
+  folder keywords already stored on this device. The comparison runs in memory.
+  It never loads the saved pages or downloads a model. Topic review cannot change
   bookmarks, folders or search keywords. Applying a move, merge or empty-folder
   suggestion is a separate confirmed action. Empty folders are removed only
   after an extra confirmation.
@@ -46,11 +48,17 @@ the toolbar icon.
   notes and your folder keywords. Keywords help find bookmarks in a folder and
   its subfolders. Foldsby does not keep a search history.
 - **Folder choices.** Foldsby learns from approved moves and choices such as
-  **Keep here** in an eligible folder. A folder rename can update related
-  preferences. With **Suggest folders on save** enabled, the first folder
-  change within two minutes of a new save can also teach a preference.
-  Chrome does not identify who made the change, so moves by Chrome Sync or
-  another extension can count.
+  **Keep here** in an eligible folder. Keeping a bookmark, or moving it to a
+  folder other than the one suggested, records that the suggested folder was
+  not the right choice. A folder rename can update related preferences. With
+  **Suggest folders on save** enabled, the first folder change within two
+  minutes of a new save can also teach a preference. Chrome does not identify
+  who made the change, so moves by Chrome Sync or another extension can count.
+- **Save suggestions.** To suggest a folder, Foldsby compares the new
+  bookmark’s title, site, and URL path with folders you already have. It can
+  also use notes, tags, folder keywords, and opt-in page descriptions already
+  stored on this device. It does not read form fields, visit the page again,
+  or use nearby tabs.
 
 ## Background operation and site access
 

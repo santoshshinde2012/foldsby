@@ -8,7 +8,10 @@ export function reviewedFolders(data: ManagerData, source: Review["source"]) {
   return data.folders.filter((folder) => canFileIn(source, folder) && eligibleDestination(folder));
 }
 
-export function reason({ reason, evidence }: Review["proposal"]): string {
+export function reason({
+  reason,
+  evidence,
+}: Pick<NonNullable<Review["proposal"]>, "reason" | "evidence">): string {
   switch (reason) {
     case "site":
       return t("bookmarks_save_site", { site: evidence });
@@ -18,5 +21,11 @@ export function reason({ reason, evidence }: Review["proposal"]): string {
       return t("bookmarks_save_name");
     case "learned":
       return t("bookmarks_save_learned");
+    case "content":
+      return t("bookmarks_save_content", { term: evidence });
+    case "path":
+      return t("bookmarks_save_path", { path: evidence });
+    case "keywords":
+      return t("bookmarks_save_keywords", { term: evidence });
   }
 }

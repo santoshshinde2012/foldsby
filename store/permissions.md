@@ -10,7 +10,7 @@ when a feature needs it.
 
 ## bookmarks
 
-> Foldsby reads the bookmark tree after consent to search titles, URLs, folders and save dates, detect duplicates, and recommend folders. In Settings, Foldsby analyzes recurring bookmark titles and site names locally to suggest more specific folder names, moves into existing folders and search keywords. It shows a preview before making any change. It listens for saves and changes so suggestions stay current and can learn from filing corrections. It uses Chrome’s bookmark API to apply user-approved moves, folder reorganizations, cleanup, renames, bookmark deletions and Undo.
+> Foldsby reads the bookmark tree after consent to search titles, URLs, folders and save dates, detect duplicates, and recommend folders. Save suggestions can also use notes, tags, folder keywords, and optional page descriptions already stored on the device. In Settings, Foldsby analyzes recurring bookmark titles and site names locally to suggest more specific folder names, moves into existing folders and search keywords. It shows a preview before making any change. It listens for saves and changes so suggestions stay current and can learn from filing corrections. It uses Chrome’s bookmark API to apply user-approved moves, folder reorganizations, cleanup, renames, bookmark deletions and Undo.
 
 ## storage
 

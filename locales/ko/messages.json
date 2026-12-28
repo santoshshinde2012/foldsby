@@ -1046,5 +1046,29 @@
   },
   "bookmarks_backup_cancel": {
     "message": "취소"
+  },
+  "bookmarks_save_content": {
+    "message": "이 폴더의 다른 북마크에 “$term$”이(가) 있습니다.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_keywords": {
+    "message": "이 폴더의 키워드에 “$term$”이(가) 있습니다.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_path": {
+    "message": "이 폴더의 다른 북마크가 경로 “$path$”을(를) 공유합니다.",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
   }
 }
