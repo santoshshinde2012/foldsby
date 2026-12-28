@@ -676,7 +676,7 @@
     "message": "正在這部裝置上分析書籤…"
   },
   "organize_intro": {
-    "message": "建議是根據常見主題、網站和標題中重複出現的詞彙產生的。請取消勾選想略過的變更。"
+    "message": "建議是根據常見主題、網站和標題中重複出現的詞彙產生的。如果網站網域能確認品牌簡稱，Foldsby 也可能建議更完整的名稱和搜尋關鍵字。只根據一個書籤提出的建議預設不勾選。"
   },
   "organize_analyzed": {
     "message": "已分析的書籤數"
@@ -688,7 +688,7 @@
     "message": "目前沒有明確的建議"
   },
   "organize_empty": {
-    "message": "Foldsby 會找出不同網頁之間的共通點。您仍可自行編輯名稱、位置和關鍵字。"
+    "message": "Foldsby 會找出不同網頁的共通點，並比對品牌簡稱和網站網域。您仍可手動編輯資料夾名稱、位置和關鍵字。"
   },
   "organize_all": {
     "message": "全選"
@@ -824,6 +824,9 @@
   },
   "cleanup_evidence": {
     "message": "這個網頁的主題在資料夾中經常出現。"
+  },
+  "cleanup_shortcuts": {
+    "message": "每個資料夾都以網站命名，且只包含該網站的首頁。"
   },
   "cleanup_cluster": {
     "message": "這些網頁來自不同網站，但有共同的主題。"
@@ -987,6 +990,12 @@
   },
   "bookmarks_bulk_move": {
     "message": "移動所選"
+  },
+  "bookmarks_bulk_empty": {
+    "message": "移動後將不再含有書籤的資料夾"
+  },
+  "bookmarks_bulk_confirm_move": {
+    "message": "仍要移動"
   },
   "bookmarks_bulk_tag": {
     "message": "新增標籤"

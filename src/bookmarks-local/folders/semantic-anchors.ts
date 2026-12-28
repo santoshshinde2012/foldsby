@@ -1,7 +1,14 @@
-import { tokenize } from "../../shared/bookmarks";
+import { TOPIC_LEXICON, tokenize } from "../../shared/bookmarks";
 import type { SingleSignals } from "./single-signals";
 import type { TopicMatch } from "./concept-space";
 import { channels, type Channel } from "./single-topics";
+
+const subjectWords = new Set(
+  TOPIC_LEXICON.flatMap((t) => tokenize(t.topic)).filter((t) => t.length > 2),
+);
+export function conflictingSubjects(page: SingleSignals) {
+  return [...page.title].filter((word) => subjectWords.has(word)).length >= 2;
+}
 
 // Some common words (e.g. "drive") acquire a specific meaning only in
 // combination. Require a title clue and corroboration in the indicated
@@ -23,6 +30,34 @@ function anchor(
 const same = ["title"] as const;
 const repeated = ["path", "host"] as const;
 const rules = [
+  anchor(
+    "Virtualization",
+    "virtualbox vmware vagrant hypervisor",
+    "error failed installation startup configuration",
+    same,
+  ),
+  anchor(
+    "Software design",
+    "constructor",
+    "refactoring antipattern dependency injection initialization",
+    same,
+  ),
+  anchor(
+    "Web security",
+    "localstorage sessionstorage",
+    "token jwt authentication credential xss",
+    same,
+  ),
+  anchor("Productivity", "focused focus", "accomplish task concentration timer distraction", same),
+  anchor("Entertainment", "reality", "show television", same),
+  anchor("Product feedback", "feedback", "beta product survey", same),
+  anchor("Video playback", "player", "playback streaming learning", same),
+  anchor(
+    "Online stores",
+    "shopify woocommerce magento",
+    "merchant checkout storefront ecommerce token",
+    same,
+  ),
   anchor("Time tracking", "time", "tracker tracking timesheet", same),
   anchor("Cloud storage", "drive", "google icloud proton", same),
   anchor(
@@ -57,7 +92,8 @@ const repos = new Map([
 const chatRoute = new Set(tokenize("archives messages channels threads client"));
 const learning = new Set(tokenize("tutorial docs documentation learn guide"));
 
-export function activity(page: SingleSignals): TopicMatch | undefined {
+type Activity = TopicMatch & { clues: Channel[] };
+export function activity(page: SingleSignals): Activity | undefined {
   if (page.domain === "play.google.com" && page.path.has("apps"))
     return { topic: "Mobile", reason: "service", clues: ["host", "path"] };
   const brand = repos.get(page.domain);
@@ -65,7 +101,7 @@ export function activity(page: SingleSignals): TopicMatch | undefined {
     return { topic: "Code repositories", reason: "service", clues: ["title", "host"] };
   if (/^[a-z0-9-]+\.slack\.com$/u.test(page.domain) && [...page.path].some((w) => chatRoute.has(w)))
     return { topic: "Team chat", reason: "service", clues: ["host", "path"] };
-  let match: TopicMatch | undefined;
+  let match: Activity | undefined;
   for (const rule of rules) {
     if (![...rule.focus].some((w) => page.title.has(w))) continue;
     const field = rule.fields.find((f) => [...rule.context].some((w) => page[f].has(w)));
@@ -78,6 +114,27 @@ export function activity(page: SingleSignals): TopicMatch | undefined {
     };
   }
   return match;
+}
+
+// These are read-only hints. A hosting provider describes the deployment,
+// not what the tenant does. Keep tenant names out of labels and evidence.
+export function environmentHint(page: SingleSignals): TopicMatch | undefined {
+  const { domain, title, path } = page;
+  if (/^[a-z0-9-]+\.(?:firebaseapp\.com|web\.app|netlify\.app|vercel\.app)$/u.test(domain))
+    return { topic: "Hosted apps", reason: "service", clues: ["host"] };
+  if (!title.size && /^[a-z0-9-]+\.(?:staging|preprod)\.[a-z0-9-]+\.[a-z]+$/u.test(domain))
+    return { topic: "Staging sites", reason: "related", clues: ["host"] };
+  if (title.has("online") && /(?:^|\.)[a-z-]+insurance\.[a-z]+$/u.test(domain))
+    return { topic: "Insurance", reason: "related", clues: ["title", "host"] };
+  if (title.has("days") && title.has("off") && /^(?:[a-z-]*daysoff|timeoff)\.[a-z]+$/u.test(domain))
+    return { topic: "Time off", reason: "related", clues: ["title", "host"] };
+  if (
+    title.has("constructor") &&
+    path.has("constructor") &&
+    (path.has("code") || path.has("refactoring"))
+  )
+    return { topic: "Software design", reason: "related", clues: ["title", "path"] };
+  return;
 }
 
 export function teachingPath(page: SingleSignals) {

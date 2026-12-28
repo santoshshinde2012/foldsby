@@ -708,7 +708,7 @@
     "message": "A analisar os marcadores neste dispositivo…"
   },
   "organize_intro": {
-    "message": "As sugestões baseiam-se em temas, sites e palavras recorrentes nos títulos. Desmarque as alterações que pretende ignorar."
+    "message": "As sugestões baseiam-se em temas, sites e palavras recorrentes nos títulos. Se o domínio confirmar o nome abreviado de uma marca, o Foldsby pode sugerir um nome mais completo e termos de pesquisa. As sugestões baseadas num único marcador não vêm pré-selecionadas."
   },
   "organize_analyzed": {
     "message": "Marcadores analisados"
@@ -720,7 +720,7 @@
     "message": "Ainda não há sugestões claras"
   },
   "organize_empty": {
-    "message": "O Foldsby procura padrões em páginas diferentes. Pode continuar a editar nomes, localizações e palavras-chave manualmente."
+    "message": "O Foldsby procura semelhanças entre páginas e compara os nomes abreviados das marcas com os domínios dos sites. Pode editar os nomes, as localizações e as palavras-chave das pastas."
   },
   "organize_all": {
     "message": "Selecionar tudo"
@@ -856,6 +856,9 @@
   },
   "cleanup_evidence": {
     "message": "A página aborda um tema recorrente nesta pasta."
+  },
+  "cleanup_shortcuts": {
+    "message": "Cada pasta tem o nome de um site e contém apenas a respetiva página inicial."
   },
   "cleanup_cluster": {
     "message": "Estas páginas de sites diferentes têm um tema em comum."
@@ -1027,6 +1030,12 @@
   },
   "bookmarks_bulk_move": {
     "message": "Mover selecionados"
+  },
+  "bookmarks_bulk_empty": {
+    "message": "Pastas que ficarão sem marcadores após a alteração"
+  },
+  "bookmarks_bulk_confirm_move": {
+    "message": "Mover na mesma"
   },
   "bookmarks_bulk_tag": {
     "message": "Adicionar etiqueta"

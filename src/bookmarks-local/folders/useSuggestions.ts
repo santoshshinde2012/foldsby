@@ -1,12 +1,16 @@
 import { useMemo } from "react";
+import { learnedFolderNames } from "../../lib/bookmarks/db";
 import { uiLanguage } from "../../i18n";
 import type { LibraryData } from "../library-data";
 import { analyzeLibrary, fields, selectionKey, type Recommendation } from "./analysis";
 
 import { useFolderScan } from "./useFolderScan";
 
-function scan(snapshot: LibraryData, checkpoint: () => Promise<void>): Promise<Recommendation[]> {
-  return analyzeLibrary(snapshot, uiLanguage(), checkpoint);
+async function scan(
+  snapshot: LibraryData,
+  checkpoint: () => Promise<void>,
+): Promise<Recommendation[]> {
+  return analyzeLibrary(snapshot, uiLanguage(), checkpoint, await learnedFolderNames());
 }
 
 export function useSuggestions(snapshot: LibraryData) {

@@ -81,3 +81,59 @@ it("rejects self-merges and destinations outside the reviewed sibling scope", ()
     ).toThrow("stale");
   }
 });
+
+function nested(withPage = false) {
+  type Node = chrome.bookmarks.BookmarkTreeNode;
+  const folder = (id: string, parentId: string, children: Node[] = []): Node => ({
+    id,
+    parentId,
+    title: id,
+    syncing: false,
+    children,
+  });
+  const page = { id: "page", parentId: "a", title: "Page", url: "https://a.test", syncing: false };
+  const children = [folder("a", "user", withPage ? [page] : []), folder("b", "user")];
+  return projectTree([folder("bar", "0", [folder("user", "bar", children)])]);
+}
+
+it("rejects a stale combined removal of every nested child but still allows a safe subset", () => {
+  const data = nested();
+  const rows = ["a", "b"].map((source) => ({ kind: "empty", source, reason: "vacant" }) as const);
+  expect(() => planCleanup(data, rows, new Set(["a", "b"]))).toThrow("stale");
+  for (const id of ["a", "b"])
+    expect(planCleanup(data, rows, new Set([id])).operations).toEqual([{ type: "remove", id }]);
+});
+
+it("rejects an empty row that conflicts with a merge destination in either order", () => {
+  const data = nested(true);
+  const rows = [
+    { kind: "merge", source: "a", target: "b", reason: "names" },
+    { kind: "empty", source: "b", reason: "vacant" },
+  ] as const;
+  for (const order of [rows, [...rows].reverse()])
+    expect(() => planCleanup(data, order, new Set(["a", "b"]))).toThrow("stale");
+});
+
+it("can replace the only remaining source folder with a direct page or a new collection", () => {
+  const data = nested(true);
+  const selected = new Set(["a", "b"]);
+  const pages = planCleanup(
+    data,
+    [
+      { kind: "single", source: "a", target: "user", reason: "parent" },
+      { kind: "empty", source: "b", reason: "vacant" },
+    ],
+    selected,
+  );
+  expect(pages.operations).toEqual([
+    { type: "move", id: "page", parentId: "user" },
+    { type: "remove", id: "a" },
+    { type: "remove", id: "b" },
+  ]);
+  const grouped = planCleanup(
+    data,
+    [{ kind: "single", source: "a", companions: ["b"], name: "Shelf", reason: "family" }],
+    selected,
+  );
+  expect(grouped.operations[0]).toMatchObject({ type: "create", parentId: "user" });
+});

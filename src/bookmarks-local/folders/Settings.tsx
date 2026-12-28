@@ -4,7 +4,7 @@ import { Button, IconButton } from "../../components/ui/Button";
 import { formatNumber, t } from "../../i18n";
 import type { LibraryData } from "../library-data";
 import { Preferences } from "../suggestions/Preferences";
-import { selectedDrafts } from "./analysis";
+import { initiallySkipped, selectedDrafts } from "./analysis";
 import { useSuggestions } from "./useSuggestions";
 import { FolderEditor } from "./FolderEditor";
 import { applyBatch, undoBatch, type AppliedBatch } from "./changes";
@@ -122,6 +122,13 @@ export function Settings({
           await applyBatch({
             snapshot: snapshot.folders,
             evidence: assisted ? snapshot.bookmarks : undefined,
+            singletons: new Map(
+              rows.flatMap((row) =>
+                assisted && row.pages === 1 && row.name && drafts.has(row.id)
+                  ? [[row.id, row.name] as const]
+                  : [],
+              ),
+            ),
             edits,
             contexts: snapshot.contexts,
             keywords,
@@ -297,7 +304,7 @@ export function Settings({
                   variant={keys.length ? "primary" : "secondary"}
                   leadingIcon={<Icon name="sparkles" />}
                   onClick={() => {
-                    choose(new Set());
+                    choose(initiallySkipped(rows));
                     setPage("suggest");
                   }}
                 >

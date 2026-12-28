@@ -71,7 +71,7 @@ content, browsing history, remote model or persistent analysis cache is involved
   canonical URL identifies duplicate pages within that folder. Titles and
   hostnames supply the evidence. Personal notes and URL paths or queries
   do not supply keywords.
-- A subject needs two or more distinct pages and at least two thirds support.
+- Replacing a generic name requires two or more distinct pages and at least two thirds support.
   A repeated two-word phrase must occur in that order in the titles. Tied
   words alone cannot replace a folder name. The collector retains candidate
   terms with at least two votes and one fifth support for later matching.
@@ -81,6 +81,13 @@ content, browsing history, remote model or persistent analysis cache is involved
   added together. [Naming](../src/bookmarks-local/folders/naming.ts) handles
   version spacing and redundant words. Direct votes cannot specialize a
   generic branch that has children or would receive them.
+- [Brand expansion](../src/bookmarks-local/folders/brand-folders.ts)
+  checks a short uppercase name against an exact brand and sector on one
+  landing page. It excludes ambiguous labels, account paths, competing
+  titles, learned destinations, existing keywords and managed nodes.
+  Only curated terms can be added. Name and keyword suggestions start
+  unchecked. Applying either rechecks protected paths under the operation
+  lock alongside the usual tree and evidence checks.
 - [Parent selection](../src/bookmarks-local/folders/structure.ts) can group
   loose leaves under a broader subject or a single existing reference folder.
   A versioned subject can move its subtree under its exact sibling, provided
@@ -137,6 +144,19 @@ read-only. The other groups use a separate cleanup planner.
   Specific subjects precede broader ones from the filing hierarchy. Only
   built-in names can be proposed. The review shows evidence types and related
   subjects without persisting the analysis or displaying raw path tokens.
+  A small set of activities can support groups across sites. The shortcut
+  rule requires a matching folder name, site label, short title and bare
+  homepage URL. A query, fragment or deep link disqualifies it.
+- [Complementary subjects](../src/bookmarks-local/folders/complementary-groups.ts)
+  get a final pass after specific and broader collections. Two different
+  subjects from a fixed group and independent sites must agree in one
+  parent and sync scope. An existing collection, reserved destination or
+  ambiguous page cannot supply the missing evidence. A hosting environment
+  requires the exact site label on the folder. Redacted routes supply no
+  evidence. Only a known service independently confirmed by a matching site
+  label can qualify on a redacted route. Deployment hints alone cannot
+  identify what a project does. The planner can only wrap these siblings
+  in a new collection, leaving the individual pages in place.
 
 - [Topic review](../src/bookmarks-local/folders/semantic-review.ts) considers
   only eligible singletons left after placement. The review type carries a
@@ -160,6 +180,12 @@ read-only. The other groups use a separate cleanup planner.
 Cleanup starts with nothing selected. Changing the group or filter clears
 selection and any pending confirmation. Only checked rows in the displayed
 results reach the [planner](../src/bookmarks-local/folders/cleanup-plan.ts).
+[Child retention](../src/bookmarks-local/folders/retain-children.ts)
+keeps a child under each affected user folder, with a populated branch
+when the parent previously had bookmarks. It ignores incoming moves so
+that deselecting another suggestion cannot break the guarantee. Cleanup
+checks the selected plan and compares live siblings before nested removal.
+
 The preview lists paths, affected bookmarks and folders to remove. Removing
 any folder takes a second confirmation, including a source emptied by a merge
 or bookmark move. Creating a collection instead moves the source folders
@@ -219,6 +245,18 @@ index per permanent root. It shares the preference, vote and name policies
 and checks unique keyword matches. The current query limits which bookmarks
 are reviewed. The full snapshot supplies evidence, excluding the page under
 review and conflicting copies.
+
+Filing evaluates the whole source before filtering the displayed moves. If
+every bookmark in a leaf could leave, it keeps the best match to the source
+name, including ties. A descendant bookmark also keeps a branch populated.
+Empty subfolders do not count. A partial scan with insufficient evidence
+withholds moves from that branch. The write path checks the live tree again
+under the operation lock before accepting a filing proposal. Permanent save
+roots are exempt. A manual move shows the affected paths. Bulk approval
+also checks the target, bookmark identities and confirmed paths against a
+new snapshot. The lock serializes Foldsby operations. Chrome can still
+change the tree between a final check and a native write.
+
 Titles and addresses are data. Foldsby never downloads the bookmarked page
 to classify it. Nearby tabs are unused because that would need a broader
 tabs permission. See [suggestion ranking](suggestion-ranking.md).

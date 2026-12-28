@@ -676,7 +676,7 @@
     "message": "正在本机分析书签…"
   },
   "organize_intro": {
-    "message": "建议基于常见主题、网站和标题中反复出现的词语。取消勾选您想跳过的更改。"
+    "message": "建议基于常见主题、网站和标题中反复出现的词语。如果网站域名能确认品牌简称，Foldsby 还可能建议更完整的名称和搜索关键词。仅依据一个书签生成的建议默认不勾选。"
   },
   "organize_analyzed": {
     "message": "已分析的书签数"
@@ -688,7 +688,7 @@
     "message": "暂时没有明确的建议"
   },
   "organize_empty": {
-    "message": "Foldsby 会在不同网页之间查找共同点。您仍可自行编辑名称、位置和关键词。"
+    "message": "Foldsby 会查找不同网页的共同点，并将品牌简称与网站域名进行比对。您仍可手动编辑文件夹名称、位置和关键词。"
   },
   "organize_all": {
     "message": "全选"
@@ -824,6 +824,9 @@
   },
   "cleanup_evidence": {
     "message": "此网页的主题在该文件夹中经常出现。"
+  },
+  "cleanup_shortcuts": {
+    "message": "每个文件夹都以网站命名，且只包含该网站的首页。"
   },
   "cleanup_cluster": {
     "message": "这些网页来自不同网站，但有共同的主题。"
@@ -987,6 +990,12 @@
   },
   "bookmarks_bulk_move": {
     "message": "移动所选"
+  },
+  "bookmarks_bulk_empty": {
+    "message": "移动后将不再包含书签的文件夹"
+  },
+  "bookmarks_bulk_confirm_move": {
+    "message": "仍要移动"
   },
   "bookmarks_bulk_tag": {
     "message": "添加标签"

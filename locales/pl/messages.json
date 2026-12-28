@@ -724,7 +724,7 @@
     "message": "Analizowanie zakładek na tym urządzeniu…"
   },
   "organize_intro": {
-    "message": "Sugestie opierają się na powtarzających się tematach, witrynach i słowach w tytułach. Odznacz zmiany, które chcesz pominąć."
+    "message": "Podstawą sugestii są powtarzające się tematy, witryny i słowa w tytułach. Jeśli domena potwierdza skrót nazwy marki, Foldsby może zaproponować pełniejszą nazwę i słowa kluczowe. Sugestie oparte na jednej zakładce są domyślnie odznaczone."
   },
   "organize_analyzed": {
     "message": "Przeanalizowane zakładki"
@@ -736,7 +736,7 @@
     "message": "Brak jednoznacznych sugestii"
   },
   "organize_empty": {
-    "message": "Foldsby szuka podobieństw między różnymi stronami. Nadal możesz samodzielnie edytować nazwy, położenie folderów i słowa kluczowe."
+    "message": "Foldsby szuka podobieństw między stronami i porównuje skróty nazw marek z domenami witryn. Nazwy folderów, ich położenie i słowa kluczowe możesz edytować ręcznie."
   },
   "organize_all": {
     "message": "Zaznacz wszystko"
@@ -872,6 +872,9 @@
   },
   "cleanup_evidence": {
     "message": "Temat strony często pojawia się w tym folderze."
+  },
+  "cleanup_shortcuts": {
+    "message": "Każdy folder ma nazwę witryny i zawiera tylko jej stronę główną."
   },
   "cleanup_cluster": {
     "message": "Te strony z różnych witryn łączy wspólny temat."
@@ -1043,6 +1046,12 @@
   },
   "bookmarks_bulk_move": {
     "message": "Przenieś zaznaczone"
+  },
+  "bookmarks_bulk_empty": {
+    "message": "Foldery, w których po przeniesieniu nie zostaną żadne zakładki"
+  },
+  "bookmarks_bulk_confirm_move": {
+    "message": "Przenieś mimo to"
   },
   "bookmarks_bulk_tag": {
     "message": "Dodaj tag"

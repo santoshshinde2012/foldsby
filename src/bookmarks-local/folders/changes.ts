@@ -4,7 +4,9 @@ import {
   undoFilingLearning,
   type FilingLearningChange,
 } from "../../lib/bookmarks/db";
-import { saveContexts } from "../../lib/bookmarks/folder-context";
+import { brandPathAllowed } from "./brand-folders";
+import { isRuleLive } from "../../shared/bookmarks";
+import { readContexts, saveContexts } from "../../lib/bookmarks/folder-context";
 import { getManagerData, type ManagerFolder } from "../../lib/bookmarks/manager";
 import { withBookmarkOperation } from "../../lib/bookmarks/operation-lock";
 import type { ManagerBookmark } from "../../lib/bookmarks/search";
@@ -15,6 +17,7 @@ import { applyFolders, checkReviewedTree, undoFolders, type FolderEdit } from ".
 
 interface FolderBatch {
   evidence?: readonly ManagerBookmark[] | undefined;
+  singletons?: ReadonlyMap<string, string>;
   snapshot: readonly ManagerFolder[];
   edits: readonly FolderEdit[];
   contexts: ReadonlyMap<string, string>;
@@ -100,14 +103,23 @@ export function applyBatch(batch: FolderBatch): Promise<AppliedBatch> {
         evidence: batch.evidence.map((page) => ({ ...page })),
       }
     : batch;
+  const singletons = new Map(batch.singletons);
   const apply = () =>
     coordinated(async (onFailure) => {
       if (evidence && !(await hasConsent())) throw new BatchError("stale");
       await checkContextTargets(snapshot, keywords, evidence, edits.length > 0);
       const before = new Map([...keywords.keys()].map((id) => [id, contexts.get(id) ?? ""]));
-      const rules = edits.length
-        ? redirectedRules(snapshot, edits, await getFilingRulesForRecovery())
-        : [];
+      const ledger = edits.length || singletons.size ? await getFilingRulesForRecovery() : [];
+      if (singletons.size) {
+        const allowed = brandPathAllowed(
+          new Map(snapshot.map((f) => [f.id, f])),
+          await readContexts(snapshot),
+          ledger.filter(isRuleLive).map((rule) => rule.folderName),
+        );
+        for (const [id, name] of singletons)
+          if (!evidence || !allowed(id, name)) throw new BatchError("stale");
+      }
+      const rules = edits.length ? redirectedRules(snapshot, edits, ledger) : [];
       const native = edits.length ? await applyFolders(snapshot, edits, evidence) : null;
       if (native) onFailure(() => undoFolders(native));
       if (rules.length) {

@@ -716,7 +716,7 @@
     "message": "Analyzing bookmarks on this device…"
   },
   "organize_intro": {
-    "message": "Based on recurring topics, sites and title words. Uncheck any change you want to skip."
+    "message": "Suggestions use recurring topics, sites and words in titles. If a domain confirms a short brand name, Foldsby may suggest a longer folder name and search terms. Suggestions based on one bookmark start unchecked."
   },
   "organize_analyzed": {
     "message": "Bookmarks analyzed"
@@ -728,7 +728,7 @@
     "message": "No clear suggestions yet"
   },
   "organize_empty": {
-    "message": "Foldsby looks for patterns across distinct pages. You can still edit names, locations and keywords yourself."
+    "message": "Foldsby looks for patterns across pages and checks short brand names against site domains. You can still edit folder names, locations and keywords yourself."
   },
   "organize_all": {
     "message": "Select all"
@@ -864,6 +864,9 @@
   },
   "cleanup_evidence": {
     "message": "The page matches a recurring subject in this folder."
+  },
+  "cleanup_shortcuts": {
+    "message": "Each folder is named after a site and holds only its homepage."
   },
   "cleanup_cluster": {
     "message": "These pages share a subject across different sites."
@@ -1035,6 +1038,12 @@
   },
   "bookmarks_bulk_move": {
     "message": "Move selected"
+  },
+  "bookmarks_bulk_empty": {
+    "message": "Folders that will have no bookmarks after this move"
+  },
+  "bookmarks_bulk_confirm_move": {
+    "message": "Move anyway"
   },
   "bookmarks_bulk_tag": {
     "message": "Add tag"

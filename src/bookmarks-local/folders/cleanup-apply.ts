@@ -40,12 +40,22 @@ async function prepare(review: CleanupLibrary, operations: readonly CleanupOpera
   )
     throw new Error("stale");
   const learned = new Set(names.map(normalizeFolderName));
+  const memberships = new Map<string, Set<string>>();
   for (const step of operations) {
     if (step.type === "create") continue;
     if (step.type === "remove" && parents.has(step.id)) throw new Error("pending");
     const folder = folders.get(step.id);
+    if (step.type === "remove" && folder && folder.depth > 1)
+      memberships.set(folder.parentId, new Set());
     if (folder && (contexts.has(step.id) || learned.has(normalizeFolderName(folder.name))))
       throw new Error("stale");
+  }
+
+  // Only track parents at risk of losing their last child. Advance their
+  // expected membership with each successful operation in this batch.
+  if (memberships.size) {
+    for (const child of folders.values()) memberships.get(child.parentId)?.add(child.id);
+    for (const child of pages.values()) memberships.get(child.parentId)?.add(child.id);
   }
 
   // Chrome permits siblings with identical titles. A merge must be able
@@ -58,7 +68,7 @@ async function prepare(review: CleanupLibrary, operations: readonly CleanupOpera
     groups.set(key, peers);
   }
 
-  return async (id: string) => {
+  const checked = async (id: string) => {
     const node = await currentNode(id);
     const folder = folders.get(id);
     const page = pages.get(id);
@@ -84,13 +94,14 @@ async function prepare(review: CleanupLibrary, operations: readonly CleanupOpera
       peers: peers && peers.length > 1 ? peers.filter((peer) => peer !== node.id) : undefined,
     };
   };
+  return { checked, memberships };
 }
 
 async function execute(
   step: CleanupOperation,
   receipt: CleanupReceipt,
   created: Map<string, string>,
-  checked: Awaited<ReturnType<typeof prepare>>,
+  { checked, memberships }: Awaited<ReturnType<typeof prepare>>,
 ) {
   if (step.type === "create") {
     await checked(step.parentId);
@@ -98,6 +109,7 @@ async function execute(
     if (children.some((child) => !child.url && child.title === step.title))
       throw new Error("stale");
     const folder = await chrome.bookmarks.create({ parentId: step.parentId, title: step.title });
+    memberships.get(step.parentId)?.add(folder.id);
     created.set(step.key, folder.id);
     receipt.created.push({ id: folder.id, parentId: step.parentId, title: step.title });
     return;
@@ -111,13 +123,26 @@ async function execute(
     const destination = target ?? step.parentId;
     const signature = await identity(node);
     await chrome.bookmarks.move(node.id, { parentId: destination });
+    memberships.get(destination)?.add(node.id);
     receipt.moved.push({ ...previous, destination, identity: signature });
   } else {
     if (node.url !== undefined || (await chrome.bookmarks.getChildren(node.id)).length)
       throw new Error("stale");
+    const expected = memberships.get(node.parentId);
+    if (expected) {
+      const siblings = await chrome.bookmarks.getChildren(node.parentId);
+      if (
+        expected.size < 2 ||
+        !expected.has(node.id) ||
+        siblings.length !== expected.size ||
+        siblings.some((child) => !expected.has(child.id))
+      )
+        throw new Error("stale");
+    }
     await chrome.bookmarks.remove(node.id);
     receipt.removed.push({ ...previous, title: node.title, ...(peers ? { peers } : {}) });
   }
+  memberships.get(node.parentId)?.delete(node.id);
 }
 
 export function applyCleanup(
@@ -125,7 +150,7 @@ export function applyCleanup(
   review: CleanupLibrary,
 ): Promise<CleanupReceipt> {
   return exclusive(async () => {
-    const checked = await prepare(review, operations);
+    const prepared = await prepare(review, operations);
     const receipt: CleanupReceipt = {
       token: crypto.randomUUID(),
       created: [],
@@ -134,7 +159,7 @@ export function applyCleanup(
     };
     const created = new Map<string, string>();
     try {
-      for (const step of operations) await execute(step, receipt, created, checked);
+      for (const step of operations) await execute(step, receipt, created, prepared);
       await saveReceipt(receipt);
       return receipt;
     } catch (cause) {

@@ -692,7 +692,7 @@
     "message": "Lesezeichen werden auf diesem Gerät analysiert…"
   },
   "organize_intro": {
-    "message": "Grundlage sind wiederkehrende Themen, Websites und Wörter in Titeln. Entfernen Sie das Häkchen bei Änderungen, die Sie überspringen möchten."
+    "message": "Grundlage sind wiederkehrende Themen, Websites und Wörter in Titeln. Passt die Domain zum Markenkürzel, kann Foldsby einen ausführlicheren Namen und Suchbegriffe vorschlagen. Vorschläge auf Basis nur eines Lesezeichens sind nicht vorausgewählt."
   },
   "organize_analyzed": {
     "message": "Analysierte Lesezeichen"
@@ -704,7 +704,7 @@
     "message": "Noch keine eindeutigen Vorschläge"
   },
   "organize_empty": {
-    "message": "Foldsby sucht auf unterschiedlichen Seiten nach gemeinsamen Mustern. Sie können Namen, Speicherorte und Suchbegriffe weiterhin selbst bearbeiten."
+    "message": "Foldsby sucht nach Gemeinsamkeiten zwischen Seiten und gleicht Markenkürzel mit Domains ab. Sie können Ordnernamen, Speicherorte und Suchbegriffe selbst bearbeiten."
   },
   "organize_all": {
     "message": "Alle auswählen"
@@ -840,6 +840,9 @@
   },
   "cleanup_evidence": {
     "message": "Die Seite passt zu einem Thema, das in diesem Ordner häufiger vorkommt."
+  },
+  "cleanup_shortcuts": {
+    "message": "Jeder dieser Ordner trägt den Namen einer Website und enthält nur deren Startseite."
   },
   "cleanup_cluster": {
     "message": "Diese Seiten von verschiedenen Websites haben ein gemeinsames Thema."
@@ -1011,6 +1014,12 @@
   },
   "bookmarks_bulk_move": {
     "message": "Auswahl verschieben"
+  },
+  "bookmarks_bulk_empty": {
+    "message": "Ordner ohne Lesezeichen nach dem Verschieben"
+  },
+  "bookmarks_bulk_confirm_move": {
+    "message": "Trotzdem verschieben"
   },
   "bookmarks_bulk_tag": {
     "message": "Schlagwort hinzufügen"

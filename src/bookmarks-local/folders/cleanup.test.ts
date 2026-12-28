@@ -34,7 +34,7 @@ function sample(...children: Node[]) {
 
 it("only flags childless, expendable folders and respects context, live filing choices and managed ancestors", async () => {
   const data = sample(
-    folder("x", "Vacation", [folder("y", "Old ideas")]),
+    folder("x", "Vacation", [folder("y", "Old ideas"), link("current")]),
     { ...folder("z", "Team", [folder("k", "Unused")]), unmodifiable: "managed" },
     folder("a", "Inbox"),
     folder("b", "Read later"),
@@ -271,4 +271,26 @@ it("keeps an unmatched project out of a sibling that shares only its URL prefix"
   const source = folder("s", "Client Gallery", [page("x")]);
   const target = folder("d", "Orchid", [page("a"), page("b")]);
   expect(await analyzeCleanup(sample(source, target), t)).toEqual([]);
+});
+
+it("cannot delete a user's last subfolder, including by approving several empty rows together", async () => {
+  const a = folder("a", "Past");
+  const b = folder("b", "Plans");
+  const data = sample(
+    folder("group", "Projects", [a, b]),
+    folder("solo", "Research", [folder("last", "Drafts")]),
+    folder("kept", "Art", [folder("delete", "Unused"), folder("inbox", "Inbox")]),
+    folder("pop", "Learning", [folder("old", "Past"), link("bm")]),
+    folder("top", "At root"),
+  );
+  const rows = await analyzeCleanup(data, t);
+  const ids = rows.map((row) => row.source);
+  expect(ids).not.toContain("last");
+  expect(ids.filter((id) => id === "a" || id === "b")).toHaveLength(1);
+  expect(ids).toEqual(expect.arrayContaining(["delete", "old", "top"]));
+  expect(
+    (await analyzeCleanup({ ...data, folders: [...data.folders].reverse() }, t))
+      .map((row) => row.source)
+      .sort(),
+  ).toEqual(ids.sort());
 });

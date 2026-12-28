@@ -7,6 +7,8 @@ export interface SingleSignals {
   path: ReadonlySet<string>;
   host: ReadonlySet<string>;
   domain: string;
+  homepage?: true;
+  redactedPath?: true;
 }
 
 const genericHost = /^(?:www\d*|dev|com|co|net|org|gov|edu|io|app|web|info)$/iu;
@@ -64,7 +66,7 @@ function pathParts(pathname: string) {
   try {
     path = decodeURIComponent(pathname).normalize("NFKC");
   } catch {
-    return [];
+    return;
   }
   // A secret may follow a route in another segment. Drop the whole path
   // for private routes, embedded URLs, queries and double-encoded data.
@@ -72,19 +74,19 @@ function pathParts(pathname: string) {
     /[\\:@?%#=&;]|\/\//u.test(path) ||
     /(?:^|[^\p{L}\p{N}])(?:log|sign)[-_ ](?:in|up|out)(?:$|[^\p{L}\p{N}])/iu.test(path)
   )
-    return [];
+    return;
   if (
     path
       .toLowerCase()
       .split(/[^\p{L}\p{N}]+/u)
       .some((word) => sensitiveRoute.has(word))
   )
-    return [];
+    return;
   const parts = path
     .replace(/\.(?:html?|php|aspx?|jsp|pdf|md|json|xml)$/iu, "")
     .split("/")
     .filter((part) => !opaque(part));
-  if (parts.some((part) => embeddedHost.test(part.replace(/\.js$/iu, "")))) return [];
+  if (parts.some((part) => embeddedHost.test(part.replace(/\.js$/iu, "")))) return;
   return parts;
 }
 
@@ -95,10 +97,18 @@ export function singleSignals(
   const url = new URL(bm.url);
   const domain = url.hostname.replace(/^www\./u, "").replace(/\.$/u, "");
   const labels = domain.split(".").slice(0, -1);
+  const path = pathParts(url.pathname);
+  const parts = titleParts(bm.title);
+  const title = words(parts);
+  // Search ignores the HTML extension. In a clean title a standalone
+  // markup language can disambiguate a template from a document.
+  if (parts.some((part) => /^html$/iu.test(part))) title.add("html");
   return {
     domain,
-    title: words(titleParts(bm.title)),
-    path: words(pathParts(url.pathname)),
+    title,
+    ...(url.href === url.origin + "/" ? { homepage: true } : {}),
+    ...(path ? {} : { redactedPath: true }),
+    path: words(path ?? []),
     host: words(
       labels.filter((label) => !label.startsWith("xn--") && !opaque(label)),
       true,

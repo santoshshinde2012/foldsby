@@ -40,6 +40,7 @@ function page(
 
 describe("filing review", () => {
   const probe = page("p", inbox, "Pottery");
+  const stationary = page("stay", inbox, "Saved journal", "journal.example");
   const supporting = [page("x", target, "Wheels"), page("y", target, "Clay")];
   const others = Array.from({ length: 8 }, (_, i) =>
     page("o" + i, inbox, "Item " + i, "site" + i + ".example"),
@@ -69,13 +70,13 @@ describe("filing review", () => {
       page("m", alternative, "Glass"),
       page("n", alternative, "Art"),
     ];
-    const data = { folders: [...folders, alternative], bookmarks: split };
+    const data = { folders: [...folders, alternative], bookmarks: [...split, stationary] };
     expect(
       runBookmarkAssistant(data, { ...request, goal: "Amber", scopeFolderId: inbox.id }),
     ).toMatchObject({ matchCount: 0 });
     expect(
       runBookmarkAssistant(
-        { folders: [root, inbox, { ...target, syncing: true }], bookmarks: [item] },
+        { folders: [root, inbox, { ...target, syncing: true }], bookmarks: [item, stationary] },
         request,
       ),
     ).toMatchObject({ matchCount: 0 });
@@ -96,12 +97,14 @@ describe("filing review", () => {
       },
     ];
     const q = { ...request, scopeFolderId: inbox.id };
-    expect(runBookmarkAssistant({ folders, bookmarks: [probe] }, q, rules)).toMatchObject({
+    expect(
+      runBookmarkAssistant({ folders, bookmarks: [probe, stationary] }, q, rules),
+    ).toMatchObject({
       recommendations: [{ destination: target, basis: "learned" }],
     });
     const data = {
       folders: [root, inbox, secondRoot, foreign],
-      bookmarks: [{ ...probe, title: target.name }, ...supporting],
+      bookmarks: [{ ...probe, title: target.name }, stationary, ...supporting],
     };
     expect(runBookmarkAssistant(data, q, rules)).toMatchObject({ matchCount: 0 });
     expect(runBookmarkAssistant(data, q)).toMatchObject({ matchCount: 0 });
@@ -111,7 +114,7 @@ describe("filing review", () => {
     const alt = folder("b", "Blue");
     const keywords = { ...page("s", target, "Test", "x.test"), folderContext: "pottery" };
     const q = { ...request, scopeFolderId: inbox.id };
-    const data = { folders: [...folders, alt], bookmarks: [probe, keywords] };
+    const data = { folders: [...folders, alt], bookmarks: [probe, stationary, keywords] };
     expect(runBookmarkAssistant(data, q)).toMatchObject({
       recommendations: [{ destination: target }],
     });
@@ -121,11 +124,14 @@ describe("filing review", () => {
 
   it("ignores tracked copies of a page and does not guess between repeated names", () => {
     const tracked = { ...supporting[0]!, id: "copy", url: supporting[0]!.url + "?utm_source=copy" };
-    const data = { folders, bookmarks: [probe, supporting[0]!, tracked] };
+    const data = { folders, bookmarks: [probe, stationary, supporting[0]!, tracked] };
     expect(runBookmarkAssistant(data, request)).toMatchObject({ matchCount: 0 });
     expect(
       runBookmarkAssistant(
-        { folders: [...folders, folder("b", "Amber")], bookmarks: [{ ...probe, title: "Amber" }] },
+        {
+          folders: [...folders, folder("b", "Amber")],
+          bookmarks: [{ ...probe, title: "Amber" }, stationary],
+        },
         request,
       ),
     ).toMatchObject({ matchCount: 0 });
@@ -179,7 +185,10 @@ it("preserves learned matches beyond the history cap while detecting duplicate n
       target,
       ...Array.from({ length: 10000 }, (_, i) => folder("f" + i, "Holder " + i)),
     ],
-    bookmarks: [page("new", inbox, "Saved link")],
+    bookmarks: [
+      page("new", inbox, "Saved link"),
+      page("stay", inbox, "Saved journal", "journal.example"),
+    ],
   };
   const rules = [
     {
@@ -201,5 +210,123 @@ it("preserves learned matches beyond the history cap while detecting duplicate n
   expect(runBookmarkAssistant(data, request, rules)).toMatchObject({
     partial: true,
     matchCount: 0,
+  });
+});
+
+describe("preserving bookmarks under each filing source", () => {
+  const rule = {
+    scope: "host" as const,
+    key: "studio.test",
+    folderName: target.name,
+    hits: 1,
+    misses: 0,
+    taught: true,
+    lastUsed: 1,
+  };
+  const ceramic = folder("clay", "Ceramics");
+  const branches = [root, ceramic, target];
+  const retained = page("w", ceramic, "Ceramics wheel");
+  const offered = page("b", ceramic, "Summer hike");
+  const ids = (bookmarks: ManagerBookmark[], all = branches, goal = "") => {
+    const report = runBookmarkAssistant({ folders: all, bookmarks }, { ...request, goal }, [rule]);
+    if (report.skill !== "filing") throw new Error("filing");
+    return report.recommendations.map((r) => r.bookmark.id);
+  };
+
+  it("preserves the last bookmark in a custom folder, including with an empty subfolder", () => {
+    expect(ids([offered])).toEqual([]);
+    const empty = { ...folder("e", "Empty", ceramic.id), depth: 2 };
+    expect(ids([offered], [...branches, empty])).toEqual([]);
+    expect(ids([offered], [root, { ...ceramic, count: 9, totalCount: 9 }, target])).toEqual([]);
+    expect(ids([offered, { ...offered }])).toEqual([]);
+    expect(ids([page("a", root, "Loose bookmark")])).toEqual(["a"]);
+  });
+
+  it("treats a move into the source's own nested folder as staying in its subtree", () => {
+    const child = { ...folder("c", "Below", ceramic.id), depth: 2 };
+    const nested = { ...target, depth: 3, parentId: child.id };
+    expect(ids([offered], [root, ceramic, child, nested])).toEqual([offered.id]);
+  });
+
+  it("lets an ancestor rely on a populated descendant, even when it is outside a filter", () => {
+    const child = { ...folder("c", "Below", ceramic.id), depth: 2 };
+    const grand = { ...folder("d", "Buckets", child.id), depth: 3 };
+    const nested = page("n", grand, "Blue");
+    const all = [...branches, child, grand];
+    expect(ids([offered, nested], all)).toEqual([offered.id]);
+    expect(ids([offered, nested], all, "Summer")).toEqual([offered.id]);
+    expect(ids([offered, nested], all, "Blue")).toEqual([]);
+    expect(ids([offered, { ...nested, url: "file:///archive" }], all)).toEqual([offered.id]);
+  });
+
+  it("keeps the best fit under reordering or complementary filters, and withholds tied choices", () => {
+    for (const rows of [
+      [offered, retained],
+      [retained, offered],
+    ]) {
+      expect(ids(rows)).toEqual([offered.id]);
+      expect(ids(rows, branches, "wheel")).toEqual([]);
+      expect(ids(rows, branches, "hike")).toEqual([offered.id]);
+    }
+    const tied = page("t", ceramic, "Ceramics kiln");
+    expect(ids([offered, retained, tied])).toEqual([offered.id]);
+    expect(ids([retained, tied], branches, "kiln")).toEqual([]);
+    expect(ids([offered, page("z", ceramic, "Different")])).toEqual([]);
+  });
+
+  it("does not suppress unrelated moves when an ineligible or unmatched page already stays", () => {
+    const stationary = page("s", ceramic, "Local", "unrelated.example");
+    for (const url of [stationary.url, "file:///local"]) {
+      expect(ids([retained, offered, { ...stationary, url }]).sort()).toEqual(["b", "w"]);
+    }
+  });
+
+  it("retains one stable native ID before counting, yielding or truncating results", async () => {
+    const bookmarks = [
+      retained,
+      ...Array.from({ length: 130 }, (_, i) => page("p" + i, ceramic, "Item " + i)),
+    ];
+    const report = await runBookmarkAssistantCooperatively(
+      { folders: branches, bookmarks },
+      request,
+      [rule],
+      async () => true,
+    );
+    expect(report?.matchCount).toBe(130);
+    expect(ids(bookmarks)).toHaveLength(20);
+    expect(ids(bookmarks)).not.toContain(retained.id);
+    expect(ids(bookmarks, branches, "wheel")).toEqual([]);
+    expect(ids([{ ...offered, url: retained.url }, retained])).toEqual([offered.id]);
+  });
+});
+
+it("skips a source split by the review cap without hiding permanent-root matches", () => {
+  const loose = page("loose", root, "Amber");
+  const first = page("first", inbox, "Amber");
+  const last = page("last", inbox, "Something else", "outside.example");
+  const data = {
+    folders,
+    bookmarks: [
+      loose,
+      first,
+      ...Array.from({ length: 49_998 }, (_, i) => ({
+        ...loose,
+        id: "hidden" + i,
+        url: "file:///local",
+      })),
+      last,
+    ],
+  };
+  expect(runBookmarkAssistant(data, request)).toMatchObject({
+    partial: true,
+    examined: 50_000,
+    matchCount: 1,
+    recommendations: [{ bookmark: loose }],
+  });
+  expect(runBookmarkAssistant(data, { ...request, scopeFolderId: inbox.id })).toMatchObject({
+    partial: true,
+    examined: 2,
+    matchCount: 1,
+    recommendations: [{ bookmark: first }],
   });
 });

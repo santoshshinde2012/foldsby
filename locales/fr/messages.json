@@ -708,7 +708,7 @@
     "message": "Analyse des favoris sur cet appareil…"
   },
   "organize_intro": {
-    "message": "Les suggestions tiennent compte des thèmes et sites fréquents ainsi que des mots récurrents dans les titres. Décochez les modifications à ignorer."
+    "message": "Les suggestions reposent sur les thèmes, sites et mots des titres les plus fréquents. Si le domaine confirme un nom de marque abrégé, Foldsby peut proposer un nom plus complet et des mots-clés de recherche. Les suggestions fondées sur un seul favori sont décochées par défaut."
   },
   "organize_analyzed": {
     "message": "Favoris analysés"
@@ -720,7 +720,7 @@
     "message": "Aucune suggestion claire pour le moment"
   },
   "organize_empty": {
-    "message": "Foldsby recherche des points communs entre des pages distinctes. Vous pouvez toujours modifier les noms, les emplacements et les mots-clés vous-même."
+    "message": "Foldsby cherche des points communs entre les pages et compare les noms de marque abrégés aux domaines des sites. Vous pouvez modifier vous-même les noms, les emplacements et les mots-clés des dossiers."
   },
   "organize_all": {
     "message": "Tout sélectionner"
@@ -856,6 +856,9 @@
   },
   "cleanup_evidence": {
     "message": "La page aborde un thème récurrent dans ce dossier."
+  },
+  "cleanup_shortcuts": {
+    "message": "Chaque dossier porte le nom d’un site et contient uniquement sa page d’accueil."
   },
   "cleanup_cluster": {
     "message": "Ces pages de différents sites ont un thème en commun."
@@ -1027,6 +1030,12 @@
   },
   "bookmarks_bulk_move": {
     "message": "Déplacer la sélection"
+  },
+  "bookmarks_bulk_empty": {
+    "message": "Dossiers qui ne contiendront plus de favoris après le déplacement"
+  },
+  "bookmarks_bulk_confirm_move": {
+    "message": "Déplacer quand même"
   },
   "bookmarks_bulk_tag": {
     "message": "Ajouter une étiquette"

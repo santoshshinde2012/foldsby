@@ -1,3 +1,4 @@
+import { retainedChildren } from "./retain-children";
 import type { ManagerFolder } from "../../lib/bookmarks/manager";
 import {
   anchorFolder,
@@ -280,5 +281,12 @@ export function suggestParents(
     }
   }
   for (const id of stationary) proposals.delete(id);
+  // Nesting under a stationary sibling keeps the entire branch in the
+  // original collection whether this move is accepted or skipped.
+  const leaving = new Set<string>();
+  for (const [id, target] of proposals) {
+    if (byId.get(id)!.parentId !== byId.get(target)!.parentId) leaving.add(id);
+  }
+  for (const id of retainedChildren(folders, leaving)) proposals.delete(id);
   return proposals;
 }

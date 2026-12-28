@@ -188,3 +188,30 @@ it("does not authorize later caller mutations or accept an empty evidence list a
   await expect(applyBatch({ ...batch, evidence: [] })).rejects.toMatchObject({ code: "stale" });
   expect(update).not.toHaveBeenCalled();
 });
+
+it.each(["context", "source", "target", "managed"])(
+  "refuses a singleton approval after a new %s restriction",
+  async (change) => {
+    const { batch, local, first, set, update } = fixture();
+    if (change === "context")
+      local[BOOKMARK_DATA_KEYS.contexts] = [{ folderId: "a", context: "User keywords" }];
+    else if (change === "managed") first.unmodifiable = "managed";
+    else
+      local[BOOKMARK_DATA_KEYS.rules] = [
+        {
+          scope: "host",
+          key: "example.test",
+          folderName: change === "source" ? "Learning" : "React",
+          hits: 1,
+          misses: 0,
+          lastUsed: 5,
+          taught: true,
+        },
+      ];
+    await expect(
+      applyBatch({ ...batch, singletons: new Map([["a", "React"]]) }),
+    ).rejects.toMatchObject({ code: "stale" });
+    expect(update).not.toHaveBeenCalled();
+    expect(set).not.toHaveBeenCalled();
+  },
+);

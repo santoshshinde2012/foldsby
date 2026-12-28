@@ -65,6 +65,8 @@ it("joins tags and metadata by bookmark id without scanning the whole library pe
   bookmarks[0]!.title = "Recently edited";
   expect((await loadLibrary(library)).bookmarks[0]?.title).toBe("Recently edited");
   bookmarks[0]!.title = "Page 0";
+  Object.assign(bookmarks[0]!, { unmodifiable: "managed" });
+  expect((await loadLibrary(library)).bookmarks[0]?.unmodifiable).toBe("managed");
   Object.assign(tree[0]!.children[0]!, { unmodifiable: "managed" });
   expect((await loadLibrary(library)).folders[0]?.unmodifiable).toBe("managed");
 });

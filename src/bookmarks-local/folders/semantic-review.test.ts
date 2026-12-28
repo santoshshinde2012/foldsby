@@ -221,3 +221,120 @@ it("reinforces a relevant term from a parent keyword, without assigning that top
   expect((await scan("Shutter speed", "Travel"))[0]?.topic).toBeUndefined();
   expect((await scan("Home", "Photography"))[0]?.topic).toBeUndefined();
 });
+
+it.each([
+  ["Release notes", "https://html.spec.whatwg.org/", "Web standards"],
+  ["Profile", "https://x.com/example", "Social media"],
+  ["Overview", "https://partners.shopify.com/", "Online stores"],
+  ["Shopify API token generation", "https://shopify.test/", "API"],
+  ["Generating a Shopify merchant token", "https://shopify.test/", "Online stores"],
+  ["Getting started", "https://fly.customer.io/", "Email marketing"],
+  ["Reference file", "https://raw.githubusercontent.com/org/repo", "Code repositories"],
+  ["Jira Android icons", "https://issues.apache.org/jira/", "Issue tracking"],
+  ["Home", "https://sample.firebaseapp.com/", "Hosted apps"],
+  ["", "https://build.staging.example.test/release", "Staging sites"],
+  ["Online policies", "https://northinsurance.test/", "Insurance"],
+  ["VirtualBox startup error", "https://guide.test/", "Virtualization"],
+  [
+    "Avoid expensive work in constructors",
+    "https://guide.test/code/constructor",
+    "Software design",
+  ],
+  ["Keeping tokens in localStorage", "https://reading.test/", "Web security"],
+  ["Interactive tooltip demos", "https://widgets.test/", "UI components"],
+  ["Accomplish tasks and stay focused", "https://example.test/", "Productivity"],
+  ["Planning days off", "https://daysoff.test/", "Time off"],
+  ["An HTML template", "https://resources.test/", "Web templates"],
+  ["Reality show news", "https://newsroom.test/", "Entertainment"],
+  ["Beta feedback", "https://inbox.test/", "Product feedback"],
+  ["Learning player controls", "https://support.example.test/", "Video playback"],
+])("recognizes a supported label for %s at %s", async (title, url, topic) => {
+  const data = library([item(title, url)]);
+  const [row] = await topics(data);
+  expect(row?.topic).toBe(topic);
+  expect(await analyzeCleanup(data, t)).toEqual([]);
+});
+
+it.each([
+  ["Home", "https://tenant.firebaseapp.com.example.test/"],
+  ["Home", "https://raw.githubusercontent.com.example.test/"],
+  ["Welcome", "https://partners.shopify.com.example.test/"],
+  ["Online", "https://northinsurance.example.test/"],
+  ["Days off", "https://store.test/"],
+  ["HTML", "https://guide.test/template"],
+  ["Template", "https://guide.test/index.html"],
+  ["Tokens", "https://guide.test/?q=localstorage"],
+  ["", "https://staging.example.test/"],
+  ["React or Vue", "https://example.test/"],
+  ["Demo", "https://widgets.test/tooltip"],
+])("rejects ambiguous or uncorroborated hints for %s at %s", async (title, url) => {
+  expect((await topics(library([item(title, url)])))[0]?.topic).toBeUndefined();
+});
+
+it("keeps site-named homepages together without treating redirects, saved articles or projects as shortcuts", async () => {
+  const leaf = (id: string, title: string, route = "", name = title) =>
+    folder(id, name, [
+      link(id + "-page", title, "https://" + title.toLowerCase() + ".test/" + route),
+    ]);
+  const entries = [
+    leaf("a", "Marigold"),
+    leaf("b", "Sunflower"),
+    leaf("c", "Hyacinth", "?q=example"),
+    leaf("d", "Lavender", "article"),
+    leaf("e", "Camellia", "", "Project"),
+    leaf("f", "Freesia", "#private"),
+    leaf("g", "Crocus", "", "Bookmarks"),
+    leaf("h", "Primrose"),
+    leaf("j", "Bluebell"),
+  ];
+  const data = library(entries, { h: "My notes" });
+  const rows = await reviewCleanup(data, t, ["Bluebell"]);
+  expect(rows.filter((r) => "name" in r)).toEqual([
+    expect.objectContaining({
+      name: "Site shortcuts",
+      reason: "shortcuts",
+      source: "a",
+      companions: ["b"],
+    }),
+  ]);
+  expect(rows.some((r) => r.kind === "semantic" && ["a", "b"].includes(r.source))).toBe(false);
+  expect(
+    (
+      await analyzeCleanup(
+        library([entries[0]!, entries[1]!, folder("s", "Site shortcuts", [])]),
+        t,
+      )
+    ).some((r) => "name" in r),
+  ).toBe(false);
+});
+
+it("can propose a common front-end collection from distinct complementary page types", async () => {
+  const data = library([
+    item("Tooltip demos", "https://studio.test/", "Studio"),
+    folder("y", "Widget", [link("other", "HTML templates", "https://widget.test/one")]),
+  ]);
+  expect(await analyzeCleanup(data, t)).toContainEqual(
+    expect.objectContaining({ name: "Front End", source: "x", companions: ["y"] }),
+  );
+});
+
+it("wraps siblings only when a second site supports the same distinctive activity", async () => {
+  const docs = item("Vagrant startup error", "https://manual.test/", "Manual");
+  const howto = folder("b", "Howto", [
+    link("v", "Configuring VirtualBox", "https://howto.test/virtualbox"),
+  ]);
+  const other = folder("c", "Notes", [
+    link("r", "React vs Vue - VirtualBox error", "https://notes.test/"),
+  ]);
+  const data = library([docs, howto, other]);
+  const collection = { name: "Virtualization", source: "x", companions: ["b"] };
+  expect(await analyzeCleanup(data, t)).toContainEqual(expect.objectContaining(collection));
+  for (const separate of [{ ...howto, syncing: true }, folder("a", "Archive", [howto])]) {
+    expect((await analyzeCleanup(library([docs, separate]), t)).some((r) => "name" in r)).toBe(
+      false,
+    );
+  }
+  expect((await topics(library([item("Help", "https://superuser.com/")])))[0]?.topic).toBe(
+    "Technical Q&A",
+  );
+});

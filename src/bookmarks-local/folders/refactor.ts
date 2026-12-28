@@ -207,6 +207,7 @@ export function checkReviewedTree(
     const now = current.get(old.id);
     if (
       !now ||
+      now.unmodifiable !== old.unmodifiable ||
       now.title !== old.title ||
       now.url !== old.url ||
       now.parentId !== old.parentId ||

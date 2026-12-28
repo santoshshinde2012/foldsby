@@ -19,7 +19,7 @@ const bar = folder("1", "Bookmarks bar");
 const dev = folder("d", "Development", bar);
 const ui = folder("u", "Front End", bar);
 const hooks = folder("a", "React hooks", bar);
-const inbox = folder("i", "Inbox", bar);
+const inbox = { ...folder("i", "Inbox", bar), count: 1, totalCount: 1 };
 const react = new Map([[hooks.id, { topic: "React" }]]);
 
 it("uses the nearest existing broader topic, then its established category", () => {
@@ -349,4 +349,24 @@ it("does not relocate a version branch with conflicting subjects in nested folde
       new Map([...signals, ["n", { topic: "Python", pages: 3 }]]),
     ),
   ).toEqual(new Map());
+});
+
+it("keeps a child in a user folder even when multiple independent moves compete to leave it", () => {
+  const container = folder("group", "Inbox", bar);
+  const loose = folder("x", "React forms", container);
+  const other = folder("y", "React animations", container);
+  const tree = [bar, container, loose, other, dev];
+  const signals = new Map([
+    ["x", { topic: "React" }],
+    ["y", { topic: "React" }],
+  ]);
+  const moves = suggestParents(tree, signals);
+  expect(moves.size).toBe(1);
+  expect(suggestParents([...tree].reverse(), signals)).toEqual(moves);
+  expect(suggestParents([...tree, folder("z", "Project", container)], signals)).toEqual(
+    new Map([
+      ["x", "d"],
+      ["y", "d"],
+    ]),
+  );
 });

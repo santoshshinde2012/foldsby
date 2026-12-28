@@ -570,8 +570,10 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
         <BulkActionBar
           selection={selectedBookmarks}
           busy={bulkBusy}
-          folders={data.folders.filter((item) => !item.unmodifiable && !item.untitled)}
-          onMove={(folderId) => void runBulk(() => bulkMoveBookmarks(selectedBookmarks, folderId))}
+          folders={data.folders}
+          onMove={(destination, approvedEmpty) =>
+            void runBulk(() => bulkMoveBookmarks(selectedBookmarks, destination, approvedEmpty))
+          }
           onTag={(value) => void runBulk(() => bulkAddTag(selectedBookmarks, value))}
           onDelete={() => void runBulk(() => bulkDeleteBookmarks(selectedBookmarks))}
           onClear={() => setSelected(new Set())}

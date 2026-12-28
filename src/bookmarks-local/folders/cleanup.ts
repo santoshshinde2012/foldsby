@@ -1,3 +1,4 @@
+import { retainedChildren } from "./retain-children";
 import { reviewTopics, type TopicReview } from "./semantic-review";
 import { suggestCollections, type Collection, type CollectionTitle } from "./cleanup-groups";
 import { cleanupProfiles, type CleanupLibrary } from "./cleanup-signals";
@@ -66,19 +67,29 @@ async function planCleanup(
     reserved.add(target.folder.id);
     rows.push({ kind: "single", source: source.folder.id, target: target.folder.id, reason });
   }
-  rows.push(
-    ...groupSubjects(
-      unplaced.filter((p) => !reserved.has(p.profile.folder.id)),
-      data.folders,
-      families,
-    ),
+  const availableTopics = leaves.filter((p) => p.folder.count === 1 && !reserved.has(p.folder.id));
+  const topics = await reviewTopics(data, all, availableTopics, checkpoint);
+  const groups = groupSubjects(
+    unplaced.filter((p) => !reserved.has(p.profile.folder.id)),
+    data.folders,
+    families,
+    new Map(topics.map((row) => [row.source, row])),
   );
+  const grouped = new Set(groups.flatMap((group) => [group.source, ...group.companions]));
+  rows.push(...groups);
   await checkpoint?.();
+  // A merge keeps a sibling, a group adds a wrapper, and a singleton
+  // moving to its parent replaces its folder with a page. Only the empty
+  // rows can remove a parent's last child without leaving a replacement.
+  const empty = new Set<string>();
   for (const { folder } of leaves) {
-    if (!folder.count && !reserved.has(folder.id))
-      rows.push({ kind: "empty", source: folder.id, reason: "vacant" });
+    if (!folder.count && !reserved.has(folder.id)) empty.add(folder.id);
   }
-  return { rows, all, leaves };
+  const keep = retainedChildren(data.folders, empty);
+  for (const source of empty) {
+    if (!keep.has(source)) rows.push({ kind: "empty", source, reason: "vacant" });
+  }
+  return { rows, topics: topics.filter((row) => !grouped.has(row.source)) };
 }
 
 export async function analyzeCleanup(
@@ -94,11 +105,6 @@ export async function reviewCleanup(
   learnedNames: readonly string[] = [],
   checkpoint?: () => Promise<void>,
 ): Promise<ReviewRow[]> {
-  const { rows, all, leaves } = await planCleanup(data, title, learnedNames, checkpoint);
-  const covered = new Set(
-    rows.flatMap((row) => [row.source, ...("companions" in row ? row.companions : [])]),
-  );
-  const eligible = leaves.filter((p) => p.folder.count === 1 && !covered.has(p.folder.id));
-  const topics = await reviewTopics(data, all, eligible, checkpoint);
+  const { rows, topics } = await planCleanup(data, title, learnedNames, checkpoint);
   return [...rows, ...topics];
 }

@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Improved
+
+- Related one-bookmark folders can share a collection when distinct sites and complementary subjects support it. Cleanup lists the subjects and keeps each original folder intact.
+- Folder suggestions can expand an abbreviated brand and add matching search terms based on a confirmed landing page. Both suggestions start unchecked.
+- Cleanup recognizes more one-bookmark folders using local title clues and known websites. Matching homepages can share a Site shortcuts collection. Less certain labels remain read-only topic ideas.
+- Review filing keeps a bookmark in each populated user folder, even across filters. Folder organization and empty-folder cleanup also protect the last child of a folder.
+- Manual moves show which folders would lose their last bookmark. Bulk moves require confirmation for those paths and check the selection again before moving anything.
+
 ## [1.1.1]
 
 ### Fixed

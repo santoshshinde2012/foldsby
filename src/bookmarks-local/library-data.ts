@@ -100,6 +100,7 @@ function sameNativeTree(before: ManagerData, next: ManagerData): boolean {
       return (
         page.id === old.id &&
         page.parentId === old.parentId &&
+        page.unmodifiable === old.unmodifiable &&
         page.title === old.title &&
         page.url === old.url &&
         page.dateAdded === old.dateAdded

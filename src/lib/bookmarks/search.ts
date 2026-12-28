@@ -36,6 +36,7 @@ import { typoCandidates } from "./search-typo";
 /** A native bookmark, flattened with the folder context the manager needs to
  *  display, filter, and search it. Produced by lib/bookmarks/manager.ts. */
 export interface ManagerBookmark {
+  unmodifiable?: chrome.bookmarks.BookmarkTreeNode["unmodifiable"];
   id: string;
   title: string;
   url: string;

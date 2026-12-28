@@ -708,7 +708,7 @@
     "message": "Analizando los marcadores en este dispositivo…"
   },
   "organize_intro": {
-    "message": "Las sugerencias se basan en temas y sitios frecuentes y en palabras que se repiten en los títulos. Desmarca los cambios que quieras omitir."
+    "message": "Las sugerencias se basan en temas y sitios frecuentes y palabras que se repiten en los títulos. Si el dominio confirma el nombre abreviado de una marca, Foldsby puede proponer un nombre más completo y términos de búsqueda. Las sugerencias basadas en un solo marcador aparecen sin marcar."
   },
   "organize_analyzed": {
     "message": "Marcadores analizados"
@@ -720,7 +720,7 @@
     "message": "Aún no hay sugerencias claras"
   },
   "organize_empty": {
-    "message": "Foldsby busca patrones en páginas distintas. Puedes seguir editando los nombres, las ubicaciones y las palabras clave por tu cuenta."
+    "message": "Foldsby busca coincidencias entre páginas y compara los nombres abreviados de marcas con los dominios. Puedes editar los nombres, las ubicaciones y las palabras clave de las carpetas."
   },
   "organize_all": {
     "message": "Seleccionar todo"
@@ -856,6 +856,9 @@
   },
   "cleanup_evidence": {
     "message": "La página trata un tema recurrente en esta carpeta."
+  },
+  "cleanup_shortcuts": {
+    "message": "Cada carpeta lleva el nombre de un sitio y solo contiene su página de inicio."
   },
   "cleanup_cluster": {
     "message": "Estas páginas de distintos sitios comparten un mismo tema."
@@ -1027,6 +1030,12 @@
   },
   "bookmarks_bulk_move": {
     "message": "Mover selección"
+  },
+  "bookmarks_bulk_empty": {
+    "message": "Carpetas que se quedarán sin marcadores al mover la selección"
+  },
+  "bookmarks_bulk_confirm_move": {
+    "message": "Mover de todos modos"
   },
   "bookmarks_bulk_tag": {
     "message": "Añadir etiqueta"

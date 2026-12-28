@@ -34,7 +34,8 @@ test("review similar, single-bookmark and empty folders without changing Chrome 
     const page = (parentId: string, title: string, url: string) =>
       chrome.bookmarks.create({ parentId, title, url });
     await folder("Inbox");
-    await folder("Old notes", await folder("Projects"));
+    await folder("Only child", await folder("Projects"));
+    await folder("Old notes");
     await page(await folder("Docs"), "React effects", "https://react.dev/learn/effects");
     const docs = await folder("Documentation");
     await page(docs, "React forms", "https://react.dev/learn/forms");
@@ -65,7 +66,7 @@ test("review similar, single-bookmark and empty folders without changing Chrome 
   await previewOnly(dialog);
 
   await dialog.getByRole("button", { name: /^Empty folders · 1/ }).click();
-  await expect(paths).toHaveText(["Other bookmarks / Projects / Old notes"]);
+  await expect(paths).toHaveText(["Other bookmarks / Old notes"]);
   await previewOnly(dialog);
   await dialog.getByRole("button", { name: "Back to editing" }).click();
   await expect(dialog.getByRole("button", { name: "Review cleanup" })).toBeVisible();
@@ -283,6 +284,15 @@ test("merging same-named folders and grouping related folders both round-trip th
       }
       return (await chrome.bookmarks.getSubTree(id))[0]!.children!.map(shape);
     }, root);
+  const docsIds = () =>
+    library.evaluate(
+      async (id) =>
+        (await chrome.bookmarks.getChildren(id))
+          .filter((folder) => folder.title === "Docs")
+          .map((folder) => folder.id),
+      root,
+    );
+  const originals = await docsIds();
   const before = await tree();
   const dialog = await openCleanup(library);
   await dialog.getByRole("button", { name: /^Similar folders · 1/ }).click();
@@ -304,10 +314,93 @@ test("merging same-named folders and grouping related folders both round-trip th
     ]);
   await dialog.getByRole("button", { name: "Undo", exact: true }).click();
   await expect.poll(tree).toEqual(before);
+  // Undo recreates the removed folder with a new Chrome ID. The native
+  // titles and URLs can match before the library has loaded that ID.
+  const restored = (await docsIds()).find((id) => !originals.includes(id));
+  expect(restored).toBeDefined();
+  await expect(library.locator(`select option[value="${restored}"]`)).toBeAttached();
+  await expect(dialog.getByRole("button", { name: /^Similar folders · 1/ })).toBeVisible();
   await dialog.getByRole("button", { name: /^One bookmark · 1/ }).click();
-  await dialog.getByRole("checkbox").check();
+  await dialog.getByRole("checkbox", { name: /Unsplash.*Pexels/ }).check();
   await dialog.getByRole("button", { name: "Apply selected" }).click();
+  await expect(dialog.getByRole("button", { name: "Undo", exact: true })).toBeVisible();
   await expect.poll(tree).toEqual([...before.slice(0, 2), ["Stock photos", before.slice(2)]]);
   await dialog.getByRole("button", { name: "Undo", exact: true }).click();
   await expect.poll(tree).toEqual(before);
+});
+
+test("homepages can form a collection while a hosting hint stays read-only", async ({
+  library,
+}) => {
+  await library.evaluate(async () => {
+    const root = (await chrome.bookmarks.getTree())[0]!.children!.find(
+      (f) => f.folderType === "other",
+    )!;
+    for (const [title, url] of [
+      ["Marigold", "https://marigold.test/"],
+      ["Sunflower", "https://sunflower.test/"],
+      ["Orchard", "https://orchard.firebaseapp.com/"],
+    ] as const) {
+      const folder = await chrome.bookmarks.create({ parentId: root.id, title });
+      await chrome.bookmarks.create({ parentId: folder.id, url, title });
+    }
+  });
+  await expect(library.getByRole("link", { name: "Orchard", exact: true })).toBeVisible();
+  const before = await snapshot(library);
+  const dialog = await openCleanup(library);
+  await dialog.getByRole("button", { name: "One bookmark · 1", exact: true }).click();
+  await expect(dialog.getByText("Other bookmarks / Site shortcuts", { exact: true })).toBeVisible();
+  await expect(
+    dialog.getByText("Each folder is named after a site and holds only its homepage."),
+  ).toBeVisible();
+  await previewOnly(dialog);
+  await dialog.getByRole("button", { name: "Suggested topics · 1", exact: true }).click();
+  await expect(dialog.getByText("Hosted apps", { exact: true })).toBeVisible();
+  await expect(dialog.getByRole("checkbox")).toHaveCount(0);
+  expect(await snapshot(library)).toEqual(before);
+});
+
+test("reviewing complementary sites preserves native folder and bookmark IDs through Undo", async ({
+  library,
+}) => {
+  const root = await library.evaluate(async () => {
+    const parent = (await chrome.bookmarks.getTree())[0]!.children!.find(
+      (f) => f.folderType === "other",
+    )!;
+    for (const [title, label, url] of [
+      ["Focusbox", "Focus timer for tasks", "https://focusbox.test/"],
+      ["Daysoff", "Planning days off", "https://daysoff.test/calendar"],
+    ] as const) {
+      const folder = await chrome.bookmarks.create({ parentId: parent.id, title });
+      await chrome.bookmarks.create({ parentId: folder.id, title: label, url });
+    }
+    return parent.id;
+  });
+  await library.reload();
+  const read = () =>
+    library.evaluate(async (id) => {
+      const children = (await chrome.bookmarks.getSubTree(id))[0]!.children!;
+      const nested = children[0]?.title === "Time management";
+      return {
+        nested,
+        ids: (nested ? children[0]!.children! : children).map((node) => [
+          node.id,
+          node.children![0]!.id,
+        ]),
+      };
+    }, root);
+  const before = await read();
+  const dialog = await openCleanup(library);
+  await dialog.getByRole("button", { name: /^One bookmark · 1/ }).click();
+  await expect(
+    dialog.getByText("Other bookmarks / Time management", { exact: true }),
+  ).toBeVisible();
+  await expect(dialog.getByText("Productivity · Time off", { exact: true })).toBeVisible();
+  await previewOnly(dialog);
+  await dialog.getByRole("checkbox").check();
+  expect(await read()).toEqual(before);
+  await dialog.getByRole("button", { name: "Apply selected" }).click();
+  await expect.poll(read).toEqual({ ...before, nested: true });
+  await dialog.getByRole("button", { name: "Undo", exact: true }).click();
+  await expect.poll(read).toEqual(before);
 });

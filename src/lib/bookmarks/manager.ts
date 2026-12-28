@@ -69,6 +69,7 @@ export function projectTree(tree: readonly chrome.bookmarks.BookmarkTreeNode[]):
     }
     if (typeof node.url === "string" && node.url) {
       bookmarks.push({
+        ...(metadata.unmodifiable ? { unmodifiable: metadata.unmodifiable } : {}),
         id: node.id,
         title: node.title ?? "",
         url: node.url,

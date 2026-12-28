@@ -1,3 +1,4 @@
+import { retainedChildren } from "./retain-children";
 import type { ManagerData, ManagerFolder } from "../../lib/bookmarks/manager";
 import type { ReviewRow } from "./cleanup";
 import { editable } from "./refactor-plan";
@@ -39,12 +40,20 @@ export function planCleanup(
   const folders = folderMap(data);
   const childrenOf = childIndex(data);
   const operations: CleanupOperation[] = [];
+  const empty = new Set<string>();
+  const sources = new Set<string>();
+  const targets = new Set<string>();
   let removesEmpty = false;
   for (const row of rows) {
     if (row.kind === "semantic" || !selected.has(row.source)) continue;
+    for (const id of [row.source, ...("companions" in row ? row.companions : [])]) {
+      if (sources.has(id)) throw new Error("stale");
+      sources.add(id);
+    }
     const source = folders.get(row.source);
     assertEditable(source);
     if (row.kind === "empty") {
+      empty.add(source.id);
       if (source.count || childrenOf(source.id).length) throw new Error("stale");
       operations.push({ type: "remove", id: source.id });
       removesEmpty = true;
@@ -71,6 +80,7 @@ export function planCleanup(
       continue;
     }
     if ("target" in row) {
+      targets.add(row.target);
       const target = folders.get(row.target);
       assertEditable(target);
       const parentTarget = row.kind !== "merge" && target.id === source.parentId;
@@ -94,5 +104,8 @@ export function planCleanup(
       removesEmpty = true;
     }
   }
+  // A selected destination must survive every other selected row.
+  for (const id of targets) if (sources.has(id)) throw new Error("stale");
+  if (retainedChildren(data.folders, empty).size) throw new Error("stale");
   return { operations, removesEmpty };
 }

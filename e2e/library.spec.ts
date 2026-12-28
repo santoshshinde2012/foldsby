@@ -56,6 +56,46 @@ test("folder proposal needs approval and Undo restores the original folder and r
   await expect.poll(ruleCount).toBe(0);
 });
 
+test("a stale filing proposal cannot empty a folder, but another explicit destination still works", async ({
+  library,
+}) => {
+  const ids = await seed(library);
+  const alternate = await library.evaluate(async (sourceId) => {
+    const [source] = await chrome.bookmarks.get(sourceId);
+    return (
+      await chrome.bookmarks.create({ parentId: source!.parentId!, title: "Manual destination" })
+    ).id;
+  }, ids.inbox);
+  const parent = () =>
+    library.evaluate(async (id) => (await chrome.bookmarks.get(id))[0]?.parentId, ids.first);
+  await button(library, "Review filing").click();
+  await row(library, "React hooks guide").getByRole("button", { name: "Review move" }).click();
+  const dialog = library.getByRole("dialog");
+  const picker = dialog.getByRole("combobox");
+  const approve = dialog.getByRole("button", { name: "Move to folder" });
+  await expect(picker).toHaveValue(ids.react);
+
+  // Simulate a native edit in another tab while the reviewed dialog is open.
+  await library.evaluate(
+    async (siblings) => {
+      for (const id of siblings) await chrome.bookmarks.remove(id);
+    },
+    [ids.copy, ids.related, ids.route],
+  );
+  await approve.click();
+  await expect(dialog.getByRole("alert")).toBeVisible();
+  expect(await parent()).toBe(ids.inbox);
+  expect(await readStoredRules(library)).toEqual([]);
+  await expect(button(library, "Keep move")).toHaveCount(0);
+
+  await picker.selectOption(alternate);
+  await approve.click();
+  await expect(button(library, "Keep move")).toBeVisible();
+  expect(await parent()).toBe(alternate);
+  await button(library, "Undo").click();
+  await expect.poll(parent).toBe(ids.inbox);
+});
+
 test("a title match reveals all tracked copies and deleting one never removes the last reviewed copy", async ({
   library,
 }) => {
@@ -115,6 +155,42 @@ test("notes are searchable after reload, enrich related results, and pause if th
   await expect(library.getByText("chrome://settings/", { exact: true })).toBeVisible();
   await expect(library.getByText("Quicksilver", { exact: true })).toBeVisible();
   await expect(button(library, "Approve new URL")).toHaveCount(0);
+});
+
+test("manual filing warns about the last page in a branch and still accepts one click", async ({
+  library,
+}) => {
+  const ids = await library.evaluate(async () => {
+    const root = (await chrome.bookmarks.getTree())[0]!.children!.find(
+      (f) => f.folderType === "other",
+    )!;
+    const parent = await chrome.bookmarks.create({ parentId: root.id, title: "Projects" });
+    const source = await chrome.bookmarks.create({ parentId: parent.id, title: "Clippings" });
+    const nested = await chrome.bookmarks.create({ parentId: source.id, title: "Archive" });
+    await chrome.bookmarks.create({
+      parentId: source.id,
+      title: "Field journal",
+      url: "https://journal.test/field",
+    });
+    return { root: root.id, nested: nested.id };
+  });
+  const article = row(library, "Field journal");
+  await article.getByRole("button", { name: "Move to folder" }).click();
+  const dialog = library.getByRole("dialog");
+  const picker = dialog.getByRole("combobox");
+  await picker.selectOption(ids.nested);
+  await expect(dialog.getByRole("alert")).toHaveCount(0);
+  await picker.selectOption(ids.root);
+  const warning = dialog.getByRole("alert");
+  await expect(warning).toContainText("Folders that will have no bookmarks after this move");
+  await expect(warning.getByRole("listitem")).toHaveText([
+    "Other bookmarks / Projects / Clippings",
+    "Other bookmarks / Projects",
+  ]);
+  await dialog.getByRole("button", { name: "Move to folder" }).click();
+  await expect(button(library, "Keep move")).toBeVisible();
+  await button(library, "Undo").click();
+  await expect(article).toContainText("Clippings");
 });
 
 test("the move picker omits unnamed folders that cannot teach a filing rule", async ({

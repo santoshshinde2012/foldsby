@@ -411,3 +411,44 @@ it("excludes weak title fragments and subdomains that might identify a project",
   const [row] = await analyzeLibrary(seed([folder("x", "Logbook", pages)]), "en");
   expect(row?.context ?? "").not.toMatch(/Testing|tenant/i);
 });
+
+it("keeps the only child of a user folder in place without hiding independent improvements", async () => {
+  const data = seed([
+    folder("dev", "Development"),
+    folder("group", "Misc", [folder("x", "New folder", react())]),
+  ]);
+  const rows = await analyzeLibrary(data, "en");
+  const row = rows.find((r) => r.id === "x");
+  expect(row).toMatchObject({ name: "React" });
+  expect(row?.parentId).toBeUndefined();
+  expect(selectedDrafts(data, rows, new Set()).get("x")?.parentId).toBe("group");
+  // The owner can still explicitly move the only child in the manual editor.
+  expect(
+    planFolders(data.folders, [{ id: "x", name: "React", parentId: "dev" }]).error,
+  ).toBeUndefined();
+});
+
+it("does not count a stationary empty folder as a backup for a populated child", async () => {
+  const data = seed([
+    folder("dev", "Development"),
+    folder("group", "Misc", [folder("x", "New folder", react()), folder("empty", "Travel")]),
+  ]);
+  const rows = await analyzeLibrary(data, "en");
+  expect(rows.find((row) => row.id === "x")).toMatchObject({ name: "React" });
+  expect(rows.some((row) => row.parentId)).toBe(false);
+});
+
+it("keeps a populated path through every level even if another move relies on it", async () => {
+  const data = seed([
+    folder("dev", "Development"),
+    folder("outer", "Misc", [
+      folder("x", "React forms", react()),
+      folder("inner", "Links", [
+        folder("y", "React effects", [link("4", "React effects"), link("5", "React effects")]),
+        folder("empty", "Travel"),
+      ]),
+    ]),
+  ]);
+  const rows = await analyzeLibrary(data, "en");
+  expect(rows.filter((row) => row.parentId).map((row) => row.id)).toEqual(["x"]);
+});

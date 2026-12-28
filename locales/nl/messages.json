@@ -692,7 +692,7 @@
     "message": "Bladwijzers op dit apparaat analyseren…"
   },
   "organize_intro": {
-    "message": "Gebaseerd op terugkerende onderwerpen, sites en woorden in titels. Vink de wijzigingen uit die je wilt overslaan."
+    "message": "Suggesties zijn gebaseerd op terugkerende onderwerpen, sites en woorden in titels. Past de domeinnaam bij een afgekorte merknaam, dan kan Foldsby een uitgebreidere naam en zoekwoorden voorstellen. Suggesties op basis van één bladwijzer staan standaard uitgevinkt."
   },
   "organize_analyzed": {
     "message": "Geanalyseerde bladwijzers"
@@ -704,7 +704,7 @@
     "message": "Nog geen duidelijke suggesties"
   },
   "organize_empty": {
-    "message": "Foldsby zoekt naar overeenkomsten tussen verschillende pagina’s. Je kunt namen, locaties en zoekwoorden nog steeds zelf bewerken."
+    "message": "Foldsby zoekt overeenkomsten tussen pagina’s en vergelijkt afgekorte merknamen met domeinnamen. Je kunt mapnamen, locaties en zoekwoorden zelf bewerken."
   },
   "organize_all": {
     "message": "Alles selecteren"
@@ -840,6 +840,9 @@
   },
   "cleanup_evidence": {
     "message": "De pagina gaat over een onderwerp dat in deze map vaker voorkomt."
+  },
+  "cleanup_shortcuts": {
+    "message": "Elke map heeft de naam van een website en bevat alleen de startpagina van die site."
   },
   "cleanup_cluster": {
     "message": "Deze pagina’s van verschillende sites hebben een onderwerp gemeen."
@@ -1011,6 +1014,12 @@
   },
   "bookmarks_bulk_move": {
     "message": "Selectie verplaatsen"
+  },
+  "bookmarks_bulk_empty": {
+    "message": "Mappen die na het verplaatsen geen bladwijzers meer bevatten"
+  },
+  "bookmarks_bulk_confirm_move": {
+    "message": "Toch verplaatsen"
   },
   "bookmarks_bulk_tag": {
     "message": "Label toevoegen"

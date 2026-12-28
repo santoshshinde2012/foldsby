@@ -110,6 +110,43 @@ test("bulk move, tag and delete can be undone in the current session", async ({ 
   await expect(row(library, "Older field notes")).toBeVisible();
 });
 
+test("bulk moves list the folders left without bookmarks and require fresh confirmation", async ({
+  library,
+}) => {
+  const ids = await seedLibrary(library);
+  const select = (name: string) =>
+    library.getByRole("checkbox", { name: "Select " + name, exact: true });
+  for (const name of ["JavaScript handbook", "Older field notes", "Tagged orchard", "Orchard copy"])
+    await select(name).check();
+  const picker = library.getByRole("combobox", { name: "Move selected" });
+  const move = button(library, "Move selected");
+  const confirm = button(library, "Move anyway");
+  const count = (id: string) =>
+    library.evaluate(async (folderId) => (await chrome.bookmarks.getChildren(folderId)).length, id);
+  await picker.selectOption(ids.reading);
+  await move.click();
+  const warning = library
+    .getByRole("alert")
+    .filter({ hasText: "Folders that will have no bookmarks" });
+  await expect(warning).toContainText("Other bookmarks / Inbox");
+  expect(await count(ids.inbox)).toBe(4);
+  await button(library, "Cancel").click();
+  await expect(confirm).toHaveCount(0);
+  await move.click();
+  await select("Orchard copy").uncheck();
+  await expect(confirm).toHaveCount(0);
+  await select("Orchard copy").check();
+  await move.click();
+  await picker.selectOption(ids.inbox);
+  await expect(confirm).toHaveCount(0);
+  expect(await count(ids.inbox)).toBe(4);
+  await picker.selectOption(ids.reading);
+  await move.click();
+  await confirm.click();
+  await expect.poll(() => count(ids.inbox)).toBe(0);
+  expect(await count(ids.reading)).toBe(4);
+});
+
 test("duplicate deletion can be undone from the library banner", async ({ library }) => {
   await seedLibrary(library);
   await button(library, "Review duplicates").click();

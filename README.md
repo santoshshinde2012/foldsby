@@ -13,6 +13,7 @@
   <a href="#install">Install</a> ·
   <a href="#try-it">Try it</a> ·
   <a href="#organize-folders-and-improve-search">Organize folders</a> ·
+  <a href="#how-the-offline-engine-works">Offline engine</a> ·
   <a href="docs/privacy.md">Privacy</a> ·
   <a href="docs/architecture.md">Architecture</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
@@ -81,30 +82,41 @@ suggestions and learning from Chrome’s folder changes.
 
 ## Organize folders and improve search
 
-Open **Settings** to analyze your library on this device. Suppose **New folder**
-holds five React pages and you already have a **Development** folder. Foldsby
-can suggest the name **React**, move the folder under **Development** and add
-keywords such as `hooks` and `Front End`.
+Choose a review based on what you want to organize. Opening a review
+leaves your Chrome bookmarks untouched and never loads the saved pages.
+
+| Where to start                    | What you can review                                                      | What starts selected                                   |
+| --------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------ |
+| **Settings → Review suggestions** | Folder names, parent folders and search keywords                         | All proposed edits except those based on one bookmark. |
+| **Settings → Review cleanup**     | Similar folders, one-bookmark collections, topic ideas and empty folders | Nothing. Topic ideas are read-only.                    |
+| **Review filing** in the library  | A better existing folder for an older bookmark                           | You review each move individually.                     |
+
+### Review folder suggestions
+
+Suppose **New folder** holds five React pages and you already have a
+**Development** folder. Foldsby can suggest the name **React**, move the
+folder under **Development** and add keywords such as `hooks` and `Front End`.
 
 ![Reviewing proposed folder names, parent folders and search keywords](store/screenshots/04-folder-suggestions.png)
 
-1. Choose **Review suggestions**. Each folder shows the recurring subject and
-   how many distinct pages support it. Expand **Affected folder paths** to
-   see where nested folders will end up.
-2. All proposed changes start selected. Uncheck any name, move or keyword
-   update you want to skip. Choose **Edit first** to adjust the selection
-   in the regular editor.
-3. Choose **Apply selected** once. Check the result and choose **Undo** or
+1. Open **Settings → Review suggestions**. Check the supporting pages and
+   expand **Affected folder paths** to see where nested folders will end up.
+2. Select the changes you want. You can accept keywords while keeping a
+   folder’s name and location. Choose **Edit first** to adjust the proposal.
+3. Choose **Apply selected**. Review the result and choose **Undo** or
    **Keep changes** before closing the confirmation.
 
-Foldsby looks at the whole library, including bookmarks outside the current
-search. It uses eligible public web addresses and saved titles, without
-opening pages. A topic needs at least two distinct pages and support from
-two thirds of the folder’s eligible pages to replace a generic label.
-Moves need a clear match with an existing parent. When the evidence is
-thin, you can still organize folders by hand.
+### How the offline engine works
 
-### How suggestions work
+Foldsby compares saved titles, site names, folder paths and keywords on
+your device. The folder scan covers the whole library, even during a
+filtered search. It counts distinct pages so that tracking copies of the
+same link cannot establish a pattern by themselves.
+
+To replace a generic name, a topic needs at least two distinct pages and
+support from at least two thirds of the eligible pages in that folder.
+A generic parent such as **Links** keeps its name when it has subfolders.
+Foldsby suggests a move only when there’s a clear destination.
 
 | What you already have                                      | What Foldsby can suggest                                                                       |
 | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
@@ -113,11 +125,13 @@ thin, you can still organize folders by hand.
 | **React Form Validation** beside **React**                 | Suggest **React / Form Validation**. Skipping the move also skips the shorter name.            |
 | Technical Q&A and an existing **Documentation** folder     | Group verified reference material under **Documentation**. Ambiguous destinations are skipped. |
 
-The analyzer checks for a match between the folder label and recurring
-titles or sites. It keeps a generic parent like **Links** when it contains
-subfolders, since a few direct pages could misrepresent an entire branch.
-Search terms come from repeated evidence and a built-in vocabulary.
-Saved keywords stay in place.
+**One-bookmark exception.** If a folder has a short uppercase brand name,
+Foldsby can check it against the saved title and landing page address.
+For example, if a folder called **ACME** holds a matching insurance
+homepage, Foldsby can suggest **ACME Insurance** and terms such as `coverage`, `policies` and
+`claims`. Both fields start unchecked. Choosing just the keywords helps
+you find the page without renaming or moving the folder. Existing keywords
+and learned destinations are protected.
 
 ### Review folder cleanup
 
@@ -155,10 +169,28 @@ page path includes `kubernetes` and you tagged **Reference shelf** with
 it’s empty. The card shows **Page title**, **URL path** and **Search keywords**
 as the clues. You can review these suggestions without opening saved pages.
 
-When no existing folder is a clear match, related pages on different sites
-can suggest a new topic. More specific groups get first choice. For example,
-one Vue guide and one Angular guide can share **Front End**. Weak matches
-stay separate. A count at the bottom includes folders with unsupported links.
+When a bookmark has no clear destination, Foldsby looks for related
+one-bookmark folders under the same parent and in the same Chrome sync
+scope. It checks specific subjects first. A Vue guide and an Angular guide,
+for example, can share **Front End**. Matching site homepages can share
+**Site shortcuts** when the title, folder name and website agree.
+
+The engine can also pair **different but related subjects** when independent
+sites support the connection. These are the five built-in collections for
+that final check.
+
+| Example subjects                  | Suggested collection      |
+| --------------------------------- | ------------------------- |
+| Software design and web security  | **Software engineering**  |
+| Productivity and time off         | **Time management**       |
+| Email marketing and web analytics | **Marketing & analytics** |
+| Video playback and entertainment  | **Video & entertainment** |
+| Hosted apps and staging sites     | **Web deployments**       |
+
+Review every path on the card. Accepting a collection puts all listed
+folders under a new parent. Each bookmark stays in its original folder.
+If the evidence is weak or conflicting, Foldsby can leave the folders
+separate and show a topic for review.
 
 #### Review a topic without moving a bookmark
 
@@ -192,7 +224,7 @@ Both workflows change real Chrome folders. Chrome may sync those changes.
 Built-in and managed folders are protected. Foldsby checks for cycles, new
 sibling name conflicts and outdated previews. You can undo the batch while
 the confirmation remains open. If another edit intervenes, Foldsby may
-decline to undo it. Folder operations never delete or merge folders.
+decline to undo it. Only **Review cleanup** offers folder removals and merges.
 
 ## Rediscover your bookmarks
 
@@ -208,11 +240,23 @@ decline to undo it. Folder operations never delete or merge folders.
   sites in recent saves.
 - **Add context.** Write a searchable note about why a page mattered. Use
   **With notes** to find it later.
-- **Tidy up.** **Review filing** suggests existing folders for older saves.
-  [**Review duplicates**](docs/duplicates.png) groups copies, including links with different tracking
-  parameters. Compare the original URLs, check which copies will be removed
-  and confirm. Foldsby checks the retained copy again before deletion.
-  You can undo the latest deletion or batch within the browser session.
+- **Review duplicates.** [Compare copies](docs/duplicates.png) of the same
+  page, including links with different tracking parameters. Foldsby checks
+  the retained copy again before deletion. You can undo the latest deletion
+  or batch within the browser session.
+
+### Keep folders populated
+
+**Review filing** considers all bookmarks in a source folder, even if a
+filter shows only some of them. It keeps at least one bookmark in each
+populated user folder or its subfolders and checks the live tree again
+before an approved move. To consolidate a one-bookmark folder and retire
+the empty source, use **Settings → Review cleanup**.
+
+- **Manual moves** show which folders would lose their last bookmark.
+  **Bulk moves** require confirmation for those paths.
+- **Folder suggestions** preserve a populated branch when moving subfolders.
+  **Cleanup** keeps the last child if removing it would leave its parent empty.
 
 Foldsby keeps one move available for Undo for up to seven days within the
 current browser session. Restarting Chrome or reloading the extension ends
@@ -220,11 +264,14 @@ that window. Confirm **Keep move** when you’re done.
 
 ## How it stays local
 
-Foldsby ranks matches from bookmark data and your choices. It stores notes,
-search context and filing preferences encrypted in this browser profile. It needs no account,
-server, API key or model download. Opening a link visits its destination.
-Chrome can independently sync bookmarks and edits across devices. For a
-device-only library, turn off bookmark sync in Chrome.
+Foldsby ranks matches using bookmark data and your previous choices. It
+analyzes the library without fetching saved pages or sending bookmark data
+to a server. It needs no account, API key or model download. Notes, search
+context and filing preferences are encrypted in this browser profile.
+
+Opening a link visits its destination. Chrome can independently sync
+bookmarks and edits across devices. For a device-only library, turn off
+bookmark sync in Chrome.
 
 ### Back up private data
 
@@ -262,15 +309,16 @@ docker pull mcr.microsoft.com/playwright:v1.63.0-noble
 
 Use `FOLDSBY_TEST_IMAGE` to select another cached Playwright image.
 `pnpm e2e:portable` runs only the tests that work without a Linux profile.
-The
-[native shortcut test](docs/native-test.md) also checks the browser’s own
+The [native shortcut test](docs/native-test.md) also checks the browser’s own
 dialog, focus and filing behavior in a temporary profile.
 
-| Source                                               | Responsibility                                           |
-| ---------------------------------------------------- | -------------------------------------------------------- |
-| [`src/bookmarks-local/`](src/bookmarks-local/)       | Library, toolbar review, service worker and in-page card |
-| [`src/lib/bookmarks/`](src/lib/bookmarks/)           | Search, duplicate detection, bookmark moves and recovery |
-| [`src/shared/bookmarks.ts`](src/shared/bookmarks.ts) | Topic matching and filing preferences                    |
+| Source                                                                 | Responsibility                                                     |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| [`src/bookmarks-local/`](src/bookmarks-local/)                         | Library, toolbar review, service worker and in-page card           |
+| [`src/bookmarks-local/folders/`](src/bookmarks-local/folders/)         | Folder analysis, offline topic matching, cleanup previews and Undo |
+| [`src/bookmarks-local/suggestions/`](src/bookmarks-local/suggestions/) | Save-time ranking, filing review and learning from choices         |
+| [`src/lib/bookmarks/`](src/lib/bookmarks/)                             | Search, duplicate detection, bookmark moves and recovery           |
+| [`src/shared/bookmarks.ts`](src/shared/bookmarks.ts)                   | Topic matching and filing preferences                              |
 
 ## Package Foldsby for the Chrome Web Store
 

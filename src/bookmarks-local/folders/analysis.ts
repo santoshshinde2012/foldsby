@@ -1,3 +1,4 @@
+import { brandExpansions } from "./brand-folders";
 import { suggestionsForContext } from "./context-suggestions";
 import { apiReference, proposedName, recognize } from "./naming";
 import type { Vocabulary } from "./vocabulary";
@@ -55,6 +56,7 @@ function availableNames(folders: ManagerFolder[], rows: Recommendation[]) {
             siblingKey({ id: row.id, name, parentId }),
       )
     ) {
+      if (row.pages === 1) delete row.context;
       delete row.name;
       delete row.requiresMove;
     }
@@ -65,6 +67,7 @@ export async function analyzeLibrary(
   data: Library,
   language: string,
   checkpoint?: () => Promise<void>,
+  learnedNames: readonly string[] = [],
 ): Promise<Recommendation[]> {
   const folders = data.folders.filter(editable);
   const patterns = await collectPatterns(
@@ -92,6 +95,13 @@ export async function analyzeLibrary(
   }
   const parents = suggestParents(data.folders, signals);
   const receiving = new Set(parents.values());
+  const brands = await brandExpansions(
+    byId,
+    data.bookmarks,
+    data.contexts,
+    learnedNames,
+    checkpoint,
+  );
   const rows: Recommendation[] = [];
   for (const f of folders) {
     const p = patterns.get(f.id);
@@ -99,6 +109,11 @@ export async function analyzeLibrary(
     const product = products.get(f.id);
     const parentId = parents.get(f.id);
     const branch = branches.has(f.id);
+    const brand = brands.get(f.id);
+    if (brand && !branch && !receiving.has(f.id)) {
+      rows.push({ id: f.id, ...brand, pages: 1, support: 1 });
+      continue;
+    }
     const proposed = proposedName({
       folder: f,
       branch: branch || receiving.has(f.id),
@@ -139,6 +154,18 @@ export async function analyzeLibrary(
   }
   availableNames(data.folders, rows);
   return rows.filter((row) => fields.some((field) => row[field] !== undefined));
+}
+
+// Expansions based on one homepage need explicit opt-in, even when
+// repeated-evidence suggestions in the same review start selected.
+export function initiallySkipped(rows: readonly Recommendation[]) {
+  const skipped = new Set<string>();
+  for (const row of rows) {
+    if (row.pages !== 1) continue;
+    for (const field of fields)
+      if (row[field] !== undefined) skipped.add(selectionKey(row.id, field));
+  }
+  return skipped;
 }
 
 export function selectedDrafts(

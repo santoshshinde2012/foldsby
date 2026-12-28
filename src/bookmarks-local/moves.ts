@@ -1,3 +1,4 @@
+import { canSuggestFrom, withinSource } from "./suggestions/filing-source";
 import { getManagerData, type ManagerData, type ManagerFolder } from "../lib/bookmarks/manager";
 import { withBookmarkOperation } from "../lib/bookmarks/operation-lock";
 import { clearTidyUndo, peekTidyUndo } from "../lib/bookmarks/pending-undo";
@@ -53,9 +54,25 @@ export function canReplaceUndo(previous: TidyUndo, data: ManagerData, nextId: st
   );
 }
 
+export function fileReviewSuggestion(
+  bookmark: ManagerBookmark,
+  destination: ManagerFolder,
+): Promise<TidyUndo> {
+  return moveBookmark(bookmark, destination, "filing");
+}
+
 export function fileBookmark(
   bookmark: ManagerBookmark,
   destination: ManagerFolder,
+  previous?: TidyUndo,
+): Promise<TidyUndo> {
+  return moveBookmark(bookmark, destination, "explicit", previous);
+}
+
+function moveBookmark(
+  bookmark: ManagerBookmark,
+  destination: ManagerFolder,
+  origin: "filing" | "explicit",
   previous?: TidyUndo,
 ): Promise<TidyUndo> {
   return withBookmarkOperation(async () => {
@@ -82,6 +99,16 @@ export function fileBookmark(
       target.folderType !== destination.folderType
     ) {
       throw new Error("Reviewed bookmark folders changed");
+    }
+
+    // Another tab may have moved the remaining pages since Review filing.
+    // Use the full live subtree, before creating an Undo journal or learning.
+    if (
+      origin === "filing" &&
+      !canSuggestFrom(source) &&
+      !withinSource(source.id, target, new Map(folders.map((folder) => [folder.id, folder])))
+    ) {
+      throw new Error("Filing suggestion would empty its source folder");
     }
 
     const applied = await applyTidy([

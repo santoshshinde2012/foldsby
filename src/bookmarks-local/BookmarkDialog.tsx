@@ -12,7 +12,9 @@ import {
 } from "../lib/bookmarks/knowledge";
 import type { ManagerData, ManagerFolder } from "../lib/bookmarks/manager";
 import { unopenableReason, type ManagerBookmark } from "../lib/bookmarks/search";
-import { fileBookmark } from "./moves";
+import { emptiedByMove } from "./bulk-triage";
+import { MoveImpactWarning } from "./MoveImpactWarning";
+import { fileBookmark, fileReviewSuggestion } from "./moves";
 import { editBookmark } from "./mutations";
 import { relatedBookmarks } from "./related";
 import { setBookmarkTags } from "../lib/bookmarks/tags";
@@ -127,6 +129,13 @@ export function BookmarkDialog({
   });
   const destination =
     target.kind === "move" ? target.folders.find((f) => f.id === folderId) : undefined;
+  const emptied = useMemo(
+    () =>
+      target.kind === "move" && destination && destination.id !== target.proposed?.id
+        ? emptiedByMove([bookmark], destination.id, data.folders)
+        : [],
+    [bookmark, target, destination, data.folders],
+  );
   const heading =
     target.kind === "move"
       ? t("bookmarks_move")
@@ -192,7 +201,10 @@ export function BookmarkDialog({
             value={folderId}
             disabled={busy}
             className={field}
-            onChange={(event) => setFolderId(event.target.value)}
+            onChange={(event) => {
+              setError("");
+              setFolderId(event.target.value);
+            }}
           >
             <option value="" disabled>
               {t("bookmarks_move")}
@@ -208,6 +220,11 @@ export function BookmarkDialog({
               {destination.path}
             </p>
           )}
+          {emptied.length > 0 && (
+            <div className="mt-2">
+              <MoveImpactWarning folders={emptied} />
+            </div>
+          )}
           <p className="mt-2 text-caption text-muted">{t("bookmarks_local_learn")}</p>
           <div className="mt-5 flex justify-end">
             <Button
@@ -217,7 +234,10 @@ export function BookmarkDialog({
               onClick={() =>
                 destination &&
                 void apply(
-                  () => fileBookmark(bookmark, destination),
+                  () =>
+                    destination.id === target.proposed?.id
+                      ? fileReviewSuggestion(bookmark, destination)
+                      : fileBookmark(bookmark, destination),
                   t("bookmarks_toast_move_failed"),
                 )
               }

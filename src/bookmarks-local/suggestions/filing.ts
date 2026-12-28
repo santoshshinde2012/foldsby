@@ -3,6 +3,7 @@ import type { ManagerBookmark } from "../../lib/bookmarks/search";
 import {
   anchorFolder,
   deriveBookmarkContext,
+  folderCoverage,
   nodeChain,
   normalizeFolderName,
   tokenize,
@@ -10,6 +11,7 @@ import {
 } from "../../shared/bookmarks";
 import { pageContext } from "./context";
 import { eligibleDestination } from "./eligibility";
+import { canSuggestFrom, withinSource } from "./filing-source";
 import {
   byName,
   chooseVote,
@@ -58,10 +60,9 @@ function evidence(bookmark: ManagerBookmark) {
 function match(
   index: Scope,
   bookmark: ManagerBookmark,
+  item: NonNullable<ReturnType<typeof evidence>>,
   rules: readonly FilingRule[],
 ): FolderSuggestion | null {
-  const item = evidence(bookmark);
-  if (!item) return null;
   const { context, topic, signals, page } = item;
   const learned = learnedSuggestion(context, index.names, bookmark.parentId, rules);
   if (learned) return learned === "blocked" ? null : learned;
@@ -113,14 +114,18 @@ export function* filingMatches(
   focused: readonly ManagerBookmark[],
   rules: readonly FilingRule[],
   accept: (bookmark: ManagerBookmark, suggestion: FolderSuggestion) => void,
+  // Above the history limit, inspect only these unfiltered rows for matches.
+  limitedScan?: readonly ManagerBookmark[],
 ): Generator<void> {
   const roots = folderRoots(data.folders);
   const folders = new Map(data.folders.map((folder) => [folder.id, folder]));
   const scopes = new Map<string, Scope>();
+  const parents = new Set<string>();
   const scope = (id: string) => scopes.get(roots.get(id) ?? "");
   let work = 0;
   for (const folder of data.folders) {
     if (++work % 128 === 0) yield;
+    parents.add(folder.parentId);
     const root = roots.get(folder.id);
     if (!root || !eligibleDestination(folder)) continue;
     const index = scopes.get(root) ?? scopeIndex();
@@ -131,8 +136,26 @@ export function* filingMatches(
     if (anchor) add(index.labels, "#" + anchor, folder);
   }
 
+  // Retention counts native IDs, including private pages and duplicate URLs.
+  // The history index below counts only distinct eligible URLs.
+  const visible = new Set(focused.map((item) => item.id));
+  const members = new Map<string, Map<string, ManagerBookmark>>();
+  for (const row of focused) {
+    if (!members.has(row.parentId)) members.set(row.parentId, new Map());
+  }
+  const allowed = limitedScan && new Set(limitedScan.map((row) => row.id));
+  const incomplete = new Set<string>();
+  const hasNestedPages = new Set<string>();
   for (const bookmark of data.bookmarks) {
     if (++work % 128 === 0) yield;
+    if (allowed && !allowed.has(bookmark.id)) incomplete.add(bookmark.parentId);
+    else members.get(bookmark.parentId)?.set(bookmark.id, bookmark);
+    let ancestor = folders.get(bookmark.parentId)?.parentId;
+    while (ancestor && !hasNestedPages.has(ancestor)) {
+      hasNestedPages.add(ancestor);
+      ancestor = folders.get(ancestor)?.parentId;
+    }
+    if (limitedScan) continue;
     const index = scope(bookmark.parentId);
     const folder = folders.get(bookmark.parentId);
     if (!index || !folder || !eligibleDestination(folder)) continue;
@@ -165,14 +188,59 @@ export function* filingMatches(
     }
   }
 
+  // Only the deepest populated sources need to retain a direct bookmark.
+  // By induction that also protects their ancestors, without depending on
+  // any incoming suggestion being accepted. Empty branches do not count.
+  const proposals = new Map<string, FolderSuggestion>();
+  for (const [id, rows] of members) {
+    const source = folders.get(id);
+    const index = scope(id);
+    if (!index || !source) continue;
+    let needsAnchor = source.depth > 0 && !hasNestedPages.has(id);
+    // An incomplete source cannot supply a stable anchor across two scopes.
+    if (needsAnchor && incomplete.has(id)) continue;
+    const canLeave = !needsAnchor || canSuggestFrom({ ...source, totalCount: rows.size });
+    const hasChildren = parents.has(id);
+    if (!canLeave && !hasChildren) continue;
+    const keep = new Set<string>();
+    let bestFit = -1;
+    for (const bookmark of rows.values()) {
+      if (++work % 64 === 0) yield;
+      if (!needsAnchor && !visible.has(bookmark.id)) continue;
+      const item = evidence(bookmark);
+      const choice = item && match(index, bookmark, item, rules);
+      if (
+        !choice ||
+        choice.destination.id === id ||
+        index.names.get(normalizeFolderName(choice.destination.name)) !== choice.destination
+      ) {
+        needsAnchor = false;
+        continue;
+      }
+      if (needsAnchor && hasChildren && withinSource(id, choice.destination, folders))
+        needsAnchor = false;
+      if (needsAnchor) {
+        if (!canLeave) continue;
+        // All moves could be approved, even across complementary filters.
+        // Retain the closest fit to the current name and abstain on ties.
+        const fit = folderCoverage(item.context, source.name);
+        if (fit > bestFit) {
+          bestFit = fit;
+          keep.clear();
+        }
+        if (fit === bestFit) keep.add(bookmark.id);
+      }
+      if (visible.has(bookmark.id)) proposals.set(bookmark.id, choice);
+    }
+    if (needsAnchor) for (const key of keep) proposals.delete(key);
+  }
+
+  // Keep search order and apply presentation limits only after retention.
   for (const bookmark of focused) {
-    if (++work % 64 === 0) yield;
-    const index = scope(bookmark.parentId);
-    if (!index) continue;
-    const choice = match(index, bookmark, rules);
-    if (!choice || choice.destination.id === bookmark.parentId) continue;
-    if (index.names.get(normalizeFolderName(choice.destination.name)) !== choice.destination)
-      continue;
+    if (++work % 512 === 0) yield;
+    const choice = proposals.get(bookmark.id);
+    if (!choice) continue;
+    proposals.delete(bookmark.id);
     accept(bookmark, choice);
   }
 }

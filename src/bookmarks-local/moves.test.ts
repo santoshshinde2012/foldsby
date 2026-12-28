@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { getFilingRulesForRecovery } from "../lib/bookmarks/db";
 import { getManagerData } from "../lib/bookmarks/manager";
-import { fileBookmark, keepMove, readPendingMove, undoMove } from "./moves";
+import { fileBookmark, fileReviewSuggestion, keepMove, readPendingMove, undoMove } from "./moves";
 
 function storage() {
   const data = new Map<string, unknown>();
@@ -59,7 +59,7 @@ async function library(syncDestination = false) {
       bookmarks[0]!,
       folders.find((folder) => folder.id === "3")!,
     );
-  return { file, link, source, other, target, local, session, move };
+  return { file, link, source, other, target, local, session, move, nodes };
 }
 
 afterEach(() => {
@@ -178,4 +178,76 @@ it("preserves a manual change and retries failed native undo without losing reco
   await undoMove(undo);
   expect(link.parentId).toBe("1");
   expect(await readPendingMove()).toBeNull();
+});
+
+async function reviewFixture(nested = false) {
+  const fixture = await library();
+  const { link, nodes, other } = fixture;
+  const source = { id: "5", parentId: other.id, title: "Articles", syncing: false };
+  const child = { id: "6", parentId: source.id, title: "Archive", syncing: false };
+  const second = {
+    ...link,
+    id: "7",
+    title: "Other article",
+    url: "https://articles.test/second",
+    parentId: nested ? child.id : source.id,
+  };
+  link.parentId = source.id;
+  nodes.push(source, second);
+  if (nested) nodes.push(child);
+  const { bookmarks, folders } = await getManagerData();
+  const bookmark = bookmarks.find((item) => item.id === link.id)!;
+  const destination = folders.find((folder) => folder.id === fixture.target.id)!;
+  return { ...fixture, bookmark, destination, second, folders, child };
+}
+
+it.each([false, true])(
+  "refuses a filing proposal if its only other page moved after review (nested %s)",
+  async (nested) => {
+    const { bookmark, destination, second, other, move, session, local } =
+      await reviewFixture(nested);
+    second.parentId = other.id;
+    await expect(fileReviewSuggestion(bookmark, destination)).rejects.toThrow();
+    expect(move).not.toHaveBeenCalled();
+    expect(session.set).not.toHaveBeenCalled();
+    expect(local.set).not.toHaveBeenCalled();
+    expect(await readPendingMove()).toBeNull();
+    expect(await getFilingRulesForRecovery()).toEqual([]);
+  },
+);
+
+it("counts a remaining descendant and ignores unrelated changes when approving a filing proposal", async () => {
+  const { bookmark, destination, link, nodes } = await reviewFixture(true);
+  nodes.push({ ...link, id: "8", parentId: "2", title: "Unrelated" });
+  const receipt = await fileReviewSuggestion(bookmark, destination);
+  expect(link.parentId).toBe(destination.id);
+  await undoMove(receipt);
+  expect(link.parentId).toBe(bookmark.parentId);
+});
+
+it("allows a filing proposal that keeps the last bookmark inside the source subtree", async () => {
+  const { bookmark, second, other, link, folders, child } = await reviewFixture(true);
+  second.parentId = other.id;
+  await fileReviewSuggestion(
+    bookmark,
+    folders.find((folder) => folder.id === child.id)!,
+  );
+  expect(link.parentId).toBe(child.id);
+});
+
+it("allows filing a lone bookmark directly out of a permanent root", async () => {
+  const { link, target } = await library();
+  const { bookmarks, folders } = await getManagerData();
+  await fileReviewSuggestion(
+    bookmarks[0]!,
+    folders.find((folder) => folder.id === target.id)!,
+  );
+  expect(link.parentId).toBe(target.id);
+});
+
+it("keeps explicit moves available when only the reviewed bookmark remains", async () => {
+  const { bookmark, destination, second, link, other } = await reviewFixture();
+  second.parentId = other.id;
+  await fileBookmark(bookmark, destination);
+  expect(link.parentId).toBe(destination.id);
 });

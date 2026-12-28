@@ -18,6 +18,14 @@ const extensions = [
   ["Icons", "icon", "icons", "svg", "fontawesome", "iconography"],
   ["Email", "email", "webmail", "mail", "gmail", "outlook"],
   ["Social media", "social media", "facebook", "twitter", "linkedin", "instagram", "mastodon"],
+  [
+    "UI components",
+    "tooltip demo",
+    "tooltip component",
+    "carousel component",
+    "dropdown component",
+  ],
+  ["Web templates", "html5 template", "website template", "css template"],
   ["Web development", "web development", "web developer", "front end", "webpack", "frontend"],
   ["Photography", "photography", "photo", "photos", "photographer"],
   ["Travel", "travel", "itinerary", "flight", "flights", "hotel", "hotels", "tourism"],
@@ -93,11 +101,18 @@ for (const [label, hosts] of Object.entries({
     "youtube.com youtu.be vimeo.com netflix.com hulu.com dailymotion.com primevideo.com twitch.tv",
   Email:
     "mail.google.com mail.yahoo.com outlook.com outlook.live.com outlook.office.com proton.me fastmail.com",
-  "Social media": "buffer.com hootsuite.com facebook.com instagram.com twitter.com linkedin.com",
+  "Social media":
+    "x.com buffer.com hootsuite.com facebook.com instagram.com twitter.com linkedin.com",
   "Team chat":
     "slack.com teams.microsoft.com discord.com meet.google.com chat.google.com hangouts.google.com zoom.us",
   Shopping: "amazon.com amazon.in ebay.com etsy.com walmart.com flipkart.com aliexpress.com",
-  "Online stores": "shopify.com woocommerce.com bigcommerce.com magento.com",
+  "Technical Q&A": "superuser.com serverfault.com askubuntu.com stackoverflow.com",
+  "Web standards": "html.spec.whatwg.org spec.whatwg.org w3.org drafts.csswg.org",
+  "Code repositories": "raw.githubusercontent.com",
+  "Issue tracking": "issues.apache.org bugs.chromium.org bugzilla.mozilla.org",
+  "Email marketing": "fly.customer.io customer.io mailchimp.com campaignmonitor.com",
+  "Product feedback": "incoming.hotjar.com feedback.canny.io",
+  "Online stores": "partners.shopify.com shopify.com woocommerce.com bigcommerce.com magento.com",
   "Data visualization": "chartjs.org d3js.org highcharts.com tableau.com plotly.com recharts.org",
   "Developer documentation":
     "devdocs.io developer.mozilla.org w3schools.com docs.python.org learn.microsoft.com",
@@ -140,8 +155,10 @@ for (const group of TOPIC_GROUPS)
   for (const alias of group.aliases)
     if (!ambiguousLabels.has(alias)) collectionAliases.set(alias, group.name);
 export function parentTopic(subject: string) {
+  if (subject === "Issue tracking" || subject === "Product feedback") return "Product development";
   if (subject === "Android") return "Mobile";
-  if (subject === "Bootstrap") return "Front End";
+  if (["Bootstrap", "UI components", "Web templates", "Web standards"].includes(subject))
+    return "Front End";
   return nodeChain(subject)
     .slice(1)
     .find((ancestor) => TOPIC_GROUPS.some((group) => group.name === ancestor));
@@ -215,6 +232,8 @@ export function subjectOf(page: SingleSignals): Subject | undefined {
   }
   if (product && (!best || !best.clues.includes("title") || format.has(best.name)))
     return { name: product, clues: ["host"], verified: true };
+  if (!high && page.title.has("html") && page.title.has("template"))
+    return { name: "Web templates", clues: ["title"] };
   return best;
 }
 

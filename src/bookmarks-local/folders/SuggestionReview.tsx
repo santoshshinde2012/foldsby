@@ -143,7 +143,7 @@ export function SuggestionReview({ snapshot, rows, keys, skipped, change, paths,
                             <span className="sr-only">{t("organize_after")}</span>
                             <bdi
                               className={
-                                skipped.has(key)
+                                skipped.has(key) && row.pages !== 1
                                   ? "break-words text-muted line-through"
                                   : "break-words font-medium text-ink"
                               }

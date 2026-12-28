@@ -1,19 +1,15 @@
-import { TOPIC_LEXICON, tokenize } from "../../shared/bookmarks";
 import type { CleanupLibrary, CleanupProfile } from "./cleanup-signals";
 import { canReviewSingle } from "./single-context";
 import type { SingleSignals } from "./single-signals";
 import { subjectOf, type Clue } from "./single-topics";
 import { compareConcepts, conceptLabel, type TopicMatch } from "./concept-space";
-import { activity, teachingPath } from "./semantic-anchors";
+import { activity, conflictingSubjects, environmentHint, teachingPath } from "./semantic-anchors";
 import { buildNeighbors } from "./semantic-neighbors";
 
 // A topic describes the page. This type deliberately has no target ID,
 // proposed folder name or editable field.
 export type TopicReview = { kind: "semantic"; source: string } & (
   TopicMatch | { topic?: never; reason: "wait"; clues: [] }
-);
-const subjectWords = new Set(
-  TOPIC_LEXICON.flatMap((t) => tokenize(t.topic)).filter((t) => t.length > 2),
 );
 function direct(page: SingleSignals): TopicMatch | undefined {
   const subject = subjectOf(page);
@@ -42,11 +38,11 @@ function classify(
   if (known) return known;
   // Don't reinterpret a tie between named technologies as a confident
   // category merely because the technologies share a parent concept.
-  if ([...page.title].filter((word) => subjectWords.has(word)).length >= 2) return;
+  if (conflictingSubjects(page)) return;
   const match = activity(page) ?? compareConcepts(page, anchors);
   if (match && near && match.topic !== near.topic) return;
   if (near) return { ...near, reason: "recurring" };
-  return match;
+  return match ?? environmentHint(page);
 }
 
 export async function reviewTopics(

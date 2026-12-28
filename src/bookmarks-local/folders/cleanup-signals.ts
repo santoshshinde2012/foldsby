@@ -74,7 +74,7 @@ export async function cleanupProfiles(
     if (checkpoint && i % 128 === 0) await checkpoint();
     const p = candidates.get(bm.parentId);
     if (!p) continue;
-    if (!eligibleSaveUrl(bm.url)) {
+    if (bm.unmodifiable || !eligibleSaveUrl(bm.url)) {
       candidates.delete(bm.parentId);
       continue;
     }

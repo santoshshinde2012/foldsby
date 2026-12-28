@@ -708,7 +708,7 @@
     "message": "Analisi dei preferiti su questo dispositivo…"
   },
   "organize_intro": {
-    "message": "I suggerimenti si basano su temi, siti e parole ricorrenti nei titoli. Deseleziona le modifiche che vuoi saltare."
+    "message": "I suggerimenti si basano su temi, siti e parole ricorrenti nei titoli. Se il dominio conferma il nome abbreviato di un marchio, Foldsby può proporre un nome più completo e termini di ricerca. I suggerimenti basati su un solo preferito non sono preselezionati."
   },
   "organize_analyzed": {
     "message": "Preferiti analizzati"
@@ -720,7 +720,7 @@
     "message": "Ancora nessun suggerimento chiaro"
   },
   "organize_empty": {
-    "message": "Foldsby cerca elementi comuni tra pagine diverse. Puoi comunque modificare nomi, posizioni e parole chiave manualmente."
+    "message": "Foldsby cerca elementi comuni tra le pagine e confronta i nomi abbreviati dei marchi con i domini dei siti. Puoi modificare manualmente nomi, posizioni e parole chiave delle cartelle."
   },
   "organize_all": {
     "message": "Seleziona tutto"
@@ -856,6 +856,9 @@
   },
   "cleanup_evidence": {
     "message": "La pagina tratta un argomento ricorrente in questa cartella."
+  },
+  "cleanup_shortcuts": {
+    "message": "Ogni cartella ha il nome di un sito e contiene solo la sua pagina iniziale."
   },
   "cleanup_cluster": {
     "message": "Queste pagine di siti diversi hanno un argomento in comune."
@@ -1027,6 +1030,12 @@
   },
   "bookmarks_bulk_move": {
     "message": "Sposta selezione"
+  },
+  "bookmarks_bulk_empty": {
+    "message": "Cartelle che resteranno senza preferiti dopo lo spostamento"
+  },
+  "bookmarks_bulk_confirm_move": {
+    "message": "Sposta comunque"
   },
   "bookmarks_bulk_tag": {
     "message": "Aggiungi etichetta"

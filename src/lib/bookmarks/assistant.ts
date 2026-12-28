@@ -131,7 +131,7 @@ function* report(
     data.folders.length > BOOKMARK_ASSISTANT_LIMITS.folders;
   if (focused.length) {
     yield* filingMatches(
-      overflow ? { ...data, bookmarks: [] } : data,
+      data,
       focused,
       rules,
       (bookmark, choice) => {
@@ -144,6 +144,7 @@ function* report(
             rationale: suggestionReason(choice),
           });
       },
+      overflow ? scanned : undefined,
     );
   }
   return {
