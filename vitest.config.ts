@@ -6,5 +6,7 @@ export default defineConfig({
     include: ["src/**/*.test.ts", "tests/**/*.test.ts"],
     setupFiles: ["./tests/setup.ts"],
     environment: "node",
+    // Latency budgets fail when every file runs at once on a small machine.
+    maxWorkers: 1,
   },
 });

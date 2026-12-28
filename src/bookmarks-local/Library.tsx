@@ -299,10 +299,7 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
   const resetKey = `${view}|${query}|${scopeId}|${tag}|${untagged}|${older}|${sort}`;
 
   const nav = (
-    <nav
-      aria-label={t("bookmarks_assistant_title")}
-      className="grid grid-cols-2 gap-1 md:grid-cols-1"
-    >
+    <nav aria-label={t("bookmarks_assistant_title")} className="grid grid-cols-1 gap-1">
       {views.map(([id, icon, label]) => (
         <button
           key={id}
@@ -312,7 +309,7 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
           className={`flex min-w-0 items-center gap-2.5 rounded-xl p-2.5 text-start text-body font-medium transition-colors ${FOCUS} ${view === id ? "bg-segment-on text-segment-on-ink" : "text-muted hover:bg-control hover:text-ink"}`}
         >
           <Icon className="shrink-0" name={icon} />
-          <span>{label}</span>
+          <span className="min-w-0 truncate">{label}</span>
           {id === "notes" && data.paused.length > 0 && (
             <Icon className="ms-auto shrink-0" name="alert-triangle" />
           )}
@@ -449,12 +446,12 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
             </option>
           ))}
         </select>
-        <div className="mt-3 flex items-center gap-2 overflow-x-auto pb-1">
-          <label className="flex items-center gap-2 text-caption text-muted">
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <label className="flex min-w-0 items-center gap-2 text-caption text-muted">
             {t("bookmarks_sort_label")}
             <select
               aria-label={t("bookmarks_sort_label")}
-              className={`rounded-lg border border-line bg-surface px-2 py-1 text-ink ${FOCUS}`}
+              className={`max-w-full rounded-lg border border-line bg-surface px-2 py-1 text-ink ${FOCUS}`}
               value={sort}
               onChange={(event) => setSort(event.target.value as LibrarySort)}
             >
@@ -467,6 +464,7 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
           </label>
           <Button
             size="sm"
+            className="max-w-full whitespace-normal"
             variant={untagged ? "primary" : "secondary"}
             onClick={() => setUntagged((value) => !value)}
           >
@@ -474,6 +472,7 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
           </Button>
           <Button
             size="sm"
+            className="max-w-full whitespace-normal"
             variant={older ? "primary" : "secondary"}
             onClick={() => setOlder((value) => !value)}
           >

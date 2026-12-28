@@ -18,7 +18,7 @@ test("keyboard shortcuts focus search and move through results", async ({ librar
   await expect(library.getByRole("searchbox", { name: "Search bookmarks" })).toBeFocused();
   await library.getByRole("searchbox").fill("Keyboard");
   await library.keyboard.press("ArrowDown");
-  await expect(library.getByRole("link", { name: /Keyboard/ })).toBeFocused();
+  await expect(library.locator("a:focus")).toHaveAttribute("href", /keys\.test/);
 });
 
 test("bulk triage selects rows and backup import asks before replacing data", async ({

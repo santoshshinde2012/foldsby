@@ -23,6 +23,7 @@ const HOST_NOISE = new Set([
 export interface PageContext {
   id: string;
   key: string;
+  title: string;
   host: string;
   path: string;
   terms: string[];
@@ -75,6 +76,7 @@ export function pageContext(bookmark: ManagerBookmark): PageContext | null {
   return {
     id: bookmark.id,
     key: canonicalBookmarkUrl(bookmark.url),
+    title,
     host: derived.host,
     path,
     terms,

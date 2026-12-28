@@ -12,9 +12,15 @@ it("ranks 5,000 bookmarks for a 5+ character typo well under 100ms", () => {
     folderPath: "Bar / Reading",
     dateAdded: index,
   }));
-  const started = performance.now();
-  const hits = searchBookmarks(items, "javascrip");
-  const elapsed = performance.now() - started;
+  searchBookmarks(items, "javascrip");
+  const samples: number[] = [];
+  let hits = searchBookmarks(items, "javascrip");
+  for (let i = 0; i < 5; i++) {
+    const started = performance.now();
+    hits = searchBookmarks(items, "javascrip");
+    samples.push(performance.now() - started);
+  }
+  samples.sort((a, b) => a - b);
   expect(hits.some((row) => row.bm.id === "42")).toBe(true);
-  expect(elapsed).toBeLessThan(100);
+  expect(samples[2]).toBeLessThan(100);
 });

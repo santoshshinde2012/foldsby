@@ -31,11 +31,7 @@ function fingerprint(bookmark: ManagerBookmark): string {
 }
 
 function tokenizeFields(fields: readonly string[]): string[] {
-  const tokens = new Set<string>();
-  for (const field of fields) {
-    for (const word of field.match(WORD) ?? []) tokens.add(word);
-  }
-  return [...tokens];
+  return [...new Set(fields.join(" ").match(WORD) ?? [])];
 }
 
 export function cacheBookmark(bookmark: ManagerBookmark): CachedBookmark {
@@ -64,6 +60,8 @@ export function cacheBookmark(bookmark: ManagerBookmark): CachedBookmark {
 /** Incremental token cache keyed by bookmark identity and searchable fields. */
 export class BookmarkSearchCache {
   private readonly rows = new Map<string, { key: string; cached: CachedBookmark }>();
+  private words: Set<string> | null = null;
+  private wordRows: CachedBookmark[] | null = null;
 
   refresh(bookmarks: readonly ManagerBookmark[]): CachedBookmark[] {
     const live = new Set<string>();
@@ -73,18 +71,28 @@ export class BookmarkSearchCache {
       const key = fingerprint(bookmark);
       const previous = this.rows.get(bookmark.id);
       const row = previous?.key === key ? previous.cached : cacheBookmark(bookmark);
-      if (previous?.key !== key) this.rows.set(bookmark.id, { key, cached: row });
+      if (previous?.key !== key) {
+        this.rows.set(bookmark.id, { key, cached: row });
+        this.words = null;
+      }
       cached.push(row.bookmark === bookmark ? row : { ...row, bookmark });
     }
     for (const id of this.rows.keys()) {
-      if (!live.has(id)) this.rows.delete(id);
+      if (!live.has(id)) {
+        this.rows.delete(id);
+        this.words = null;
+      }
     }
+    this.wordRows = cached;
     return cached;
   }
 
   vocabulary(rows: readonly CachedBookmark[]): Set<string> {
+    if (this.words && this.wordRows === rows) return this.words;
     const words = new Set<string>();
     for (const row of rows) for (const token of row.tokens) words.add(token);
+    this.words = words;
+    this.wordRows = rows as CachedBookmark[];
     return words;
   }
 }

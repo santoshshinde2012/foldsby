@@ -18,6 +18,15 @@ import {
 import { pageContext, pathPrefix } from "./context";
 import { eligibleDestination, eligibleSaveUrl, suggestionTitle } from "./eligibility";
 import { bm25, buildLibraryIndex, type FolderProfile, type LibraryIndex } from "./profile";
+import {
+  everydayTerms,
+  everydayTopic,
+  folderFitsEveryday,
+  isRankStop,
+  sameScript,
+  weakFinanceHit,
+  weakTechHit,
+} from "./topics";
 
 export type SuggestionReason =
   "learned" | "site" | "topic" | "name" | "content" | "path" | "keywords";
@@ -36,14 +45,33 @@ const MIN_SCORE = 1.35;
 const MIN_MARGIN = 0.35;
 const GENERIC = new Set(
   tokenize(
-    "guide tutorial overview reference article documentation docs blog introduction with from this that home page site basic notes note week item",
+    "guide tutorial overview reference article documentation docs blog introduction with from this that home page site basic notes note week item weekend versus",
   ),
 );
 
 function topicTerms(topic: string | undefined): Set<string> {
   if (!topic) return new Set();
   const entry = TOPIC_LEXICON.find((item) => item.topic === topic);
-  return new Set(entry ? entry.keywords.flatMap(tokenize) : tokenize(topic));
+  const keys = entry ? entry.keywords.flatMap(tokenize) : tokenize(topic);
+  return new Set([...keys, ...everydayTerms(topic)]);
+}
+
+function resolveTopic(context: BookmarkContext, terms: readonly string[]): string | undefined {
+  const guessed = deriveTopicFolder(context)?.name;
+  const tech = guessed && weakTechHit(guessed, terms) ? undefined : guessed;
+  const everyday = everydayTopic(terms);
+  if (
+    (tech === "Personal Finance" || tech === "Investing") &&
+    weakFinanceHit(terms) &&
+    everyday &&
+    everyday !== tech
+  ) {
+    return everyday;
+  }
+  if ((tech === "Personal Finance" || tech === "Investing") && weakFinanceHit(terms) && !everyday) {
+    return undefined;
+  }
+  return tech ?? everyday;
 }
 
 interface PageVote {
@@ -65,6 +93,10 @@ function history(
         tokenize(suggestionTitle(bookmark.title)).filter(
           (word) =>
             !GENERIC.has(word) &&
+            !isRankStop(word) &&
+            word !== "saving" &&
+            word !== "stock" &&
+            word !== "budget" &&
             /\p{L}/u.test(word) &&
             (word.length >= 4 ||
               /[\p{Script=Han}\p{Script=Katakana}\p{Script=Hangul}]/u.test(word)),
@@ -185,15 +217,20 @@ function scoreProfile(
   const pathCount = prefix ? (profile.prefixes.get(prefix) ?? 0) : 0;
   const lexical = bm25(index, profile, page.terms);
   const distinctive = page.terms.filter(
-    (term) => !GENERIC.has(term) && term !== page.host.split(".")[0],
+    (term) => !GENERIC.has(term) && !isRankStop(term) && term !== page.host.split(".")[0],
   );
   const nameHits = overlap(distinctive, profile.nameTerms);
-  const keywordHits = overlap(distinctive, profile.keywordTerms);
+  const keywordHits = overlap(distinctive, profile.keywordTerms).filter(
+    (term) => term !== "saving" && term !== "meeting" && term !== "review" && term !== "stock",
+  );
   const topicKeys = topicTerms(topic);
   const topicHit =
     !!topic &&
     (anchorFolder(profile.folder.name) === topic ||
-      profile.pages.some((member) => member.terms.some((term) => topicKeys.has(term))));
+      (folderFitsEveryday(profile.folder.name, topic) &&
+        sameScript(profile.folder.name, page.title)) ||
+      (folderFitsEveryday(profile.folder.name, topic) &&
+        profile.pages.some((member) => member.terms.some((term) => topicKeys.has(term)))));
 
   let score = 0;
   score += Math.min(2.4, hostCount * 0.9);
@@ -311,10 +348,18 @@ export function rankFolders(
   if (learned) return [learned];
 
   const context = deriveBookmarkContext(suggestionTitle(bookmark.title), bookmark.url);
-  const topic = deriveTopicFolder(context)?.name;
+  const pageTerms = pageContext(bookmark)?.terms ?? context.tokens;
+  const topic = resolveTopic(context, pageTerms);
   const destinations = new Map(folders.map((folder) => [folder.id, folder]));
-  const voted = history(bookmark, data.bookmarks, destinations, context, topic);
+  let voted = history(bookmark, data.bookmarks, destinations, context, topic);
   if (voted === "ambiguous") return [];
+  if (voted && topic && !sameScript(voted.destination.name, bookmark.title)) {
+    const compatible = folders.filter(
+      (folder) => folderFitsEveryday(folder.name, topic) && sameScript(folder.name, bookmark.title),
+    );
+    voted =
+      compatible.length === 1 ? { ...voted, destination: compatible[0]!, evidence: topic } : null;
+  }
 
   const page = pageContext(bookmark);
   if (!page) return [];
@@ -339,6 +384,22 @@ export function rankFolders(
   );
 
   if (voted) {
+    const keywordWinner = unique.find(
+      (row) =>
+        row.reason === "keywords" &&
+        row.destination.id !== voted.destination.id &&
+        sameScript(row.destination.name, bookmark.title),
+    );
+    if (
+      voted.reason === "topic" &&
+      keywordWinner &&
+      topic &&
+      folderFitsEveryday(voted.destination.name, topic) &&
+      folderFitsEveryday(keywordWinner.destination.name, topic)
+    ) {
+      const rest = unique.filter((row) => row.destination.id !== keywordWinner.destination.id);
+      return [keywordWinner, ...rest];
+    }
     const rest = unique.filter((row) => row.destination.id !== voted.destination.id);
     return [voted, ...rest];
   }

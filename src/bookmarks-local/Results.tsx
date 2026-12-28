@@ -171,7 +171,7 @@ export function Results({
                     focused ? "bg-control ring-2 ring-accent" : ""
                   }`}
                 >
-                  <div className="flex items-start gap-2">
+                  <div className="flex items-start gap-2 max-md:flex-wrap">
                     {onToggle && (
                       <input
                         type="checkbox"
@@ -194,14 +194,16 @@ export function Results({
                     <div className="min-w-0 flex-1 text-lead">
                       <BookmarkLink bookmark={bookmark} />
                       {reason && <p className="mt-1 text-caption text-warn-ink">{reason}</p>}
-                      <div className="mt-1 flex items-center gap-2 text-caption text-muted">
+                      <div className="mt-1 flex min-w-0 flex-col gap-0.5 text-caption text-muted sm:flex-row sm:items-center sm:gap-2">
                         {bookmark.host && (
-                          <>
-                            <span dir="ltr" className="max-w-[45%] truncate">
-                              {bookmark.host}
-                            </span>
-                            <span aria-hidden="true">·</span>
-                          </>
+                          <span dir="ltr" className="min-w-0 truncate" title={bookmark.host}>
+                            {bookmark.host}
+                          </span>
+                        )}
+                        {bookmark.host && (
+                          <span aria-hidden="true" className="hidden sm:inline">
+                            ·
+                          </span>
                         )}
                         <span className="flex min-w-0 items-center gap-1">
                           <Icon name="folder" className="h-3.5 w-3.5 shrink-0" />
@@ -230,7 +232,7 @@ export function Results({
                         {formatDateTime(bookmark.dateAdded, "date")}
                       </span>
                     )}
-                    <div className="flex shrink-0 gap-0.5">
+                    <div className="flex shrink-0 gap-0.5 max-md:basis-full max-md:justify-end">
                       {!reason && (
                         <span className="hidden sm:inline-flex">
                           <IconButton

@@ -191,12 +191,13 @@ export function scoreBookmark(
     scoreField(pageMeta, term, weight) +
     scoreField(folder, term, weight) +
     scoreField(url, term, weight);
+  const haystack = `${title}\n${host}\n${note}\n${tags}\n${pageMeta}\n${folder}\n${url}`;
 
   let score = 0;
   let viaAlternate = false;
   let missed = false;
   for (const token of tokens) {
-    const hit = anyField(token, 1);
+    const hit = haystack.includes(token) ? anyField(token, 1) : 0;
     if (hit > 0) {
       score +=
         scoreField(title, token, WEIGHT.title) +
@@ -227,6 +228,7 @@ export function scoreBookmark(
       const candidates =
         typos?.get(token) ?? typoCandidates(token, vocabulary.size ? vocabulary : cached.tokens);
       for (const typo of candidates) {
+        if (!haystack.includes(typo) && !(context && context.includes(typo))) continue;
         best = Math.max(best, anyField(typo, ALTERNATE_WEIGHT) || contextHit(typo));
       }
     }

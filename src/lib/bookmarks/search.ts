@@ -1,4 +1,4 @@
-import { bookmarkSearchCache } from "./search-cache";
+import { bookmarkSearchCache, type CachedBookmark } from "./search-cache";
 import { QUERY_LIMITS } from "./search-limits";
 import { tokenizeQuery } from "./search-query";
 import { recencyBoost, scoreBookmark } from "./search-score";
@@ -174,6 +174,53 @@ export function searchBookmarks(
     );
     if (score > 0) scored.push({ bm: row.bookmark, score });
   }
+  rerankWithContext(scored, cached, tokens);
   scored.sort((a, b) => b.score - a.score || b.bm.dateAdded - a.bm.dateAdded);
   return opts.limit ? scored.slice(0, opts.limit) : scored;
+}
+
+const BM25_WEIGHT = 0.35;
+const K1 = 1.2;
+const B = 0.75;
+
+/** Modest BM25 boost from title, notes, tags, path and folder keywords.
+ *  It only reorders bookmarks that already passed the required-term gate. */
+function rerankWithContext(
+  scored: ScoredBookmark[],
+  cached: readonly CachedBookmark[],
+  tokens: readonly string[],
+): void {
+  if (scored.length < 2 || tokens.length === 0) return;
+  const byId = new Map(cached.map((row) => [row.bookmark.id, row]));
+  const docs = scored
+    .map((row) => byId.get(row.bm.id))
+    .filter((row): row is CachedBookmark => !!row);
+  if (docs.length < 2) return;
+  const prepared = docs.map((doc) => {
+    const counts = new Map<string, number>();
+    for (const token of doc.tokens) counts.set(token, (counts.get(token) ?? 0) + 1);
+    return { id: doc.bookmark.id, counts, length: doc.tokens.length || 1 };
+  });
+  const df = new Map<string, number>();
+  let lengthSum = 0;
+  for (const doc of prepared) {
+    lengthSum += doc.length;
+    for (const token of doc.counts.keys()) df.set(token, (df.get(token) ?? 0) + 1);
+  }
+  const average = lengthSum / prepared.length || 1;
+  const byDoc = new Map(prepared.map((doc) => [doc.id, doc]));
+  for (const row of scored) {
+    const doc = byDoc.get(row.bm.id);
+    if (!doc) continue;
+    let boost = 0;
+    for (const token of tokens) {
+      const tf = doc.counts.get(token) ?? 0;
+      if (!tf) continue;
+      const seen = df.get(token) ?? 0;
+      const idf = Math.log(1 + (prepared.length - seen + 0.5) / (seen + 0.5));
+      const denom = tf + K1 * (1 - B + B * (doc.length / average));
+      boost += idf * ((tf * (K1 + 1)) / denom);
+    }
+    row.score += BM25_WEIGHT * boost;
+  }
 }

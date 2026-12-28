@@ -38,26 +38,47 @@ in front so established site and topic matches keep their previous behavior.
 
 ## Evaluation
 
-`src/bookmarks-local/suggestions/eval-corpus.ts` holds a tuning library and a
-separate holdout library. Leave-one-out places each page in Inbox and asks
-whether the original folder is ranked first. The holdout set is not used to
-choose weights.
+`src/bookmarks-local/suggestions/eval-corpus.ts` holds a tuning library of 153
+bookmarks and a separate holdout library of 142 bookmarks. Together they cover
+travel, cooking, finance, health, shopping, news, work, gardening, and
+technology, plus Japanese, Chinese, German, Spanish, French, Hindi, Russian,
+and Arabic pages. Most pages have their own host, so a same-site vote cannot
+carry the result. Leave-one-out places each page in Inbox and asks whether the
+original folder is ranked first. The holdout set is not used to choose weights.
+These fixtures stay in source and tests. They are not imported by the extension
+bundle.
 
-Previous vote-only ranker on the holdout library: top-1 52.4%, top-3 52.4%,
-coverage 52.4%, wrong 0, median latency about 60 ms on 6,000 bookmarks.
+On this opaque-host holdout, the previous ranker scored top-1 22.5%, top-3
+25.4%, coverage 26.8%, and 6 wrong suggestions. The current ranker scores
+top-1 47.9%, top-3 47.9%, coverage 47.9%, and 0 wrong suggestions. The tuning
+library moved from top-1 24.2% and 18 wrong suggestions to top-1 40.5% and 0
+wrong suggestions.
 
-Current ranker on the same holdout library: top-1 66.7%, top-3 66.7%,
-coverage 66.7%, wrong 0. Median latency stayed near 58 ms on 6,000 bookmarks.
+Search uses the same local fields. A separate benchmark of 304 bookmarks and
+26 queries scored top-1 100% and MRR 1.0 both before and after a modest BM25
+rerank. Median query time on that set stayed about 2 ms. The rerank only
+reorders bookmarks that already matched every required term. Library, side
+panel, and omnibox all call `searchBookmarks`.
 
-The remaining misses are pages whose folder has no shared site, path, keyword,
-or distinctive term. Those stay unsuggested rather than guessed.
+The remaining suggestion misses are pages whose folder has no shared site,
+path, keyword, or distinctive term. Those stay unsuggested rather than guessed.
+
+## Usage signal
+
+Foldsby does not record bookmark opens. Chrome's bookmark API does not expose
+visit counts, and reading history would need a new permission. Counting only
+opens inside Foldsby would rank the bookmarks a person happens to open from
+the library above bookmarks opened from Chrome itself. Save date remains the
+recency signal.
 
 ## Limits
 
 Cold start still depends on a folder name or topic match when a folder is
-empty. Multilingual matching uses the shared tokenizer, including unspaced
-scripts, but the topic lexicon is strongest for technology and a few finance
-subjects. Filing review uses this ranker first and falls back to the older
-name heuristic when the ranker abstains. Cleanup keeps its stricter sibling
-matcher first, then asks this ranker only for leftover singletons with path,
-keyword, or content evidence.
+empty. A weak or tied result stays silent. Multilingual matching uses the
+shared tokenizer, including unspaced scripts, plus a reviewed everyday
+vocabulary and a script check so a Japanese page is not filed into an English
+folder of the same subject when the evidence is only the topic name. Filing
+review uses this ranker first and falls back to the older name heuristic when
+the ranker abstains. Cleanup keeps its stricter sibling matcher first, then
+asks this ranker only for leftover singletons with path, keyword, or content
+evidence.

@@ -170,7 +170,6 @@ export function useRecovery() {
   const generation = useRef(0);
   const refresh = useCallback(() => {
     const own = ++generation.current;
-    setReady(false);
     void readPendingMove().then(
       (next) => {
         if (own !== generation.current) return;
