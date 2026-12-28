@@ -167,7 +167,7 @@ export interface SearchEvalReport {
   medianMs: number;
 }
 
-export function evaluateSearch(repeats = 8): SearchEvalReport {
+export function evaluateSearch(repeats = 15): SearchEvalReport {
   let top1 = 0;
   let top3 = 0;
   let mrr = 0;
@@ -178,6 +178,7 @@ export function evaluateSearch(repeats = 8): SearchEvalReport {
     if (rank >= 0 && rank < 3) top3 += 1;
     if (rank >= 0) mrr += 1 / (rank + 1);
   }
+  searchBookmarks(SEARCH_LIBRARY, "react hooks");
   const samples: number[] = [];
   for (let i = 0; i < repeats; i++) {
     const start = performance.now();

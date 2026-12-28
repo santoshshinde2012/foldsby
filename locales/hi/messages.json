@@ -309,7 +309,7 @@
     }
   },
   "bookmarks_save_topic": {
-    "message": "इस फ़ोल्डर के दूसरे बुकमार्क में “$topic$” का ज़िक्र है।",
+    "message": "यह फ़ोल्डर विषय “$topic$” से मेल खाता है।",
     "placeholders": {
       "topic": {
         "content": "$1"

@@ -4,6 +4,8 @@ interface EverydayTopic {
   topic: string;
   aliases: readonly string[];
   keywords: readonly string[];
+  /** Words with common non-topic senses. One of these alone is not enough. */
+  weak: readonly string[];
 }
 
 /** Reviewed everyday subjects. Kept out of the folder-naming lexicon so
@@ -11,7 +13,18 @@ interface EverydayTopic {
 const EVERYDAY: readonly EverydayTopic[] = [
   {
     topic: "Travel",
-    aliases: ["travel", "viajes", "viaje", "旅行", "путешествия", "reisen", "voyage"],
+    aliases: [
+      "travel",
+      "viajes",
+      "viaje",
+      "旅行",
+      "путешествия",
+      "reisen",
+      "voyage",
+      "여행",
+      "यात्रा",
+      "رحلات",
+    ],
     keywords: [
       "travel",
       "flight",
@@ -45,11 +58,21 @@ const EVERYDAY: readonly EverydayTopic[] = [
       "поезд",
       "виза",
       "отель",
+      "путешеств",
+      "여행",
+      "항공",
+      "호텔",
+      "관광",
+      "여정",
+      "यात्रा",
+      "رحلة",
+      "فندق",
     ],
+    weak: ["neighborhood", "neighborhoods", "visa", "visado", "train", "tren", "виза", "поезд"],
   },
   {
     topic: "Cooking",
-    aliases: ["cooking", "kochen", "cuisine", "烹饪", "طبخ", "recipes", "recetas"],
+    aliases: ["cooking", "kochen", "cuisine", "烹饪", "طبخ", "recipes", "recetas", "요리"],
     keywords: [
       "recipe",
       "recipes",
@@ -97,11 +120,16 @@ const EVERYDAY: readonly EverydayTopic[] = [
       "طبخ",
       "وصفة",
       "خبز",
+      "요리",
+      "레시피",
+      "김치",
+      "찌개",
     ],
+    weak: ["cookie", "cookies", "pain", "chicken", "sauce"],
   },
   {
     topic: "Personal Finance",
-    aliases: ["finance", "finanzen", "finanzas", "финансы", "money"],
+    aliases: ["finance", "finanzen", "finanzas", "финансы", "money", "금융"],
     keywords: [
       "budget",
       "savings",
@@ -128,11 +156,15 @@ const EVERYDAY: readonly EverydayTopic[] = [
       "ahorro",
       "hipoteca",
       "presupuesto",
+      "금융",
+      "저축",
+      "예산",
     ],
+    weak: ["budget", "savings", "presupuesto", "예산"],
   },
   {
     topic: "Health",
-    aliases: ["health", "santé", "sante", "salud", "स्वास्थ्य", "gesundheit"],
+    aliases: ["health", "santé", "sante", "salud", "स्वास्थ्य", "gesundheit", "건강"],
     keywords: [
       "health",
       "sleep",
@@ -160,11 +192,15 @@ const EVERYDAY: readonly EverydayTopic[] = [
       "नींद",
       "व्यायाम",
       "स्वास्थ्य",
+      "건강",
+      "수면",
+      "운동",
     ],
+    weak: ["walking", "batch"],
   },
   {
     topic: "Shopping",
-    aliases: ["shopping", "compras", "einkaufen", "購入"],
+    aliases: ["shopping", "compras", "einkaufen", "購入", "쇼핑"],
     keywords: [
       "shopping",
       "deal",
@@ -177,11 +213,13 @@ const EVERYDAY: readonly EverydayTopic[] = [
       "devoluciones",
       "oferta",
       "kaufen",
+      "쇼핑",
     ],
+    weak: ["deal", "deals"],
   },
   {
     topic: "News",
-    aliases: ["news", "actualités", "actualites", "noticias", "nachrichten", "ニュース"],
+    aliases: ["news", "actualités", "actualites", "noticias", "nachrichten", "ニュース", "뉴스"],
     keywords: [
       "news",
       "headline",
@@ -192,11 +230,13 @@ const EVERYDAY: readonly EverydayTopic[] = [
       "actualités",
       "actualites",
       "noticias",
+      "뉴스",
     ],
+    weak: ["briefing"],
   },
   {
     topic: "Work",
-    aliases: ["work", "arbeit", "trabajo", "travail", "仕事"],
+    aliases: ["work", "arbeit", "trabajo", "travail", "仕事", "업무"],
     keywords: [
       "meeting",
       "meetings",
@@ -208,7 +248,10 @@ const EVERYDAY: readonly EverydayTopic[] = [
       "bewerbung",
       "trabajo",
       "réunion",
+      "업무",
+      "회의",
     ],
+    weak: ["meeting", "meetings", "회의"],
   },
 ];
 
@@ -272,13 +315,13 @@ const STOP = new Set(
       "y",
       "et",
       "du",
-      "versus",
-      "review",
-      "reviews",
       "comparison",
+      "versus",
       "checklist",
       "best",
       "guide",
+      "review",
+      "reviews",
     ].join(" "),
   ),
 );
@@ -287,21 +330,56 @@ const KEYS = EVERYDAY.map((entry) => ({
   topic: entry.topic,
   aliases: new Set(entry.aliases.flatMap((alias) => tokenize(alias))),
   keys: new Set(entry.keywords.flatMap((keyword) => tokenize(keyword))),
+  weak: new Set(entry.weak.flatMap((keyword) => tokenize(keyword))),
 }));
 
 export function isRankStop(term: string): boolean {
   return STOP.has(term);
 }
 
-/** Best everyday topic, or undefined when two subjects tie. */
+const AMBIGUOUS = new Set(
+  KEYS.flatMap((entry) => [...entry.weak]).concat(tokenize("stock stocks saving")),
+);
+
+/** Ambiguous words need a second cue before they can decide a topic or a vote. */
+export function isAmbiguousTerm(term: string): boolean {
+  return AMBIGUOUS.has(term);
+}
+
+function topicScore(
+  entry: (typeof KEYS)[number],
+  bag: ReadonlySet<string>,
+): { strong: number; weak: number } {
+  let strong = 0;
+  let weak = 0;
+  for (const key of entry.keys) {
+    if (!bag.has(key)) continue;
+    if (entry.weak.has(key)) weak += 1;
+    else strong += 1;
+  }
+  return { strong, weak };
+}
+
+/** A topic is decisive only with a strong cue, or two independent weak cues. */
+function decisive(score: { strong: number; weak: number }): boolean {
+  return score.strong > 0 || score.weak >= 2;
+}
+
+function rankScore(score: { strong: number; weak: number }): number {
+  return score.strong * 2 + score.weak;
+}
+
+/** Best everyday topic, or undefined when evidence is weak or two subjects tie. */
 export function everydayTopic(terms: readonly string[]): string | undefined {
   const bag = new Set(terms);
+  if (bag.has("batch") && (bag.has("cook") || bag.has("cooking"))) return undefined;
   let best: string | undefined;
   let bestScore = 0;
   let tied = false;
   for (const entry of KEYS) {
-    let score = 0;
-    for (const key of entry.keys) if (bag.has(key)) score += 1;
+    const scored = topicScore(entry, bag);
+    if (!decisive(scored)) continue;
+    const score = rankScore(scored);
     if (score > bestScore) {
       best = entry.topic;
       bestScore = score;
@@ -310,19 +388,6 @@ export function everydayTopic(terms: readonly string[]): string | undefined {
       tied = true;
     }
   }
-  if (bestScore > 0 && tied) {
-    const specific = KEYS.filter((entry) => {
-      const hits = [...entry.keys].filter((key) => bag.has(key));
-      return hits.some((hit) => !WEAK_FINANCE.has(hit));
-    });
-    if (specific.length === 1) return specific[0]!.topic;
-  }
-  if (best === "Personal Finance") {
-    const hits = [...(KEYS.find((entry) => entry.topic === best)?.keys ?? [])].filter((key) =>
-      bag.has(key),
-    );
-    if (hits.length > 0 && hits.every((hit) => WEAK_FINANCE.has(hit))) return undefined;
-  }
   return bestScore > 0 && !tied ? best : undefined;
 }
 
@@ -330,6 +395,14 @@ export function everydayTerms(topic: string | undefined): Set<string> {
   if (!topic) return new Set();
   const entry = KEYS.find((item) => item.topic === topic);
   return entry ? new Set(entry.keys) : new Set();
+}
+
+export function topicKeywords(topic: string | undefined): Set<string> {
+  if (!topic) return new Set();
+  const everyday = everydayTerms(topic);
+  if (everyday.size) return everyday;
+  const entry = TOPIC_LEXICON.find((item) => item.topic === topic);
+  return new Set(entry ? entry.keywords.flatMap(tokenize) : tokenize(topic));
 }
 
 export function folderFitsEveryday(folderName: string, topic: string | undefined): boolean {
@@ -341,24 +414,33 @@ export function folderFitsEveryday(folderName: string, topic: string | undefined
   return false;
 }
 
+/** True when enough pages in a folder carry the topic, whatever the folder is named. */
+export function contentsSupportTopic(
+  pageTerms: readonly (readonly string[])[],
+  topic: string | undefined,
+): boolean {
+  if (!topic || pageTerms.length < 2) return false;
+  const keys = topicKeywords(topic);
+  if (!keys.size) return false;
+  let hits = 0;
+  for (const terms of pageTerms) {
+    if (terms.some((term) => keys.has(term))) hits += 1;
+  }
+  return hits >= 2 && hits * 5 >= pageTerms.length * 2;
+}
+
 /** Finance words that also appear on ordinary travel and garden pages. */
 export function weakFinanceHit(terms: readonly string[]): boolean {
   const bag = new Set(terms);
   const finance = KEYS.find((item) => item.topic === "Personal Finance");
-  const hits = [
-    ...(finance ? [...finance.keys].filter((key) => bag.has(key)) : []),
-    ...(bag.has("stock") ? ["stock"] : []),
-  ];
-  return (
-    hits.length > 0 &&
-    hits.every(
-      (key) => key === "budget" || key === "saving" || key === "savings" || key === "stock",
-    )
-  );
+  if (!finance) return false;
+  const hits = [...finance.keys].filter((key) => bag.has(key));
+  const investing = terms.filter((term) => term === "stock");
+  const all = [...hits, ...investing];
+  return all.length > 0 && all.every((key) => finance.weak.has(key) || key === "stock");
 }
 
 const WEAK_TECH = new Set(tokenize("rail rails spring node"));
-const WEAK_FINANCE = new Set(["budget", "saving", "savings", "stock"]);
 
 /** A technology guess based only on a common word should not outrank an everyday subject. */
 export function weakTechHit(topic: string | undefined, terms: readonly string[]): boolean {
@@ -367,17 +449,25 @@ export function weakTechHit(topic: string | undefined, terms: readonly string[])
   if (!entry) return false;
   const keys = new Set(entry.keywords.flatMap((keyword) => tokenize(keyword)));
   const hits = [...keys].filter((key) => terms.includes(key));
-  return hits.length > 0 && hits.every((hit) => WEAK_TECH.has(hit));
+  return hits.length > 0 && hits.every((hit) => WEAK_TECH.has(hit) || isAmbiguousTerm(hit));
 }
 
 export function titleScript(text: string): string {
   if (/\p{Script=Han}|\p{Script=Hiragana}|\p{Script=Katakana}/u.test(text)) return "cjk";
+  if (/\p{Script=Hangul}/u.test(text)) return "hangul";
   if (/\p{Script=Cyrillic}/u.test(text)) return "cyrillic";
   if (/\p{Script=Devanagari}/u.test(text)) return "devanagari";
   if (/\p{Script=Arabic}/u.test(text)) return "arabic";
   return "latin";
 }
 
+/** Mixed-script libraries are normal. Script is a tie-breaker, never a veto. */
 export function sameScript(folderName: string, title: string): boolean {
   return titleScript(folderName) === titleScript(title);
+}
+
+export function scriptAffinity(folderName: string, title: string): number {
+  if (sameScript(folderName, title)) return 2;
+  if (titleScript(folderName) === "latin" || titleScript(title) === "latin") return 1;
+  return 0;
 }

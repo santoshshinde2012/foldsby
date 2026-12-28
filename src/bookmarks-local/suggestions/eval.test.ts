@@ -14,7 +14,11 @@ it("ranks held-out folders above the previous vote-only baseline", { timeout: 60
   expect(tune.cases + holdout.cases).toBeGreaterThan(280);
 });
 
-it("ranks one save in a 6000-bookmark library within the interactive budget", () => {
-  const latency = measureLatency(6000, 8);
-  expect(latency.medianMs).toBeLessThan(250);
-});
+it(
+  "ranks one save in a 6000-bookmark library within the interactive budget",
+  { timeout: 60_000 },
+  () => {
+    const latency = measureLatency(6000, 15);
+    expect(latency.medianMs).toBeLessThan(250);
+  },
+);

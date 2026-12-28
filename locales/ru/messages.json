@@ -341,7 +341,7 @@
     }
   },
   "bookmarks_save_topic": {
-    "message": "В других закладках этой папки упоминается «$topic$».",
+    "message": "Эта папка подходит к теме «$topic$».",
     "placeholders": {
       "topic": {
         "content": "$1"

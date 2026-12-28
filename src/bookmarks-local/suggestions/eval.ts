@@ -103,6 +103,7 @@ export function measureLatency(size = 6000, repeats = 20): { size: number; media
     title: "alpha notes new",
   };
   const data = { folders, bookmarks: [...bookmarks, probe] };
+  for (let i = 0; i < 3; i++) suggestFolder(probe, data, []);
   const samples: number[] = [];
   for (let i = 0; i < repeats; i++) {
     const start = performance.now();

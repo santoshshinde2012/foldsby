@@ -373,7 +373,7 @@
     }
   },
   "bookmarks_save_topic": {
-    "message": "تذكر إشارات مرجعية أخرى هنا «$topic$».",
+    "message": "هذا المجلد يناسب الموضوع «$topic$».",
     "placeholders": {
       "topic": {
         "content": "$1"

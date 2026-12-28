@@ -325,7 +325,7 @@
     }
   },
   "bookmarks_save_topic": {
-    "message": "D'autres favoris de ce dossier mentionnent « $topic$ ».",
+    "message": "Ce dossier correspond au sujet « $topic$ ».",
     "placeholders": {
       "topic": {
         "content": "$1"

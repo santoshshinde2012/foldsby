@@ -325,7 +325,7 @@
     }
   },
   "bookmarks_save_topic": {
-    "message": "Outros marcadores nesta pasta mencionam «$topic$».",
+    "message": "Esta pasta corresponde ao tema «$topic$».",
     "placeholders": {
       "topic": {
         "content": "$1"

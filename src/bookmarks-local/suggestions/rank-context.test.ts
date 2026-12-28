@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { ManagerFolder } from "../../lib/bookmarks/manager";
 import { hostOf, type ManagerBookmark } from "../../lib/bookmarks/search";
 import { rankFolders, suggestFolder } from "./rank";
-import { everydayTopic } from "./topics";
+import { everydayTopic, titleScript } from "./topics";
 
 function folder(id: string, name: string): ManagerFolder {
   return {
@@ -135,5 +135,70 @@ describe("folder ranking context", () => {
         [],
       )?.destination.id,
     ).toBe("jp");
+  });
+
+  it("does not treat an ambiguous single word as a decisive topic", () => {
+    expect(everydayTopic(["cookie"])).toBeUndefined();
+    expect(everydayTopic(["train"])).toBeUndefined();
+    expect(everydayTopic(["visa"])).toBeUndefined();
+    expect(everydayTopic(["neighborhood"])).toBeUndefined();
+    expect(everydayTopic(["pain"])).toBeUndefined();
+    expect(everydayTopic(["cookie", "recipe"])).toBe("Cooking");
+    expect(everydayTopic(["train", "hotel"])).toBe("Travel");
+    expect(everydayTopic(["sleep", "schedule"])).toBe("Health");
+  });
+
+  it("recognizes a custom-named folder from the pages already filed there", () => {
+    const japan = folder("japan", "Japan 2027");
+    const bookmarks = [
+      page("j1", japan, "Kyoto hotel itinerary", "https://one.example/kyoto"),
+      page("j2", japan, "Osaka flight packing", "https://two.example/osaka"),
+      page("j3", japan, "Tokyo airport transfer", "https://three.example/tokyo"),
+    ];
+    const probe = page("new", inbox, "Nara hotel itinerary", "https://four.example/nara");
+    expect(
+      suggestFolder(probe, { folders: [...folders, japan], bookmarks: [...bookmarks, probe] }, [])
+        ?.destination.id,
+    ).toBe("japan");
+  });
+
+  it("keeps a mixed-script vote in the folder that actually holds the pages", () => {
+    const travel = folder("travel-en", "Travel");
+    const japanese = folder("jp", "旅行");
+    const bookmarks = [
+      page("e1", travel, "京都旅行の計画", "https://one.example/kyoto"),
+      page("e2", travel, "大阪旅行の持ち物", "https://two.example/osaka"),
+      page("e3", travel, "奈良旅行の地図", "https://three.example/nara"),
+      page("e4", travel, "北海道旅行の準備", "https://four.example/hokkaido"),
+      page("j1", japanese, "Lisbon hotels", "https://five.example/lisbon"),
+    ];
+    const probe = page("new", inbox, "福岡旅行の計画", "https://six.example/fukuoka");
+    expect(
+      suggestFolder(
+        probe,
+        { folders: [...folders, travel, japanese], bookmarks: [...bookmarks, probe] },
+        [],
+      )?.destination.id,
+    ).toBe("travel-en");
+  });
+
+  it("covers Korean folder names and mixed Korean-English libraries", () => {
+    expect(titleScript("여행")).toBe("hangul");
+    const korean = folder("ko", "요리");
+    const english = folder("cook-en", "Cooking");
+    const bookmarks = [
+      page("k1", korean, "김치찌개 끓이는 법", "https://one.example/kimchi"),
+      page("k2", korean, "된장찌개 레시피", "https://two.example/doenjang"),
+      page("k3", korean, "잡채 만드는 순서", "https://three.example/japchae"),
+      page("e1", english, "Weeknight tomato pasta", "https://four.example/pasta"),
+    ];
+    const probe = page("new", inbox, "미역국 요리 레시피", "https://five.example/soup");
+    expect(
+      suggestFolder(
+        probe,
+        { folders: [...folders, korean, english], bookmarks: [...bookmarks, probe] },
+        [],
+      )?.destination.id,
+    ).toBe("ko");
   });
 });

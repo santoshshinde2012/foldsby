@@ -293,7 +293,7 @@
     }
   },
   "bookmarks_save_topic": {
-    "message": "このフォルダの他のブックマークにも「$topic$」とあります。",
+    "message": "このフォルダはトピック「$topic$」に合っています。",
     "placeholders": {
       "topic": {
         "content": "$1"

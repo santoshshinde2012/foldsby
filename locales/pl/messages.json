@@ -341,7 +341,7 @@
     }
   },
   "bookmarks_save_topic": {
-    "message": "W innych zakładkach w tym folderze pojawia się „$topic$”.",
+    "message": "Ten folder pasuje do tematu „$topic$”.",
     "placeholders": {
       "topic": {
         "content": "$1"

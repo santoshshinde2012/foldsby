@@ -293,7 +293,7 @@
     }
   },
   "bookmarks_save_topic": {
-    "message": "이 폴더의 다른 북마크에도 “$topic$” 문구가 있습니다.",
+    "message": "이 폴더는 “$topic$” 주제에 맞습니다.",
     "placeholders": {
       "topic": {
         "content": "$1"

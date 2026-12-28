@@ -309,7 +309,7 @@
     }
   },
   "bookmarks_save_topic": {
-    "message": "Andere Lesezeichen in diesem Ordner erwähnen „$topic$“.",
+    "message": "Dieser Ordner passt zum Thema „$topic$“.",
     "placeholders": {
       "topic": {
         "content": "$1"

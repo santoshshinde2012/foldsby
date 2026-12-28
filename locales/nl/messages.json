@@ -309,7 +309,7 @@
     }
   },
   "bookmarks_save_topic": {
-    "message": "Andere bladwijzers in deze map vermelden ‘$topic$’.",
+    "message": "Deze map past bij het onderwerp ‘$topic$’.",
     "placeholders": {
       "topic": {
         "content": "$1"

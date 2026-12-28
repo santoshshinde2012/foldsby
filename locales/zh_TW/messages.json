@@ -293,7 +293,7 @@
     }
   },
   "bookmarks_save_topic": {
-    "message": "這個資料夾中的其他書籤也提到「$topic$」。",
+    "message": "這個資料夾符合主題「$topic$」。",
     "placeholders": {
       "topic": {
         "content": "$1"

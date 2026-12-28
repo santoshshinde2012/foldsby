@@ -11,7 +11,6 @@ import {
   nodeChain,
   normalizeFolderName,
   tokenize,
-  TOPIC_LEXICON,
   type BookmarkContext,
   type FilingRule,
 } from "../../shared/bookmarks";
@@ -19,11 +18,14 @@ import { pageContext, pathPrefix } from "./context";
 import { eligibleDestination, eligibleSaveUrl, suggestionTitle } from "./eligibility";
 import { bm25, buildLibraryIndex, type FolderProfile, type LibraryIndex } from "./profile";
 import {
-  everydayTerms,
+  contentsSupportTopic,
   everydayTopic,
   folderFitsEveryday,
+  isAmbiguousTerm,
   isRankStop,
   sameScript,
+  scriptAffinity,
+  topicKeywords,
   weakFinanceHit,
   weakTechHit,
 } from "./topics";
@@ -45,15 +47,17 @@ const MIN_SCORE = 1.35;
 const MIN_MARGIN = 0.35;
 const GENERIC = new Set(
   tokenize(
-    "guide tutorial overview reference article documentation docs blog introduction with from this that home page site basic notes note week item weekend versus",
+    "guide tutorial overview reference article documentation docs blog introduction with from this that home page site basic notes note week weekend item",
   ),
 );
 
 function topicTerms(topic: string | undefined): Set<string> {
-  if (!topic) return new Set();
-  const entry = TOPIC_LEXICON.find((item) => item.topic === topic);
-  const keys = entry ? entry.keywords.flatMap(tokenize) : tokenize(topic);
-  return new Set([...keys, ...everydayTerms(topic)]);
+  return topicKeywords(topic);
+}
+
+function distinctive(index: LibraryIndex, term: string): boolean {
+  const df = index.df.get(term) ?? 0;
+  return df > 0 && df * 2 <= Math.max(2, index.folders);
 }
 
 function resolveTopic(context: BookmarkContext, terms: readonly string[]): string | undefined {
@@ -94,9 +98,7 @@ function history(
           (word) =>
             !GENERIC.has(word) &&
             !isRankStop(word) &&
-            word !== "saving" &&
-            word !== "stock" &&
-            word !== "budget" &&
+            !isAmbiguousTerm(word) &&
             /\p{L}/u.test(word) &&
             (word.length >= 4 ||
               /[\p{Script=Han}\p{Script=Katakana}\p{Script=Hangul}]/u.test(word)),
@@ -216,31 +218,32 @@ function scoreProfile(
   const prefix = pathPrefix(page.path);
   const pathCount = prefix ? (profile.prefixes.get(prefix) ?? 0) : 0;
   const lexical = bm25(index, profile, page.terms);
-  const distinctive = page.terms.filter(
+  const distinctiveTerms = page.terms.filter(
     (term) => !GENERIC.has(term) && !isRankStop(term) && term !== page.host.split(".")[0],
   );
-  const nameHits = overlap(distinctive, profile.nameTerms);
-  const keywordHits = overlap(distinctive, profile.keywordTerms).filter(
-    (term) => term !== "saving" && term !== "meeting" && term !== "review" && term !== "stock",
+  const nameHits = overlap(distinctiveTerms, profile.nameTerms);
+  const keywordHits = overlap(distinctiveTerms, profile.keywordTerms).filter(
+    (term) => distinctive(index, term) && !isAmbiguousTerm(term),
   );
-  const topicKeys = topicTerms(topic);
   const topicHit =
     !!topic &&
     (anchorFolder(profile.folder.name) === topic ||
-      (folderFitsEveryday(profile.folder.name, topic) &&
-        sameScript(profile.folder.name, page.title)) ||
-      (folderFitsEveryday(profile.folder.name, topic) &&
-        profile.pages.some((member) => member.terms.some((term) => topicKeys.has(term)))));
+      folderFitsEveryday(profile.folder.name, topic) ||
+      contentsSupportTopic(
+        profile.pages.map((member) => member.terms),
+        topic,
+      ));
 
   let score = 0;
   score += Math.min(2.4, hostCount * 0.9);
   if (hostCount >= 1 && hostOwners === 1) score += 0.55;
   score += Math.min(1.4, pathCount * 0.7);
-  const contentHits = overlap(distinctive, [...profile.tf.keys()]);
+  const contentHits = overlap(distinctiveTerms, [...profile.tf.keys()]);
   score += Math.min(2.2, lexical);
   score += nameHits.length ? 0.8 + folderCoverage(context, profile.folder.name) : 0;
   score += keywordHits.length ? 0.9 : 0;
-  score += topicHit ? 0.7 : 0;
+  score += topicHit ? 1.05 : 0;
+  if (topicHit) score += scriptAffinity(profile.folder.name, page.title) * 0.2;
   if (profile.newest > 0 && page.dateAdded > 0) {
     const ageDays = Math.max(0, page.dateAdded - profile.newest) / 86_400_000;
     score += Math.max(0, 0.2 - ageDays / 365);
@@ -353,13 +356,6 @@ export function rankFolders(
   const destinations = new Map(folders.map((folder) => [folder.id, folder]));
   let voted = history(bookmark, data.bookmarks, destinations, context, topic);
   if (voted === "ambiguous") return [];
-  if (voted && topic && !sameScript(voted.destination.name, bookmark.title)) {
-    const compatible = folders.filter(
-      (folder) => folderFitsEveryday(folder.name, topic) && sameScript(folder.name, bookmark.title),
-    );
-    voted =
-      compatible.length === 1 ? { ...voted, destination: compatible[0]!, evidence: topic } : null;
-  }
 
   const page = pageContext(bookmark);
   if (!page) return [];
@@ -379,16 +375,62 @@ export function rankFolders(
     const key = normalizeFolderName(folder.name);
     names.set(key, (names.get(key) ?? 0) + 1);
   }
-  const unique = ranked.filter(
+  let unique = ranked.filter(
     (row) => (names.get(normalizeFolderName(row.destination.name)) ?? 0) === 1,
   );
+  if (topic) {
+    const holdsScript = (row: RankedFolder) => {
+      const pages = index.profiles.get(row.destination.id)?.pages ?? [];
+      return (
+        sameScript(row.destination.name, bookmark.title) ||
+        pages.some((member) => sameScript(member.title, bookmark.title))
+      );
+    };
+    if (unique.some(holdsScript)) {
+      unique = unique.filter(
+        (row) =>
+          holdsScript(row) ||
+          !(
+            folderFitsEveryday(row.destination.name, topic) ||
+            anchorFolder(row.destination.name) === topic ||
+            contentsSupportTopic(
+              index.profiles.get(row.destination.id)?.pages.map((member) => member.terms) ?? [],
+              topic,
+            )
+          ),
+      );
+    }
+  }
 
+  if (voted && topic) {
+    const vote = voted;
+    const votedPages = index.profiles.get(vote.destination.id)?.pages ?? [];
+    const votedHoldsScript = votedPages.some((member) => sameScript(member.title, bookmark.title));
+    if (!votedHoldsScript) {
+      const rivals = unique.filter((row) => {
+        if (row.destination.id === vote.destination.id) return false;
+        const pages = index.profiles.get(row.destination.id)?.pages ?? [];
+        const holdsScript =
+          sameScript(row.destination.name, bookmark.title) ||
+          pages.some((member) => sameScript(member.title, bookmark.title));
+        return (
+          holdsScript &&
+          (folderFitsEveryday(row.destination.name, topic) ||
+            anchorFolder(row.destination.name) === topic ||
+            contentsSupportTopic(
+              pages.map((member) => member.terms),
+              topic,
+            ))
+        );
+      });
+      if (rivals.length === 1) {
+        voted = { ...voted, destination: rivals[0]!.destination, evidence: topic };
+      }
+    }
+  }
   if (voted) {
     const keywordWinner = unique.find(
-      (row) =>
-        row.reason === "keywords" &&
-        row.destination.id !== voted.destination.id &&
-        sameScript(row.destination.name, bookmark.title),
+      (row) => row.reason === "keywords" && row.destination.id !== voted.destination.id,
     );
     if (
       voted.reason === "topic" &&

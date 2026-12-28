@@ -8,5 +8,8 @@ it("scores the harder search benchmark separately from the easy fixture", () => 
   expect(SEARCH_HARD_LIBRARY.length).toBeGreaterThan(200);
   expect(hard.cases).toBeGreaterThanOrEqual(8);
   expect(easy.cases).toBeGreaterThanOrEqual(26);
-  console.log(JSON.stringify({ easy, hard }, null, 2));
+  expect(easy.top1).toBeGreaterThan(0.8);
+  expect(hard.top1).toBeGreaterThan(0.75);
+  expect(hard.mrr).toBeGreaterThan(0.875);
+  expect(hard.top1).toBe(1);
 });

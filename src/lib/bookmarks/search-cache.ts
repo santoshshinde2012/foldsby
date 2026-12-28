@@ -10,7 +10,11 @@ export interface CachedBookmark {
   context: string;
   tags: string;
   pageMeta: string;
+  /** Unique tokens, used for vocabulary and typo neighbours. */
   tokens: readonly string[];
+  /** Stemmed term frequencies across searchable fields. */
+  tf: ReadonlyMap<string, number>;
+  length: number;
 }
 
 const WORD = /[\p{L}\p{M}\p{N}]+/gu;
@@ -30,8 +34,27 @@ function fingerprint(bookmark: ManagerBookmark): string {
   ].join("\u0001");
 }
 
-function tokenizeFields(fields: readonly string[]): string[] {
-  return [...new Set(fields.join(" ").match(WORD) ?? [])];
+/** Same Latin plural fold as the query tokenizer, so BM25 keys line up. */
+export function stemSearchToken(token: string): string {
+  if (!/^[\p{Script=Latin}0-9]+$/u.test(token)) return token;
+  return token.length > 4 && token.endsWith("s") && !token.endsWith("ss")
+    ? token.slice(0, -1)
+    : token;
+}
+
+function tokenizeFields(fields: readonly string[]): {
+  tokens: string[];
+  tf: Map<string, number>;
+  length: number;
+} {
+  const raw = fields.join(" ").match(WORD) ?? [];
+  const tokens = [...new Set(raw)];
+  const tf = new Map<string, number>();
+  for (const token of raw) {
+    const key = stemSearchToken(token.toLowerCase());
+    tf.set(key, (tf.get(key) ?? 0) + 1);
+  }
+  return { tokens, tf, length: raw.length };
 }
 
 export function cacheBookmark(bookmark: ManagerBookmark): CachedBookmark {
@@ -43,6 +66,7 @@ export function cacheBookmark(bookmark: ManagerBookmark): CachedBookmark {
   const context = bookmark.folderContext?.toLowerCase().normalize("NFC") ?? "";
   const tags = bookmark.tags?.join(" ").toLowerCase() ?? "";
   const pageMeta = bookmark.pageMeta?.toLowerCase() ?? "";
+  const indexed = tokenizeFields([title, host, folder, url, note, context, tags, pageMeta]);
   return {
     bookmark,
     title,
@@ -53,8 +77,16 @@ export function cacheBookmark(bookmark: ManagerBookmark): CachedBookmark {
     context,
     tags,
     pageMeta,
-    tokens: tokenizeFields([title, host, folder, url, note, context, tags, pageMeta]),
+    tokens: indexed.tokens,
+    tf: indexed.tf,
+    length: indexed.length,
   };
+}
+
+export interface LibrarySearchStats {
+  df: ReadonlyMap<string, number>;
+  averageLength: number;
+  corpus: number;
 }
 
 /** Incremental token cache keyed by bookmark identity and searchable fields. */
@@ -62,6 +94,8 @@ export class BookmarkSearchCache {
   private readonly rows = new Map<string, { key: string; cached: CachedBookmark }>();
   private words: Set<string> | null = null;
   private wordRows: CachedBookmark[] | null = null;
+  private stats: LibrarySearchStats | null = null;
+  private statsRows: CachedBookmark[] | null = null;
 
   refresh(bookmarks: readonly ManagerBookmark[]): CachedBookmark[] {
     const live = new Set<string>();
@@ -74,6 +108,7 @@ export class BookmarkSearchCache {
       if (previous?.key !== key) {
         this.rows.set(bookmark.id, { key, cached: row });
         this.words = null;
+        this.stats = null;
       }
       cached.push(row.bookmark === bookmark ? row : { ...row, bookmark });
     }
@@ -81,6 +116,7 @@ export class BookmarkSearchCache {
       if (!live.has(id)) {
         this.rows.delete(id);
         this.words = null;
+        this.stats = null;
       }
     }
     this.wordRows = cached;
@@ -94,6 +130,23 @@ export class BookmarkSearchCache {
     this.words = words;
     this.wordRows = rows as CachedBookmark[];
     return words;
+  }
+
+  libraryStats(rows: readonly CachedBookmark[]): LibrarySearchStats {
+    if (this.stats && this.statsRows === rows) return this.stats;
+    const df = new Map<string, number>();
+    let lengthSum = 0;
+    for (const row of rows) {
+      lengthSum += row.length || 1;
+      for (const token of row.tf.keys()) df.set(token, (df.get(token) ?? 0) + 1);
+    }
+    this.stats = {
+      df,
+      averageLength: rows.length ? lengthSum / rows.length : 1,
+      corpus: rows.length,
+    };
+    this.statsRows = rows as CachedBookmark[];
+    return this.stats;
   }
 }
 

@@ -293,7 +293,7 @@
     }
   },
   "bookmarks_save_topic": {
-    "message": "此文件夹中的其他书签也提到了“$topic$”。",
+    "message": "此文件夹符合主题“$topic$”。",
     "placeholders": {
       "topic": {
         "content": "$1"

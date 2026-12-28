@@ -70,16 +70,26 @@ const FOCUSED: ManagerBookmark[] = [
   row("kyoto-focus", "Kyoto rail pass", "https://hard-kyoto.example/pass", {
     dateAdded: 1_700_000_000_500,
   }),
-  row("kyoto-aside", "Travel notes dump with kyoto mentioned beside many cities", "https://hard-kyoto.example/dump", {
-    dateAdded: 1_800_000_000_500,
-  }),
+  row(
+    "kyoto-aside",
+    "Travel notes dump with kyoto mentioned beside many cities",
+    "https://hard-kyoto.example/dump",
+    {
+      dateAdded: 1_800_000_000_500,
+    },
+  ),
 ];
 
 const DISTRACTORS: ManagerBookmark[] = Array.from({ length: 240 }, (_, index) =>
-  row(`hard-d${index}`, index % 5 === 0 ? `Weekly notes ${index}` : `Saved page ${index}`, `https://hard-misc.example/item-${index}`, {
-    dateAdded: 1_700_000_100_000 + index,
-    ...(index % 9 === 0 ? { note: "notes digest backup python hooks" } : {}),
-  }),
+  row(
+    `hard-d${index}`,
+    index % 5 === 0 ? `Weekly notes ${index}` : `Saved page ${index}`,
+    `https://hard-misc.example/item-${index}`,
+    {
+      dateAdded: 1_700_000_100_000 + index,
+      ...(index % 9 === 0 ? { note: "notes digest backup python hooks" } : {}),
+    },
+  ),
 );
 
 export const SEARCH_HARD_LIBRARY: ManagerBookmark[] = [...FOCUSED, ...DISTRACTORS];

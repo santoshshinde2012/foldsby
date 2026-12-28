@@ -325,7 +325,7 @@
     }
   },
   "bookmarks_save_topic": {
-    "message": "Otros marcadores de esta carpeta mencionan «$topic$».",
+    "message": "Esta carpeta encaja con el tema «$topic$».",
     "placeholders": {
       "topic": {
         "content": "$1"

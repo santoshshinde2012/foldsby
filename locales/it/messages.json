@@ -325,7 +325,7 @@
     }
   },
   "bookmarks_save_topic": {
-    "message": "Altri preferiti in questa cartella menzionano «$topic$».",
+    "message": "Questa cartella corrisponde all'argomento «$topic$».",
     "placeholders": {
       "topic": {
         "content": "$1"
