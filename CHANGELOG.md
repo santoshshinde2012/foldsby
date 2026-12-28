@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Search precomputes typo neighbours once per query, library loading joins tags and metadata in linear time, and backup import remaps notes by URL after a reinstall.
+- Cleanup Undo recreates parent folders first, survives closing Settings in the same session, and the library adds compact side-panel layout, bulk triage, sort and revisit filters.
+
 ## [1.1.0]
 
 ### Added

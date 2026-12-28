@@ -52,7 +52,7 @@ export function Settings({
   onClose: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [snapshot] = useState(data);
+  const [snapshot, setSnapshot] = useState(data);
   const { rows, keys, loading, failed } = useSuggestions(snapshot);
   const [skipped, setSkipped] = useState<ReadonlySet<string>>(() => new Set());
   const [assisted, setAssisted] = useState(false);
@@ -138,6 +138,11 @@ export function Settings({
       onChange();
     }
   }
+  useEffect(() => {
+    // Keep the reviewed snapshot on the confirmation page so Undo still shows
+    // the applied paths. Refresh after Undo and while cleanup is open.
+    if (page === "undone" || page === "cleanup") setSnapshot(data);
+  }, [data, page]);
   const heading = preferences
     ? t("folders_preferences")
     : page === "cleanup"

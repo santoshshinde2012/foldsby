@@ -1,13 +1,25 @@
-import { useRef, useState, type JSX } from "react";
+import { useEffect, useRef, useState, type JSX } from "react";
 import { Button } from "../components/ui/Button";
-import { t } from "../i18n";
-import { backupFilename, exportBackup, importBackup } from "../lib/bookmarks/backup";
+import { formatDateTime, t } from "../i18n";
+import {
+  BACKUP_MAX_BYTES,
+  backupFilename,
+  exportBackup,
+  importBackup,
+  readLastBackupAt,
+  recordBackupExport,
+} from "../lib/bookmarks/backup";
 
 export function BackupPanel({ onChange }: { onChange: () => void }): JSX.Element {
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState("");
+  const [confirmImport, setConfirmImport] = useState<File | null>(null);
+  const [lastBackup, setLastBackup] = useState<number | null>(null);
+  useEffect(() => {
+    void readLastBackupAt().then(setLastBackup, () => setLastBackup(null));
+  }, [done]);
   async function download() {
     setBusy(true);
     setError("");
@@ -20,7 +32,9 @@ export function BackupPanel({ onChange }: { onChange: () => void }): JSX.Element
       link.href = url;
       link.download = backupFilename(backup.exportedAt);
       link.click();
-      URL.revokeObjectURL(url);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      await recordBackupExport(backup.exportedAt);
+      setLastBackup(backup.exportedAt);
       setDone(t("bookmarks_backup_exported"));
     } catch {
       setError(t("bookmarks_backup_failed"));
@@ -33,7 +47,7 @@ export function BackupPanel({ onChange }: { onChange: () => void }): JSX.Element
     setError("");
     setDone("");
     try {
-      if (file.size > 2_000_000) throw new Error("too large");
+      if (file.size > BACKUP_MAX_BYTES) throw new Error("too large");
       const raw: unknown = JSON.parse(await file.text());
       await importBackup(raw);
       onChange();
@@ -42,6 +56,7 @@ export function BackupPanel({ onChange }: { onChange: () => void }): JSX.Element
       setError(t("bookmarks_backup_invalid"));
     } finally {
       setBusy(false);
+      setConfirmImport(null);
     }
   }
   return (
@@ -62,10 +77,33 @@ export function BackupPanel({ onChange }: { onChange: () => void }): JSX.Element
           onChange={(event) => {
             const file = event.target.files?.[0];
             event.target.value = "";
-            if (file) void upload(file);
+            if (file) setConfirmImport(file);
           }}
         />
       </div>
+      <p className="text-caption text-muted">
+        {lastBackup
+          ? t("bookmarks_backup_last", { when: formatDateTime(lastBackup, "dateTime") })
+          : t("bookmarks_backup_never")}
+      </p>
+      {confirmImport && (
+        <div role="alertdialog" aria-label={t("bookmarks_backup_confirm")} className="space-y-2">
+          <p className="text-caption text-warn-ink">{t("bookmarks_backup_confirm")}</p>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              size="sm"
+              variant="danger"
+              disabled={busy}
+              onClick={() => void upload(confirmImport)}
+            >
+              {t("bookmarks_backup_confirm_apply")}
+            </Button>
+            <Button size="sm" disabled={busy} onClick={() => setConfirmImport(null)}>
+              {t("bookmarks_bulk_clear")}
+            </Button>
+          </div>
+        </div>
+      )}
       {error && (
         <p role="alert" className="text-caption text-danger-ink">
           {error}

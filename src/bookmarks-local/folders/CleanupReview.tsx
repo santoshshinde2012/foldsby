@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FOCUS } from "../../bookmarks/components";
 import { Icon } from "../../components/icons";
 import { Button } from "../../components/ui/Button";
@@ -6,7 +6,12 @@ import { formatNumber, t } from "../../i18n";
 import { learnedFolderNames } from "../../lib/bookmarks/db";
 import type { LibraryData } from "../library-data";
 import { reviewCleanup, type ReviewRow } from "./cleanup";
-import { applyCleanup, undoCleanup, type CleanupReceipt } from "./cleanup-apply";
+import {
+  applyCleanup,
+  readCleanupReceipt,
+  undoCleanup,
+  type CleanupReceipt,
+} from "./cleanup-apply";
 import { planCleanup } from "./cleanup-plan";
 import { useFolderScan } from "./useFolderScan";
 
@@ -53,6 +58,11 @@ function Review({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [receipt, setReceipt] = useState<CleanupReceipt>();
+  useEffect(() => {
+    void readCleanupReceipt().then((saved) => {
+      if (saved) setReceipt(saved);
+    });
+  }, []);
   const buckets = useMemo(() => {
     const folders = new Map(data.folders.map((f) => [f.id, f]));
     const items = rows.map((row) => {

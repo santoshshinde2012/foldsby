@@ -11,3 +11,5 @@ En Configuración, Foldsby analiza tus marcadores en el dispositivo y propone no
 Busca por título, nota, sitio, carpeta o URL. Revisa los posibles duplicados y compara los enlaces antes de borrar nada.
 
 Foldsby funciona en tu dispositivo, sin conexión ni cuenta. Chrome puede sincronizar tus marcadores por separado según tu configuración.
+
+La versión 1.1.0 añade una pestaña de biblioteca reutilizable, el panel lateral, la búsqueda en la barra de direcciones, etiquetas, descripciones de página opcionales, copia de seguridad local cifrada, deshacer duplicados y aplicar la limpieza con deshacer de sesión. La búsqueda puede coincidir con etiquetas y descripciones autorizadas, incluso con un error de un carácter en términos largos. Permite o revoca el acceso opcional a sitios en Ajustes → Preferencias.

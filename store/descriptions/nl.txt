@@ -11,3 +11,5 @@ Bekijk in de instellingen welke mapnamen, verplaatsingen naar bestaande mappen e
 Zoek op titel, notitie, site, map of URL. Bekijk mogelijke duplicaten en vergelijk de links voordat je iets verwijdert.
 
 Foldsby werkt lokaal, ook offline en zonder account. Afhankelijk van je instellingen kan Chrome je bladwijzers los van Foldsby synchroniseren.
+
+Versie 1.1.0 voegt een herbruikbaar bibliotheektabblad, het zijpaneel, zoeken via de adresbalk, labels, optionele paginabeschrijvingen, een lokale versleutelde back-up, duplicaat-ongedaan maken en opruimen toepassen met sessie-ongedaan maken toe. Zoeken kan labels en toegestane paginabeschrijvingen vinden, ook bij één typefout in langere termen. Sta optionele sitetoegang toe of trek die in via Instellingen → Voorkeuren.

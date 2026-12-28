@@ -19,7 +19,7 @@
     }
   },
   "bookmarks_assistant_duplicate_hint": {
-    "message": "Copies share a normalized URL; tracking parameters and some URL variants are ignored. Review the original URLs and folders before deleting. Undo restores the last deleted duplicate in this session."
+    "message": "تشترك النسخ في عنوان URL بعد التوحيد؛ تُتجاهل معلمات التتبع وبعض اختلافات الرابط. راجع العناوين والمجلدات الأصلية قبل الحذف. يمكن التراجع عن آخر نسخة محذوفة في هذه الجلسة."
   },
   "bookmarks_assistant_duplicates": {
     "message": "مراجعة التكرارات"
@@ -822,7 +822,7 @@
     "message": "مراجعة اقتراحات التنظيم"
   },
   "cleanup_intro": {
-    "message": "Review suggested folder cleanup, then apply the selected changes. Empty folders are removed only after confirmation."
+    "message": "راجع تنظيف المجلدات المقترح ثم طبّق التغييرات المحددة. تُحذف المجلدات الفارغة فقط بعد التأكيد."
   },
   "cleanup_merge": {
     "message": "مجلدات متشابهة"
@@ -939,58 +939,58 @@
     "message": "مواضيع ذات صلة"
   },
   "command_open_library": {
-    "message": "Open the Foldsby library"
+    "message": "فتح مكتبة Foldsby"
   },
   "command_open_side_panel": {
-    "message": "Open the Foldsby side panel"
+    "message": "فتح اللوحة الجانبية لـ Foldsby"
   },
   "bookmarks_tags": {
-    "message": "Tags"
+    "message": "الوسوم"
   },
   "bookmarks_tags_placeholder": {
-    "message": "Comma-separated tags"
+    "message": "وسوم مفصولة بفواصل"
   },
   "bookmarks_backup_export": {
-    "message": "Export backup"
+    "message": "تصدير نسخة احتياطية"
   },
   "bookmarks_backup_import": {
-    "message": "Import backup"
+    "message": "استيراد نسخة احتياطية"
   },
   "bookmarks_backup_failed": {
-    "message": "Could not export a backup."
+    "message": "تعذر تصدير نسخة احتياطية."
   },
   "bookmarks_backup_invalid": {
-    "message": "That file is not a valid Foldsby backup."
+    "message": "هذا الملف ليس نسخة احتياطية صالحة من Foldsby."
   },
   "bookmarks_duplicate_undo": {
-    "message": "A duplicate bookmark was deleted."
+    "message": "تم حذف إشارة مرجعية مكررة."
   },
   "bookmarks_metadata_capture": {
-    "message": "Capture page descriptions when saving"
+    "message": "التقاط أوصاف الصفحة عند الحفظ"
   },
   "bookmarks_metadata_help": {
-    "message": "When enabled, Foldsby stores the page description and keywords from the saved tab. Article text is never read."
+    "message": "عند التفعيل، يخزّن Foldsby وصف الصفحة والكلمات المفتاحية من التبويب المحفوظ. لا يُقرأ نص المقال أبدًا."
   },
   "bookmarks_allow_site_access": {
-    "message": "Allow site access"
+    "message": "السماح بالوصول إلى المواقع"
   },
   "cleanup_select": {
-    "message": "Select"
+    "message": "تحديد"
   },
   "cleanup_apply": {
-    "message": "Apply selected"
+    "message": "تطبيق المحدد"
   },
   "cleanup_confirm_apply": {
-    "message": "Confirm empty folder removal"
+    "message": "تأكيد حذف المجلدات الفارغة"
   },
   "cleanup_confirm_empty": {
-    "message": "This will remove empty folders. Confirm to continue."
+    "message": "سيؤدي هذا إلى حذف المجلدات الفارغة. أكّد للمتابعة."
   },
   "bookmarks_backup_exported": {
-    "message": "Backup downloaded."
+    "message": "تم تنزيل النسخة الاحتياطية."
   },
   "bookmarks_backup_imported": {
-    "message": "Backup imported."
+    "message": "تم استيراد النسخة الاحتياطية."
   },
   "semantic_tab": {
     "message": "مواضيع مقترحة"
@@ -1021,5 +1021,112 @@
   },
   "semantic_count": {
     "message": "مجلدات لها موضوع مقترح"
+  },
+  "bookmarks_select_row": {
+    "message": "تحديد $title$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_compact_menu": {
+    "message": "قائمة المكتبة"
+  },
+  "bookmarks_sort_label": {
+    "message": "ترتيب"
+  },
+  "bookmarks_sort_relevance": {
+    "message": "الصلة"
+  },
+  "bookmarks_sort_newest": {
+    "message": "الأحدث"
+  },
+  "bookmarks_sort_oldest": {
+    "message": "الأقدم"
+  },
+  "bookmarks_sort_az": {
+    "message": "أ–ي"
+  },
+  "bookmarks_sort_domain": {
+    "message": "النطاق"
+  },
+  "bookmarks_filter_untagged": {
+    "message": "بدون وسوم"
+  },
+  "bookmarks_filter_older": {
+    "message": "أقدم من 6 أشهر"
+  },
+  "bookmarks_bulk_selected_one": {
+    "message": "تم تحديد $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_bulk_selected_other": {
+    "message": "تم تحديد $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_bulk_move": {
+    "message": "نقل المحدد"
+  },
+  "bookmarks_bulk_tag": {
+    "message": "إضافة وسم"
+  },
+  "bookmarks_bulk_delete": {
+    "message": "حذف المحدد"
+  },
+  "bookmarks_bulk_clear": {
+    "message": "مسح التحديد"
+  },
+  "bookmarks_bulk_undo": {
+    "message": "تم حذف الإشارات المحددة."
+  },
+  "bookmarks_dupes_keep_oldest": {
+    "message": "الإبقاء على الأقدم"
+  },
+  "bookmarks_dupes_keep_organized": {
+    "message": "الإبقاء على النسخة المنظمة"
+  },
+  "bookmarks_backup_last": {
+    "message": "آخر نسخة احتياطية: $when$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_backup_never": {
+    "message": "لم يتم تصدير نسخة احتياطية بعد."
+  },
+  "bookmarks_backup_confirm": {
+    "message": "استيراد نسخة احتياطية يستبدل الملاحظات والوسوم وكلمات المجلدات وقواعد الحفظ وأوصاف الصفحات المخزّنة على هذا الجهاز."
+  },
+  "bookmarks_backup_confirm_apply": {
+    "message": "استبدال البيانات المحلية"
+  },
+  "bookmarks_save_capture": {
+    "message": "إضافة ملاحظة أو وسوم"
+  },
+  "bookmarks_save_note": {
+    "message": "سبب حفظ هذه الصفحة"
+  },
+  "bookmarks_save_capture_save": {
+    "message": "حفظ الملاحظة والوسوم"
+  },
+  "bookmarks_revoke_site_access": {
+    "message": "إلغاء الوصول إلى المواقع"
+  },
+  "bookmarks_site_access_granted": {
+    "message": "تم السماح بالوصول إلى المواقع."
+  },
+  "bookmarks_site_access_revoked": {
+    "message": "تم إلغاء الوصول إلى المواقع."
   }
 }

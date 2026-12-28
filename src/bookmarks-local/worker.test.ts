@@ -109,7 +109,11 @@ async function start(consented = true) {
     return view;
   }
   const create = vi.fn().mockResolvedValue({ id: 11 });
-  const tabsGet = vi.fn(async (id: number) => ({ id, windowId: 1 }));
+  const tabsGet = vi.fn(async (id: number) => ({
+    id,
+    windowId: 1,
+    url: base + LIBRARY_PATH,
+  }));
   const tabsUpdate = vi.fn().mockResolvedValue({});
   const windowsUpdate = vi.fn().mockResolvedValue({});
   const bar: NativeNode = { id: "1", title: "Bar", parentId: "0", syncing: false };
@@ -750,6 +754,16 @@ it("keeps all bookmark processing off when the consent value is invalid", async 
   await settle();
   expect(bookmarks.getTree).not.toHaveBeenCalled();
   expect(session.set).not.toHaveBeenCalled();
+});
+
+it("suppresses save-review badges when Chrome Sync creates a burst of bookmarks", async () => {
+  const { save, session, action, settle } = await start();
+  save({ url: "https://sync.test/one", title: "Sync one", syncing: true });
+  save({ url: "https://sync.test/two", title: "Sync two", syncing: true });
+  save({ url: "https://sync.test/three", title: "Sync three", syncing: true });
+  await settle();
+  expect(session.data.has(SAVE_KEY)).toBe(false);
+  expect(action.setBadgeText).not.toHaveBeenCalledWith({ text: "1" });
 });
 
 it("invalidates an outstanding card when the local consent choice is cleared", async () => {

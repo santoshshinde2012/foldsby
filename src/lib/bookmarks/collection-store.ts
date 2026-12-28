@@ -7,6 +7,11 @@ export interface CollectionStore {
 
 export const PRIVATE_REVISION_KEY = "bookmarks.privateRevision";
 
+let revisionCounter = 0;
+
+/** Strictly unique so same-millisecond writes always notify other views. */
 export async function bumpPrivateRevision(): Promise<void> {
-  await chrome.storage.local.set({ [PRIVATE_REVISION_KEY]: Date.now() });
+  revisionCounter += 1;
+  const stamp = `${Date.now()}-${revisionCounter}-${crypto.randomUUID()}`;
+  await chrome.storage.local.set({ [PRIVATE_REVISION_KEY]: stamp });
 }

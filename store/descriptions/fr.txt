@@ -11,3 +11,5 @@ Dans les paramètres, Foldsby analyse vos favoris sur votre appareil et propose 
 Recherchez un favori par titre, note, site, dossier ou URL. Examinez les doublons possibles et comparez les liens avant de les supprimer.
 
 Foldsby fonctionne en local, même hors ligne, sans compte. Selon vos réglages, Chrome peut synchroniser vos favoris entre vos appareils indépendamment de Foldsby.
+
+La version 1.1.0 ajoute un onglet de bibliothèque réutilisable, le panneau latéral, la recherche dans la barre d’adresse, les étiquettes, les descriptions de page facultatives, une sauvegarde locale chiffrée, l’annulation des doublons et l’application du nettoyage avec annulation de session. La recherche peut trouver des étiquettes et des descriptions autorisées, y compris avec une faute d’un caractère sur les termes longs. Autorisez ou révoquez l’accès facultatif aux sites dans Paramètres → Préférences.

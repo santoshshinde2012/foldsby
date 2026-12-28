@@ -11,3 +11,5 @@ Nas configurações, confira as sugestões de nomes, palavras-chave e mudanças 
 Pesquise por título, nota, site, pasta ou URL. Revise possíveis duplicatas e compare os links antes de excluir qualquer favorito.
 
 O Foldsby funciona localmente, mesmo offline, sem exigir uma conta. Conforme suas configurações, o Chrome pode sincronizar seus favoritos separadamente.
+
+A versão 1.1.0 adiciona uma aba de biblioteca reutilizável, o painel lateral, a busca na barra de endereços, etiquetas, descrições de página opcionais, backup local criptografado, desfazer duplicatas e aplicar a limpeza com desfazer na sessão. A busca encontra etiquetas e descrições autorizadas, inclusive com um erro de um caractere em termos longos. Permita ou revogue o acesso opcional aos sites em Configurações → Preferências.

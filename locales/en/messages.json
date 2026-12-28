@@ -957,5 +957,112 @@
   },
   "semantic_count": {
     "message": "Folders with a suggested topic"
+  },
+  "bookmarks_select_row": {
+    "message": "Select $title$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_compact_menu": {
+    "message": "Library menu"
+  },
+  "bookmarks_sort_label": {
+    "message": "Sort"
+  },
+  "bookmarks_sort_relevance": {
+    "message": "Relevance"
+  },
+  "bookmarks_sort_newest": {
+    "message": "Newest"
+  },
+  "bookmarks_sort_oldest": {
+    "message": "Oldest"
+  },
+  "bookmarks_sort_az": {
+    "message": "A–Z"
+  },
+  "bookmarks_sort_domain": {
+    "message": "Domain"
+  },
+  "bookmarks_filter_untagged": {
+    "message": "Untagged"
+  },
+  "bookmarks_filter_older": {
+    "message": "Older than 6 months"
+  },
+  "bookmarks_bulk_selected_one": {
+    "message": "$count$ selected",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_bulk_selected_other": {
+    "message": "$count$ selected",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_bulk_move": {
+    "message": "Move selected"
+  },
+  "bookmarks_bulk_tag": {
+    "message": "Add tag"
+  },
+  "bookmarks_bulk_delete": {
+    "message": "Delete selected"
+  },
+  "bookmarks_bulk_clear": {
+    "message": "Clear selection"
+  },
+  "bookmarks_bulk_undo": {
+    "message": "Selected bookmarks were deleted."
+  },
+  "bookmarks_dupes_keep_oldest": {
+    "message": "Keep oldest"
+  },
+  "bookmarks_dupes_keep_organized": {
+    "message": "Keep organized copy"
+  },
+  "bookmarks_backup_last": {
+    "message": "Last backup: $when$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_backup_never": {
+    "message": "No backup exported yet."
+  },
+  "bookmarks_backup_confirm": {
+    "message": "Importing a backup replaces notes, tags, folder keywords, filing rules and page descriptions stored on this device."
+  },
+  "bookmarks_backup_confirm_apply": {
+    "message": "Replace local data"
+  },
+  "bookmarks_save_capture": {
+    "message": "Add a note or tags"
+  },
+  "bookmarks_save_note": {
+    "message": "Why you saved this page"
+  },
+  "bookmarks_save_capture_save": {
+    "message": "Save note and tags"
+  },
+  "bookmarks_revoke_site_access": {
+    "message": "Revoke site access"
+  },
+  "bookmarks_site_access_granted": {
+    "message": "Site access is allowed."
+  },
+  "bookmarks_site_access_revoked": {
+    "message": "Site access was revoked."
   }
 }

@@ -2,7 +2,11 @@ import { useEffect, useState, type JSX } from "react";
 import { t } from "../../i18n";
 import { FOCUS } from "../../bookmarks/components";
 import { ENABLED_KEY, POPUPS_KEY, popupsEnabled, suggestionsEnabled } from "./session";
-import { hasSiteAccess, requestSiteAccess } from "../../lib/bookmarks/site-access";
+import {
+  hasSiteAccess,
+  requestSiteAccess,
+  revokeSiteAccess,
+} from "../../lib/bookmarks/site-access";
 import {
   METADATA_KEY,
   metadataCaptureEnabled,
@@ -14,6 +18,7 @@ export function Preferences(): JSX.Element {
   const [popups, setPopups] = useState(false);
   const [metadata, setMetadata] = useState(false);
   const [blocked, setBlocked] = useState(false);
+  const [accessNote, setAccessNote] = useState("");
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState("");
   useEffect(() => {
@@ -143,12 +148,41 @@ export function Preferences(): JSX.Element {
               disabled={busy}
               onClick={() =>
                 void requestSiteAccess().then(
-                  (granted) => setBlocked(!granted),
+                  (granted) => {
+                    setBlocked(!granted);
+                    setAccessNote(
+                      granted
+                        ? t("bookmarks_site_access_granted")
+                        : t("bookmarks_save_enable_failed"),
+                    );
+                  },
                   () => setBlocked(true),
                 )
               }
             >
               {t("bookmarks_allow_site_access")}
+            </button>
+          )}
+          {!blocked && (
+            <button
+              type="button"
+              className={`rounded-lg border border-line px-3 py-1.5 text-body text-ink ${FOCUS}`}
+              disabled={busy}
+              onClick={() =>
+                void revokeSiteAccess().then(
+                  (removed) => {
+                    setBlocked(removed);
+                    setAccessNote(
+                      removed
+                        ? t("bookmarks_site_access_revoked")
+                        : t("bookmarks_source_switch_failed"),
+                    );
+                  },
+                  () => setAccessNote(t("bookmarks_source_switch_failed")),
+                )
+              }
+            >
+              {t("bookmarks_revoke_site_access")}
             </button>
           )}
         </>
@@ -177,13 +211,45 @@ export function Preferences(): JSX.Element {
           disabled={busy}
           onClick={() =>
             void requestSiteAccess().then(
-              (granted) => setBlocked(!granted),
+              (granted) => {
+                setBlocked(!granted);
+                setAccessNote(
+                  granted ? t("bookmarks_site_access_granted") : t("bookmarks_save_enable_failed"),
+                );
+              },
               () => setBlocked(true),
             )
           }
         >
           {t("bookmarks_allow_site_access")}
         </button>
+      )}
+      {!blocked && !active && (
+        <button
+          type="button"
+          className={`rounded-lg border border-line px-3 py-1.5 text-body text-ink ${FOCUS}`}
+          disabled={busy}
+          onClick={() =>
+            void revokeSiteAccess().then(
+              (removed) => {
+                setBlocked(removed);
+                setAccessNote(
+                  removed
+                    ? t("bookmarks_site_access_revoked")
+                    : t("bookmarks_source_switch_failed"),
+                );
+              },
+              () => setAccessNote(t("bookmarks_source_switch_failed")),
+            )
+          }
+        >
+          {t("bookmarks_revoke_site_access")}
+        </button>
+      )}
+      {accessNote && (
+        <p role="status" className="text-caption text-muted">
+          {accessNote}
+        </p>
       )}
       {error && (
         <p role="alert" className="text-danger-ink">

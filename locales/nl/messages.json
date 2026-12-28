@@ -19,7 +19,7 @@
     }
   },
   "bookmarks_assistant_duplicate_hint": {
-    "message": "Copies share a normalized URL; tracking parameters and some URL variants are ignored. Review the original URLs and folders before deleting. Undo restores the last deleted duplicate in this session."
+    "message": "Kopieën delen een genormaliseerde URL; trackingparameters en sommige URL-varianten worden genegeerd. Controleer de oorspronkelijke URL’s en mappen voordat je verwijdert. Ongedaan maken herstelt het laatst verwijderde duplicaat in deze sessie."
   },
   "bookmarks_assistant_duplicates": {
     "message": "Duplicaten beoordelen"
@@ -198,7 +198,7 @@
     "message": "Naar map verplaatsen"
   },
   "bookmarks_recent": {
-    "message": "Recent"
+    "message": "Onlangs"
   },
   "bookmarks_related_showing": {
     "message": "$shown$ van $total$ getoond",
@@ -539,7 +539,7 @@
     "message": "Notitie"
   },
   "options_theme_auto": {
-    "message": "Auto"
+    "message": "Automatisch"
   },
   "options_theme_dark": {
     "message": "Donker"
@@ -758,7 +758,7 @@
     "message": "Opruimvoorstellen bekijken"
   },
   "cleanup_intro": {
-    "message": "Review suggested folder cleanup, then apply the selected changes. Empty folders are removed only after confirmation."
+    "message": "Bekijk de voorgestelde mapopruiming en pas de geselecteerde wijzigingen toe. Lege mappen worden pas na bevestiging verwijderd."
   },
   "cleanup_merge": {
     "message": "Vergelijkbare mappen"
@@ -851,7 +851,7 @@
     "message": "Paginatitel"
   },
   "cleanup_site_clue": {
-    "message": "Website"
+    "message": "Webadres"
   },
   "cleanup_path_clue": {
     "message": "URL-pad"
@@ -875,58 +875,58 @@
     "message": "Verwante onderwerpen"
   },
   "command_open_library": {
-    "message": "Open the Foldsby library"
+    "message": "Foldsby-bibliotheek openen"
   },
   "command_open_side_panel": {
-    "message": "Open the Foldsby side panel"
+    "message": "Foldsby-zijpaneel openen"
   },
   "bookmarks_tags": {
-    "message": "Tags"
+    "message": "Labels"
   },
   "bookmarks_tags_placeholder": {
-    "message": "Comma-separated tags"
+    "message": "Labels gescheiden door komma’s"
   },
   "bookmarks_backup_export": {
-    "message": "Export backup"
+    "message": "Back-up exporteren"
   },
   "bookmarks_backup_import": {
-    "message": "Import backup"
+    "message": "Back-up importeren"
   },
   "bookmarks_backup_failed": {
-    "message": "Could not export a backup."
+    "message": "Kan geen back-up exporteren."
   },
   "bookmarks_backup_invalid": {
-    "message": "That file is not a valid Foldsby backup."
+    "message": "Dat bestand is geen geldige Foldsby-back-up."
   },
   "bookmarks_duplicate_undo": {
-    "message": "A duplicate bookmark was deleted."
+    "message": "Er is een dubbele bladwijzer verwijderd."
   },
   "bookmarks_metadata_capture": {
-    "message": "Capture page descriptions when saving"
+    "message": "Paginabeschrijvingen vastleggen bij opslaan"
   },
   "bookmarks_metadata_help": {
-    "message": "When enabled, Foldsby stores the page description and keywords from the saved tab. Article text is never read."
+    "message": "Indien ingeschakeld bewaart Foldsby de paginabeschrijving en trefwoorden van het opgeslagen tabblad. Artikeltekst wordt nooit gelezen."
   },
   "bookmarks_allow_site_access": {
-    "message": "Allow site access"
+    "message": "Sitetoegang toestaan"
   },
   "cleanup_select": {
-    "message": "Select"
+    "message": "Selecteren"
   },
   "cleanup_apply": {
-    "message": "Apply selected"
+    "message": "Selectie toepassen"
   },
   "cleanup_confirm_apply": {
-    "message": "Confirm empty folder removal"
+    "message": "Verwijderen van lege mappen bevestigen"
   },
   "cleanup_confirm_empty": {
-    "message": "This will remove empty folders. Confirm to continue."
+    "message": "Hiermee worden lege mappen verwijderd. Bevestig om door te gaan."
   },
   "bookmarks_backup_exported": {
-    "message": "Backup downloaded."
+    "message": "Back-up gedownload."
   },
   "bookmarks_backup_imported": {
-    "message": "Backup imported."
+    "message": "Back-up geïmporteerd."
   },
   "semantic_tab": {
     "message": "Voorgestelde onderwerpen"
@@ -957,5 +957,112 @@
   },
   "semantic_count": {
     "message": "Mappen met een voorgesteld onderwerp"
+  },
+  "bookmarks_select_row": {
+    "message": "$title$ selecteren",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_compact_menu": {
+    "message": "Bibliotheekmenu"
+  },
+  "bookmarks_sort_label": {
+    "message": "Sorteren"
+  },
+  "bookmarks_sort_relevance": {
+    "message": "Relevantie"
+  },
+  "bookmarks_sort_newest": {
+    "message": "Nieuwste"
+  },
+  "bookmarks_sort_oldest": {
+    "message": "Oudste"
+  },
+  "bookmarks_sort_az": {
+    "message": "A tot Z"
+  },
+  "bookmarks_sort_domain": {
+    "message": "Domein"
+  },
+  "bookmarks_filter_untagged": {
+    "message": "Zonder labels"
+  },
+  "bookmarks_filter_older": {
+    "message": "Ouder dan 6 maanden"
+  },
+  "bookmarks_bulk_selected_one": {
+    "message": "$count$ geselecteerd",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_bulk_selected_other": {
+    "message": "$count$ geselecteerd",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_bulk_move": {
+    "message": "Selectie verplaatsen"
+  },
+  "bookmarks_bulk_tag": {
+    "message": "Label toevoegen"
+  },
+  "bookmarks_bulk_delete": {
+    "message": "Selectie verwijderen"
+  },
+  "bookmarks_bulk_clear": {
+    "message": "Selectie wissen"
+  },
+  "bookmarks_bulk_undo": {
+    "message": "Geselecteerde bladwijzers zijn verwijderd."
+  },
+  "bookmarks_dupes_keep_oldest": {
+    "message": "Oudste behouden"
+  },
+  "bookmarks_dupes_keep_organized": {
+    "message": "Geordende kopie behouden"
+  },
+  "bookmarks_backup_last": {
+    "message": "Laatste back-up: $when$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_backup_never": {
+    "message": "Nog geen back-up geëxporteerd."
+  },
+  "bookmarks_backup_confirm": {
+    "message": "Een back-up importeren vervangt notities, labels, mapzoekwoorden, indelingsregels en paginabeschrijvingen op dit apparaat."
+  },
+  "bookmarks_backup_confirm_apply": {
+    "message": "Lokale gegevens vervangen"
+  },
+  "bookmarks_save_capture": {
+    "message": "Notitie of labels toevoegen"
+  },
+  "bookmarks_save_note": {
+    "message": "Waarom je deze pagina hebt opgeslagen"
+  },
+  "bookmarks_save_capture_save": {
+    "message": "Notitie en labels opslaan"
+  },
+  "bookmarks_revoke_site_access": {
+    "message": "Sitetoegang intrekken"
+  },
+  "bookmarks_site_access_granted": {
+    "message": "Sitetoegang is toegestaan."
+  },
+  "bookmarks_site_access_revoked": {
+    "message": "Sitetoegang is ingetrokken."
   }
 }

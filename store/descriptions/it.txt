@@ -11,3 +11,5 @@ Nelle impostazioni, Foldsby analizza i preferiti sul dispositivo e suggerisce no
 Cerca per titolo, nota, sito, cartella o URL. Esamina i possibili duplicati e confronta i link prima di eliminarli.
 
 Foldsby funziona in locale, anche offline, senza bisogno di un account. In base alle tue impostazioni, Chrome può sincronizzare i preferiti tra i tuoi dispositivi indipendentemente da Foldsby.
+
+La versione 1.1.0 aggiunge una scheda raccolta riutilizzabile, il riquadro laterale, la ricerca nella barra degli indirizzi, etichette, descrizioni di pagina facoltative, backup locale crittografato, annullamento dei duplicati e applicazione della pulizia con annullamento di sessione. La ricerca può trovare etichette e descrizioni autorizzate, anche con un errore di un carattere nei termini lunghi. Consenti o revoca l’accesso facoltativo ai siti in Impostazioni → Preferenze.

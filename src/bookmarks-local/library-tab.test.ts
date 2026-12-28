@@ -23,11 +23,25 @@ it("opens a library tab and remembers its id", async () => {
 it("focuses the existing library tab instead of opening another", async () => {
   const api = host({
     readTabId: vi.fn(async () => 4),
-    getTab: vi.fn(async () => ({ id: 4, windowId: 2 })),
+    getTab: vi.fn(async () => ({
+      id: 4,
+      windowId: 2,
+      url: "chrome-extension://local/src/bookmarks-local/index.html",
+    })),
   });
   await showLibrary(api);
   expect(api.focusTab).toHaveBeenCalledWith(4, 2);
   expect(api.createTab).not.toHaveBeenCalled();
+});
+
+it("does not reuse a remembered tab that navigated away from the library", async () => {
+  const api = host({
+    readTabId: vi.fn(async () => 4),
+    getTab: vi.fn(async () => ({ id: 4, windowId: 2, url: "https://example.test/" })),
+  });
+  await showLibrary(api);
+  expect(api.focusTab).not.toHaveBeenCalled();
+  expect(api.createTab).toHaveBeenCalledOnce();
 });
 
 it("opens a new tab when the remembered library tab is gone", async () => {

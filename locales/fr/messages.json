@@ -19,7 +19,7 @@
     }
   },
   "bookmarks_assistant_duplicate_hint": {
-    "message": "Copies share a normalized URL; tracking parameters and some URL variants are ignored. Review the original URLs and folders before deleting. Undo restores the last deleted duplicate in this session."
+    "message": "Les copies partagent une URL normalisée ; les paramètres de suivi et certaines variantes sont ignorés. Vérifiez les URL et dossiers d’origine avant de supprimer. Annuler restaure le dernier doublon supprimé pendant cette session."
   },
   "bookmarks_assistant_duplicates": {
     "message": "Vérifier les doublons"
@@ -552,10 +552,10 @@
     "message": "Liste partielle — votre bibliothèque est trop grande pour qu'une seule analyse liste tous les doublons."
   },
   "options_bookmarks_restore_note_label": {
-    "message": "Note"
+    "message": "Annotation"
   },
   "options_theme_auto": {
-    "message": "Auto"
+    "message": "Automatique"
   },
   "options_theme_dark": {
     "message": "Sombre"
@@ -774,7 +774,7 @@
     "message": "Vérifier les suggestions de nettoyage"
   },
   "cleanup_intro": {
-    "message": "Review suggested folder cleanup, then apply the selected changes. Empty folders are removed only after confirmation."
+    "message": "Examinez le nettoyage de dossiers proposé, puis appliquez les modifications sélectionnées. Les dossiers vides ne sont supprimés qu’après confirmation."
   },
   "cleanup_merge": {
     "message": "Dossiers similaires"
@@ -891,58 +891,58 @@
     "message": "Sujets connexes"
   },
   "command_open_library": {
-    "message": "Open the Foldsby library"
+    "message": "Ouvrir la bibliothèque Foldsby"
   },
   "command_open_side_panel": {
-    "message": "Open the Foldsby side panel"
+    "message": "Ouvrir le panneau latéral Foldsby"
   },
   "bookmarks_tags": {
-    "message": "Tags"
+    "message": "Étiquettes"
   },
   "bookmarks_tags_placeholder": {
-    "message": "Comma-separated tags"
+    "message": "Étiquettes séparées par des virgules"
   },
   "bookmarks_backup_export": {
-    "message": "Export backup"
+    "message": "Exporter une sauvegarde"
   },
   "bookmarks_backup_import": {
-    "message": "Import backup"
+    "message": "Importer une sauvegarde"
   },
   "bookmarks_backup_failed": {
-    "message": "Could not export a backup."
+    "message": "Impossible d’exporter une sauvegarde."
   },
   "bookmarks_backup_invalid": {
-    "message": "That file is not a valid Foldsby backup."
+    "message": "Ce fichier n’est pas une sauvegarde Foldsby valide."
   },
   "bookmarks_duplicate_undo": {
-    "message": "A duplicate bookmark was deleted."
+    "message": "Un favori en double a été supprimé."
   },
   "bookmarks_metadata_capture": {
-    "message": "Capture page descriptions when saving"
+    "message": "Capturer les descriptions de page à l’enregistrement"
   },
   "bookmarks_metadata_help": {
-    "message": "When enabled, Foldsby stores the page description and keywords from the saved tab. Article text is never read."
+    "message": "Lorsque cette option est activée, Foldsby enregistre la description et les mots-clés de l’onglet enregistré. Le texte de l’article n’est jamais lu."
   },
   "bookmarks_allow_site_access": {
-    "message": "Allow site access"
+    "message": "Autoriser l’accès aux sites"
   },
   "cleanup_select": {
-    "message": "Select"
+    "message": "Sélectionner"
   },
   "cleanup_apply": {
-    "message": "Apply selected"
+    "message": "Appliquer la sélection"
   },
   "cleanup_confirm_apply": {
-    "message": "Confirm empty folder removal"
+    "message": "Confirmer la suppression des dossiers vides"
   },
   "cleanup_confirm_empty": {
-    "message": "This will remove empty folders. Confirm to continue."
+    "message": "Cette action supprimera les dossiers vides. Confirmez pour continuer."
   },
   "bookmarks_backup_exported": {
-    "message": "Backup downloaded."
+    "message": "Sauvegarde téléchargée."
   },
   "bookmarks_backup_imported": {
-    "message": "Backup imported."
+    "message": "Sauvegarde importée."
   },
   "semantic_tab": {
     "message": "Thèmes suggérés"
@@ -973,5 +973,112 @@
   },
   "semantic_count": {
     "message": "Dossiers avec un thème suggéré"
+  },
+  "bookmarks_select_row": {
+    "message": "Sélectionner $title$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_compact_menu": {
+    "message": "Menu de la bibliothèque"
+  },
+  "bookmarks_sort_label": {
+    "message": "Trier"
+  },
+  "bookmarks_sort_relevance": {
+    "message": "Pertinence"
+  },
+  "bookmarks_sort_newest": {
+    "message": "Plus récents"
+  },
+  "bookmarks_sort_oldest": {
+    "message": "Plus anciens"
+  },
+  "bookmarks_sort_az": {
+    "message": "A à Z"
+  },
+  "bookmarks_sort_domain": {
+    "message": "Domaine"
+  },
+  "bookmarks_filter_untagged": {
+    "message": "Sans étiquette"
+  },
+  "bookmarks_filter_older": {
+    "message": "Plus de 6 mois"
+  },
+  "bookmarks_bulk_selected_one": {
+    "message": "$count$ sélectionné",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_bulk_selected_other": {
+    "message": "$count$ sélectionnés",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_bulk_move": {
+    "message": "Déplacer la sélection"
+  },
+  "bookmarks_bulk_tag": {
+    "message": "Ajouter une étiquette"
+  },
+  "bookmarks_bulk_delete": {
+    "message": "Supprimer la sélection"
+  },
+  "bookmarks_bulk_clear": {
+    "message": "Effacer la sélection"
+  },
+  "bookmarks_bulk_undo": {
+    "message": "Les favoris sélectionnés ont été supprimés."
+  },
+  "bookmarks_dupes_keep_oldest": {
+    "message": "Conserver le plus ancien"
+  },
+  "bookmarks_dupes_keep_organized": {
+    "message": "Conserver la copie organisée"
+  },
+  "bookmarks_backup_last": {
+    "message": "Dernière sauvegarde : $when$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_backup_never": {
+    "message": "Aucune sauvegarde exportée pour le moment."
+  },
+  "bookmarks_backup_confirm": {
+    "message": "Importer une sauvegarde remplace les notes, étiquettes, mots-clés de dossiers, règles de classement et descriptions de page stockés sur cet appareil."
+  },
+  "bookmarks_backup_confirm_apply": {
+    "message": "Remplacer les données locales"
+  },
+  "bookmarks_save_capture": {
+    "message": "Ajouter une note ou des étiquettes"
+  },
+  "bookmarks_save_note": {
+    "message": "Pourquoi vous avez enregistré cette page"
+  },
+  "bookmarks_save_capture_save": {
+    "message": "Enregistrer la note et les étiquettes"
+  },
+  "bookmarks_revoke_site_access": {
+    "message": "Révoquer l’accès aux sites"
+  },
+  "bookmarks_site_access_granted": {
+    "message": "L’accès aux sites est autorisé."
+  },
+  "bookmarks_site_access_revoked": {
+    "message": "L’accès aux sites a été révoqué."
   }
 }

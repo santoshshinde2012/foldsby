@@ -16,3 +16,11 @@ export async function requestSiteAccess(): Promise<boolean> {
     return false;
   }
 }
+
+export async function revokeSiteAccess(): Promise<boolean> {
+  try {
+    return await chrome.permissions.remove({ origins: [...SITE_ORIGINS] });
+  } catch {
+    return false;
+  }
+}

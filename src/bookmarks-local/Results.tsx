@@ -1,4 +1,12 @@
-import { useEffect, useMemo, useRef, useState, type JSX, type RefObject } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type JSX,
+  type KeyboardEvent,
+  type RefObject,
+} from "react";
 import { FOCUS } from "../bookmarks/components";
 import { Icon } from "../components/icons";
 import { Button, IconButton } from "../components/ui/Button";
@@ -17,24 +25,56 @@ export interface ResultGroup {
   proposal?: FilingRecommendation;
 }
 
+const DEFAULT_ROW = 92;
+const WINDOW_THRESHOLD = 80;
+
 export function Results({
   data,
   groups,
   canMove,
   pendingId,
   onReview,
+  selected,
+  onToggle,
+  focusedId,
+  resetKey,
 }: {
   data: LibraryData;
   groups: ResultGroup[];
   canMove: boolean;
   pendingId: string | undefined;
   onReview: (review: ReviewTarget) => void;
+  selected?: ReadonlySet<string>;
+  onToggle?: (id: string) => void;
+  focusedId?: string | null;
+  resetKey?: string;
 }): JSX.Element {
   const folders = useMemo(() => new Map(data.folders.map((f) => [f.id, f])), [data.folders]);
   const paused = useMemo(() => new Set(data.paused.map((n) => n.bookmarkId)), [data.paused]);
-  const windowed = groups.length > 80;
+  const windowed = groups.length > WINDOW_THRESHOLD;
   const scroller = useRef<HTMLDivElement>(null);
-  const [range, setRange] = useState({ start: 0, end: Math.min(groups.length, 80) });
+  const heights = useRef(new Map<string, number>());
+  const [range, setRange] = useState({ start: 0, end: Math.min(groups.length, WINDOW_THRESHOLD) });
+  const [, bump] = useState(0);
+
+  const heightOf = (index: number) => heights.current.get(groups[index]?.key ?? "") ?? DEFAULT_ROW;
+  const offsetOf = (index: number) => {
+    let offset = 0;
+    for (let i = 0; i < index; i++) offset += heightOf(i);
+    return offset;
+  };
+  const totalHeight = () => offsetOf(groups.length);
+
+  useEffect(() => {
+    const node = scroller.current;
+    if (node) node.scrollTop = 0;
+    heights.current.clear();
+    setRange({
+      start: 0,
+      end: Math.min(groups.length, windowed ? WINDOW_THRESHOLD : groups.length),
+    });
+  }, [resetKey, groups.length, windowed]);
+
   useEffect(() => {
     if (!windowed) {
       setRange({ start: 0, end: groups.length });
@@ -42,25 +82,62 @@ export function Results({
     }
     const node = scroller.current;
     if (!node) return;
-    const row = 92;
+    const rowHeight = (index: number) =>
+      heights.current.get(groups[index]?.key ?? "") ?? DEFAULT_ROW;
     const update = () => {
-      const start = Math.max(0, Math.floor(node.scrollTop / row) - 8);
-      const visible = Math.ceil(node.clientHeight / row) + 16;
-      setRange({ start, end: Math.min(groups.length, start + visible) });
+      const top = node.scrollTop;
+      let start = 0;
+      let walked = 0;
+      while (start < groups.length && walked + rowHeight(start) < top) {
+        walked += rowHeight(start);
+        start += 1;
+      }
+      start = Math.max(0, start - 8);
+      let end = start;
+      let visible = 0;
+      const budget = node.clientHeight + 16 * DEFAULT_ROW;
+      while (end < groups.length && visible < budget) {
+        visible += rowHeight(end);
+        end += 1;
+      }
+      setRange({ start, end: Math.min(groups.length, end + 8) });
     };
     update();
     node.addEventListener("scroll", update);
-    return () => node.removeEventListener("scroll", update);
-  }, [groups.length, windowed]);
+    const observer = new ResizeObserver(update);
+    observer.observe(node);
+    return () => {
+      node.removeEventListener("scroll", update);
+      observer.disconnect();
+    };
+  }, [groups, windowed]);
+
   const visible = windowed ? groups.slice(range.start, range.end) : groups;
+  const topPad = windowed ? offsetOf(range.start) : 0;
+  const bottomPad = windowed ? Math.max(0, totalHeight() - offsetOf(range.end)) : 0;
+
   return (
     <div ref={scroller} className={windowed ? "max-h-[70vh] overflow-y-auto" : undefined}>
       <ul className="divide-y divide-line">
-        {windowed && range.start > 0 && (
-          <li aria-hidden="true" style={{ height: range.start * 92 }} />
-        )}
+        {windowed && range.start > 0 && <li aria-hidden="true" style={{ height: topPad }} />}
         {visible.map(({ key, members, proposal }) => (
-          <li key={key} className="py-1">
+          <li
+            key={key}
+            className="py-1"
+            ref={(node) => {
+              if (!node) return;
+              const observer = new ResizeObserver(() => {
+                const next = node.getBoundingClientRect().height;
+                if (next > 0 && heights.current.get(key) !== next) {
+                  heights.current.set(key, next);
+                  bump((value) => value + 1);
+                }
+              });
+              observer.observe(node);
+              heights.current.set(key, node.getBoundingClientRect().height || DEFAULT_ROW);
+              return () => observer.disconnect();
+            }}
+          >
             {members.length > 1 && (
               <p className="px-2 pt-3 text-caption font-semibold text-muted">
                 {t("bookmarks_assistant_copies", { count: members.length })}
@@ -77,13 +154,29 @@ export function Results({
                   folders: data.folders.filter((dest) => folder && canFileIn(folder, dest)),
                   ...(proposal ? { proposed: proposal.destination } : {}),
                 });
+              const focused = focusedId === bookmark.id;
               return (
                 <article
                   key={bookmark.id}
                   aria-label={bookmarkDisplayTitle(bookmark)}
-                  className="group rounded-xl px-2 py-3 hover:bg-raised focus-within:bg-raised"
+                  data-bookmark-id={bookmark.id}
+                  tabIndex={focused ? 0 : -1}
+                  className={`group rounded-xl px-2 py-3 hover:bg-raised focus-within:bg-raised ${
+                    focused ? "bg-raised ring-2 ring-accent" : ""
+                  }`}
                 >
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 sm:flex-nowrap">
+                    {onToggle && (
+                      <input
+                        type="checkbox"
+                        className={`mt-1 h-4 w-4 shrink-0 accent-link ${FOCUS}`}
+                        checked={selected?.has(bookmark.id) ?? false}
+                        aria-label={t("bookmarks_select_row", {
+                          title: bookmarkDisplayTitle(bookmark),
+                        })}
+                        onChange={() => onToggle(bookmark.id)}
+                      />
+                    )}
                     <span
                       aria-hidden="true"
                       className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-tint text-heading font-semibold text-tint-ink sm:flex"
@@ -226,7 +319,7 @@ export function Results({
           </li>
         ))}
         {windowed && range.end < groups.length && (
-          <li aria-hidden="true" style={{ height: (groups.length - range.end) * 92 }} />
+          <li aria-hidden="true" style={{ height: bottomPad }} />
         )}
       </ul>
     </div>
@@ -258,7 +351,7 @@ export function Search({
         placeholder={t("bookmarks_search_placeholder")}
         value={query}
         onChange={(event) => onQuery(event.target.value)}
-        onKeyDown={(event) => {
+        onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => {
           if (event.nativeEvent.isComposing) return;
           if (event.key === "ArrowDown" || event.key === "Enter") {
             event.preventDefault();
