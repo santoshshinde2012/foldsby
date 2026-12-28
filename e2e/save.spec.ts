@@ -2,6 +2,8 @@ import type { Page } from "@playwright/test";
 import { test, expect } from "./fixtures";
 import { readStoredRules as rules } from "./stored-rules";
 
+test.use({ grantSiteAccess: true });
+
 async function openPreferences(library: Page) {
   await library.getByRole("button", { name: "Settings", exact: true }).click();
   await library.getByRole("button", { name: "Preferences", exact: true }).click();
@@ -404,4 +406,38 @@ test("a second suggestion can replace the prior Undo only with explicit consent"
   await clickCard(library, site, "button.undo", "Undo");
   await expect.poll(() => parent(library, next)).toBe(inbox);
   expect(await parent(library, previous)).toBe(research);
+});
+
+test("only opted-in declared metadata becomes searchable on a saved page", async ({
+  library,
+  site,
+}) => {
+  const { inbox } = await prepare(library);
+  await library.bringToFront();
+  await openPreferences(library);
+  const capture = library.getByRole("switch", { name: "Capture page descriptions when saving" });
+  await expect(capture).not.toBeChecked();
+  await capture.click();
+  await expect(capture).toBeChecked();
+  await site.bringToFront();
+  await site.evaluate(() => {
+    const tag = document.createElement("meta");
+    tag.name = "description";
+    tag.content = "Chromatic halftones";
+    document.head.append(tag);
+    document.body.append("Apricot specimens");
+  });
+  await site.getByRole("textbox", { name: "Draft" }).fill("Marigold");
+  await create(library, inbox, "saved");
+  await expectSuggestion(library, site);
+  await library.bringToFront();
+  await library.reload();
+  const search = library.getByRole("searchbox", { name: "Search bookmarks" });
+  const saved = library.getByRole("article", { name: "Designing a type scale" });
+  await search.fill("halftones");
+  await expect(saved).toBeVisible();
+  for (const term of ["specimens", "Marigold"]) {
+    await search.fill(term);
+    await expect(saved).toHaveCount(0);
+  }
 });

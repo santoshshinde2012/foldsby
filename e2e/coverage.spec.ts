@@ -135,7 +135,10 @@ test("cleanup apply removes an empty folder and Undo restores it", async ({ libr
   await dialog.getByRole("button", { name: "Review cleanup" }).click();
   await dialog.getByRole("button", { name: /^Empty folders/ }).click();
   await expect(dialog.getByText("Other bookmarks / Old notes")).toBeVisible();
-  await dialog.getByRole("button", { name: "Apply selected" }).click();
+  const apply = dialog.getByRole("button", { name: "Apply selected" });
+  await expect(apply).toBeDisabled();
+  await dialog.getByRole("checkbox", { name: /Old notes/ }).check();
+  await apply.click();
   await expect(dialog.getByRole("alert")).toContainText("empty folders");
   await dialog.getByRole("button", { name: "Confirm empty folder removal" }).click();
   await expect(dialog.getByRole("button", { name: "Undo" })).toBeVisible();
@@ -151,15 +154,17 @@ test("cleanup apply removes an empty folder and Undo restores it", async ({ libr
     )
     .toBe(false);
   await dialog.getByRole("button", { name: "Undo" }).click();
-  expect(
-    await library.evaluate(async () =>
-      (await chrome.bookmarks.getTree())
-        .flatMap(function walk(node): string[] {
-          return [node.title, ...(node.children ?? []).flatMap(walk)];
-        })
-        .includes("Old notes"),
-    ),
-  ).toBe(true);
+  await expect
+    .poll(() =>
+      library.evaluate(async () =>
+        (await chrome.bookmarks.getTree())
+          .flatMap(function walk(node): string[] {
+            return [node.title, ...(node.children ?? []).flatMap(walk)];
+          })
+          .includes("Old notes"),
+      ),
+    )
+    .toBe(true);
 });
 
 test("backup import asks before replacing notes and restores them", async ({ library }) => {
@@ -191,27 +196,30 @@ test("backup import asks before replacing notes and restores them", async ({ lib
   await expect(row(library, "JavaScript handbook")).toContainText("Keep this handbook");
 });
 
-test("preferences can revoke and restore optional site access and page descriptions", async ({
-  library,
-}) => {
-  await library.getByRole("button", { name: "Settings", exact: true }).click();
-  await library.getByRole("button", { name: "Preferences", exact: true }).click();
-  const capture = library.getByRole("switch", { name: "Capture page descriptions when saving" });
-  await expect(capture).toBeVisible();
-  await capture.check();
-  await expect(capture).toBeChecked();
-  await button(library, "Revoke site access").click();
-  await expect(library.getByText("Site access was revoked.")).toBeVisible();
-  await expect(button(library, "Allow site access")).toBeVisible();
-  expect(
-    await library.evaluate(() =>
-      chrome.permissions.contains({ origins: ["http://*/*", "https://*/*"] }),
-    ),
-  ).toBe(false);
-  await expect(button(library, "Allow site access")).toBeVisible();
-  // Headless Chromium cannot accept Chrome's native host-permission prompt.
-  await button(library, "Allow site access").click();
-  await expect(button(library, "Allow site access")).toBeVisible();
+test.describe("Optional access", { tag: "@linux-profile" }, () => {
+  test.use({ grantSiteAccess: true });
+  test("preferences can revoke and restore optional site access and page descriptions", async ({
+    library,
+  }) => {
+    await library.getByRole("button", { name: "Settings", exact: true }).click();
+    await library.getByRole("button", { name: "Preferences", exact: true }).click();
+    const capture = library.getByRole("switch", { name: "Capture page descriptions when saving" });
+    await expect(capture).toBeVisible();
+    await capture.click();
+    await expect(capture).toBeChecked();
+    await button(library, "Revoke site access").click();
+    await expect(library.getByText("Site access was revoked.")).toBeVisible();
+    await expect(button(library, "Allow site access")).toBeVisible();
+    expect(
+      await library.evaluate(() =>
+        chrome.permissions.contains({ origins: ["http://*/*", "https://*/*"] }),
+      ),
+    ).toBe(false);
+    await expect(button(library, "Allow site access")).toBeVisible();
+    // Headless Chromium cannot accept Chrome's native host-permission prompt.
+    await button(library, "Allow site access").click();
+    await expect(button(library, "Allow site access")).toBeVisible();
+  });
 });
 
 test("the save popup stores a note and tags for the latest save", async ({ library, context }) => {
@@ -264,4 +272,53 @@ test("a large library stays searchable and the compact drawer opens", async ({ l
   await library.setViewportSize({ width: 380, height: 780 });
   await button(library, "Library menu").click();
   await expect(library.getByRole("navigation", { name: "Local bookmark assistant" })).toBeVisible();
+});
+
+test("invalid or ambiguous backup data never reaches approval or overwrites local notes", async ({
+  library,
+}) => {
+  await seedLibrary(library);
+  await row(library, "JavaScript handbook")
+    .getByRole("button", { name: "Note", exact: true })
+    .click();
+  await library.getByRole("dialog").getByRole("textbox").fill("Leave this intact");
+  await button(library, "Save changes").click();
+  const file = library.locator('input[type="file"]');
+  const upload = (url: string) =>
+    file.setInputFiles({
+      name: "test.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(
+        JSON.stringify({
+          version: 1,
+          exportedAt: 1,
+          notes: [{ bookmarkId: "old", url, note: "Replaced" }],
+          contexts: [],
+          rules: [],
+          tags: [],
+          metadata: [],
+        }),
+      ),
+    });
+  const replace = button(library, "Replace local data");
+  await upload("broken");
+  await expect(library.getByText("That file is not a valid Foldsby backup.")).toBeVisible();
+  await expect(replace).toHaveCount(0);
+  const target = "https://js.test/handbook";
+  await upload(target);
+  await expect(replace).toBeVisible();
+  await library.evaluate(async (url) => {
+    await chrome.bookmarks.create({ title: "New copy", url });
+  }, target);
+  await replace.click();
+  const conflict = library.getByText(
+    "Some bookmarks or folders could not be matched safely. Check for missing or duplicate destinations.",
+  );
+  await expect(conflict).toBeVisible();
+  await expect(replace).toHaveCount(0);
+  await upload(target);
+  await expect(conflict).toBeVisible();
+  await expect(replace).toHaveCount(0);
+  await library.reload();
+  await expect(row(library, "JavaScript handbook")).toContainText("Leave this intact");
 });

@@ -5,24 +5,26 @@ const CACHE_MS = 1500;
 let cached: { at: number; data: LibraryData } | null = null;
 let pending: Promise<LibraryData> | null = null;
 
-/** Shared cached library snapshot for Library, Side Panel and Omnibox. */
+/** Coalesce address-bar lookups until the next native or private data edit. */
 export async function queryLibrary(invalidate = false): Promise<LibraryData> {
-  const now = Date.now();
-  if (!invalidate && cached && now - cached.at < CACHE_MS) return cached.data;
-  if (!invalidate && pending) return pending;
-  pending = loadLibrary(invalidate ? null : (cached?.data ?? null)).then((data) => {
+  if (invalidate) invalidateLibraryQuery();
+  if (cached && Date.now() - cached.at < CACHE_MS) return cached.data;
+  if (pending) return pending;
+  const request = loadLibrary(cached?.data ?? null).then((data) => {
+    // An old result must never become a navigation target after a change.
+    if (pending !== request) throw new DOMException("Library changed", "AbortError");
     cached = { at: Date.now(), data };
-    pending = null;
     return data;
   });
+  pending = request;
   try {
-    return await pending;
-  } catch (cause) {
-    pending = null;
-    throw cause;
+    return await request;
+  } finally {
+    if (pending === request) pending = null;
   }
 }
 
 export function invalidateLibraryQuery(): void {
   cached = null;
+  pending = null;
 }

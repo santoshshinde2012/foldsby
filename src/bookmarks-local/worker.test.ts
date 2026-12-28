@@ -756,12 +756,13 @@ it("keeps all bookmark processing off when the consent value is invalid", async 
   expect(session.set).not.toHaveBeenCalled();
 });
 
-it("suppresses save-review badges when Chrome Sync creates a burst of bookmarks", async () => {
-  const { save, session, action, settle } = await start();
-  save({ url: "https://sync.test/one", title: "Sync one", syncing: true });
-  save({ url: "https://sync.test/two", title: "Sync two", syncing: true });
-  save({ url: "https://sync.test/three", title: "Sync three", syncing: true });
+it.each([false, true])("suppresses an actual burst of saves, syncing=%s", async (syncing) => {
+  const { save, session, action, settle, bookmarks } = await start();
+  for (let i = 0; i < 8; i++)
+    save({ url: "https://sync.test/" + i, title: "React hooks", syncing });
   await settle();
+  expect(bookmarks.getTree).not.toHaveBeenCalled();
+
   expect(session.data.has(SAVE_KEY)).toBe(false);
   expect(action.setBadgeText).not.toHaveBeenCalledWith({ text: "1" });
 });
@@ -778,4 +779,33 @@ it("invalidates an outstanding card when the local consent choice is cleared", a
   expect(bookmarks.move).not.toHaveBeenCalled();
   expect(session.data.has(SAVE_KEY)).toBe(false);
   expect(action.setBadgeText).toHaveBeenLastCalledWith({ text: "" });
+});
+
+it.each([false, true])(
+  "suggests a folder for a single save in its own storage scope, syncing=%s",
+  async (syncing) => {
+    const { save, bar, react, other, session, bookmarks, executeScript, settle } = await start();
+    for (const folder of [bar, react, other]) folder.syncing = syncing;
+    const link = save({ syncing });
+    await settle();
+    expect(bookmarks.getTree).toHaveBeenCalled();
+    expect(session.data.get(SAVE_KEY)).toMatchObject({
+      id: link.id,
+      proposal: { id: "2", path: "Bar / React" },
+    });
+    expect(executeScript).toHaveBeenCalledOnce();
+  },
+);
+
+it("clears a burst once and resumes normal saves after the burst window", async () => {
+  const { save, session, settle, bookmarks } = await start();
+  const now = vi.spyOn(Date, "now").mockReturnValue(Date.now());
+  for (let i = 0; i < 50; ++i) save({ url: "https://sync.test/page/" + i });
+  await settle();
+  expect(bookmarks.getTree).not.toHaveBeenCalled();
+  expect(session.remove).toHaveBeenCalledExactlyOnceWith(SAVE_KEY);
+  now.mockReturnValue(Date.now() + 1001);
+  const next = save();
+  await settle();
+  expect(session.data.get(SAVE_KEY)).toMatchObject({ id: next.id });
 });

@@ -17,7 +17,7 @@ import { closePageReview, connectPageReview, showPageReview } from "./suggestion
 import { captureSavedPageMetadata } from "./capture-metadata";
 import { registerOmnibox } from "./omnibox";
 import { registerCommands } from "./commands";
-import { loadLibrary } from "./library-data";
+import { libraryChanged, loadLibrary } from "./library-data";
 import { invalidateLibraryQuery } from "./library-query";
 
 // Chrome owns Ctrl+D. Observe native saves and register listeners synchronously
@@ -58,54 +58,61 @@ let importing = false;
 let revision = 0;
 chrome.bookmarks.onImportBegan.addListener(() => {
   importing = true;
+  invalidateLibraryQuery();
+  createdBurst.length = 0;
   revision++;
 });
 chrome.bookmarks.onImportEnded.addListener(() => {
   importing = false;
+  invalidateLibraryQuery();
 });
 
 const SYNC_BURST_MS = 1000;
 const SYNC_BURST_COUNT = 8;
 const createdBurst: number[] = [];
 
-function isSyncBurst(node: chrome.bookmarks.BookmarkTreeNode): boolean {
-  const syncing = Boolean(
-    (node as chrome.bookmarks.BookmarkTreeNode & { syncing?: boolean }).syncing,
-  );
-  if (syncing) return true;
-  if (!node.url) return false;
+// A syncing node belongs to account storage. A single save there is still a
+// normal save. Only suppress imports and actual bursts of creation events.
+function recordCreation(node: chrome.bookmarks.BookmarkTreeNode) {
+  if (!node.url) return "single";
   const now = Date.now();
   while (createdBurst.length && now - createdBurst[0]! > SYNC_BURST_MS) createdBurst.shift();
+  // Keep at most one window of events. Clear the previous card once,
+  // rather than queuing one storage operation per bookmark in a large sync.
+  const continuing = createdBurst.length === SYNC_BURST_COUNT;
+  if (continuing) createdBurst.shift();
   createdBurst.push(now);
-  return createdBurst.length >= SYNC_BURST_COUNT;
+  if (continuing) return "continuing";
+  return createdBurst.length === SYNC_BURST_COUNT ? "start" : "single";
 }
 
 chrome.bookmarks.onCreated.addListener((_id, node) => {
   if (importing) return;
   invalidateLibraryQuery();
-  const burst = isSyncBurst(node);
+  const burst = recordCreation(node);
+  if (burst === "continuing") return;
   const when = Date.now();
-  if (burst) {
+  if (burst === "start") {
     revision++;
     handle(async () => {
       await rememberSave(null);
-      const saved = fromCreation(node, when);
-      if (saved?.url) await captureSavedPageMetadata(saved.id, saved.url);
     });
     return;
   }
   const request = ++revision;
   handle(async () => {
-    if (request !== revision || !(await suggestionsEnabled())) return;
+    if (request !== revision) return;
     const saved = fromCreation(node, when);
     if (!saved) return;
-    if (saved.url) await captureSavedPageMetadata(saved.id, saved.url);
+    await captureSavedPageMetadata(saved.id, saved.url);
+    if (request !== revision || !(await suggestionsEnabled())) return;
     const [tree, rules] = await Promise.all([loadLibrary(), getFilingRulesForRecovery()]);
     if (request === revision) await rememberSave(propose(saved, tree, rules));
   });
 });
 
 chrome.bookmarks.onMoved.addListener((id, info) => {
+  invalidateLibraryQuery();
   if (info.oldParentId === info.parentId) return;
   const when = Date.now();
   handle(async () => {
@@ -123,7 +130,8 @@ chrome.bookmarks.onMoved.addListener((id, info) => {
     if (choice) await learnChoice(choice.bookmark, choice.folder, when);
   });
 });
-chrome.bookmarks.onChanged.addListener((id) =>
+chrome.bookmarks.onChanged.addListener((id) => {
+  invalidateLibraryQuery();
   handle(async () => {
     const saved = await recentSave();
     if (!saved) return;
@@ -132,20 +140,22 @@ chrome.bookmarks.onChanged.addListener((id) =>
     } else if (saved.ancestors.includes(id)) {
       await rememberSave(null);
     }
-  }),
-);
-chrome.bookmarks.onRemoved.addListener((id) =>
+  });
+});
+chrome.bookmarks.onRemoved.addListener((id) => {
+  invalidateLibraryQuery();
   handle(async () => {
     const saved = await recentSave();
     if (saved && (id === saved.id || saved.ancestors.includes(id))) await rememberSave(null);
-  }),
-);
+  });
+});
 
 // Let immediate edits settle. The toolbar and library remain usable even
 // when site access is withheld or the user leaves the page during this wait.
 const CARD_DELAY_MS = 600;
 let cardTimer: ReturnType<typeof setTimeout> | undefined;
 chrome.storage.local.onChanged.addListener((changes) => {
+  if (changes[CONSENT_KEY] || libraryChanged(changes)) invalidateLibraryQuery();
   if (changes[CONSENT_KEY] && changes[CONSENT_KEY].newValue !== true) {
     revision++;
     clearTimeout(cardTimer);
