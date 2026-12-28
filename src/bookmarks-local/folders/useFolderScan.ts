@@ -11,6 +11,7 @@ export function useFolderScan<Row>(
   useEffect(() => {
     let active = true;
     let lastYield = performance.now();
+    setResult(null);
     async function checkpoint() {
       if (performance.now() - lastYield >= 8) {
         await new Promise<void>((resolve) => setTimeout(resolve, 0));

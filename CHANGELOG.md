@@ -4,6 +4,7 @@
 
 - Search precomputes typo neighbours once per query, library loading joins tags and metadata in linear time, and backup import remaps notes by URL after a reinstall.
 - Cleanup Undo recreates parent folders first, survives closing Settings in the same session, and the library adds compact side-panel layout, bulk triage, sort and revisit filters.
+- Folder suggestions treat ambiguous words as incomplete evidence, recognize custom-named folders from their contents, and keep mixed-script libraries intact. Search reranks matched bookmarks with library-wide term statistics.
 
 ## [1.1.0]
 

@@ -427,10 +427,12 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
             setFocusedId(null);
           }}
           onBrowse={(open) => {
-            const first = results.current?.querySelector("article")?.querySelector("a");
+            const first = visibleBookmarks[0];
+            const link = results.current?.querySelector("article")?.querySelector("a");
             if (!first) return;
-            if (open) window.open(first.href, "_blank", "noopener,noreferrer");
-            else first.focus();
+            setFocusedId(first.id);
+            if (open && link) window.open(link.href, "_blank", "noopener,noreferrer");
+            else link?.focus();
           }}
         />
         <select

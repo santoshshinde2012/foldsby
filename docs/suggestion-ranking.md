@@ -48,17 +48,27 @@ original folder is ranked first. The holdout set is not used to choose weights.
 These fixtures stay in source and tests. They are not imported by the extension
 bundle.
 
-On this opaque-host holdout, the previous ranker scored top-1 22.5%, top-3
-25.4%, coverage 26.8%, and 6 wrong suggestions. The current ranker scores
-top-1 47.9%, top-3 47.9%, coverage 47.9%, and 0 wrong suggestions. The tuning
-library moved from top-1 24.2% and 18 wrong suggestions to top-1 40.5% and 0
-wrong suggestions.
+On this opaque-host holdout, main (`d64ee3e`) scored top-1 16.2%, coverage
+19.0%, and 4 wrong suggestions. The `276a58b` ranker scored top-1 47.9% and 0
+wrong suggestions. The current ranker scores top-1 43.7%, top-3 43.7%,
+coverage 43.7%, and 0 wrong suggestions. The tuning library is top-1 37.3%
+with 0 wrong suggestions.
+
+An independent library of 94 bookmarks was frozen before these ranking
+changes and was not used to choose weights. On that set, main scored 12.8%
+accuracy with 7 wrong suggestions, `276a58b` scored 46.8% accuracy with 14
+wrong suggestions, and the current ranker scores 44.7% accuracy with 14 wrong
+suggestions. Ambiguous one-word pages are counted correct only when the
+ranker stays silent.
 
 Search uses the same local fields. A separate benchmark of 304 bookmarks and
-26 queries scored top-1 100% and MRR 1.0 both before and after a modest BM25
-rerank. Median query time on that set stayed about 2 ms. The rerank only
-reorders bookmarks that already matched every required term. Library, side
-panel, and omnibox all call `searchBookmarks`.
+26 queries still scores top-1 100% and MRR 1.0. A harder benchmark of 248
+bookmarks and 8 queries, built so recency alone does not pick the focused
+page, scored top-1 75% and MRR 0.875 on main and on `276a58b`. The current
+search ranks that harder set at top-1 100% and MRR 1.0 by using library-wide
+document frequency and real term frequencies. The rerank only reorders
+bookmarks that already matched every required term. Library, side panel, and
+omnibox all call `searchBookmarks`.
 
 The remaining suggestion misses are pages whose folder has no shared site,
 path, keyword, or distinctive term. Those stay unsuggested rather than guessed.
@@ -74,11 +84,12 @@ recency signal.
 ## Limits
 
 Cold start still depends on a folder name or topic match when a folder is
-empty. A weak or tied result stays silent. Multilingual matching uses the
-shared tokenizer, including unspaced scripts, plus a reviewed everyday
-vocabulary and a script check so a Japanese page is not filed into an English
-folder of the same subject when the evidence is only the topic name. Filing
-review uses this ranker first and falls back to the older name heuristic when
-the ranker abstains. Cleanup keeps its stricter sibling matcher first, then
-asks this ranker only for leftover singletons with path, keyword, or content
-evidence.
+empty. A weak or tied result stays silent. A single ambiguous word such as
+“train” or “cookie” is not enough to choose a topic. Custom folder names are
+recognized from the pages already filed there. Mixed-script libraries are
+normal: an English folder can hold Japanese, Korean, Hindi, Russian or Arabic
+pages, and a same-script folder is preferred only when it actually holds pages
+in that script. Filing review uses this ranker first and falls back to the
+older name heuristic when the ranker abstains. Cleanup keeps its stricter
+sibling matcher first, then asks this ranker only for leftover singletons with
+path, keyword, or content evidence.

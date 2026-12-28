@@ -184,9 +184,11 @@ decline to undo it. Folder operations never delete or merge folders.
 
 ![The Foldsby library with bookmark search and folder navigation](docs/library.png)
 
-- **Search by what you remember.** Search titles, notes, sites, folders and
-  URLs. Try `javascript` to find “ES6 handbook”, or add `last week` to favor
-  recent saves. Select a folder to include its subfolders.
+- **Search by what you remember.** Search titles, notes, tags, sites, folders
+  and URLs. Try `javascript` to find “ES6 handbook”, a one-character typo on a
+  longer word, or add `last week` to favor recent saves. Select a folder to
+  include its subfolders. Sort by relevance, date, title or domain, and filter
+  by tag, untagged pages, or saves older than six months.
 - **Follow a topic.** Open **Related bookmarks** to find pages with distinctive
   words in common. **Suggested searches** highlights recurring topics and
   sites in recent saves.
