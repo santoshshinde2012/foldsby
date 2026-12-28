@@ -39,3 +39,38 @@ it("keeps real term frequencies instead of collapsing repeats to one", () => {
   expect(row?.tf.get("react")).toBeGreaterThan(1);
   expect(row?.tokens.filter((token) => token === "react")).toHaveLength(1);
 });
+
+it("keeps a direct title ahead of repeated metadata and inherited context in a large library", () => {
+  const items = Array.from({ length: 102 }, (_, i) => ({
+    ...base,
+    id: String(i),
+    title: "Article " + i,
+    url: "https://studio.test/article/" + i,
+    host: "studio.test",
+  }));
+  const portal = { ...items[0]!, title: "Acme payroll portal" };
+  const news = { ...items[1]!, title: "News roundup" };
+  for (const match of [
+    { ...news, pageMeta: "payroll payroll payroll payroll" },
+    { ...news, folderContext: "payroll" },
+  ]) {
+    for (const note of [
+      "",
+      "Ask human resources to send a copy of this year’s annual summary before the deadline.",
+    ]) {
+      const results = searchBookmarks([{ ...portal, note }, match, ...items.slice(2)], "payroll");
+      expect(results.map((row) => row.bm.id)).toEqual([portal.id, news.id]);
+    }
+  }
+});
+
+it("reuses library-wide frequencies between queries and invalidates them on edits and scope changes", () => {
+  const cache = new BookmarkSearchCache();
+  const second = { ...base, id: "two", title: "Field trip" };
+  const stats = cache.libraryStats(cache.refresh([base, second]));
+  expect(cache.libraryStats(cache.refresh([base, second]))).toBe(stats);
+  expect(
+    cache.libraryStats(cache.refresh([base, { ...second, title: "Travel" }])).df.get("field"),
+  ).toBe(1);
+  expect(cache.libraryStats(cache.refresh([base])).corpus).toBe(1);
+});

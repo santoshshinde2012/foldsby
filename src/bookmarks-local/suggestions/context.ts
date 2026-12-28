@@ -36,7 +36,7 @@ export interface PageContext {
   dateAdded: number;
 }
 
-function pathOf(url: string): string {
+export function pathOf(url: string): string {
   try {
     const parsed = new URL(url);
     return decodeURIComponent(parsed.pathname.slice(0, FIELD_CHARS))
@@ -93,4 +93,9 @@ export function pageContext(bookmark: ManagerBookmark): PageContext | null {
 export function pathPrefix(path: string): string {
   const parts = path.split("/").filter(Boolean);
   return parts.slice(0, 2).join("/");
+}
+
+// Identical route names on different sites are not evidence of a shared subject.
+export function routeKey(host: string, prefix: string) {
+  return host + "/" + prefix;
 }

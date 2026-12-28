@@ -181,3 +181,94 @@ it("does not turn platform boilerplate in a title into a shared subject", async 
     ),
   ).toEqual([]);
 });
+
+it("cannot dismantle an unrelated singleton because two other sites share a common route", async () => {
+  const source = folder("s", "Moonlight", [
+    { ...link("x", "https://potter.example/docs/getting-started/wheels"), title: "Pottery" },
+  ]);
+  const section = (id: string, title: string, hosts: string[]) =>
+    folder(
+      id,
+      title,
+      hosts.map((host, index) => ({
+        ...link(id + index, "https://" + host + ".example/docs/getting-started/" + index),
+        title: host,
+      })),
+    );
+  const a = section("a", "Orchid", ["lakes", "mountain"]);
+  const b = section("b", "Zephyr", ["tulip", "coast"]);
+  for (const data of [sample(source, a, b), sample(source, folder("parent", "Hobbies", [a, b]))]) {
+    expect((await analyzeCleanup(data, t)).filter((row) => row.source === "s")).toEqual([]);
+  }
+});
+
+it("still uses a distinct same-site route to suggest a populated sibling without visiting another branch", async () => {
+  const page = (id: string) => ({
+    ...link(id, "https://studio.test/pottery/glazes/" + id),
+    title: "Article " + id,
+  });
+  const source = folder("s", "Links", [page("x")]);
+  const target = folder("d", "Orchid", [page("a"), page("b")]);
+  expect(await analyzeCleanup(sample(source, target), t)).toContainEqual(
+    expect.objectContaining({ source: "s", target: "d" }),
+  );
+  expect(await analyzeCleanup(sample(source, folder("branch", "Archive", [target])), t)).toEqual(
+    [],
+  );
+  expect(await analyzeCleanup(sample(source, { ...target, syncing: true }), t)).toEqual([]);
+  expect(await analyzeCleanup(sample(source, target), t, ["Orchid"])).toEqual([]);
+});
+
+it("handles sparse imports without rebuilding the save ranker for every singleton", async () => {
+  const data = sample(
+    ...Array.from({ length: 400 }, (_, i) =>
+      folder("folder" + i, "Shelf " + i, [
+        {
+          ...link("b" + i, "https://domain" + i + ".example/unique" + i),
+          title: "Sample" + i,
+        },
+      ]),
+    ),
+  );
+  let last = performance.now(),
+    longest = 0;
+  const checkpoint = async () => {
+    const now = performance.now();
+    longest = Math.max(longest, now - last);
+    last = now;
+  };
+  const rows = await analyzeCleanup(data, t, [], checkpoint);
+  await checkpoint();
+  expect(rows).toEqual([]);
+  expect(longest).toBeLessThan(500);
+}, 20000);
+
+it("keeps corroborated content matches for an opaque sibling and skips a tied alternative", async () => {
+  const source = folder("s", "Links", [
+    { ...link("x", "https://studio.test/glaze/technique"), title: "Porcelain glaze" },
+  ]);
+  const target = (id: string, title: string) =>
+    folder(
+      id,
+      title,
+      ["one", "two"].map((part) => ({
+        ...link(id + part, "https://" + part + ".test/" + id),
+        title: "Porcelain glaze " + part,
+      })),
+    );
+  const shelf = target("d", "Orchid");
+  expect(await analyzeCleanup(sample(source, shelf), t)).toContainEqual(
+    expect.objectContaining({ source: "s", target: "d" }),
+  );
+  expect(await analyzeCleanup(sample(source, shelf, target("e", "Zephyr")), t)).toEqual([]);
+});
+
+it("keeps an unmatched project out of a sibling that shares only its URL prefix", async () => {
+  const page = (id: string) => ({
+    ...link(id, "https://studio.test/pottery/glazes/" + id),
+    title: "Article " + id,
+  });
+  const source = folder("s", "Client Gallery", [page("x")]);
+  const target = folder("d", "Orchid", [page("a"), page("b")]);
+  expect(await analyzeCleanup(sample(source, target), t)).toEqual([]);
+});

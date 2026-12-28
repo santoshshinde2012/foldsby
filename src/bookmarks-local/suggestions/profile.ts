@@ -1,7 +1,7 @@
 import type { ManagerFolder } from "../../lib/bookmarks/manager";
 import type { ManagerBookmark } from "../../lib/bookmarks/search";
 import { tokenize } from "../../shared/bookmarks";
-import { pageContext, pathPrefix, type PageContext } from "./context";
+import { pageContext, routeKey, pathPrefix, type PageContext } from "./context";
 import { eligibleDestination } from "./eligibility";
 
 export interface FolderProfile {
@@ -39,12 +39,15 @@ export function buildLibraryIndex(
   const destinations = new Map(
     folders.filter((folder) => eligibleDestination(folder)).map((folder) => [folder.id, folder]),
   );
+  const keywords = new Map<string, string>();
   const pages = new Map<string, PageContext | null>();
   const owners = new Map<string, string>();
   for (const bookmark of bookmarks) {
-    if (bookmark.id === excludeId) continue;
     const folder = destinations.get(bookmark.parentId);
     if (!folder) continue;
+    if (bookmark.folderContext && !keywords.has(folder.id))
+      keywords.set(folder.id, bookmark.folderContext);
+    if (bookmark.id === excludeId) continue;
     const page = pageContext(bookmark);
     if (!page || page.key === excludeKey) continue;
     const previous = pages.get(page.key);
@@ -67,7 +70,7 @@ export function buildLibraryIndex(
       tf: new Map(),
       length: 0,
       nameTerms: tokenize(folder.name),
-      keywordTerms: tokenize(folderKeywords(bookmarks, folder.id)),
+      keywordTerms: tokenize(keywords.get(folder.id) ?? ""),
       newest: 0,
     });
   }
@@ -81,7 +84,8 @@ export function buildLibraryIndex(
     profile.pages.push(page);
     profile.newest = Math.max(profile.newest, page.dateAdded);
     addCount(profile.hosts, page.host);
-    addCount(profile.prefixes, pathPrefix(page.path));
+    const prefix = pathPrefix(page.path);
+    if (prefix) addCount(profile.prefixes, routeKey(page.host, prefix));
     for (const term of page.terms) addCount(profile.tf, term);
     const hosts = hostFolders.get(page.host) ?? new Set<string>();
     hosts.add(profile.folder.id);
@@ -105,10 +109,6 @@ export function buildLibraryIndex(
     averageLength: profiles.size ? lengthSum / profiles.size : 0,
     hostFolders,
   };
-}
-
-function folderKeywords(bookmarks: readonly ManagerBookmark[], folderId: string): string {
-  return bookmarks.find((bookmark) => bookmark.parentId === folderId)?.folderContext ?? "";
 }
 
 const K1 = 1.2;

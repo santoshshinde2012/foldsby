@@ -124,9 +124,22 @@ function rank(source: Candidate, d: Destination) {
       strong &&
       !d.generic &&
       (named.length > 1 || named.some((word) => d.common.has(word))));
-  // Two different recurring words have to agree. Do not file into a
-  // differently named product simply because it publishes on that topic.
-  const local = recurring.length >= 2 && d.generic && strong;
+  // An opaque sibling needs stronger evidence than a generic collection.
+  // Only accept repeated content corroborated by the title and path, or
+  // the same specific route across distinct pages of a single host.
+  const target = d.profile;
+  const compatible =
+    !p.topics.size ||
+    !target.topics.size ||
+    [...p.topics.keys()].some((subject) => target.topics.has(subject));
+  const route = p.routes?.keys().next().value;
+  const pathHits = route ? (target.routes?.get(route) ?? 0) : 0;
+  const repeatedPath = pathHits >= 2 && pathHits * 3 >= target.urls.size * 2;
+  const repeatedTitle =
+    recurring.filter((word) => page.title.has(word)).length >= 2 &&
+    recurring.some((word) => page.path.has(word));
+  const local =
+    recurring.length >= 2 && compatible && ((d.generic && strong) || repeatedPath || repeatedTitle);
   if (!explicit && !label && !local) return;
   if (!explicit && !b.count && b.totalCount === 0) return;
   if (project.test(b.name) || (/[+#\p{N}]/u.test(b.name) && !exact)) return;
@@ -138,6 +151,7 @@ function rank(source: Candidate, d: Destination) {
   if (keyword.length) clues.add("keyword");
   if (label) clues.add("folder");
   if (recurring.length) clues.add("library");
+  if (local && repeatedPath) clues.add("host");
   const score =
     (explicit ? 12 : 0) +
     (exact ? 9 : broader ? 4 : label ? 7 : 0) +

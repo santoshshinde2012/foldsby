@@ -12,7 +12,7 @@ export interface CachedBookmark {
   pageMeta: string;
   /** Unique tokens, used for vocabulary and typo neighbours. */
   tokens: readonly string[];
-  /** Stemmed term frequencies across searchable fields. */
+  /** Frequencies for direct evidence, excluding inherited and publisher-supplied text. */
   tf: ReadonlyMap<string, number>;
   length: number;
 }
@@ -42,19 +42,25 @@ export function stemSearchToken(token: string): string {
     : token;
 }
 
-function tokenizeFields(fields: readonly string[]): {
+function tokenizeFields(
+  fields: readonly string[],
+  supplemental: readonly string[],
+): {
   tokens: string[];
   tf: Map<string, number>;
   length: number;
 } {
   const raw = fields.join(" ").match(WORD) ?? [];
-  const tokens = [...new Set(raw)];
+  // Descriptions and inherited keywords can find a page, but repetition
+  // must not outrank a direct match or dilute its length normalization.
+  const tokens = new Set(raw);
+  for (const field of supplemental) for (const token of field.match(WORD) ?? []) tokens.add(token);
   const tf = new Map<string, number>();
   for (const token of raw) {
     const key = stemSearchToken(token.toLowerCase());
     tf.set(key, (tf.get(key) ?? 0) + 1);
   }
-  return { tokens, tf, length: raw.length };
+  return { tokens: [...tokens], tf, length: raw.length };
 }
 
 export function cacheBookmark(bookmark: ManagerBookmark): CachedBookmark {
@@ -66,7 +72,7 @@ export function cacheBookmark(bookmark: ManagerBookmark): CachedBookmark {
   const context = bookmark.folderContext?.toLowerCase().normalize("NFC") ?? "";
   const tags = bookmark.tags?.join(" ").toLowerCase() ?? "";
   const pageMeta = bookmark.pageMeta?.toLowerCase() ?? "";
-  const indexed = tokenizeFields([title, host, folder, url, note, context, tags, pageMeta]);
+  const indexed = tokenizeFields([title, host, folder, url, note, tags], [context, pageMeta]);
   return {
     bookmark,
     title,
@@ -93,9 +99,8 @@ export interface LibrarySearchStats {
 export class BookmarkSearchCache {
   private readonly rows = new Map<string, { key: string; cached: CachedBookmark }>();
   private words: Set<string> | null = null;
-  private wordRows: CachedBookmark[] | null = null;
+  private current: readonly CachedBookmark[] | null = null;
   private stats: LibrarySearchStats | null = null;
-  private statsRows: CachedBookmark[] | null = null;
 
   refresh(bookmarks: readonly ManagerBookmark[]): CachedBookmark[] {
     const live = new Set<string>();
@@ -119,34 +124,35 @@ export class BookmarkSearchCache {
         this.stats = null;
       }
     }
-    this.wordRows = cached;
+    // The array is fresh on each query. Frequencies depend only on the
+    // indexed fields, invalidated above when rows change or leave scope.
+    this.current = cached;
     return cached;
   }
 
   vocabulary(rows: readonly CachedBookmark[]): Set<string> {
-    if (this.words && this.wordRows === rows) return this.words;
+    if (this.words && this.current === rows) return this.words;
     const words = new Set<string>();
     for (const row of rows) for (const token of row.tokens) words.add(token);
-    this.words = words;
-    this.wordRows = rows as CachedBookmark[];
+    if (this.current === rows) this.words = words;
     return words;
   }
 
   libraryStats(rows: readonly CachedBookmark[]): LibrarySearchStats {
-    if (this.stats && this.statsRows === rows) return this.stats;
+    if (this.stats && this.current === rows) return this.stats;
     const df = new Map<string, number>();
     let lengthSum = 0;
     for (const row of rows) {
       lengthSum += row.length || 1;
       for (const token of row.tf.keys()) df.set(token, (df.get(token) ?? 0) + 1);
     }
-    this.stats = {
+    const stats = {
       df,
       averageLength: rows.length ? lengthSum / rows.length : 1,
       corpus: rows.length,
     };
-    this.statsRows = rows as CachedBookmark[];
-    return this.stats;
+    if (this.current === rows) this.stats = stats;
+    return stats;
   }
 }
 

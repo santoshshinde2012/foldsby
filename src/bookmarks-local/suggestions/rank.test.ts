@@ -188,3 +188,71 @@ describe("suggestFolder", () => {
     expect(suggestFolder({ ...seed, title: "React" }, { folders, bookmarks }, [])).toBeNull();
   });
 });
+
+it("does not combine common paths across hosts, even without a runner-up", () => {
+  const item = page(bar, "https://potter.example/docs/getting-started/wheels", "Pottery");
+  const bookmarks = [
+    page(a, "https://lakes.example/docs/getting-started/kicks", "Soccer"),
+    page(a, "https://mountain.example/docs/getting-started/books", "Novel"),
+  ];
+  expect(suggestFolder(item, { folders, bookmarks }, [])).toBeNull();
+});
+
+it("requires a margin even when both competing profiles have a keyword match", () => {
+  const other = folder("c", "Spare");
+  const more = folder("d", "Fourth");
+  const item = page(bar, "https://studio.example/", "Aquamarine");
+  const bookmarks = [
+    { ...page(a, "https://blue.example/a"), folderContext: "aquamarine" },
+    { ...page(b, "https://red.example/b"), folderContext: "aquamarine" },
+  ];
+  for (const rows of [bookmarks, [...bookmarks].reverse()]) {
+    expect(
+      suggestFolder(item, { folders: [...folders, other, more], bookmarks: rows }, []),
+    ).toBeNull();
+  }
+});
+
+it("keeps save history and learned rules inside the same permanent root", () => {
+  const other = folder("2", "Other", { parentId: "0", depth: 0 });
+  const siblingRoot = folder("a", "Archive", { parentId: other.id });
+  const data = { folders: [bar, other, siblingRoot], bookmarks: history };
+  expect(suggestFolder(seed, data, [])).toBeNull();
+  expect(suggestFolder(seed, data, [{ ...taught, folderName: siblingRoot.name }])).toBeNull();
+});
+
+it("retains a single clear name match with no lexical score", () => {
+  const target = folder("c", "News");
+  const item = page(bar, "https://culture.example/", "Culture newsletter");
+  expect(
+    suggestFolder(
+      item,
+      {
+        folders: [...folders, target],
+        bookmarks: [page(target, "https://bulletin.test/x", "Daily")],
+      },
+      [],
+    )?.destination,
+  ).toBe(target);
+});
+
+it("retains corroboration from distinctive hostname terms", () => {
+  const item = page(bar, "https://ceramic-studio.example/", "Home");
+  const data = {
+    folders: [...folders, folder("c", "Archive"), folder("d", "Office")],
+    bookmarks: [page(a, "https://museum.test/x", "Ceramic studio")],
+  };
+  expect(suggestFolder(item, data, [])?.destination).toBe(a);
+});
+
+it("does not treat one shared subdomain label as route corroboration", () => {
+  const item = page(bar, "https://pottery.hosting.example/docs/getting-started/wheels", "Pottery");
+  const data = {
+    folders: [...folders, folder("c", "Archive"), folder("d", "Office")],
+    bookmarks: [
+      page(a, "https://lakes.hosting.example/docs/getting-started/kicks", "Soccer"),
+      page(a, "https://mountain.hosting.example/docs/getting-started/books", "Novel"),
+    ],
+  };
+  expect(suggestFolder(item, data, [])).toBeNull();
+});

@@ -174,7 +174,8 @@ export function searchBookmarks(
     );
     if (score > 0) scored.push({ bm: row.bookmark, score });
   }
-  rerankWithContext(scored, cached, tokens, bookmarkSearchCache.libraryStats(cached));
+  if (scored.length > 1 && tokens.length)
+    rerankWithContext(scored, cached, tokens, bookmarkSearchCache.libraryStats(cached));
   scored.sort((a, b) => b.score - a.score || b.bm.dateAdded - a.bm.dateAdded);
   return opts.limit ? scored.slice(0, opts.limit) : scored;
 }
@@ -191,7 +192,6 @@ function rerankWithContext(
   tokens: readonly string[],
   stats: { df: ReadonlyMap<string, number>; averageLength: number; corpus: number },
 ): void {
-  if (scored.length < 2 || tokens.length === 0 || stats.corpus === 0) return;
   const byId = new Map(cached.map((row) => [row.bookmark.id, row]));
   for (const row of scored) {
     const doc = byId.get(row.bm.id);

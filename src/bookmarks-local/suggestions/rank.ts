@@ -14,7 +14,7 @@ import {
   type BookmarkContext,
   type FilingRule,
 } from "../../shared/bookmarks";
-import { pageContext, pathPrefix } from "./context";
+import { pageContext, routeKey, pathPrefix } from "./context";
 import { eligibleDestination, eligibleSaveUrl, suggestionTitle } from "./eligibility";
 import { bm25, buildLibraryIndex, type FolderProfile, type LibraryIndex } from "./profile";
 import {
@@ -60,7 +60,10 @@ function distinctive(index: LibraryIndex, term: string): boolean {
   return df > 0 && df * 2 <= Math.max(2, index.folders);
 }
 
-function resolveTopic(context: BookmarkContext, terms: readonly string[]): string | undefined {
+export function resolveTopic(
+  context: BookmarkContext,
+  terms: readonly string[],
+): string | undefined {
   const guessed = deriveTopicFolder(context)?.name;
   const tech = guessed && weakTechHit(guessed, terms) ? undefined : guessed;
   const everyday = everydayTopic(terms);
@@ -78,6 +81,19 @@ function resolveTopic(context: BookmarkContext, terms: readonly string[]): strin
   return tech ?? everyday;
 }
 
+export function historyWords(terms: readonly string[]) {
+  return new Set(
+    terms.filter(
+      (word) =>
+        !GENERIC.has(word) &&
+        !isRankStop(word) &&
+        !isAmbiguousTerm(word) &&
+        /\p{L}/u.test(word) &&
+        (word.length >= 4 || /[\p{Script=Han}\p{Script=Katakana}\p{Script=Hangul}]/u.test(word)),
+    ),
+  );
+}
+
 interface PageVote {
   folder: ManagerFolder;
   signals: Set<string>;
@@ -91,19 +107,7 @@ function history(
   context: BookmarkContext,
   topic: string | undefined,
 ): FolderSuggestion | null | "ambiguous" {
-  const words = topic
-    ? topicTerms(topic)
-    : new Set(
-        tokenize(suggestionTitle(bookmark.title)).filter(
-          (word) =>
-            !GENERIC.has(word) &&
-            !isRankStop(word) &&
-            !isAmbiguousTerm(word) &&
-            /\p{L}/u.test(word) &&
-            (word.length >= 4 ||
-              /[\p{Script=Han}\p{Script=Katakana}\p{Script=Hangul}]/u.test(word)),
-        ),
-      );
+  const words = topic ? topicTerms(topic) : historyWords(tokenize(suggestionTitle(bookmark.title)));
   const seed = canonicalBookmarkUrl(bookmark.url);
   const pages = new Map<string, PageVote | null>();
   for (const row of bookmarks) {
@@ -140,6 +144,10 @@ function history(
       counts.set(page.folder, (counts.get(page.folder) ?? 0) + 1);
     }
   }
+  return chooseVote(votes, context.host);
+}
+
+export function chooseVote(votes: Map<string, Map<ManagerFolder, number>>, host: string) {
   let best: FolderSuggestion | null = null;
   let ambiguous = false;
   for (const [evidence, counts] of votes) {
@@ -154,7 +162,7 @@ function history(
         ambiguous = count * 2 <= total;
         best = {
           destination,
-          reason: evidence === context.host ? "site" : "topic",
+          reason: evidence === host ? "site" : "topic",
           evidence,
           count,
           score: count,
@@ -162,10 +170,10 @@ function history(
       }
     }
   }
-  return ambiguous ? "ambiguous" : best;
+  return ambiguous ? ("ambiguous" as const) : best;
 }
 
-function byName(
+export function byName(
   folders: ManagerFolder[],
   context: ReturnType<typeof deriveBookmarkContext>,
   topic: string | undefined,
@@ -176,7 +184,7 @@ function byName(
     .sort((a, b) => b.score - a.score || (a.folder.id < b.folder.id ? -1 : 1));
   const first = ranked[0];
   if (first) {
-    if (first.score === ranked[1]?.score) return null;
+    if (ranked[1] && first.score - ranked[1].score < MIN_MARGIN) return null;
     return {
       destination: first.folder,
       reason: "name",
@@ -216,7 +224,7 @@ function scoreProfile(
   const hostCount = profile.hosts.get(page.host) ?? 0;
   const hostOwners = index.hostFolders.get(page.host)?.size ?? 0;
   const prefix = pathPrefix(page.path);
-  const pathCount = prefix ? (profile.prefixes.get(prefix) ?? 0) : 0;
+  const pathCount = prefix ? (profile.prefixes.get(routeKey(page.host, prefix)) ?? 0) : 0;
   const lexical = bm25(index, profile, page.terms);
   const distinctiveTerms = page.terms.filter(
     (term) => !GENERIC.has(term) && !isRankStop(term) && term !== page.host.split(".")[0],
@@ -238,7 +246,7 @@ function scoreProfile(
   score += Math.min(2.4, hostCount * 0.9);
   if (hostCount >= 1 && hostOwners === 1) score += 0.55;
   score += Math.min(1.4, pathCount * 0.7);
-  const contentHits = overlap(distinctiveTerms, [...profile.tf.keys()]);
+  const contentHits = distinctiveTerms.filter((term) => profile.tf.has(term));
   score += Math.min(2.2, lexical);
   score += nameHits.length ? 0.8 + folderCoverage(context, profile.folder.name) : 0;
   score += keywordHits.length ? 0.9 : 0;
@@ -249,24 +257,19 @@ function scoreProfile(
     score += Math.max(0, 0.2 - ageDays / 365);
   }
   if (profile.pages.length === 0 && !nameHits.length && !topicHit) return null;
-  if (
-    hostOwners > 1 &&
-    hostCount > 0 &&
-    hostCount * 2 <= [...(index.hostFolders.get(page.host) ?? [])].length
-  )
-    return null;
+  if (hostOwners > 1 && hostCount > 0 && hostCount * 2 <= hostOwners) return null;
 
   let reason: SuggestionReason = "content";
   let evidence = contentHits[0] ?? nameHits[0] ?? profile.folder.name;
   let count = profile.pages.length;
-  if (hostCount >= 2 || (hostCount === 1 && hostOwners === 1 && profile.pages.length >= 2)) {
-    reason = "site";
-    evidence = page.host;
-    count = hostCount;
-  } else if (pathCount >= 2) {
+  if (pathCount >= 2) {
     reason = "path";
     evidence = prefix;
     count = pathCount;
+  } else if (hostCount >= 2 || (hostCount === 1 && hostOwners === 1 && profile.pages.length >= 2)) {
+    reason = "site";
+    evidence = page.host;
+    count = hostCount;
   } else if (keywordHits.length) {
     reason = "keywords";
     evidence = keywordHits[0]!;
@@ -279,56 +282,59 @@ function scoreProfile(
     reason = "name";
     evidence = profile.folder.name;
     count = nameHits.length;
-  } else if (
-    contentHits.length === 0 &&
-    keywordHits.length === 0 &&
-    !(hostCount === 1 && hostOwners === 1 && profile.pages.length >= 2) &&
-    hostCount < 2 &&
-    pathCount < 2 &&
-    !topicHit
-  ) {
-    return null;
-  } else if (
-    contentHits.length < 2 &&
-    keywordHits.length === 0 &&
-    hostCount < 2 &&
-    pathCount < 2 &&
-    !topicHit
-  ) {
-    return null;
+  } else {
+    // Common slugs such as /docs/getting-started occur on unrelated sites.
+    // Require independent evidence from the content or distinctive hostname.
+    if (contentHits.length < 2) return null;
+    // Only the leading label distinguishes tenants on shared hosting.
+    const direct = new Set([
+      ...page.titleTerms,
+      ...tokenize(page.host.split(".")[0]!).filter((term) => distinctive(index, term)),
+      ...page.tagTerms,
+      ...page.noteTerms,
+      ...page.metaTerms,
+    ]);
+    const corroborated = contentHits.find((term) => direct.has(term));
+    if (!corroborated) return null;
+    evidence = corroborated;
   }
 
   return { destination: profile.folder, reason, evidence, count, score };
 }
 
-function eligibleFolders(bookmark: ManagerBookmark, data: ManagerData): ManagerFolder[] | null {
-  const source = data.folders.find((folder) => folder.id === bookmark.parentId);
-  if (
-    !source ||
-    source.unmodifiable ||
-    source.folderType === "managed" ||
-    !eligibleSaveUrl(bookmark.url)
-  )
-    return null;
-  return data.folders.filter(
-    (folder) => folder.syncing === source.syncing && eligibleDestination(folder),
-  );
+// Chrome's local roots may have the same sync state. Resolve each branch
+// once, rejecting missing, protected or mixed-scope ancestors.
+export function folderRoots(folders: readonly ManagerFolder[]) {
+  const byId = new Map(folders.map((f) => [f.id, f]));
+  const roots = new Map<string, string | undefined>();
+  function root(folder: ManagerFolder): string | undefined {
+    if (roots.has(folder.id)) return roots.get(folder.id);
+    if (folder.unmodifiable || folder.folderType === "managed") return;
+    if (folder.depth === 0) return folder.parentId === "0" ? folder.id : undefined;
+    const parent = byId.get(folder.parentId);
+    return parent && parent.depth === folder.depth - 1 && parent.syncing === folder.syncing
+      ? root(parent)
+      : undefined;
+  }
+  for (const folder of folders) roots.set(folder.id, root(folder));
+  return roots;
 }
 
-function learnedSuggestion(
-  bookmark: ManagerBookmark,
-  folders: ManagerFolder[],
-  source: ManagerFolder,
+export function recordName(names: Map<string, ManagerFolder | null>, folder: ManagerFolder) {
+  const key = normalizeFolderName(folder.name);
+  names.set(key, names.has(key) ? null : folder);
+}
+
+export function learnedSuggestion(
+  context: BookmarkContext,
+  names: ReadonlyMap<string, ManagerFolder | null>,
+  sourceId: string,
   rules: readonly FilingRule[],
 ): FolderSuggestion | null | "blocked" {
-  const context = deriveBookmarkContext(suggestionTitle(bookmark.title), bookmark.url);
   const learned = matchFilingMemory(context, rules);
   if (!learned) return null;
-  const name = normalizeFolderName(learned.rule.folderName);
-  const matching = folders.filter((folder) => normalizeFolderName(folder.name) === name);
-  const destination = matching[0];
-  if (matching.length !== 1 || !destination) return "blocked";
-  if (destination.id === source.id) return "blocked";
+  const destination = names.get(normalizeFolderName(learned.rule.folderName));
+  if (!destination || destination.id === sourceId) return "blocked";
   return {
     destination,
     reason: "learned",
@@ -338,45 +344,51 @@ function learnedSuggestion(
   };
 }
 
-export function rankFolders(
-  bookmark: ManagerBookmark,
-  data: ManagerData,
-  rules: readonly FilingRule[],
-): RankedFolder[] {
-  const folders = eligibleFolders(bookmark, data);
-  const source = data.folders.find((folder) => folder.id === bookmark.parentId);
-  if (!folders || !source) return [];
-  const learned = learnedSuggestion(bookmark, folders, source, rules);
-  if (learned === "blocked") return [];
-  if (learned) return [learned];
+interface Ranking {
+  ranked: RankedFolder[];
+  choice?: RankedFolder;
+}
 
+// A taught rule or a verified majority has already passed its own decision
+// policy. Only compare like-for-like profile scores against the runner-up.
+function scoredRanking(ranked: RankedFolder[]): Ranking {
+  const [first, second] = ranked;
+  if (!first || first.score < MIN_SCORE || (second && first.score - second.score < MIN_MARGIN))
+    return { ranked };
+  return { ranked, choice: first };
+}
+
+function rank(bookmark: ManagerBookmark, data: ManagerData, rules: readonly FilingRule[]): Ranking {
+  const source = data.folders.find((folder) => folder.id === bookmark.parentId);
+  if (!source || !eligibleSaveUrl(bookmark.url)) return { ranked: [] };
+  const roots = folderRoots(data.folders);
+  const root = roots.get(source.id);
+  if (!root) return { ranked: [] };
+  const folders = data.folders.filter(
+    (folder) => roots.get(folder.id) === root && eligibleDestination(folder),
+  );
+  if (!folders.length) return { ranked: [] };
+  const names = new Map<string, ManagerFolder | null>();
+  for (const folder of folders) recordName(names, folder);
   const context = deriveBookmarkContext(suggestionTitle(bookmark.title), bookmark.url);
-  const pageTerms = pageContext(bookmark)?.terms ?? context.tokens;
-  const topic = resolveTopic(context, pageTerms);
-  const destinations = new Map(folders.map((folder) => [folder.id, folder]));
-  let voted = history(bookmark, data.bookmarks, destinations, context, topic);
-  if (voted === "ambiguous") return [];
+  const learned = learnedSuggestion(context, names, source.id, rules);
+  if (learned === "blocked") return { ranked: [] };
+  if (learned) return { ranked: [learned], choice: learned };
 
   const page = pageContext(bookmark);
-  if (!page) return [];
-  const index = buildLibraryIndex(
-    folders,
-    data.bookmarks,
-    bookmark.id,
-    canonicalBookmarkUrl(bookmark.url),
-  );
+  if (!page) return { ranked: [] };
+  const topic = resolveTopic(context, page.terms);
+  const destinations = new Map(folders.map((folder) => [folder.id, folder]));
+  let voted = history(bookmark, data.bookmarks, destinations, context, topic);
+  if (voted === "ambiguous") return { ranked: [] };
+
+  const index = buildLibraryIndex(folders, data.bookmarks, bookmark.id, page.key);
   const ranked = [...index.profiles.values()]
-    .filter((profile) => profile.folder.syncing === source.syncing)
     .map((profile) => scoreProfile(index, profile, page, topic, context))
     .filter((row): row is RankedFolder => row !== null)
     .sort((a, b) => b.score - a.score || (a.destination.id < b.destination.id ? -1 : 1));
-  const names = new Map<string, number>();
-  for (const folder of folders) {
-    const key = normalizeFolderName(folder.name);
-    names.set(key, (names.get(key) ?? 0) + 1);
-  }
   let unique = ranked.filter(
-    (row) => (names.get(normalizeFolderName(row.destination.name)) ?? 0) === 1,
+    (row) => names.get(normalizeFolderName(row.destination.name)) === row.destination,
   );
   if (topic) {
     const holdsScript = (row: RankedFolder) => {
@@ -429,27 +441,38 @@ export function rankFolders(
     }
   }
   if (voted) {
-    const keywordWinner = unique.find(
-      (row) => row.reason === "keywords" && row.destination.id !== voted.destination.id,
-    );
+    const keywordWinner = scoredRanking(unique).choice;
     if (
       voted.reason === "topic" &&
-      keywordWinner &&
+      keywordWinner?.reason === "keywords" &&
+      keywordWinner.destination.id !== voted.destination.id &&
       topic &&
       folderFitsEveryday(voted.destination.name, topic) &&
       folderFitsEveryday(keywordWinner.destination.name, topic)
     ) {
-      const rest = unique.filter((row) => row.destination.id !== keywordWinner.destination.id);
-      return [keywordWinner, ...rest];
+      return { ranked: unique, choice: keywordWinner };
     }
     const rest = unique.filter((row) => row.destination.id !== voted.destination.id);
-    return [voted, ...rest];
+    return { ranked: [voted, ...rest], choice: voted };
   }
-  if (!unique.length) {
+  // A single soft name match can have no lexical score at all. Recheck
+  // it against all folder names with the same policy as an empty library.
+  const [only] = unique;
+  if (!only || (unique.length === 1 && only.reason === "name" && only.score < MIN_SCORE)) {
     const named = byName(folders, context, topic);
-    return named && named.destination.id !== source.id ? [named] : [];
+    return named && named.destination.id !== source.id
+      ? { ranked: [named], choice: named }
+      : { ranked: [] };
   }
-  return unique;
+  return scoredRanking(unique);
+}
+
+export function rankFolders(
+  bookmark: ManagerBookmark,
+  data: ManagerData,
+  rules: readonly FilingRule[],
+): RankedFolder[] {
+  return rank(bookmark, data, rules).ranked;
 }
 
 export function suggestFolder(
@@ -457,25 +480,8 @@ export function suggestFolder(
   data: ManagerData,
   rules: readonly FilingRule[],
 ): Omit<FolderSuggestion, "score"> | null {
-  const source = data.folders.find((folder) => folder.id === bookmark.parentId);
-  if (!source) return null;
-  const ranked = rankFolders(bookmark, data, rules);
-  const best = ranked[0];
-  if (!best || best.destination.id === source.id) return null;
-  if (
-    best.reason === "learned" ||
-    best.reason === "site" ||
-    best.reason === "topic" ||
-    best.reason === "keywords" ||
-    best.reason === "path"
-  ) {
-    return suggestionView(best);
-  }
-  if (best.reason === "name" && best.score <= 1) return suggestionView(best);
-  const second = ranked[1];
-  if (best.score < MIN_SCORE) return null;
-  if (second && best.score - second.score < MIN_MARGIN) return null;
-  return suggestionView(best);
+  const { choice } = rank(bookmark, data, rules);
+  return choice && choice.destination.id !== bookmark.parentId ? suggestionView(choice) : null;
 }
 
 export function suggestionView(row: FolderSuggestion): Omit<FolderSuggestion, "score"> {

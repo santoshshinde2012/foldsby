@@ -1,9 +1,10 @@
 import { canonicalBookmarkUrl } from "../../lib/bookmarks/dupes";
 import type { ManagerData, ManagerFolder } from "../../lib/bookmarks/manager";
-import { normalizeFolderName } from "../../shared/bookmarks";
+import { normalizeFolderName, tokenize } from "../../shared/bookmarks";
 import { eligibleDestination, eligibleSaveUrl } from "../suggestions/eligibility";
 import { singleSignals, type SingleSignals } from "./single-signals";
-import { pageWords } from "./single-topics";
+import { pathOf, pathPrefix, routeKey } from "../suggestions/context";
+import { pageWords, usefulWord } from "./single-topics";
 import { pageSignals } from "./patterns";
 
 export type CleanupLibrary = ManagerData & { contexts: ReadonlyMap<string, string> };
@@ -15,6 +16,7 @@ export interface CleanupProfile {
   categories: ReadonlyMap<string, number>;
   page?: SingleSignals | undefined;
   evidence?: ReadonlyMap<string, number>;
+  routes?: ReadonlyMap<string, number>;
   terms: ReadonlyMap<string, number>;
 }
 
@@ -32,6 +34,7 @@ function profile(folder: ManagerFolder) {
     terms: new Map<string, number>(),
     page: undefined as SingleSignals | undefined,
     evidence: new Map<string, number>(),
+    routes: new Map<string, number>(),
     seen: 0,
   };
 }
@@ -83,6 +86,14 @@ export async function cleanupProfiles(
     if (page) {
       if (p.folder.count === 1) p.page = page;
       for (const token of pageWords(page)) record(p.evidence, token);
+      // Index only routes backed by two words the safe path extractor kept.
+      // Repeated words already participate in the sibling index.
+      if (page.path.size >= 2) {
+        const prefix = pathPrefix(pathOf(bm.url));
+        const terms = new Set(tokenize(prefix));
+        if (terms.size >= 2 && [...terms].every((term) => page.path.has(term) && usefulWord(term)))
+          record(p.routes, routeKey(page.domain, prefix));
+      }
     }
     const { host, topic, category, words } = pageSignals(bm);
     record(p.hosts, host);
