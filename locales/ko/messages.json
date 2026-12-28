@@ -19,7 +19,7 @@
     }
   },
   "bookmarks_assistant_duplicate_hint": {
-    "message": "Copies share a normalized URL; tracking parameters and some URL variants are ignored. Review the original URLs and folders before deleting. Undo restores the last deleted duplicate in this session."
+    "message": "사본은 정규화된 URL을 공유합니다. 추적 매개변수와 일부 URL 차이는 무시됩니다. 삭제하기 전에 원래 URL과 폴더를 확인하세요. 실행 취소는 이 세션에서 마지막으로 삭제한 중복 항목을 복원합니다."
   },
   "bookmarks_assistant_duplicates": {
     "message": "중복 검토"
@@ -293,7 +293,7 @@
     }
   },
   "bookmarks_save_topic": {
-    "message": "이 폴더의 다른 북마크에도 “$topic$” 문구가 있습니다.",
+    "message": "이 폴더는 “$topic$” 주제에 맞습니다.",
     "placeholders": {
       "topic": {
         "content": "$1"
@@ -301,7 +301,7 @@
     }
   },
   "bookmarks_search_hint": {
-    "message": "↓ 키로 탐색 · Enter 키로 열기"
+    "message": "/ 또는 Ctrl+K · ↓ 이동 · Enter 열기"
   },
   "bookmarks_search_label": {
     "message": "북마크 검색"
@@ -742,7 +742,7 @@
     "message": "정리 제안 검토"
   },
   "cleanup_intro": {
-    "message": "Review suggested folder cleanup, then apply the selected changes. Empty folders are removed only after confirmation."
+    "message": "제안된 폴더 정리를 검토한 뒤 선택한 변경을 적용하세요. 빈 폴더는 확인한 뒤에만 삭제됩니다."
   },
   "cleanup_merge": {
     "message": "비슷한 폴더"
@@ -859,58 +859,58 @@
     "message": "관련 주제"
   },
   "command_open_library": {
-    "message": "Open the Foldsby library"
+    "message": "Foldsby 라이브러리 열기"
   },
   "command_open_side_panel": {
-    "message": "Open the Foldsby side panel"
+    "message": "Foldsby 사이드 패널 열기"
   },
   "bookmarks_tags": {
-    "message": "Tags"
+    "message": "태그"
   },
   "bookmarks_tags_placeholder": {
-    "message": "Comma-separated tags"
+    "message": "쉼표로 구분한 태그"
   },
   "bookmarks_backup_export": {
-    "message": "Export backup"
+    "message": "백업 내보내기"
   },
   "bookmarks_backup_import": {
-    "message": "Import backup"
+    "message": "백업 가져오기"
   },
   "bookmarks_backup_failed": {
-    "message": "Could not export a backup."
+    "message": "백업을 내보내지 못했습니다."
   },
   "bookmarks_backup_invalid": {
-    "message": "That file is not a valid Foldsby backup."
+    "message": "이 파일은 유효한 Foldsby 백업이 아닙니다."
   },
   "bookmarks_duplicate_undo": {
-    "message": "A duplicate bookmark was deleted."
+    "message": "중복 북마크가 삭제되었습니다."
   },
   "bookmarks_metadata_capture": {
-    "message": "Capture page descriptions when saving"
+    "message": "저장할 때 페이지 설명 수집"
   },
   "bookmarks_metadata_help": {
-    "message": "When enabled, Foldsby stores the page description and keywords from the saved tab. Article text is never read."
+    "message": "사용하면 Foldsby가 저장한 탭의 페이지 설명과 키워드를 보관합니다. 기사 본문은 읽지 않습니다."
   },
   "bookmarks_allow_site_access": {
-    "message": "Allow site access"
+    "message": "사이트 접근 허용"
   },
   "cleanup_select": {
-    "message": "Select"
+    "message": "선택"
   },
   "cleanup_apply": {
-    "message": "Apply selected"
+    "message": "선택 항목 적용"
   },
   "cleanup_confirm_apply": {
-    "message": "Confirm empty folder removal"
+    "message": "빈 폴더 삭제 확인"
   },
   "cleanup_confirm_empty": {
-    "message": "This will remove empty folders. Confirm to continue."
+    "message": "빈 폴더가 삭제됩니다. 계속하려면 확인하세요."
   },
   "bookmarks_backup_exported": {
-    "message": "Backup downloaded."
+    "message": "백업을 다운로드했습니다."
   },
   "bookmarks_backup_imported": {
-    "message": "Backup imported."
+    "message": "백업을 가져왔습니다."
   },
   "semantic_tab": {
     "message": "추천 주제"
@@ -941,5 +941,134 @@
   },
   "semantic_count": {
     "message": "추천 주제가 있는 폴더"
+  },
+  "bookmarks_select_row": {
+    "message": "$title$ 선택",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_compact_menu": {
+    "message": "라이브러리 메뉴"
+  },
+  "bookmarks_sort_label": {
+    "message": "정렬"
+  },
+  "bookmarks_sort_relevance": {
+    "message": "관련성"
+  },
+  "bookmarks_sort_newest": {
+    "message": "최신순"
+  },
+  "bookmarks_sort_oldest": {
+    "message": "오래된순"
+  },
+  "bookmarks_sort_az": {
+    "message": "가나다순"
+  },
+  "bookmarks_sort_domain": {
+    "message": "도메인"
+  },
+  "bookmarks_filter_untagged": {
+    "message": "태그 없음"
+  },
+  "bookmarks_filter_older": {
+    "message": "6개월 이상 지남"
+  },
+  "bookmarks_bulk_selected_other": {
+    "message": "$count$개 선택됨",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_bulk_move": {
+    "message": "선택 항목 이동"
+  },
+  "bookmarks_bulk_tag": {
+    "message": "태그 추가"
+  },
+  "bookmarks_bulk_delete": {
+    "message": "선택 항목 삭제"
+  },
+  "bookmarks_bulk_clear": {
+    "message": "선택 해제"
+  },
+  "bookmarks_bulk_undo": {
+    "message": "선택한 북마크가 삭제되었습니다."
+  },
+  "bookmarks_dupes_keep_oldest": {
+    "message": "가장 오래된 항목 유지"
+  },
+  "bookmarks_dupes_keep_organized": {
+    "message": "정리된 사본 유지"
+  },
+  "bookmarks_backup_last": {
+    "message": "마지막 백업: $when$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_backup_never": {
+    "message": "아직 백업을 내보내지 않았습니다."
+  },
+  "bookmarks_backup_confirm": {
+    "message": "백업을 가져오면 이 기기에 저장된 메모, 태그, 폴더 키워드, 정리 규칙, 페이지 설명이 바뀝니다."
+  },
+  "bookmarks_backup_confirm_apply": {
+    "message": "로컬 데이터 바꾸기"
+  },
+  "bookmarks_save_capture": {
+    "message": "메모 또는 태그 추가"
+  },
+  "bookmarks_save_note": {
+    "message": "이 페이지를 저장한 이유"
+  },
+  "bookmarks_save_capture_save": {
+    "message": "메모와 태그 저장"
+  },
+  "bookmarks_revoke_site_access": {
+    "message": "사이트 접근 취소"
+  },
+  "bookmarks_site_access_granted": {
+    "message": "사이트 접근이 허용되어 있습니다."
+  },
+  "bookmarks_site_access_revoked": {
+    "message": "사이트 접근이 취소되었습니다."
+  },
+  "bookmarks_site_access_status_off": {
+    "message": "사이트 접근이 꺼져 있습니다."
+  },
+  "bookmarks_backup_cancel": {
+    "message": "취소"
+  },
+  "bookmarks_save_content": {
+    "message": "이 폴더의 다른 북마크에 “$term$”이(가) 있습니다.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_keywords": {
+    "message": "이 폴더의 키워드에 “$term$”이(가) 있습니다.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_path": {
+    "message": "이 폴더의 다른 북마크가 경로 “$path$”을(를) 공유합니다.",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
   }
 }

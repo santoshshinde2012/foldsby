@@ -11,3 +11,5 @@ Nas definições, reveja as sugestões de nomes, palavras-chave e mudanças para
 Pesquise por título, nota, site, pasta ou URL. Reveja possíveis duplicados e compare as ligações antes de eliminar marcadores.
 
 O Foldsby funciona localmente, mesmo sem ligação à Internet, e dispensa uma conta. Consoante as suas definições, o Chrome pode sincronizar os marcadores de forma independente.
+
+A versão 1.1.0 acrescenta um separador de biblioteca reutilizável, o painel lateral, a pesquisa na barra de endereço, etiquetas, descrições de página opcionais, cópia de segurança local encriptada, anular duplicados e aplicar a limpeza com anulação na sessão. A pesquisa encontra etiquetas e descrições autorizadas, incluindo um erro de um carácter em termos longos. Permita ou revogue o acesso opcional a sites em Definições → Preferências.

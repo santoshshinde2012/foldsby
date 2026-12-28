@@ -6,6 +6,8 @@ import {
   normalizeFolderName,
   type FilingRule,
 } from "@/shared";
+import { reason as suggestionReason } from "../../bookmarks-local/suggestions/presentation";
+import { suggestFolder } from "../../bookmarks-local/suggestions/rank";
 import { findDuplicateBookmarks } from "./dupes";
 import type { ManagerData, ManagerFolder } from "./manager";
 import { searchBookmarks, type ManagerBookmark } from "./search";
@@ -181,6 +183,16 @@ export function runBookmarkAssistant(
     const available = destinations.get(root(bookmark.parentId));
     if (!available) continue;
     const bounded = available.bounded;
+    const shared = suggestFolder(bookmark, data, rules);
+    if (shared && shared.destination.id !== bookmark.parentId) {
+      recommendations.push({
+        bookmark,
+        destination: shared.destination,
+        basis: shared.reason === "learned" ? "learned" : "heuristic",
+        rationale: suggestionReason(shared),
+      });
+      continue;
+    }
     const context = deriveBookmarkContext(bookmark.title, bookmark.url);
     const memory = matchFilingMemory(context, rules);
     const decision = memory

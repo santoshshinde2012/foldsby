@@ -55,7 +55,7 @@ export class ErrorBoundary extends Component<Props, State> {
             <button
               type="button"
               onClick={this.reset}
-              className="flex-1 rounded-xl border border-line-strong bg-canvas px-3 py-2 text-caption font-medium text-ink transition-[transform,background-color,border-color] duration-150 motion-safe:active:scale-[0.97] hover:border-line-strong hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="flex-1 rounded-xl border border-line-strong bg-chip px-3 py-2 text-caption font-medium text-ink transition-[transform,background-color,border-color] duration-150 motion-safe:active:scale-[0.97] hover:border-line-strong hover:bg-control focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {t("common_crash_try_again")}
             </button>

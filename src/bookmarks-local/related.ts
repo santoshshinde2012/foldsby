@@ -94,6 +94,13 @@ export function relatedBookmarks(
     for (const term of hit.shared) hit.score += Math.log1p(hits.length / frequency.get(term)!);
     if (seed.host && hit.bookmark.host === seed.host) hit.score += 0.25;
   }
-  hits.sort((a, b) => b.score - a.score || newestFirst(a.bookmark, b.bookmark));
+  const titleHits = (bookmark: ManagerBookmark) =>
+    tokenize(bookmark.title).filter((term) => topics.has(term)).length;
+  hits.sort(
+    (a, b) =>
+      b.score - a.score ||
+      titleHits(b.bookmark) - titleHits(a.bookmark) ||
+      newestFirst(a.bookmark, b.bookmark),
+  );
   return hits.slice(0, limit).map((hit) => hit.bookmark);
 }

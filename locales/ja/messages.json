@@ -19,7 +19,7 @@
     }
   },
   "bookmarks_assistant_duplicate_hint": {
-    "message": "Copies share a normalized URL; tracking parameters and some URL variants are ignored. Review the original URLs and folders before deleting. Undo restores the last deleted duplicate in this session."
+    "message": "コピーは正規化した URL を共有します。トラッキング用パラメータや一部の URL 違いは無視されます。削除する前に元の URL とフォルダを確認してください。このセッションで最後に削除した重複は元に戻せます。"
   },
   "bookmarks_assistant_duplicates": {
     "message": "重複を確認"
@@ -293,7 +293,7 @@
     }
   },
   "bookmarks_save_topic": {
-    "message": "このフォルダの他のブックマークにも「$topic$」とあります。",
+    "message": "このフォルダはトピック「$topic$」に合っています。",
     "placeholders": {
       "topic": {
         "content": "$1"
@@ -301,7 +301,7 @@
     }
   },
   "bookmarks_search_hint": {
-    "message": "↓ で一覧へ移動 · Enter で開く"
+    "message": "/ または Ctrl+K · ↓ で移動 · Enter で開く"
   },
   "bookmarks_search_label": {
     "message": "ブックマークを検索"
@@ -742,7 +742,7 @@
     "message": "整理候補を確認"
   },
   "cleanup_intro": {
-    "message": "Review suggested folder cleanup, then apply the selected changes. Empty folders are removed only after confirmation."
+    "message": "提案されたフォルダ整理を確認し、選択した変更を適用します。空のフォルダは確認後にのみ削除されます。"
   },
   "cleanup_merge": {
     "message": "似ているフォルダ"
@@ -859,58 +859,58 @@
     "message": "関連する話題"
   },
   "command_open_library": {
-    "message": "Open the Foldsby library"
+    "message": "Foldsby ライブラリを開く"
   },
   "command_open_side_panel": {
-    "message": "Open the Foldsby side panel"
+    "message": "Foldsby サイドパネルを開く"
   },
   "bookmarks_tags": {
-    "message": "Tags"
+    "message": "タグ"
   },
   "bookmarks_tags_placeholder": {
-    "message": "Comma-separated tags"
+    "message": "カンマ区切りのタグ"
   },
   "bookmarks_backup_export": {
-    "message": "Export backup"
+    "message": "バックアップを書き出す"
   },
   "bookmarks_backup_import": {
-    "message": "Import backup"
+    "message": "バックアップを読み込む"
   },
   "bookmarks_backup_failed": {
-    "message": "Could not export a backup."
+    "message": "バックアップを書き出せませんでした。"
   },
   "bookmarks_backup_invalid": {
-    "message": "That file is not a valid Foldsby backup."
+    "message": "このファイルは有効な Foldsby バックアップではありません。"
   },
   "bookmarks_duplicate_undo": {
-    "message": "A duplicate bookmark was deleted."
+    "message": "重複したブックマークを削除しました。"
   },
   "bookmarks_metadata_capture": {
-    "message": "Capture page descriptions when saving"
+    "message": "保存時にページの説明を取得する"
   },
   "bookmarks_metadata_help": {
-    "message": "When enabled, Foldsby stores the page description and keywords from the saved tab. Article text is never read."
+    "message": "有効にすると、保存したタブのページ説明とキーワードを Foldsby が保存します。記事本文は読み取りません。"
   },
   "bookmarks_allow_site_access": {
-    "message": "Allow site access"
+    "message": "サイトへのアクセスを許可"
   },
   "cleanup_select": {
-    "message": "Select"
+    "message": "選択"
   },
   "cleanup_apply": {
-    "message": "Apply selected"
+    "message": "選択項目を適用"
   },
   "cleanup_confirm_apply": {
-    "message": "Confirm empty folder removal"
+    "message": "空のフォルダ削除を確認"
   },
   "cleanup_confirm_empty": {
-    "message": "This will remove empty folders. Confirm to continue."
+    "message": "空のフォルダが削除されます。続行するには確認してください。"
   },
   "bookmarks_backup_exported": {
-    "message": "Backup downloaded."
+    "message": "バックアップをダウンロードしました。"
   },
   "bookmarks_backup_imported": {
-    "message": "Backup imported."
+    "message": "バックアップを読み込みました。"
   },
   "semantic_tab": {
     "message": "おすすめのトピック"
@@ -941,5 +941,134 @@
   },
   "semantic_count": {
     "message": "トピックの提案があるフォルダ"
+  },
+  "bookmarks_select_row": {
+    "message": "$title$ を選択",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_compact_menu": {
+    "message": "ライブラリメニュー"
+  },
+  "bookmarks_sort_label": {
+    "message": "並べ替え"
+  },
+  "bookmarks_sort_relevance": {
+    "message": "関連度"
+  },
+  "bookmarks_sort_newest": {
+    "message": "新しい順"
+  },
+  "bookmarks_sort_oldest": {
+    "message": "古い順"
+  },
+  "bookmarks_sort_az": {
+    "message": "五十音・A–Z"
+  },
+  "bookmarks_sort_domain": {
+    "message": "ドメイン"
+  },
+  "bookmarks_filter_untagged": {
+    "message": "タグなし"
+  },
+  "bookmarks_filter_older": {
+    "message": "6か月より前"
+  },
+  "bookmarks_bulk_selected_other": {
+    "message": "$count$ 件選択中",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_bulk_move": {
+    "message": "選択項目を移動"
+  },
+  "bookmarks_bulk_tag": {
+    "message": "タグを追加"
+  },
+  "bookmarks_bulk_delete": {
+    "message": "選択項目を削除"
+  },
+  "bookmarks_bulk_clear": {
+    "message": "選択を解除"
+  },
+  "bookmarks_bulk_undo": {
+    "message": "選択したブックマークを削除しました。"
+  },
+  "bookmarks_dupes_keep_oldest": {
+    "message": "最も古いものを残す"
+  },
+  "bookmarks_dupes_keep_organized": {
+    "message": "整理済みのコピーを残す"
+  },
+  "bookmarks_backup_last": {
+    "message": "前回のバックアップ: $when$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_backup_never": {
+    "message": "まだバックアップを書き出していません。"
+  },
+  "bookmarks_backup_confirm": {
+    "message": "バックアップを読み込むと、この端末に保存されているメモ、タグ、フォルダのキーワード、振り分けルール、ページ説明が置き換わります。"
+  },
+  "bookmarks_backup_confirm_apply": {
+    "message": "ローカルデータを置き換える"
+  },
+  "bookmarks_save_capture": {
+    "message": "メモやタグを追加"
+  },
+  "bookmarks_save_note": {
+    "message": "このページを保存した理由"
+  },
+  "bookmarks_save_capture_save": {
+    "message": "メモとタグを保存"
+  },
+  "bookmarks_revoke_site_access": {
+    "message": "サイトへのアクセスを取り消す"
+  },
+  "bookmarks_site_access_granted": {
+    "message": "サイトへのアクセスが許可されています。"
+  },
+  "bookmarks_site_access_revoked": {
+    "message": "サイトへのアクセスを取り消しました。"
+  },
+  "bookmarks_site_access_status_off": {
+    "message": "サイトへのアクセスはオフです。"
+  },
+  "bookmarks_backup_cancel": {
+    "message": "キャンセル"
+  },
+  "bookmarks_save_content": {
+    "message": "このフォルダの他のブックマークに「$term$」が含まれています。",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_keywords": {
+    "message": "このフォルダのキーワードに「$term$」が含まれています。",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_path": {
+    "message": "このフォルダの他のブックマークがパス「$path$」を共有しています。",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
   }
 }

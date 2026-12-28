@@ -13,6 +13,8 @@ export const OVERLAY_SURFACE = {
   canvas: "canvas",
   surface: "glass",
   raised: "raised",
+  chip: "chip",
+  control: "control",
   ink: "ink",
   muted: "muted",
   faint: "faint",

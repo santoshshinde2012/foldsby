@@ -121,17 +121,17 @@ function RailItem({
         `group flex w-full items-center gap-2 rounded-lg py-1.5 pe-2 text-start text-body transition-colors ${FOCUS} ` +
         (active
           ? "bg-accent-soft font-medium text-accent-text"
-          : "text-muted hover:bg-surface hover:text-ink")
+          : "text-muted hover:bg-control hover:text-ink")
       }
     >
-      <span className={active ? "text-accent-text" : "text-faint group-hover:text-muted"}>
+      <span className={active ? "text-accent-text" : "text-muted group-hover:text-ink"}>
         {icon}
       </span>
       {/* A folder's name is the user's, in whatever language they wrote it. */}
       <span dir="auto" className={`min-w-0 flex-1 truncate ${ALIGN_WITH_ROW}`}>
         {label}
       </span>
-      <span className="text-micro tabular-nums text-faint">{formatNumber(count)}</span>
+      <span className="text-micro tabular-nums text-muted">{formatNumber(count)}</span>
     </button>
   );
 }

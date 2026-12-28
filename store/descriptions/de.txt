@@ -11,3 +11,5 @@ In den Einstellungen können Sie lokal ermittelte Vorschläge für Ordnernamen, 
 Durchsuchen Sie Titel, Notizen, Websites, Ordner und URLs. Prüfen Sie mögliche Duplikate und vergleichen Sie die Links vor dem Löschen.
 
 Foldsby arbeitet lokal und funktioniert auch offline, ganz ohne Konto. Je nach Einstellung synchronisiert Chrome Ihre Lesezeichen unabhängig davon auf Ihren Geräten.
+
+Version 1.1.0 ergänzt einen wiederverwendbaren Bibliotheks-Tab, die Seitenleiste, die Adressleistensuche, Schlagwörter, optionale Seitenbeschreibungen, eine lokale verschlüsselte Sicherung, Rückgängig für Duplikate und das Anwenden der Bereinigung mit Sitzungs-Rückgängig. Die Suche findet Schlagwörter und freigegebene Seitenbeschreibungen, auch bei einem Tippfehler in längeren Begriffen. Optionalen Website-Zugriff erlauben oder widerrufen Sie unter Einstellungen → Einstellungen.

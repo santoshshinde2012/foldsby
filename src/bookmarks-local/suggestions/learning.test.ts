@@ -5,7 +5,7 @@ import { withBookmarkOperation } from "../../lib/bookmarks/operation-lock";
 import { deriveBookmarkContext, matchFilingMemory } from "../../shared/bookmarks";
 import { fileBookmark, readPendingMove, undoMove } from "../moves";
 import { eligibleDestination, eligibleSaveUrl, suggestionTitle } from "./eligibility";
-import { learnChoice } from "./learning";
+import { learnChoice, missChoice } from "./learning";
 
 function area() {
   const data = new Map<string, unknown>();
@@ -86,6 +86,15 @@ it("learns an explicit correction after Ctrl+D using the real local filing ledge
     taught: true,
   });
   expect(JSON.stringify(rules)).not.toMatch(/doNotStore|secret|hidden|private/i);
+});
+
+it("records a miss when the user rejects a suggested folder", async () => {
+  const { link, before, target } = await fixture();
+  link.parentId = target.id;
+  await expect(learnChoice(before, target)).resolves.toBe(true);
+  await missChoice(before, target.name);
+  const rules = await getFilingRulesForRecovery();
+  expect(rules.some((rule) => rule.folderName === "Tools" && rule.misses === 1)).toBe(true);
 });
 
 it("learns explicit Keep in an existing folder but never teaches a permanent root", async () => {

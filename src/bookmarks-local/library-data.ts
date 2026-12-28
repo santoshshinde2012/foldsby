@@ -82,14 +82,15 @@ export async function loadLibrary(previous?: LibraryData | null): Promise<Librar
   const { notes, contexts, tags, metadata } = snapshot;
   const inherited = inheritedContexts(data.folders, contexts);
   const live = new Map(notes.filter((n) => n.status === "live").map((n) => [n.bookmarkId, n.note]));
+  const liveById = new Map(data.bookmarks.map((bookmark) => [bookmark.id, bookmark]));
   const tagMap = new Map(
     tags
-      .filter((row) => data.bookmarks.some((bm) => bm.id === row.bookmarkId && bm.url === row.url))
+      .filter((row) => liveById.get(row.bookmarkId)?.url === row.url)
       .map((row) => [row.bookmarkId, row.tags]),
   );
   const metaMap = new Map(
     metadata
-      .filter((row) => data.bookmarks.some((bm) => bm.id === row.bookmarkId && bm.url === row.url))
+      .filter((row) => liveById.get(row.bookmarkId)?.url === row.url)
       .map((row) => [row.bookmarkId, metadataSearchText(row)]),
   );
   const library = {
@@ -169,7 +170,6 @@ export function useRecovery() {
   const generation = useRef(0);
   const refresh = useCallback(() => {
     const own = ++generation.current;
-    setReady(false);
     void readPendingMove().then(
       (next) => {
         if (own !== generation.current) return;

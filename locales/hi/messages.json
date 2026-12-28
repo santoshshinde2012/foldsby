@@ -19,7 +19,7 @@
     }
   },
   "bookmarks_assistant_duplicate_hint": {
-    "message": "Copies share a normalized URL; tracking parameters and some URL variants are ignored. Review the original URLs and folders before deleting. Undo restores the last deleted duplicate in this session."
+    "message": "प्रतियाँ एक सामान्यीकृत URL साझा करती हैं; ट्रैकिंग पैरामीटर और कुछ URL रूप अनदेखे रहते हैं। हटाने से पहले मूल URL और फ़ोल्डर जाँचें। पूर्ववत इस सत्र में हटाई गई अंतिम प्रतिलिपि लौटाता है।"
   },
   "bookmarks_assistant_duplicates": {
     "message": "डुप्लिकेट की समीक्षा"
@@ -309,7 +309,7 @@
     }
   },
   "bookmarks_save_topic": {
-    "message": "इस फ़ोल्डर के दूसरे बुकमार्क में “$topic$” का ज़िक्र है।",
+    "message": "यह फ़ोल्डर विषय “$topic$” से मेल खाता है।",
     "placeholders": {
       "topic": {
         "content": "$1"
@@ -317,7 +317,7 @@
     }
   },
   "bookmarks_search_hint": {
-    "message": "ब्राउज़ करने के लिए ↓ · खोलने के लिए Enter"
+    "message": "/ या Ctrl+K · ↓ ब्राउज़ · Enter खोलें"
   },
   "bookmarks_search_label": {
     "message": "बुकमार्क खोजें"
@@ -758,7 +758,7 @@
     "message": "सफ़ाई के सुझाव जाँचें"
   },
   "cleanup_intro": {
-    "message": "Review suggested folder cleanup, then apply the selected changes. Empty folders are removed only after confirmation."
+    "message": "सुझाई गई फ़ोल्डर सफ़ाई की समीक्षा करें, फिर चुने गए बदलाव लागू करें। खाली फ़ोल्डर केवल पुष्टि के बाद हटाए जाते हैं।"
   },
   "cleanup_merge": {
     "message": "मिलते-जुलते फ़ोल्डर"
@@ -875,58 +875,58 @@
     "message": "संबंधित विषय"
   },
   "command_open_library": {
-    "message": "Open the Foldsby library"
+    "message": "Foldsby लाइब्रेरी खोलें"
   },
   "command_open_side_panel": {
-    "message": "Open the Foldsby side panel"
+    "message": "Foldsby साइड पैनल खोलें"
   },
   "bookmarks_tags": {
-    "message": "Tags"
+    "message": "टैग"
   },
   "bookmarks_tags_placeholder": {
-    "message": "Comma-separated tags"
+    "message": "अल्पविराम से अलग टैग"
   },
   "bookmarks_backup_export": {
-    "message": "Export backup"
+    "message": "बैकअप निर्यात करें"
   },
   "bookmarks_backup_import": {
-    "message": "Import backup"
+    "message": "बैकअप आयात करें"
   },
   "bookmarks_backup_failed": {
-    "message": "Could not export a backup."
+    "message": "बैकअप निर्यात नहीं हो सका।"
   },
   "bookmarks_backup_invalid": {
-    "message": "That file is not a valid Foldsby backup."
+    "message": "यह फ़ाइल मान्य Foldsby बैकअप नहीं है।"
   },
   "bookmarks_duplicate_undo": {
-    "message": "A duplicate bookmark was deleted."
+    "message": "एक डुप्लिकेट बुकमार्क हटाया गया।"
   },
   "bookmarks_metadata_capture": {
-    "message": "Capture page descriptions when saving"
+    "message": "सहेजते समय पृष्ठ विवरण कैप्चर करें"
   },
   "bookmarks_metadata_help": {
-    "message": "When enabled, Foldsby stores the page description and keywords from the saved tab. Article text is never read."
+    "message": "चालू होने पर Foldsby सहेजे गए टैब का पृष्ठ विवरण और कीवर्ड संग्रहीत करता है। लेख का पाठ कभी नहीं पढ़ा जाता।"
   },
   "bookmarks_allow_site_access": {
-    "message": "Allow site access"
+    "message": "साइट पहुँच अनुमति दें"
   },
   "cleanup_select": {
-    "message": "Select"
+    "message": "चुनें"
   },
   "cleanup_apply": {
-    "message": "Apply selected"
+    "message": "चयन लागू करें"
   },
   "cleanup_confirm_apply": {
-    "message": "Confirm empty folder removal"
+    "message": "खाली फ़ोल्डर हटाने की पुष्टि करें"
   },
   "cleanup_confirm_empty": {
-    "message": "This will remove empty folders. Confirm to continue."
+    "message": "इससे खाली फ़ोल्डर हट जाएँगे। जारी रखने के लिए पुष्टि करें।"
   },
   "bookmarks_backup_exported": {
-    "message": "Backup downloaded."
+    "message": "बैकअप डाउनलोड हो गया।"
   },
   "bookmarks_backup_imported": {
-    "message": "Backup imported."
+    "message": "बैकअप आयात हो गया।"
   },
   "semantic_tab": {
     "message": "सुझाए गए विषय"
@@ -957,5 +957,142 @@
   },
   "semantic_count": {
     "message": "जिन फ़ोल्डर के लिए विषय सुझाया गया है"
+  },
+  "bookmarks_select_row": {
+    "message": "$title$ चुनें",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_compact_menu": {
+    "message": "लाइब्रेरी मेनू"
+  },
+  "bookmarks_sort_label": {
+    "message": "क्रमबद्ध करें"
+  },
+  "bookmarks_sort_relevance": {
+    "message": "प्रासंगिकता"
+  },
+  "bookmarks_sort_newest": {
+    "message": "नवीनतम"
+  },
+  "bookmarks_sort_oldest": {
+    "message": "सबसे पुराने"
+  },
+  "bookmarks_sort_az": {
+    "message": "अ–ज्ञ"
+  },
+  "bookmarks_sort_domain": {
+    "message": "डोमेन"
+  },
+  "bookmarks_filter_untagged": {
+    "message": "बिना टैग"
+  },
+  "bookmarks_filter_older": {
+    "message": "6 महीने से पुराने"
+  },
+  "bookmarks_bulk_selected_one": {
+    "message": "$count$ चयनित",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_bulk_selected_other": {
+    "message": "$count$ चयनित",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_bulk_move": {
+    "message": "चयनित स्थानांतरित करें"
+  },
+  "bookmarks_bulk_tag": {
+    "message": "टैग जोड़ें"
+  },
+  "bookmarks_bulk_delete": {
+    "message": "चयनित हटाएँ"
+  },
+  "bookmarks_bulk_clear": {
+    "message": "चयन साफ़ करें"
+  },
+  "bookmarks_bulk_undo": {
+    "message": "चयनित बुकमार्क हटा दिए गए।"
+  },
+  "bookmarks_dupes_keep_oldest": {
+    "message": "सबसे पुराना रखें"
+  },
+  "bookmarks_dupes_keep_organized": {
+    "message": "व्यवस्थित प्रति रखें"
+  },
+  "bookmarks_backup_last": {
+    "message": "अंतिम बैकअप: $when$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_backup_never": {
+    "message": "अभी तक कोई बैकअप निर्यात नहीं हुआ।"
+  },
+  "bookmarks_backup_confirm": {
+    "message": "बैकअप आयात करने से इस डिवाइस पर संग्रहीत नोट्स, टैग, फ़ोल्डर कीवर्ड, फ़ाइलिंग नियम और पृष्ठ विवरण बदल जाते हैं।"
+  },
+  "bookmarks_backup_confirm_apply": {
+    "message": "स्थानीय डेटा बदलें"
+  },
+  "bookmarks_save_capture": {
+    "message": "नोट या टैग जोड़ें"
+  },
+  "bookmarks_save_note": {
+    "message": "आपने यह पृष्ठ क्यों सहेजा"
+  },
+  "bookmarks_save_capture_save": {
+    "message": "नोट और टैग सहेजें"
+  },
+  "bookmarks_revoke_site_access": {
+    "message": "साइट पहुँच रद्द करें"
+  },
+  "bookmarks_site_access_granted": {
+    "message": "साइट पहुँच अनुमत है।"
+  },
+  "bookmarks_site_access_revoked": {
+    "message": "साइट पहुँच रद्द कर दी गई।"
+  },
+  "bookmarks_site_access_status_off": {
+    "message": "साइट पहुँच बंद है।"
+  },
+  "bookmarks_backup_cancel": {
+    "message": "रद्द करें"
+  },
+  "bookmarks_save_content": {
+    "message": "यहाँ के अन्य बुकमार्क में “$term$” का उल्लेख है।",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_keywords": {
+    "message": "इस फ़ोल्डर के कीवर्ड में “$term$” शामिल है।",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_path": {
+    "message": "यहाँ के अन्य बुकमार्क पथ “$path$” साझा करते हैं।",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
   }
 }

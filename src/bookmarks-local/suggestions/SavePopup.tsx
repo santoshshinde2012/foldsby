@@ -8,6 +8,7 @@ import { BRAND_TILE } from "../../tokens/scale";
 import { useMoveReview } from "../useMoveReview";
 import { SaveReview } from "./SaveReview";
 import { showLibrary } from "./toolbar";
+import { SaveCapture } from "../SaveCapture";
 
 export function SavePopup({
   data,
@@ -25,6 +26,7 @@ export function SavePopup({
       </header>
       {recovery}
       {canMove && <SaveReview data={data} popup onChange={onChange} />}
+      <SaveCapture data={data} onChange={refresh} />
       <footer className="space-y-3 border-t border-line pt-3">
         <p className="flex items-start gap-2 text-caption text-muted">
           <Icon name="shield" className="shrink-0" />

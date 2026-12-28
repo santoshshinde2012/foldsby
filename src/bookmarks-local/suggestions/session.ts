@@ -22,7 +22,7 @@ const Save = z
         id: identity,
         path: z.string(),
         name: z.string().min(1),
-        reason: z.enum(["learned", "site", "topic", "name"]),
+        reason: z.enum(["learned", "site", "topic", "name", "content", "path", "keywords"]),
         evidence: z.string(),
       })
       .strict()

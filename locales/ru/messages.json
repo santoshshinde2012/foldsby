@@ -19,7 +19,7 @@
     }
   },
   "bookmarks_assistant_duplicate_hint": {
-    "message": "Copies share a normalized URL; tracking parameters and some URL variants are ignored. Review the original URLs and folders before deleting. Undo restores the last deleted duplicate in this session."
+    "message": "Копии имеют нормализованный URL; параметры отслеживания и некоторые варианты игнорируются. Перед удалением проверьте исходные адреса и папки. Отмена восстанавливает последний дубликат, удалённый в этом сеансе."
   },
   "bookmarks_assistant_duplicates": {
     "message": "Проверить дубликаты"
@@ -341,7 +341,7 @@
     }
   },
   "bookmarks_save_topic": {
-    "message": "В других закладках этой папки упоминается «$topic$».",
+    "message": "Эта папка подходит к теме «$topic$».",
     "placeholders": {
       "topic": {
         "content": "$1"
@@ -349,7 +349,7 @@
     }
   },
   "bookmarks_search_hint": {
-    "message": "↓ — просмотр · Enter — открыть"
+    "message": "/ или Ctrl+K · ↓ листать · Enter открыть"
   },
   "bookmarks_search_label": {
     "message": "Поиск закладок"
@@ -790,7 +790,7 @@
     "message": "Просмотреть предложения по очистке"
   },
   "cleanup_intro": {
-    "message": "Review suggested folder cleanup, then apply the selected changes. Empty folders are removed only after confirmation."
+    "message": "Просмотрите предложенную очистку папок и примените выбранные изменения. Пустые папки удаляются только после подтверждения."
   },
   "cleanup_merge": {
     "message": "Похожие папки"
@@ -907,58 +907,58 @@
     "message": "Смежные темы"
   },
   "command_open_library": {
-    "message": "Open the Foldsby library"
+    "message": "Открыть библиотеку Foldsby"
   },
   "command_open_side_panel": {
-    "message": "Open the Foldsby side panel"
+    "message": "Открыть боковую панель Foldsby"
   },
   "bookmarks_tags": {
-    "message": "Tags"
+    "message": "Метки"
   },
   "bookmarks_tags_placeholder": {
-    "message": "Comma-separated tags"
+    "message": "Метки через запятую"
   },
   "bookmarks_backup_export": {
-    "message": "Export backup"
+    "message": "Экспорт резервной копии"
   },
   "bookmarks_backup_import": {
-    "message": "Import backup"
+    "message": "Импорт резервной копии"
   },
   "bookmarks_backup_failed": {
-    "message": "Could not export a backup."
+    "message": "Не удалось экспортировать резервную копию."
   },
   "bookmarks_backup_invalid": {
-    "message": "That file is not a valid Foldsby backup."
+    "message": "Этот файл не является допустимой резервной копией Foldsby."
   },
   "bookmarks_duplicate_undo": {
-    "message": "A duplicate bookmark was deleted."
+    "message": "Удалена повторяющаяся закладка."
   },
   "bookmarks_metadata_capture": {
-    "message": "Capture page descriptions when saving"
+    "message": "Сохранять описания страниц при сохранении"
   },
   "bookmarks_metadata_help": {
-    "message": "When enabled, Foldsby stores the page description and keywords from the saved tab. Article text is never read."
+    "message": "Если включено, Foldsby сохраняет описание страницы и ключевые слова открытой вкладки. Текст статьи никогда не читается."
   },
   "bookmarks_allow_site_access": {
-    "message": "Allow site access"
+    "message": "Разрешить доступ к сайтам"
   },
   "cleanup_select": {
-    "message": "Select"
+    "message": "Выбрать"
   },
   "cleanup_apply": {
-    "message": "Apply selected"
+    "message": "Применить выбранное"
   },
   "cleanup_confirm_apply": {
-    "message": "Confirm empty folder removal"
+    "message": "Подтвердить удаление пустых папок"
   },
   "cleanup_confirm_empty": {
-    "message": "This will remove empty folders. Confirm to continue."
+    "message": "Пустые папки будут удалены. Подтвердите, чтобы продолжить."
   },
   "bookmarks_backup_exported": {
-    "message": "Backup downloaded."
+    "message": "Резервная копия скачана."
   },
   "bookmarks_backup_imported": {
-    "message": "Backup imported."
+    "message": "Резервная копия импортирована."
   },
   "semantic_tab": {
     "message": "Предлагаемые темы"
@@ -989,5 +989,142 @@
   },
   "semantic_count": {
     "message": "Папки с предложенной темой"
+  },
+  "bookmarks_select_row": {
+    "message": "Выбрать $title$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_compact_menu": {
+    "message": "Меню библиотеки"
+  },
+  "bookmarks_sort_label": {
+    "message": "Сортировка"
+  },
+  "bookmarks_sort_relevance": {
+    "message": "Релевантность"
+  },
+  "bookmarks_sort_newest": {
+    "message": "Сначала новые"
+  },
+  "bookmarks_sort_oldest": {
+    "message": "Сначала старые"
+  },
+  "bookmarks_sort_az": {
+    "message": "А–Я"
+  },
+  "bookmarks_sort_domain": {
+    "message": "Домен"
+  },
+  "bookmarks_filter_untagged": {
+    "message": "Без меток"
+  },
+  "bookmarks_filter_older": {
+    "message": "Старше 6 месяцев"
+  },
+  "bookmarks_bulk_selected_one": {
+    "message": "Выбрано: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_bulk_selected_other": {
+    "message": "Выбрано: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_bulk_move": {
+    "message": "Переместить выбранные"
+  },
+  "bookmarks_bulk_tag": {
+    "message": "Добавить метку"
+  },
+  "bookmarks_bulk_delete": {
+    "message": "Удалить выбранные"
+  },
+  "bookmarks_bulk_clear": {
+    "message": "Снять выбор"
+  },
+  "bookmarks_bulk_undo": {
+    "message": "Выбранные закладки удалены."
+  },
+  "bookmarks_dupes_keep_oldest": {
+    "message": "Оставить самую старую"
+  },
+  "bookmarks_dupes_keep_organized": {
+    "message": "Оставить упорядоченную копию"
+  },
+  "bookmarks_backup_last": {
+    "message": "Последняя копия: $when$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_backup_never": {
+    "message": "Резервная копия ещё не экспортировалась."
+  },
+  "bookmarks_backup_confirm": {
+    "message": "Импорт резервной копии заменит заметки, метки, ключевые слова папок, правила размещения и описания страниц на этом устройстве."
+  },
+  "bookmarks_backup_confirm_apply": {
+    "message": "Заменить локальные данные"
+  },
+  "bookmarks_save_capture": {
+    "message": "Добавить заметку или метки"
+  },
+  "bookmarks_save_note": {
+    "message": "Почему вы сохранили эту страницу"
+  },
+  "bookmarks_save_capture_save": {
+    "message": "Сохранить заметку и метки"
+  },
+  "bookmarks_revoke_site_access": {
+    "message": "Отозвать доступ к сайтам"
+  },
+  "bookmarks_site_access_granted": {
+    "message": "Доступ к сайтам разрешён."
+  },
+  "bookmarks_site_access_revoked": {
+    "message": "Доступ к сайтам отозван."
+  },
+  "bookmarks_site_access_status_off": {
+    "message": "Доступ к сайтам выключен."
+  },
+  "bookmarks_backup_cancel": {
+    "message": "Отмена"
+  },
+  "bookmarks_save_content": {
+    "message": "Другие закладки здесь упоминают «$term$».",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_keywords": {
+    "message": "Ключевые слова этой папки включают «$term$».",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_path": {
+    "message": "Другие закладки здесь используют путь «$path$».",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
   }
 }

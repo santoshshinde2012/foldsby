@@ -18,6 +18,7 @@ import { captureSavedPageMetadata } from "./capture-metadata";
 import { registerOmnibox } from "./omnibox";
 import { registerCommands } from "./commands";
 import { loadLibrary } from "./library-data";
+import { invalidateLibraryQuery } from "./library-query";
 
 // Chrome owns Ctrl+D. Observe native saves and register listeners synchronously
 // on every MV3 wake. A page card never opens an extension popup on its own.
@@ -63,10 +64,37 @@ chrome.bookmarks.onImportEnded.addListener(() => {
   importing = false;
 });
 
+const SYNC_BURST_MS = 1000;
+const SYNC_BURST_COUNT = 8;
+const createdBurst: number[] = [];
+
+function isSyncBurst(node: chrome.bookmarks.BookmarkTreeNode): boolean {
+  const syncing = Boolean(
+    (node as chrome.bookmarks.BookmarkTreeNode & { syncing?: boolean }).syncing,
+  );
+  if (syncing) return true;
+  if (!node.url) return false;
+  const now = Date.now();
+  while (createdBurst.length && now - createdBurst[0]! > SYNC_BURST_MS) createdBurst.shift();
+  createdBurst.push(now);
+  return createdBurst.length >= SYNC_BURST_COUNT;
+}
+
 chrome.bookmarks.onCreated.addListener((_id, node) => {
   if (importing) return;
-  const request = ++revision;
+  invalidateLibraryQuery();
+  const burst = isSyncBurst(node);
   const when = Date.now();
+  if (burst) {
+    revision++;
+    handle(async () => {
+      await rememberSave(null);
+      const saved = fromCreation(node, when);
+      if (saved?.url) await captureSavedPageMetadata(saved.id, saved.url);
+    });
+    return;
+  }
+  const request = ++revision;
   handle(async () => {
     if (request !== revision || !(await suggestionsEnabled())) return;
     const saved = fromCreation(node, when);

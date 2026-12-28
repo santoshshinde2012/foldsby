@@ -5,6 +5,7 @@ import { contextualSingles, canReviewSingle, type ContextMove } from "./single-c
 import { groupSubjects, type SubjectGroup } from "./single-groups";
 import { suggestMerges } from "./cleanup-merges";
 import { suggestSingles } from "./cleanup-singles";
+import { suggestFolder } from "../suggestions/rank";
 
 // Cleanup suggestions stay separate from the folder editor. Applying them is
 // an explicit, confirmed action in CleanupReview.
@@ -73,6 +74,35 @@ async function planCleanup(
       families,
     ),
   );
+  // After the conservative cleanup passes, leftover singletons can still use
+  // the save ranker when the evidence is a path, keyword, or content match.
+  // Site votes stay with the cleanup matcher, which already excludes platforms.
+  const covered = new Set(
+    rows.flatMap((row) => [row.source, ...("companions" in row ? row.companions : [])]),
+  );
+  for (const source of fallback) {
+    if (reserved.has(source.folder.id) || covered.has(source.folder.id) || !source.page) continue;
+    const bookmark = data.bookmarks.find((item) => item.parentId === source.folder.id && item.url);
+    if (!bookmark) continue;
+    const suggestion = suggestFolder(bookmark, data, []);
+    if (
+      !suggestion ||
+      (suggestion.reason !== "path" &&
+        suggestion.reason !== "keywords" &&
+        suggestion.reason !== "content") ||
+      suggestion.destination.id === source.folder.id ||
+      reserved.has(suggestion.destination.id)
+    )
+      continue;
+    reserved.add(source.folder.id);
+    reserved.add(suggestion.destination.id);
+    rows.push({
+      kind: "single",
+      source: source.folder.id,
+      target: suggestion.destination.id,
+      reason: "topic",
+    });
+  }
   for (const { folder } of leaves) {
     if (!folder.count && !reserved.has(folder.id))
       rows.push({ kind: "empty", source: folder.id, reason: "vacant" });

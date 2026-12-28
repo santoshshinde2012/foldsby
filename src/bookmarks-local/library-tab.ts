@@ -4,9 +4,14 @@ export const LIBRARY_TAB_KEY = "bookmarks.libraryTabId";
 export interface LibraryTabHost {
   readTabId(): Promise<number | undefined>;
   writeTabId(id: number): Promise<void>;
-  getTab(
-    id: number,
-  ): Promise<{ id?: number | undefined; windowId?: number | undefined } | undefined>;
+  getTab(id: number): Promise<
+    | {
+        id?: number | undefined;
+        windowId?: number | undefined;
+        url?: string | undefined;
+      }
+    | undefined
+  >;
   focusTab(id: number, windowId?: number): Promise<void>;
   createTab(url: string): Promise<{ id?: number | undefined }>;
   libraryUrl(): string;
@@ -47,12 +52,16 @@ export function chromeLibraryTabHost(): LibraryTabHost {
   };
 }
 
+function isLibraryTab(url: string | undefined, libraryUrl: string): boolean {
+  return typeof url === "string" && url.startsWith(libraryUrl);
+}
+
 /** Reuse one library tab for the current browser session. */
 export async function showLibrary(host: LibraryTabHost = chromeLibraryTabHost()): Promise<void> {
   const existing = await host.readTabId();
   if (existing !== undefined) {
     const tab = await host.getTab(existing);
-    if (tab?.id !== undefined) {
+    if (tab?.id !== undefined && isLibraryTab(tab.url, host.libraryUrl())) {
       await host.focusTab(tab.id, tab.windowId);
       return;
     }

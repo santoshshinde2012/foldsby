@@ -24,18 +24,28 @@ export const LOGO_TILE = {
  *  figures are measured against the role each step plays (semantic.ts). */
 export const INK = {
   white: "#FFFFFF",
+  /** Dark primary text — ≥12:1 on every dark ground, including hover. */
+  25: "#F4F7FB",
   /** The light canvas — the brand's cream, exactly. */
   50: "#FAFAFA",
   /** The light raised step, the light tint and the light rail. */
   100: "#F5F5F5",
   200: "#E5E5E5",
   300: "#D4D4D4",
+  /** Dark secondary text — ≥7:1 on every dark ground, including hover. */
+  350: "#C5CEDA",
   400: "#A3A3A3",
+  /** Dark captions and placeholders — ≥4.5:1 on every dark ground. */
+  425: "#A8B2C1",
   /** In-between: dark `faint` — 4.99:1 on the dark raised step, 5.89:1 on the dark canvas. */
   450: "#8F8F8F",
   /** In-between: light `faint` — 5.13:1 on the light raised step, 5.35:1 on the canvas. */
   550: "#6A6A6A",
+  /** Light captions and placeholders — ≥4.5:1 on canvas, sidebar, and chips. */
+  575: "#5A6575",
   600: "#525252",
+  /** Light secondary text — ≥7:1 on canvas, sidebar, and chips. */
+  625: "#3A4556",
   700: "#404040",
 
   750: "#333333",
@@ -46,6 +56,8 @@ export const INK = {
   875: "#1A1A1A",
   /** The brand's ink: light-theme text, the logo tile, and the dark canvas. */
   900: "#0A0A0A",
+  /** Light primary text — ≥12:1 on canvas, sidebar, and chips. */
+  910: "#0F1115",
 
   925: "#141414",
   /** The deepest step — scrims behind a dialog. */
@@ -65,28 +77,33 @@ export const INK = {
  *  900 → card 875 → raised 850 → tint 800, each a clear but quiet step lighter
  *  (OKLCH lightness 0.178 / 0.201 / 0.222 / 0.256 / 0.288). */
 export const STONE = {
-  /** The light canvas — a soft off-white. */
+  /** The light canvas and card surface. */
   50: "#FFFFFF",
-  /** The light raised step, rail, tint and well. */
-  100: "#F7F7F7",
-  /** Light hairline and the third light surface. */
-  200: "#EBEBEB",
+  /** The light sidebar and panel. */
+  100: "#F7F8FA",
+  /** Light chips, secondary buttons, and quiet fills. */
+  150: "#EEF1F6",
+  /** Light hover and active control fill. */
+  175: "#E4E9F1",
+  /** Light hairline. */
+  200: "#E2E6ED",
   /** Light strong hairline. */
-  300: "#D6D6D6",
+  300: "#C5CDD8",
   /** Dark strong hairline. */
+  650: "#3E4858",
   700: "#3F3F3F",
-  /** Dark hairline and the third dark surface. */
-  750: "#2B2B2B",
-  /** Dark tint — the quiet tile behind an icon. */
-  800: "#262626",
-  /** Dark raised step. */
-  850: "#1F1F1F",
-  /** Dark card, panel and overlay surface. */
-  875: "#171717",
+  /** Dark hairline. */
+  750: "#2E3440",
+  /** Dark hover, active control, and icon tile. */
+  800: "#262B36",
+  /** Dark sidebar and panel. */
+  850: "#161920",
+  /** Dark card, input, chip, and overlay surface. */
+  875: "#1E222B",
 
   900: "#121212",
   /** The dark canvas. */
-  925: "#0E0E0E",
+  925: "#0F1115",
   /** Scrims behind a dialog, in both themes. */
   950: "#050505",
   /** Hairlines, washes and drops on LIGHT, always at an alpha — a neutral
@@ -125,9 +142,10 @@ export const CORAL = {
   700: "#B93A1B",
   /** In-between: the light link, hovered (a visible step darker). */
   800: "#9A3015",
-  /** The deep coral wash behind a chosen segment on graphite; coral 400 reads
-   *  on it at 6.6:1. */
-  950: "#3A1F18",
+  /** The warm wash behind a chosen segment on graphite. */
+  950: "#3D2A26",
+  /** Accent text on the dark segment wash. */
+  200: "#FFD0C2",
 } as const;
 
 /**

@@ -40,6 +40,7 @@ export function editBookmark(
       )
         throw new Error("No other reviewed copy remains");
       const undo = edit.copies.length ? await snapshotBookmarkForUndo(bookmark.id) : null;
+      if (edit.copies.length && !undo) throw new Error("Could not snapshot bookmark for undo");
       if (!(await removeBookmark(bookmark.id, bookmark)))
         throw new Error("Bookmark removal refused");
       if (undo) await rememberDeletedDuplicate(undo);

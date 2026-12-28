@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FOCUS } from "../../bookmarks/components";
 import { Icon } from "../../components/icons";
 import { Button } from "../../components/ui/Button";
@@ -6,7 +6,12 @@ import { formatNumber, t } from "../../i18n";
 import { learnedFolderNames } from "../../lib/bookmarks/db";
 import type { LibraryData } from "../library-data";
 import { reviewCleanup, type ReviewRow } from "./cleanup";
-import { applyCleanup, undoCleanup, type CleanupReceipt } from "./cleanup-apply";
+import {
+  applyCleanup,
+  readCleanupReceipt,
+  undoCleanup,
+  type CleanupReceipt,
+} from "./cleanup-apply";
 import { planCleanup } from "./cleanup-plan";
 import { useFolderScan } from "./useFolderScan";
 
@@ -26,23 +31,86 @@ export function CleanupReview({
   onChange: () => void;
 }) {
   const result = useFolderScan(snapshot, scan);
+  const [receipt, setReceipt] = useState<CleanupReceipt>();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    void readCleanupReceipt().then((saved) => {
+      if (saved) setReceipt(saved);
+    });
+  }, []);
+  async function undo() {
+    if (!receipt || busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      await undoCleanup(receipt);
+      setReceipt(undefined);
+      onChange();
+    } catch {
+      setError(t("folders_failed"));
+    } finally {
+      setBusy(false);
+    }
+  }
   if (!Array.isArray(result))
     return (
-      <p className="p-6 text-body text-muted" role="status">
-        {t(result === "failed" ? "organize_failed" : "organize_scanning")}
-      </p>
+      <div className="p-6">
+        <p className="text-body text-muted" role="status">
+          {t(result === "failed" ? "organize_failed" : "organize_scanning")}
+        </p>
+        {receipt && (
+          <div className="mt-4 flex justify-end">
+            <Button disabled={busy} onClick={() => void undo()}>
+              {t("bookmarks_toast_undo")}
+            </Button>
+          </div>
+        )}
+        {error && (
+          <p role="alert" className="mt-3 text-danger-ink">
+            {error}
+          </p>
+        )}
+      </div>
     );
-  return <Review data={snapshot} rows={result} onChange={onChange} />;
+  return (
+    <Review
+      data={snapshot}
+      rows={result}
+      onChange={onChange}
+      receipt={receipt}
+      setReceipt={setReceipt}
+      busy={busy}
+      setBusy={setBusy}
+      error={error}
+      setError={setError}
+      undo={undo}
+    />
+  );
 }
 
 function Review({
   data,
   rows,
   onChange,
+  receipt,
+  setReceipt,
+  busy,
+  setBusy,
+  error,
+  setError,
+  undo,
 }: {
   data: LibraryData;
   rows: ReviewRow[];
   onChange: () => void;
+  receipt: CleanupReceipt | undefined;
+  setReceipt: (receipt: CleanupReceipt | undefined) => void;
+  busy: boolean;
+  setBusy: (busy: boolean) => void;
+  error: string;
+  setError: (error: string) => void;
+  undo: () => Promise<void>;
 }) {
   const [limit, setLimit] = useState(pageSize);
   const [filter, setFilter] = useState("");
@@ -50,22 +118,26 @@ function Review({
     () => new Set(rows.filter((row) => row.kind !== "semantic").map((row) => row.source)),
   );
   const [confirmEmpty, setConfirmEmpty] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [receipt, setReceipt] = useState<CleanupReceipt>();
   const buckets = useMemo(() => {
     const folders = new Map(data.folders.map((f) => [f.id, f]));
-    const items = rows.map((row) => {
-      const first = folders.get(row.source)!;
+    const items = rows.flatMap((row) => {
+      const first = folders.get(row.source);
+      if (!first) return [];
       const sources = [
         first,
-        ...("companions" in row ? row.companions.map((id) => folders.get(id)!) : []),
+        ...("companions" in row
+          ? row.companions.flatMap((id) => {
+              const folder = folders.get(id);
+              return folder ? [folder] : [];
+            })
+          : []),
       ];
+      const parent = first.parentId ? folders.get(first.parentId) : undefined;
       const target =
         "name" in row
-          ? folders.get(first.parentId)!.path + " / " + row.name
+          ? (parent?.path ?? first.path) + " / " + row.name
           : "target" in row
-            ? folders.get(row.target)!.path
+            ? (folders.get(row.target)?.path ?? "")
             : "";
       const text = [
         ...sources.map((f) => f.path),
@@ -74,7 +146,7 @@ function Review({
       ]
         .join(" ")
         .toLocaleLowerCase();
-      return { row, sources, target, text };
+      return [{ row, sources, target, text }];
     });
     const parents = new Set(data.folders.map((f) => f.parentId));
     const used = new Set(
@@ -118,20 +190,6 @@ function Review({
       }
       setReceipt(await applyCleanup(plan.operations));
       setConfirmEmpty(false);
-      onChange();
-    } catch {
-      setError(t("folders_failed"));
-    } finally {
-      setBusy(false);
-    }
-  }
-  async function undo() {
-    if (!receipt || busy) return;
-    setBusy(true);
-    setError("");
-    try {
-      await undoCleanup(receipt);
-      setReceipt(undefined);
       onChange();
     } catch {
       setError(t("folders_failed"));

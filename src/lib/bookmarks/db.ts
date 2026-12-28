@@ -255,6 +255,25 @@ function inferredKeys(
  *             evidence and minting token rules from it would fill the ledger
  *             with noise.
  */
+/** Record that the user rejected a suggested folder for this page's keys. */
+export async function noteFilingMiss(
+  keys: readonly { scope: FilingRuleScope; key: string }[],
+  folderName: string,
+): Promise<void> {
+  if (!keys.length || !folderName) return;
+  const folder = normalizeFolderName(folderName);
+  await mutateRules((rows) => {
+    let changed = false;
+    for (const { scope, key } of keys) {
+      const row = rows.find((item) => item.scope === scope && item.key === key);
+      if (!row || normalizeFolderName(row.folderName) !== folder) continue;
+      row.misses += 1;
+      changed = true;
+    }
+    return changed ? rows : null;
+  });
+}
+
 export async function learnFiling(
   keys: readonly { scope: FilingRuleScope; key: string }[],
   folderName: string,

@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type JSX } from "react";
 import { ErrorState, FOCUS, FolderRail } from "../bookmarks/components";
-import { BrandMark } from "../components/ui/BrandMark";
 import { Icon } from "../components/icons";
 import { Button, IconButton } from "../components/ui/Button";
 import { ConfirmActions, useTwoStepConfirm } from "../components/ui/confirm";
@@ -13,8 +12,7 @@ import {
   setBookmarkKnowledge,
   type BookmarkKnowledgeReviewItem,
 } from "../lib/bookmarks/knowledge";
-import { parseTemporalQuery, searchBookmarks } from "../lib/bookmarks/search";
-import { BRAND_TILE } from "../tokens/scale";
+import { isSafeBookmarkUrl, parseTemporalQuery, searchBookmarks } from "../lib/bookmarks/search";
 import { BookmarkDialog, type ReviewTarget } from "./BookmarkDialog";
 import { useLibrary, type LibraryData } from "./library-data";
 import { useMoveReview } from "./useMoveReview";
@@ -25,7 +23,23 @@ import { editable } from "./folders/refactor";
 import { SaveReview } from "./suggestions/SaveReview";
 import { SavePopup } from "./suggestions/SavePopup";
 import { BackupPanel } from "./BackupPanel";
-import { readDeletedDuplicate, undoDeletedDuplicate } from "./duplicate-undo";
+import {
+  readBulkUndo,
+  readDeletedDuplicate,
+  undoBulkDelete,
+  undoDeletedDuplicate,
+} from "./duplicate-undo";
+import { LibraryHeader } from "./LibraryHeader";
+import { TagFilterBar } from "./TagFilterBar";
+import { DuplicateUndoBanner } from "./DuplicateUndoBanner";
+import { BulkActionBar } from "./BulkActionBar";
+import {
+  bulkAddTag,
+  bulkDeleteBookmarks,
+  bulkMoveBookmarks,
+  duplicateKeepIds,
+} from "./bulk-triage";
+import { isOlderThanSixMonths, sortBookmarks, type LibrarySort } from "./library-sort";
 
 const Settings = lazy(() =>
   import("./folders/Settings").then((module) => ({ default: module.Settings })),
@@ -103,6 +117,16 @@ function PausedNote({ item }: { item: BookmarkKnowledgeReviewItem }): JSX.Elemen
   );
 }
 
+function typingInField(target: EventTarget | null): boolean {
+  return (
+    target instanceof HTMLElement &&
+    (target.tagName === "INPUT" ||
+      target.tagName === "TEXTAREA" ||
+      target.tagName === "SELECT" ||
+      target.isContentEditable)
+  );
+}
+
 function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }): JSX.Element {
   const { pref, setPref } = useTheme();
   const [view, setView] = useState<View>("library");
@@ -112,15 +136,25 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
   const [target, setTarget] = useState<ReviewTarget | null>(null);
   const [tag, setTag] = useState<string | null>(null);
   const [duplicateUndo, setDuplicateUndo] = useState(false);
+  const [bulkUndo, setBulkUndo] = useState(false);
+  const [selected, setSelected] = useState<ReadonlySet<string>>(() => new Set());
+  const [focusedId, setFocusedId] = useState<string | null>(null);
+  const [sort, setSort] = useState<LibrarySort>("relevance");
+  const [untagged, setUntagged] = useState(false);
+  const [older, setOlder] = useState(false);
+  const [drawer, setDrawer] = useState(false);
+  const [compact, setCompact] = useState(() => window.innerWidth < 768);
   const { recovery, canMove, onChange, pendingId, feedback } = useMoveReview(data, refresh);
   const results = useRef<HTMLDivElement>(null);
   const search = useRef<HTMLInputElement>(null);
   const folder = data.folders.find((f) => f.id === scopeId);
   const scoped = useMemo(() => bookmarksInScope(data, scopeId), [data, scopeId]);
-  const scope = useMemo(
-    () => (tag ? scoped.filter((bookmark) => bookmark.tags?.includes(tag)) : scoped),
-    [scoped, tag],
-  );
+  const scope = useMemo(() => {
+    let rows = tag ? scoped.filter((bookmark) => bookmark.tags?.includes(tag)) : scoped;
+    if (untagged) rows = rows.filter((bookmark) => !bookmark.tags?.length);
+    if (older) rows = rows.filter((bookmark) => isOlderThanSixMonths(bookmark.dateAdded));
+    return rows;
+  }, [scoped, tag, untagged, older]);
   const tags = useMemo(
     () => [...new Set(data.bookmarks.flatMap((bookmark) => bookmark.tags ?? []))].sort(),
     [data.bookmarks],
@@ -138,8 +172,18 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
             proposal,
           }));
     const items = view === "notes" ? scope.filter((bm) => bm.note) : scope;
-    return searchBookmarks(items, query).map(({ bm }) => ({ key: bm.id, members: [bm] }));
-  }, [scope, query, view, duplicates, filing]);
+    const ranked = query.trim()
+      ? searchBookmarks(items, query).map(({ bm }) => bm)
+      : sortBookmarks(items, sort === "relevance" ? "newest" : sort, false);
+    const ordered =
+      query.trim() && sort !== "relevance" ? sortBookmarks(ranked, sort, true) : ranked;
+    return ordered.map((bm) => ({ key: bm.id, members: [bm] }));
+  }, [scope, query, view, duplicates, filing, sort]);
+  const visibleBookmarks = useMemo(() => groups.flatMap((group) => group.members), [groups]);
+  const selectedBookmarks = useMemo(
+    () => visibleBookmarks.filter((bookmark) => selected.has(bookmark.id)),
+    [visibleBookmarks, selected],
+  );
   const suggestions = useMemo(() => {
     if (view !== "library" || query.trim()) return [];
     return suggestedSearches(
@@ -150,13 +194,21 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
   const range = parseTemporalQuery(query.trim(), Date.now()).range;
   const changeView = (next: View) => {
     setView(next);
+    setSelected(new Set());
+    setFocusedId(null);
   };
   const changeFolder = (id: string | null) => {
     setScopeId(id);
   };
   useEffect(() => {
+    const onResize = () => setCompact(window.innerWidth < 768);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+  useEffect(() => {
     const read = () => {
       void readDeletedDuplicate().then((record) => setDuplicateUndo(!!record));
+      void readBulkUndo().then((records) => setBulkUndo(!!records?.length));
     };
     chrome.storage.session.onChanged.addListener(read);
     read();
@@ -167,6 +219,66 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
       setScopeId(null);
     }
   }, [scopeId, folder]);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey) {
+        if (event.key.toLowerCase() === "k") {
+          event.preventDefault();
+          search.current?.focus();
+        }
+        return;
+      }
+      if (event.key === "/" && !typingInField(event.target)) {
+        event.preventDefault();
+        search.current?.focus();
+        return;
+      }
+      if (event.key === "Escape") {
+        if (drawer) {
+          setDrawer(false);
+          return;
+        }
+        if (selected.size) {
+          setSelected(new Set());
+          return;
+        }
+      }
+      if (typingInField(event.target) && event.target !== results.current) return;
+      const ids = visibleBookmarks.map((bookmark) => bookmark.id);
+      if (!ids.length) return;
+      const index = focusedId ? ids.indexOf(focusedId) : -1;
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        if (typingInField(event.target) && !(event.target instanceof HTMLAnchorElement)) return;
+        event.preventDefault();
+        const next =
+          event.key === "ArrowDown"
+            ? Math.min(ids.length - 1, Math.max(0, index + 1))
+            : Math.max(0, index - 1);
+        setFocusedId(ids[next] ?? null);
+        return;
+      }
+      const current = visibleBookmarks.find((bookmark) => bookmark.id === focusedId);
+      if (!current) return;
+      if (event.key === "Enter" && isSafeBookmarkUrl(current.url)) {
+        event.preventDefault();
+        window.open(current.url, "_blank", "noopener,noreferrer");
+      }
+      if (typingInField(event.target)) return;
+      if (event.key === "m")
+        setTarget({
+          bookmark: current,
+          kind: "move",
+          folders: data.folders.filter((dest) => {
+            const source = data.folders.find((folder) => folder.id === current.parentId);
+            return source ? dest.id !== source.id : false;
+          }),
+        });
+      if (event.key === "t") setTarget({ bookmark: current, kind: "tags" });
+      if (event.key === "n") setTarget({ bookmark: current, kind: "note" });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [visibleBookmarks, focusedId, data.folders, drawer, selected.size]);
 
   const views = [
     ["library", "search", t("bookmarks_assistant_find")],
@@ -184,47 +296,97 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
       ? t("bookmarks_assistant_filing_hint")
       : null;
   const showPaused = view === "notes" && data.paused.length > 0;
+  const resetKey = `${view}|${query}|${scopeId}|${tag}|${untagged}|${older}|${sort}`;
+
+  const nav = (
+    <nav aria-label={t("bookmarks_assistant_title")} className="grid grid-cols-1 gap-1">
+      {views.map(([id, icon, label]) => (
+        <button
+          key={id}
+          type="button"
+          aria-current={view === id ? "page" : undefined}
+          onClick={() => changeView(id)}
+          className={`flex min-w-0 items-center gap-2.5 rounded-xl p-2.5 text-start text-body font-medium transition-colors ${FOCUS} ${view === id ? "bg-segment-on text-segment-on-ink" : "text-muted hover:bg-control hover:text-ink"}`}
+        >
+          <Icon className="shrink-0" name={icon} />
+          <span className="min-w-0 truncate">{label}</span>
+          {id === "notes" && data.paused.length > 0 && (
+            <Icon className="ms-auto shrink-0" name="alert-triangle" />
+          )}
+        </button>
+      ))}
+    </nav>
+  );
+
+  const tools = (
+    <div className="space-y-3 border-t border-line px-2 pt-4">
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        className={`flex w-full items-center gap-2.5 rounded-xl border border-line bg-chip px-3 py-2.5 text-body font-medium hover:border-line-strong hover:bg-control ${FOCUS}`}
+        onClick={() => setSettings(true)}
+      >
+        <Icon name="settings" />
+        {t("popup_tile_settings_title")}
+        <Icon name="chevron-right" className="ms-auto text-muted" />
+      </button>
+      <BackupPanel onChange={refresh} />
+      <div className="space-y-3">
+        <div className="flex items-center gap-2 text-caption text-muted">
+          <Icon name="shield" className="shrink-0" />
+          {t("bookmarks_local_privacy")}
+        </div>
+        <label className="flex items-center justify-between gap-2 text-caption text-muted">
+          {t("options_theme_label")}
+          <select
+            className={`rounded-lg border border-line bg-surface px-2 py-1 text-ink ${FOCUS}`}
+            value={pref}
+            onChange={(event) => {
+              const next = event.target.value;
+              if (next === "system" || next === "light" || next === "dark") setPref(next);
+            }}
+          >
+            <option value="system">{t("options_theme_auto")}</option>
+            <option value="light">{t("options_theme_light")}</option>
+            <option value="dark">{t("options_theme_dark")}</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  );
+
   return (
     <div className="mx-auto min-h-screen max-w-7xl md:flex">
-      <aside className="flex flex-col gap-5 border-line bg-raised px-4 py-5 md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0 md:border-e lg:w-72 lg:px-5 lg:py-7">
-        <header className="flex items-center gap-3 px-2">
-          <span
-            aria-hidden="true"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tile"
-          >
-            <BrandMark size={BRAND_TILE.md.mark} />
-          </span>
-          <div>
-            <h1 className="text-heading font-semibold tracking-tight">
-              {t("bookmarks_local_brand")}
-            </h1>
-            <p className="text-caption text-muted">
-              {tp("bookmarks_header_status", data.bookmarks.length)}
-            </p>
-          </div>
-        </header>
-        <nav
-          aria-label={t("bookmarks_assistant_title")}
-          className="grid grid-cols-2 gap-1 md:grid-cols-1"
+      {compact && drawer && (
+        <button
+          type="button"
+          aria-label={t("options_bookmarks_close_button")}
+          className="fixed inset-0 z-40 bg-scrim/60 md:hidden"
+          onClick={() => setDrawer(false)}
+        />
+      )}
+      <aside
+        className={`${
+          compact
+            ? drawer
+              ? "fixed inset-y-0 start-0 z-50 flex w-[min(20rem,88vw)] overflow-y-auto shadow-float md:static md:z-auto md:w-64 md:shadow-none lg:w-72"
+              : "hidden md:flex"
+            : "flex"
+        } flex-col gap-5 border-line bg-raised px-4 py-5 md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0 md:border-e lg:w-72 lg:px-5 lg:py-7`}
+      >
+        {!compact && (
+          <LibraryHeader
+            count={data.bookmarks.length}
+            compact={false}
+            drawerOpen={drawer}
+            onToggleDrawer={() => setDrawer((open) => !open)}
+          />
+        )}
+        {nav}
+        <div
+          className={`min-h-0 flex-1 overflow-y-auto p-1 ${compact ? "block" : "hidden md:block"}`}
         >
-          {views.map(([id, icon, label]) => (
-            <button
-              key={id}
-              type="button"
-              aria-current={view === id ? "page" : undefined}
-              onClick={() => changeView(id)}
-              className={`flex min-w-0 items-center gap-2.5 rounded-xl p-2.5 text-start text-body font-medium transition-colors ${FOCUS} ${view === id ? "bg-segment-on text-segment-on-ink" : "text-muted hover:bg-surface hover:text-ink"}`}
-            >
-              <Icon className="shrink-0" name={icon} />
-              <span>{label}</span>
-              {id === "notes" && data.paused.length > 0 && (
-                <Icon className="ms-auto shrink-0" name="alert-triangle" />
-              )}
-            </button>
-          ))}
-        </nav>
-        <div className="hidden min-h-0 flex-1 overflow-y-auto p-1 md:block">
-          <h2 className="mb-2 px-2 text-micro font-semibold uppercase tracking-wide text-faint">
+          <h2 className="mb-2 px-2 text-micro font-semibold uppercase tracking-wide text-muted">
             {t("bookmarks_folders_nav_label")}
           </h2>
           <FolderRail
@@ -234,53 +396,43 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
             onSelect={changeFolder}
           />
         </div>
-        <div className="space-y-3 border-t border-line px-2 pt-4">
-          <button
-            type="button"
-            aria-haspopup="dialog"
-            className={`flex w-full items-center gap-2.5 rounded-xl border border-line bg-canvas px-3 py-2.5 text-body font-medium hover:border-line-strong ${FOCUS}`}
-            onClick={() => setSettings(true)}
-          >
-            <Icon name="settings" />
-            {t("popup_tile_settings_title")}
-            <Icon name="chevron-right" className="ms-auto text-muted" />
-          </button>
-          <BackupPanel onChange={refresh} />
-          <div className="space-y-3">
-            <div className="flex items-center gap-2 text-caption text-muted">
-              <Icon name="shield" className="shrink-0" />
-              {t("bookmarks_local_privacy")}
-            </div>
-            <label className="flex items-center justify-between gap-2 text-caption text-muted">
-              {t("options_theme_label")}
-              <select
-                className={`rounded-lg border border-line bg-surface px-2 py-1 text-ink ${FOCUS}`}
-                value={pref}
-                onChange={(event) => {
-                  const next = event.target.value;
-                  if (next === "system" || next === "light" || next === "dark") setPref(next);
-                }}
-              >
-                <option value="system">{t("options_theme_auto")}</option>
-                <option value="light">{t("options_theme_light")}</option>
-                <option value="dark">{t("options_theme_dark")}</option>
-              </select>
-            </label>
-          </div>
-        </div>
+        {tools}
       </aside>
-      <main className="min-w-0 flex-1 px-4 pb-12 pt-5 sm:px-6 lg:px-10 lg:pt-7">
+      <main className="min-w-0 flex-1 px-3 pb-16 pt-3 sm:px-6 sm:pt-5 lg:px-10 lg:pt-7">
+        {compact && (
+          <div className="mb-3">
+            <LibraryHeader
+              count={data.bookmarks.length}
+              compact
+              drawerOpen={drawer}
+              onToggleDrawer={() => setDrawer((open) => !open)}
+            >
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                aria-label={t("popup_tile_settings_title")}
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-chip hover:border-line-strong hover:bg-control ${FOCUS}`}
+                onClick={() => setSettings(true)}
+              >
+                <Icon name="settings" />
+              </button>
+            </LibraryHeader>
+          </div>
+        )}
         <Search
           inputRef={search}
           query={query}
           onQuery={(next) => {
             setQuery(next);
+            setFocusedId(null);
           }}
           onBrowse={(open) => {
-            const first = results.current?.querySelector("article")?.querySelector("a");
+            const first = visibleBookmarks[0];
+            const link = results.current?.querySelector("article")?.querySelector("a");
             if (!first) return;
-            if (open) window.open(first.href, "_blank", "noopener,noreferrer");
-            else first.focus();
+            setFocusedId(first.id);
+            if (open && link) window.open(link.href, "_blank", "noopener,noreferrer");
+            else link?.focus();
           }}
         />
         <select
@@ -296,39 +448,123 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
             </option>
           ))}
         </select>
-        {tags.length > 0 && (
-          <section aria-label={t("bookmarks_tags")} className="mt-3 flex flex-wrap gap-2">
-            {tags.map((item) => (
-              <Button
-                key={item}
-                size="sm"
-                variant={tag === item ? "primary" : "secondary"}
-                onClick={() => setTag(tag === item ? null : item)}
-              >
-                {item}
-              </Button>
-            ))}
-          </section>
-        )}
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <label className="flex min-w-0 items-center gap-2 text-caption text-muted">
+            {t("bookmarks_sort_label")}
+            <select
+              aria-label={t("bookmarks_sort_label")}
+              className={`max-w-full rounded-lg border border-line bg-surface px-2 py-1 text-ink ${FOCUS}`}
+              value={sort}
+              onChange={(event) => setSort(event.target.value as LibrarySort)}
+            >
+              <option value="relevance">{t("bookmarks_sort_relevance")}</option>
+              <option value="newest">{t("bookmarks_sort_newest")}</option>
+              <option value="oldest">{t("bookmarks_sort_oldest")}</option>
+              <option value="az">{t("bookmarks_sort_az")}</option>
+              <option value="domain">{t("bookmarks_sort_domain")}</option>
+            </select>
+          </label>
+          <Button
+            size="sm"
+            className="max-w-full whitespace-normal"
+            variant={untagged ? "primary" : "secondary"}
+            onClick={() => setUntagged((value) => !value)}
+          >
+            {t("bookmarks_filter_untagged")}
+          </Button>
+          <Button
+            size="sm"
+            className="max-w-full whitespace-normal"
+            variant={older ? "primary" : "secondary"}
+            onClick={() => setOlder((value) => !value)}
+          >
+            {t("bookmarks_filter_older")}
+          </Button>
+        </div>
+        <TagFilterBar tags={tags} tag={tag} onTag={setTag} />
         {duplicateUndo && (
-          <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-line bg-raised p-3">
-            <p className="min-w-0 flex-auto text-body">{t("bookmarks_duplicate_undo")}</p>
+          <DuplicateUndoBanner
+            message={t("bookmarks_duplicate_undo")}
+            onUndo={() =>
+              void undoDeletedDuplicate()
+                .then((restored) => {
+                  if (!restored) return;
+                  setDuplicateUndo(false);
+                  refresh();
+                })
+                .catch(() => undefined)
+            }
+          />
+        )}
+        {bulkUndo && (
+          <DuplicateUndoBanner
+            message={t("bookmarks_bulk_undo")}
+            onUndo={() =>
+              void undoBulkDelete()
+                .then((restored) => {
+                  if (!restored) return;
+                  setBulkUndo(false);
+                  refresh();
+                })
+                .catch(() => undefined)
+            }
+          />
+        )}
+        <BulkActionBar
+          count={selectedBookmarks.length}
+          folders={data.folders.filter((item) => !item.unmodifiable && !item.untitled)}
+          onMove={(folderId) =>
+            void bulkMoveBookmarks(selectedBookmarks, folderId)
+              .then(() => {
+                setSelected(new Set());
+                refresh();
+              })
+              .catch(() => undefined)
+          }
+          onTag={(value) =>
+            void bulkAddTag(selectedBookmarks, value)
+              .then(() => {
+                setSelected(new Set());
+                refresh();
+              })
+              .catch(() => undefined)
+          }
+          onDelete={() =>
+            void bulkDeleteBookmarks(selectedBookmarks)
+              .then(() => {
+                setSelected(new Set());
+                refresh();
+              })
+              .catch(() => undefined)
+          }
+          onClear={() => setSelected(new Set())}
+        />
+        {view === "duplicates" && duplicates?.groups.length ? (
+          <div className="mt-3 flex flex-wrap gap-2">
             <Button
               size="sm"
-              onClick={() =>
-                void undoDeletedDuplicate()
-                  .then((restored) => {
-                    if (!restored) return;
-                    setDuplicateUndo(false);
-                    refresh();
-                  })
-                  .catch(() => undefined)
-              }
+              onClick={() => {
+                const { remove } = duplicateKeepIds(duplicates.groups, "oldest", data.folders);
+                void bulkDeleteBookmarks(remove)
+                  .then(refresh)
+                  .catch(() => undefined);
+              }}
             >
-              {t("bookmarks_toast_undo")}
+              {t("bookmarks_dupes_keep_oldest")}
+            </Button>
+            <Button
+              size="sm"
+              onClick={() => {
+                const { remove } = duplicateKeepIds(duplicates.groups, "organized", data.folders);
+                void bulkDeleteBookmarks(remove)
+                  .then(refresh)
+                  .catch(() => undefined);
+              }}
+            >
+              {t("bookmarks_dupes_keep_organized")}
             </Button>
           </div>
-        )}
+        ) : null}
         {suggestions.length > 0 && (
           <section
             aria-label={t("bookmarks_local_suggestions")}
@@ -459,6 +695,17 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
               canMove={canMove}
               pendingId={pendingId}
               onReview={setTarget}
+              selected={selected}
+              onToggle={(id) =>
+                setSelected((current) => {
+                  const next = new Set(current);
+                  if (next.has(id)) next.delete(id);
+                  else next.add(id);
+                  return next;
+                })
+              }
+              focusedId={focusedId}
+              resetKey={resetKey}
             />
           ) : (
             !showPaused &&

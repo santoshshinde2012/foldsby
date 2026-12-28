@@ -1,4 +1,4 @@
-import { learnFiling } from "../../lib/bookmarks/db";
+import { learnFiling, noteFilingMiss } from "../../lib/bookmarks/db";
 import { getManagerData, type ManagerFolder } from "../../lib/bookmarks/manager";
 import { withBookmarkOperation } from "../../lib/bookmarks/operation-lock";
 import {
@@ -75,4 +75,13 @@ export async function learnChoice(
     await learnFiling(keys, target.name, Date.now(), true);
     return true;
   });
+}
+
+export async function missChoice(bookmark: ManagerBookmark, folderName: string): Promise<void> {
+  if (!eligibleSaveUrl(bookmark.url) || !folderName.trim()) return;
+  const title = suggestionTitle(bookmark.title);
+  const keys = filingKeysFor(deriveBookmarkContext(title, bookmark.url)).filter(
+    ({ key }) => FilingRuleSchema.shape.key.safeParse(key).success,
+  );
+  if (keys.length) await noteFilingMiss(keys, folderName);
 }

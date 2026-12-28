@@ -110,7 +110,7 @@ export function SuggestionReview({ snapshot, rows, keys, skipped, change, paths,
                     return (
                       <label
                         key={key}
-                        className="flex cursor-pointer items-start gap-3 px-4 py-2 hover:bg-raised focus-within:bg-raised"
+                        className="flex cursor-pointer items-start gap-3 px-4 py-2 hover:bg-control focus-within:bg-control"
                       >
                         <input
                           type="checkbox"

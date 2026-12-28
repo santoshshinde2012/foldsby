@@ -19,7 +19,7 @@
     }
   },
   "bookmarks_assistant_duplicate_hint": {
-    "message": "Copies share a normalized URL; tracking parameters and some URL variants are ignored. Review the original URLs and folders before deleting. Undo restores the last deleted duplicate in this session."
+    "message": "副本共用正規化後的網址；追蹤參數和部分網址差異會被忽略。刪除前請核對原始網址和資料夾。復原可還原本工作階段中最後刪除的重複項目。"
   },
   "bookmarks_assistant_duplicates": {
     "message": "審核重複項目"
@@ -293,7 +293,7 @@
     }
   },
   "bookmarks_save_topic": {
-    "message": "這個資料夾中的其他書籤也提到「$topic$」。",
+    "message": "這個資料夾符合主題「$topic$」。",
     "placeholders": {
       "topic": {
         "content": "$1"
@@ -301,7 +301,7 @@
     }
   },
   "bookmarks_search_hint": {
-    "message": "按 ↓ 瀏覽 · 按 Enter 開啟"
+    "message": "/ 或 Ctrl+K · ↓ 瀏覽 · Enter 開啟"
   },
   "bookmarks_search_label": {
     "message": "搜尋書籤"
@@ -742,7 +742,7 @@
     "message": "查看清理建議"
   },
   "cleanup_intro": {
-    "message": "Review suggested folder cleanup, then apply the selected changes. Empty folders are removed only after confirmation."
+    "message": "先查看建議的資料夾清理，再套用所選變更。空白資料夾僅在確認後才會刪除。"
   },
   "cleanup_merge": {
     "message": "相似的資料夾"
@@ -859,58 +859,58 @@
     "message": "相關主題"
   },
   "command_open_library": {
-    "message": "Open the Foldsby library"
+    "message": "開啟 Foldsby 書庫"
   },
   "command_open_side_panel": {
-    "message": "Open the Foldsby side panel"
+    "message": "開啟 Foldsby 側邊欄"
   },
   "bookmarks_tags": {
-    "message": "Tags"
+    "message": "標籤"
   },
   "bookmarks_tags_placeholder": {
-    "message": "Comma-separated tags"
+    "message": "以逗號分隔的標籤"
   },
   "bookmarks_backup_export": {
-    "message": "Export backup"
+    "message": "匯出備份"
   },
   "bookmarks_backup_import": {
-    "message": "Import backup"
+    "message": "匯入備份"
   },
   "bookmarks_backup_failed": {
-    "message": "Could not export a backup."
+    "message": "無法匯出備份。"
   },
   "bookmarks_backup_invalid": {
-    "message": "That file is not a valid Foldsby backup."
+    "message": "該檔案不是有效的 Foldsby 備份。"
   },
   "bookmarks_duplicate_undo": {
-    "message": "A duplicate bookmark was deleted."
+    "message": "已刪除一個重複書籤。"
   },
   "bookmarks_metadata_capture": {
-    "message": "Capture page descriptions when saving"
+    "message": "儲存時擷取頁面描述"
   },
   "bookmarks_metadata_help": {
-    "message": "When enabled, Foldsby stores the page description and keywords from the saved tab. Article text is never read."
+    "message": "啟用後，Foldsby 會保存已存分頁的頁面描述和關鍵字。不會讀取文章正文。"
   },
   "bookmarks_allow_site_access": {
-    "message": "Allow site access"
+    "message": "允許存取網站"
   },
   "cleanup_select": {
-    "message": "Select"
+    "message": "選擇"
   },
   "cleanup_apply": {
-    "message": "Apply selected"
+    "message": "套用所選"
   },
   "cleanup_confirm_apply": {
-    "message": "Confirm empty folder removal"
+    "message": "確認刪除空白資料夾"
   },
   "cleanup_confirm_empty": {
-    "message": "This will remove empty folders. Confirm to continue."
+    "message": "這將刪除空白資料夾。請確認後繼續。"
   },
   "bookmarks_backup_exported": {
-    "message": "Backup downloaded."
+    "message": "備份已下載。"
   },
   "bookmarks_backup_imported": {
-    "message": "Backup imported."
+    "message": "備份已匯入。"
   },
   "semantic_tab": {
     "message": "建議主題"
@@ -941,5 +941,134 @@
   },
   "semantic_count": {
     "message": "有主題建議的資料夾"
+  },
+  "bookmarks_select_row": {
+    "message": "選擇 $title$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_compact_menu": {
+    "message": "書庫選單"
+  },
+  "bookmarks_sort_label": {
+    "message": "排序"
+  },
+  "bookmarks_sort_relevance": {
+    "message": "相關度"
+  },
+  "bookmarks_sort_newest": {
+    "message": "最新"
+  },
+  "bookmarks_sort_oldest": {
+    "message": "最舊"
+  },
+  "bookmarks_sort_az": {
+    "message": "依字母"
+  },
+  "bookmarks_sort_domain": {
+    "message": "網域"
+  },
+  "bookmarks_filter_untagged": {
+    "message": "無標籤"
+  },
+  "bookmarks_filter_older": {
+    "message": "超過 6 個月"
+  },
+  "bookmarks_bulk_selected_other": {
+    "message": "已選 $count$ 項",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_bulk_move": {
+    "message": "移動所選"
+  },
+  "bookmarks_bulk_tag": {
+    "message": "新增標籤"
+  },
+  "bookmarks_bulk_delete": {
+    "message": "刪除所選"
+  },
+  "bookmarks_bulk_clear": {
+    "message": "清除選取"
+  },
+  "bookmarks_bulk_undo": {
+    "message": "已刪除所選書籤。"
+  },
+  "bookmarks_dupes_keep_oldest": {
+    "message": "保留最早的副本"
+  },
+  "bookmarks_dupes_keep_organized": {
+    "message": "保留已整理的副本"
+  },
+  "bookmarks_backup_last": {
+    "message": "上次備份：$when$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_backup_never": {
+    "message": "尚未匯出備份。"
+  },
+  "bookmarks_backup_confirm": {
+    "message": "匯入備份會取代此裝置上儲存的筆記、標籤、資料夾關鍵字、歸檔規則和頁面描述。"
+  },
+  "bookmarks_backup_confirm_apply": {
+    "message": "取代本機資料"
+  },
+  "bookmarks_save_capture": {
+    "message": "新增筆記或標籤"
+  },
+  "bookmarks_save_note": {
+    "message": "儲存此頁的原因"
+  },
+  "bookmarks_save_capture_save": {
+    "message": "儲存筆記和標籤"
+  },
+  "bookmarks_revoke_site_access": {
+    "message": "撤銷網站存取權"
+  },
+  "bookmarks_site_access_granted": {
+    "message": "已允許存取網站。"
+  },
+  "bookmarks_site_access_revoked": {
+    "message": "已撤銷網站存取權。"
+  },
+  "bookmarks_site_access_status_off": {
+    "message": "網站存取已關閉。"
+  },
+  "bookmarks_backup_cancel": {
+    "message": "取消"
+  },
+  "bookmarks_save_content": {
+    "message": "此資料夾中的其他書籤提到了「$term$」。",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_keywords": {
+    "message": "此資料夾的關鍵字包含「$term$」。",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_path": {
+    "message": "此資料夾中的其他書籤共用路徑「$path$」。",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
   }
 }

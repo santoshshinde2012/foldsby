@@ -263,6 +263,22 @@
   "bookmarks_save_keep": {
     "message": "Keep here"
   },
+  "bookmarks_save_content": {
+    "message": "Other bookmarks here mention “$term$”.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_keywords": {
+    "message": "This folder’s keywords include “$term$”.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
   "bookmarks_save_learned": {
     "message": "Based on your previous choices."
   },
@@ -285,6 +301,14 @@
   },
   "bookmarks_save_name": {
     "message": "The folder name matches this page."
+  },
+  "bookmarks_save_path": {
+    "message": "Other bookmarks here share the path “$path$”.",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
   },
   "bookmarks_save_replace_undo": {
     "message": "Keep my previous move and replace its Undo."
@@ -309,7 +333,7 @@
     }
   },
   "bookmarks_save_topic": {
-    "message": "Other bookmarks here mention “$topic$”.",
+    "message": "This folder fits the topic “$topic$”.",
     "placeholders": {
       "topic": {
         "content": "$1"
@@ -317,7 +341,7 @@
     }
   },
   "bookmarks_search_hint": {
-    "message": "↓ to browse · Enter to open"
+    "message": "/ or Ctrl+K · ↓ to browse · Enter to open"
   },
   "bookmarks_search_label": {
     "message": "Search bookmarks"
@@ -957,5 +981,118 @@
   },
   "semantic_count": {
     "message": "Folders with a suggested topic"
+  },
+  "bookmarks_select_row": {
+    "message": "Select $title$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_compact_menu": {
+    "message": "Library menu"
+  },
+  "bookmarks_sort_label": {
+    "message": "Sort"
+  },
+  "bookmarks_sort_relevance": {
+    "message": "Relevance"
+  },
+  "bookmarks_sort_newest": {
+    "message": "Newest"
+  },
+  "bookmarks_sort_oldest": {
+    "message": "Oldest"
+  },
+  "bookmarks_sort_az": {
+    "message": "A–Z"
+  },
+  "bookmarks_sort_domain": {
+    "message": "Domain"
+  },
+  "bookmarks_filter_untagged": {
+    "message": "Untagged"
+  },
+  "bookmarks_filter_older": {
+    "message": "Older than 6 months"
+  },
+  "bookmarks_bulk_selected_one": {
+    "message": "$count$ selected",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_bulk_selected_other": {
+    "message": "$count$ selected",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_bulk_move": {
+    "message": "Move selected"
+  },
+  "bookmarks_bulk_tag": {
+    "message": "Add tag"
+  },
+  "bookmarks_bulk_delete": {
+    "message": "Delete selected"
+  },
+  "bookmarks_bulk_clear": {
+    "message": "Clear selection"
+  },
+  "bookmarks_bulk_undo": {
+    "message": "Selected bookmarks were deleted."
+  },
+  "bookmarks_dupes_keep_oldest": {
+    "message": "Keep oldest"
+  },
+  "bookmarks_dupes_keep_organized": {
+    "message": "Keep organized copy"
+  },
+  "bookmarks_backup_last": {
+    "message": "Last backup: $when$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_backup_never": {
+    "message": "No backup exported yet."
+  },
+  "bookmarks_backup_confirm": {
+    "message": "Importing a backup replaces notes, tags, folder keywords, filing rules and page descriptions stored on this device."
+  },
+  "bookmarks_backup_confirm_apply": {
+    "message": "Replace local data"
+  },
+  "bookmarks_save_capture": {
+    "message": "Add a note or tags"
+  },
+  "bookmarks_save_note": {
+    "message": "Why you saved this page"
+  },
+  "bookmarks_save_capture_save": {
+    "message": "Save note and tags"
+  },
+  "bookmarks_revoke_site_access": {
+    "message": "Revoke site access"
+  },
+  "bookmarks_site_access_granted": {
+    "message": "Site access is allowed."
+  },
+  "bookmarks_site_access_revoked": {
+    "message": "Site access was revoked."
+  },
+  "bookmarks_site_access_status_off": {
+    "message": "Site access is off."
+  },
+  "bookmarks_backup_cancel": {
+    "message": "Cancel"
   }
 }

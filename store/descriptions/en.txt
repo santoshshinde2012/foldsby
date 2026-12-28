@@ -23,3 +23,5 @@ Your data stays in your browser
 Foldsby asks before reading your bookmark library. It uses bookmark titles, URLs, folders and dates to find matches, and checks the active page address after a save to show the card on the right page. Notes, folder keywords and learned preferences are encrypted locally. No account, analytics or remote service is required. Search and folder suggestions work offline.
 
 Chrome can sync your bookmarks independently. Opening a link visits its destination.
+
+Version 1.1.0 adds a reusable library tab, side panel, address-bar search, tags, optional page descriptions, local encrypted backup, duplicate Undo, and cleanup Apply with session Undo. Search can match tags and opted-in page descriptions, including a one-character typo on longer terms. Allow or revoke optional site access from Settings → Preferences.

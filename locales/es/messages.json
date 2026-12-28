@@ -19,7 +19,7 @@
     }
   },
   "bookmarks_assistant_duplicate_hint": {
-    "message": "Copies share a normalized URL; tracking parameters and some URL variants are ignored. Review the original URLs and folders before deleting. Undo restores the last deleted duplicate in this session."
+    "message": "Las copias comparten una URL normalizada; se ignoran los parámetros de seguimiento y algunas variantes. Revisa las URL y carpetas originales antes de borrar. Deshacer restaura el último duplicado eliminado en esta sesión."
   },
   "bookmarks_assistant_duplicates": {
     "message": "Revisar duplicados"
@@ -325,7 +325,7 @@
     }
   },
   "bookmarks_save_topic": {
-    "message": "Otros marcadores de esta carpeta mencionan «$topic$».",
+    "message": "Esta carpeta encaja con el tema «$topic$».",
     "placeholders": {
       "topic": {
         "content": "$1"
@@ -333,7 +333,7 @@
     }
   },
   "bookmarks_search_hint": {
-    "message": "↓ para explorar · Intro para abrir"
+    "message": "/ o Ctrl+K · ↓ para recorrer · Intro para abrir"
   },
   "bookmarks_search_label": {
     "message": "Buscar marcadores"
@@ -555,7 +555,7 @@
     "message": "Nota"
   },
   "options_theme_auto": {
-    "message": "Auto"
+    "message": "Automático"
   },
   "options_theme_dark": {
     "message": "Oscuro"
@@ -774,7 +774,7 @@
     "message": "Revisar la limpieza"
   },
   "cleanup_intro": {
-    "message": "Review suggested folder cleanup, then apply the selected changes. Empty folders are removed only after confirmation."
+    "message": "Revisa la limpieza de carpetas sugerida y aplica los cambios seleccionados. Las carpetas vacías solo se eliminan tras confirmar."
   },
   "cleanup_merge": {
     "message": "Carpetas similares"
@@ -891,58 +891,58 @@
     "message": "Temas relacionados"
   },
   "command_open_library": {
-    "message": "Open the Foldsby library"
+    "message": "Abrir la biblioteca de Foldsby"
   },
   "command_open_side_panel": {
-    "message": "Open the Foldsby side panel"
+    "message": "Abrir el panel lateral de Foldsby"
   },
   "bookmarks_tags": {
-    "message": "Tags"
+    "message": "Etiquetas"
   },
   "bookmarks_tags_placeholder": {
-    "message": "Comma-separated tags"
+    "message": "Etiquetas separadas por comas"
   },
   "bookmarks_backup_export": {
-    "message": "Export backup"
+    "message": "Exportar copia de seguridad"
   },
   "bookmarks_backup_import": {
-    "message": "Import backup"
+    "message": "Importar copia de seguridad"
   },
   "bookmarks_backup_failed": {
-    "message": "Could not export a backup."
+    "message": "No se pudo exportar una copia de seguridad."
   },
   "bookmarks_backup_invalid": {
-    "message": "That file is not a valid Foldsby backup."
+    "message": "Ese archivo no es una copia de seguridad válida de Foldsby."
   },
   "bookmarks_duplicate_undo": {
-    "message": "A duplicate bookmark was deleted."
+    "message": "Se eliminó un marcador duplicado."
   },
   "bookmarks_metadata_capture": {
-    "message": "Capture page descriptions when saving"
+    "message": "Capturar descripciones de página al guardar"
   },
   "bookmarks_metadata_help": {
-    "message": "When enabled, Foldsby stores the page description and keywords from the saved tab. Article text is never read."
+    "message": "Si está activado, Foldsby guarda la descripción y las palabras clave de la pestaña guardada. Nunca se lee el texto del artículo."
   },
   "bookmarks_allow_site_access": {
-    "message": "Allow site access"
+    "message": "Permitir acceso a sitios"
   },
   "cleanup_select": {
-    "message": "Select"
+    "message": "Seleccionar"
   },
   "cleanup_apply": {
-    "message": "Apply selected"
+    "message": "Aplicar selección"
   },
   "cleanup_confirm_apply": {
-    "message": "Confirm empty folder removal"
+    "message": "Confirmar eliminación de carpetas vacías"
   },
   "cleanup_confirm_empty": {
-    "message": "This will remove empty folders. Confirm to continue."
+    "message": "Esto eliminará las carpetas vacías. Confirma para continuar."
   },
   "bookmarks_backup_exported": {
-    "message": "Backup downloaded."
+    "message": "Copia de seguridad descargada."
   },
   "bookmarks_backup_imported": {
-    "message": "Backup imported."
+    "message": "Copia de seguridad importada."
   },
   "semantic_tab": {
     "message": "Temas sugeridos"
@@ -973,5 +973,142 @@
   },
   "semantic_count": {
     "message": "Carpetas con un tema sugerido"
+  },
+  "bookmarks_select_row": {
+    "message": "Seleccionar $title$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_compact_menu": {
+    "message": "Menú de la biblioteca"
+  },
+  "bookmarks_sort_label": {
+    "message": "Ordenar"
+  },
+  "bookmarks_sort_relevance": {
+    "message": "Relevancia"
+  },
+  "bookmarks_sort_newest": {
+    "message": "Más recientes"
+  },
+  "bookmarks_sort_oldest": {
+    "message": "Más antiguos"
+  },
+  "bookmarks_sort_az": {
+    "message": "A a Z"
+  },
+  "bookmarks_sort_domain": {
+    "message": "Dominio"
+  },
+  "bookmarks_filter_untagged": {
+    "message": "Sin etiquetas"
+  },
+  "bookmarks_filter_older": {
+    "message": "Más de 6 meses"
+  },
+  "bookmarks_bulk_selected_one": {
+    "message": "$count$ seleccionado",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_bulk_selected_other": {
+    "message": "$count$ seleccionados",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_bulk_move": {
+    "message": "Mover selección"
+  },
+  "bookmarks_bulk_tag": {
+    "message": "Añadir etiqueta"
+  },
+  "bookmarks_bulk_delete": {
+    "message": "Eliminar selección"
+  },
+  "bookmarks_bulk_clear": {
+    "message": "Borrar selección"
+  },
+  "bookmarks_bulk_undo": {
+    "message": "Se eliminaron los marcadores seleccionados."
+  },
+  "bookmarks_dupes_keep_oldest": {
+    "message": "Conservar el más antiguo"
+  },
+  "bookmarks_dupes_keep_organized": {
+    "message": "Conservar la copia organizada"
+  },
+  "bookmarks_backup_last": {
+    "message": "Última copia: $when$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_backup_never": {
+    "message": "Aún no se ha exportado ninguna copia."
+  },
+  "bookmarks_backup_confirm": {
+    "message": "Importar una copia reemplaza notas, etiquetas, palabras de carpetas, reglas de archivo y descripciones de página guardadas en este dispositivo."
+  },
+  "bookmarks_backup_confirm_apply": {
+    "message": "Reemplazar datos locales"
+  },
+  "bookmarks_save_capture": {
+    "message": "Añadir una nota o etiquetas"
+  },
+  "bookmarks_save_note": {
+    "message": "Por qué guardaste esta página"
+  },
+  "bookmarks_save_capture_save": {
+    "message": "Guardar nota y etiquetas"
+  },
+  "bookmarks_revoke_site_access": {
+    "message": "Revocar acceso a sitios"
+  },
+  "bookmarks_site_access_granted": {
+    "message": "El acceso a sitios está permitido."
+  },
+  "bookmarks_site_access_revoked": {
+    "message": "Se revocó el acceso a sitios."
+  },
+  "bookmarks_site_access_status_off": {
+    "message": "El acceso a sitios está desactivado."
+  },
+  "bookmarks_backup_cancel": {
+    "message": "Cancelar"
+  },
+  "bookmarks_save_content": {
+    "message": "Otros marcadores de aquí mencionan “$term$”.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_keywords": {
+    "message": "Las palabras clave de esta carpeta incluyen “$term$”.",
+    "placeholders": {
+      "term": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_save_path": {
+    "message": "Otros marcadores de aquí comparten la ruta “$path$”.",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
   }
 }

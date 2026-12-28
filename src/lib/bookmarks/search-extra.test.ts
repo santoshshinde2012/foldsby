@@ -32,3 +32,10 @@ it("matches tags and captured page metadata", () => {
   expect(searchBookmarks([{ ...base, tags: ["orchids"] }], "orchids")).toHaveLength(1);
   expect(searchBookmarks([{ ...base, pageMeta: "alpine flora notes" }], "flora")).toHaveLength(1);
 });
+
+it("keeps real term frequencies instead of collapsing repeats to one", () => {
+  const cache = new BookmarkSearchCache();
+  const [row] = cache.refresh([{ ...base, title: "react react react hooks", note: "react notes" }]);
+  expect(row?.tf.get("react")).toBeGreaterThan(1);
+  expect(row?.tokens.filter((token) => token === "react")).toHaveLength(1);
+});

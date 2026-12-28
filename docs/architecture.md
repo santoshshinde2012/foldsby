@@ -156,19 +156,25 @@ change the behavior of the notes filter or the native save ranker.
 
 [The ranker](../src/bookmarks-local/suggestions/rank.ts) takes a bookmark,
 a tree snapshot and learned rules. It has no storage or UI dependencies.
+The same decision feeds the save popup, the in-page card, and filing review.
 
 1. Resolve the most relevant learned preference. A saved folder name must
    still identify one writable destination in the same sync scope.
 2. Count distinct pages from the same site or sharing a subject. Tracking
    variants count once. A page copied into competing folders casts no vote.
    Historical evidence needs at least two supporting pages and a majority.
-3. If history has no answer, try the bundled topic vocabulary and matching
-   words from folder names. Suppress ties and suggestions to stay in the
-   current folder.
+3. If that vote abstains, score each folder as a document: BM25 over titles,
+   host labels, URL paths, tags, notes, opt-in page descriptions, the folder
+   name, and folder keywords, plus site, path, topic, and keyword features.
+   A site that appears in only one established folder can still count.
+4. If history has no answer, try the bundled topic vocabulary and matching
+   words from folder names. Suppress ties, weak margins, and suggestions to
+   stay in the current folder.
 
 The reason displayed by all three views comes from the same decision.
 Titles and addresses are data. Foldsby never downloads the bookmarked page
-to classify it.
+to classify it. Nearby tabs are unused because that would need a broader
+tabs permission. See [suggestion ranking](suggestion-ranking.md).
 
 ## Event lifetime and UI
 
