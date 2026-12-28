@@ -43,8 +43,16 @@ pnpm build
 3. Read the welcome screen. Choose **Agree and open library** to enable Foldsby.
    **Not now** closes setup. You can return from the toolbar.
 4. Pin **Foldsby · Smart Bookmarks** to open the library from the toolbar.
-   Type `fb` in the address bar, open the side panel, or use the keyboard
-   shortcuts to search without leaving the current page.
+   To search from the address bar, type `fb`, press **Tab** and enter your query.
+
+| Action                    | Windows and Linux | macOS          |
+| ------------------------- | ----------------- | -------------- |
+| Save a bookmark in Chrome | Ctrl+D            | ⌘D             |
+| Open the Foldsby library  | Alt+Shift+F       | Option+Shift+F |
+| Open the side panel       | Ctrl+Shift+Y      | ⌘+Shift+Y      |
+
+If a shortcut is already in use or remains unassigned after an update,
+choose a free combination in `chrome://extensions/shortcuts`.
 
 For an in-page card or optional page descriptions, allow site access from
 Settings. Toolbar, library, side panel and address-bar search work without it.

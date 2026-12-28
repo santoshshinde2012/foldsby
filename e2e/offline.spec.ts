@@ -68,3 +68,14 @@ test("the standalone MV3 library searches native bookmarks offline without autom
   await expect(library.getByRole("button", { name: "Review duplicates" })).toBeVisible();
   await expect(library.getByRole("button", { name: "Review filing" })).toBeVisible();
 });
+
+test("a fresh profile registers distinct library and side panel shortcuts", async ({ library }) => {
+  const keys = await library.evaluate(async () => {
+    const commands = await chrome.commands.getAll();
+    return ["open-library", "open-side-panel"].map(
+      (name) => commands.find((c) => c.name === name)?.shortcut ?? "",
+    );
+  });
+  expect(keys).toEqual([expect.stringMatching(/\S/), expect.stringMatching(/\S/)]);
+  expect(new Set(keys).size).toBe(2);
+});

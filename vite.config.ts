@@ -29,7 +29,8 @@ const manifest = {
   side_panel: { default_path: "src/bookmarks-local/index.html" },
   commands: {
     "open-library": {
-      suggested_key: { default: "Ctrl+Shift+L", mac: "Command+Shift+L" },
+      // Chrome can leave Ctrl/Command+Shift+L unbound on a fresh profile.
+      suggested_key: { default: "Alt+Shift+F" },
       description: "__MSG_command_open_library__",
     },
     "open-side-panel": {

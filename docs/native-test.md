@@ -26,6 +26,16 @@ native test exercises the browser shortcut and the editor outside the page.
 7. Withhold site access and create a new save that has a clear match.
    Check for the toolbar badge and the absence of an in-page card.
 
+## Check other entry points
+
+1. Confirm both Foldsby shortcuts are assigned in `chrome://extensions/shortcuts`.
+   In a fresh profile, press **Alt+Shift+F** (**Option+Shift+F** on macOS)
+   twice from a web page. Verify Chrome reuses one library tab.
+2. Return to the page. Press **Ctrl+Shift+Y** (**⌘+Shift+Y** on macOS)
+   and verify the side panel shows the same test bookmarks.
+3. Type `fb` in the address bar, press **Tab** and enter a saved title.
+   Verify the bookmark and its folder appear. Press **Escape** to cancel.
+
 To inspect network activity, use the extension service worker’s DevTools
 from `chrome://extensions` and the test page’s Network panel. Start recording
 after loading the page. Opening a bookmarked URL deliberately navigates

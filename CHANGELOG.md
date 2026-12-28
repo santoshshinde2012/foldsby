@@ -6,6 +6,8 @@
 
 ### Fixed
 
+- The library shortcut now defaults to Alt+Shift+F (Option+Shift+F on macOS). Chrome could leave the previous shortcut unassigned.
+- Address-bar searches discard outdated results when bookmarks, consent or private data change.
 - Folder cleanup starts with no selections. The summary lists the affected paths and counts. A filter change clears approval, and removing folders requires a second confirmation.
 - Undo checks for newer Chrome edits and restores same-name folders. Duplicate deletion verifies the retained copy and saves recovery information before removing anything.
 - A failed local read no longer looks like an empty collection. Backup import checks the file and destinations before confirmation and again before a restore. Export clearly identifies plain-text JSON.
