@@ -26,16 +26,35 @@ the bundled [welcome view](../src/bookmarks-local/Welcome.tsx). Both the library
 and worker require an explicit local agreement. Clearing that value closes any
 active suggestion. A user who defers setup can return through the toolbar.
 
-Notes, tags, page descriptions, filing rules and folder context use a common
-[encrypted collection adapter](../src/lib/bookmarks/private-collections.ts).
-Notes, tags and page descriptions persist in IndexedDB after migration from
-`chrome.storage.local`.
-The extension generates one non-extractable AES-GCM key in IndexedDB and a
-fresh IV for every write. The collection name is authenticated with each
-record. Concurrent first writes use a single committed key. Reads validate
-storage and never substitute a new key for an unavailable one. Existing arrays
-are migrated on first use under the corresponding collection lock. Encryption
-does not secure an unlocked profile against someone using the extension.
+The [collection adapter](../src/lib/bookmarks/private-collections.ts) encrypts
+each collection with AES-GCM, a fresh IV and the collection name as
+authenticated data. Concurrent writers share one non-extractable key in
+IndexedDB. Rules and folder keywords live in `chrome.storage.local`. Notes,
+tags and page descriptions live in IndexedDB. A successful read of a missing
+IndexedDB key permits a legacy lookup. A read error stops the edit. Migration
+validates plaintext arrays or decrypts and validates older envelopes before
+committing the IndexedDB copy and removing the old value.
+
+### Export and restore
+
+[Backup files](../src/lib/bookmarks/backup.ts) contain the five collections
+as plain JSON. The library limits imports and exports to 25,000,000 bytes.
+After confirmation, the importer validates the document before and after
+[matching native IDs](../src/lib/bookmarks/backup-remap.ts). It checks a
+bookmark ID against its URL and a folder ID against its saved path when
+available. Fallbacks require unique matches. Ambiguous destinations, missing
+context folders and invalid rows stop the restore before replacement.
+After deletion Undo, a backup may contain the original and recreated IDs.
+If the backup already identifies a live owner of that URL, rows for a missing
+ID remain inactive. Non-live notes export as paused.
+
+All five collection locks cover replacement. The adapter stages encrypted
+values, writes the two local collections together and commits the other
+three in one strict IndexedDB transaction. If that transaction fails, it
+restores the previous raw local values. This allows an explicit restore
+when existing ciphertext is unreadable. The stores have no shared transaction.
+A browser interruption between commits or a failed rollback can leave a
+partial restore.
 
 ## Folder organization
 
@@ -91,7 +110,8 @@ starts a separate scan on demand. It reads live filing destinations without
 migrating legacy rules. The [policy](../src/bookmarks-local/folders/cleanup.ts)
 accepts values, a localized collection label function and a cancellation
 checkpoint. It emits IDs, reason codes and optional new collection names.
-These proposals have no route to the edit planner or a bookmark writer.
+Scanning does not write to the bookmark tree. **Suggested topics** is always
+read-only. The other groups use a separate cleanup planner.
 
 - The [profiles](../src/bookmarks-local/folders/cleanup-signals.ts) reuse page
   classification. One ineligible direct URL excludes the folder. A folder with
@@ -135,6 +155,29 @@ These proposals have no route to the edit planner or a bookmark writer.
   Conflicting matches can leave a page unclassified. The index is discarded
   after the review. No external model, training service or page fetch is used.
 
+### Cleanup and recovery
+
+Cleanup starts with nothing selected. Changing the group or filter clears
+selection and any pending confirmation. Only checked rows in the displayed
+results reach the [planner](../src/bookmarks-local/folders/cleanup-plan.ts).
+The preview lists paths, affected bookmarks and folders to remove. Removing
+any folder takes a second confirmation, including a source emptied by a merge
+or bookmark move. Creating a collection instead moves the source folders
+under a new parent.
+
+[Apply](../src/bookmarks-local/folders/cleanup-apply.ts) rechecks consent, the
+tree, keywords and protected destinations under the save and operation locks.
+It refuses to remove a folder needed for a pending deletion recovery. It
+checks that each folder is empty immediately before removal. On failure it
+tries to reverse completed steps. A token identifies one session receipt
+across Settings views. **Keep changes** discards that receipt. **Undo**
+[checks identities and destinations](../src/bookmarks-local/folders/cleanup-undo.ts)
+before recreating folders, restoring positions and removing newly created
+empty parents. Chrome assigns new IDs to recreated folders. Later changes can
+block recovery.
+
+### Manual edits and folder suggestions
+
 The [folder editor](../src/bookmarks-local/folders/FolderEditor.tsx) works on
 drafts. The [planner](../src/bookmarks-local/folders/refactor-plan.ts)
 checks a snapshot and computes new paths for edited folders and descendants.
@@ -149,29 +192,33 @@ does not survive closing the dialog or an interrupted browser session.
 
 [Folder context](../src/lib/bookmarks/folder-context.ts) uses stable native
 IDs. The parent-first projection computes inherited keywords once per tree
-refresh. Search scores these separately from personal notes. Keywords do not
-change the behavior of the notes filter or the native save ranker.
+refresh. Search scores these separately from personal notes. Keywords also
+inform ranking and leave the notes filter unchanged.
 
 ## Ranking
 
 [The ranker](../src/bookmarks-local/suggestions/rank.ts) takes a bookmark,
 a tree snapshot and learned rules. It has no storage or UI dependencies.
-The same decision feeds the save popup, the in-page card, and filing review.
+The save popup and in-page card share the same decision.
 
 1. Resolve the most relevant learned preference. A saved folder name must
    still identify one writable destination in the same sync scope.
 2. Count distinct pages from the same site or sharing a subject. Tracking
    variants count once. A page copied into competing folders casts no vote.
    Historical evidence needs at least two supporting pages and a majority.
-3. If that vote abstains, score each folder as a document: BM25 over titles,
-   host labels, URL paths, tags, notes, opt-in page descriptions, the folder
-   name, and folder keywords, plus site, path, topic, and keyword features.
-   A site that appears in only one established folder can still count.
+3. Score each folder using BM25 over titles, host labels, URL paths, tags,
+   notes, opt-in page descriptions, the folder name and folder keywords.
+   Site, path and topic matches also contribute to the score. A site that
+   appears in only one established folder can still count.
 4. If history has no answer, try the bundled topic vocabulary and matching
    words from folder names. Suppress ties, weak margins, and suggestions to
    stay in the current folder.
 
-The reason displayed by all three views comes from the same decision.
+[Filing review](../src/bookmarks-local/suggestions/filing.ts) builds a bounded
+index per permanent root. It shares the preference, vote and name policies
+and checks unique keyword matches. The current query limits which bookmarks
+are reviewed. The full snapshot supplies evidence, excluding the page under
+review and conflicting copies.
 Titles and addresses are data. Foldsby never downloads the bookmarked page
 to classify it. Nearby tabs are unused because that would need a broader
 tabs permission. See [suggestion ranking](suggestion-ranking.md).
@@ -181,7 +228,22 @@ tabs permission. See [suggestion ranking](suggestion-ranking.md).
 [The service worker](../src/bookmarks-local/worker.ts) registers listeners
 synchronously. It ignores imports, ineligible URLs and managed entries.
 A newer save supersedes an older one. Session storage preserves the latest
-review across worker sleeps. Edits refresh or invalidate it.
+review across worker sleeps. Edits refresh or invalidate it. A single
+account-backed save is eligible. Eight page creations in a one-second
+window clear the pending suggestion once and suppress further cards
+until the burst ends.
+
+[Address-bar lookups](../src/bookmarks-local/library-query.ts) share one
+snapshot for up to 1.5 seconds. Native edits, changes to private collections
+and consent changes invalidate both the cached snapshot and any in-flight
+read. A stale result cannot overwrite a newer search or open a bookmark.
+
+Optional [page-description capture](../src/bookmarks-local/capture-metadata.ts)
+runs independently of save suggestions. It requires agreement, an enabled
+capture switch and site access. A one-time isolated script reads only the
+declared description, Open Graph description and keywords in the matching
+visible top frame. The worker checks permissions, the active tab and native
+bookmark again before storing the result.
 
 After a short delay, [the page adapter](../src/bookmarks-local/suggestions/page-review.ts)
 checks the active tab and saved URL before injecting a temporary view into
@@ -220,6 +282,21 @@ Chrome offers no transaction spanning native bookmarks and extension
 storage. If a write fails, the journal can remain available for review.
 An interrupted move must be resolved in the library. A later card can
 replace a completed move’s Undo only with explicit approval.
+
+### Duplicate review and deletion
+
+**Keep oldest** and **Keep organized copy** preview checked removals and a
+count. The latter favors a deeper named folder. **Delete for good** triggers
+[validation](../src/bookmarks-local/deletion.ts) of the reviewed bookmarks
+and the retained copy for each normalized URL. Manual bulk deletion can
+remove every selected copy.
+
+[Deletion recovery](../src/bookmarks-local/duplicate-undo.ts) records original
+positions, titles, URLs and attached private data in session storage before
+deletion. One single deletion and one batch can be pending. Undo checks the
+original folders and sync scope, restores lower positions first and attaches
+the saved data to the new bookmark IDs. A progress record lets a retry skip
+completed work and refuse an ambiguous recreation.
 
 ## Testing
 

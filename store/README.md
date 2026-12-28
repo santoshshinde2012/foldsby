@@ -8,7 +8,7 @@ Use the [Developer Dashboard](https://chrome.google.com/webstore/devconsole) wit
 | ---------------------- | ------------------------------------------------------------------------------------------------------------- |
 | Name from manifest     | Foldsby · Smart Bookmarks                                                                                     |
 | Summary from manifest  | Find bookmarks and get folder suggestions as you save. Foldsby learns your choices locally and works offline. |
-| Item                   | Extension, Manifest V3, version 1.1.0                                                                         |
+| Item                   | Extension, Manifest V3, version 1.1.1                                                                         |
 | Minimum browser        | Chrome 116                                                                                                    |
 | Suggested category     | Workflow & Planning                                                                                           |
 | Default language       | English                                                                                                       |
@@ -35,8 +35,8 @@ All five are full-bleed 1280 × 800 RGB PNGs. The [128 px icon](../icons/icon-12
 
 ## Before submitting
 
-1. Run `pnpm check`, `pnpm e2e` and the [native save test](../docs/native-test.md). Run `python3 scripts/package-store.py` to write `foldsby-1.1.0.zip` and `foldsby-1.1.0-store-kit.zip`. The installer contains only the contents of `dist/` with `manifest.json` at the ZIP root. Check the version and the absence of secrets, source maps and development files.
-2. Open the existing item if one exists. Otherwise choose **New item** and upload the extension ZIP. Complete the listing and use the [privacy answers](permissions.md). The two host patterns are required for automatic in-page suggestions. The item uses no remote code.
+1. Run `pnpm check`, `pnpm e2e` and the [native save test](../docs/native-test.md). Run `python3 scripts/package-store.py` to write `foldsby-1.1.1.zip` and `foldsby-1.1.1-store-kit.zip`. The installer contains only the contents of `dist/` with `manifest.json` at the ZIP root. Check the version and the absence of secrets, source maps and development files.
+2. Open the existing item if one exists. Otherwise choose **New item** and upload the extension ZIP. Complete the listing and use the [privacy answers](permissions.md). The two optional site permissions enable automatic cards and page descriptions. The library and toolbar work without them. The item uses no remote code.
 3. Verify account contact details, regional availability, publisher status and the data declarations against the actual dashboard. Complete any identity or trader verification requested by Google. These are account-level decisions.
 4. No credentials are required. Use the [reviewer instructions](reviewer-notes.txt) where the dashboard permits a testing note. The test account fields can stay empty.
 5. Preview the listing and policy link, then submit for review when authorized. Choose deferred publishing if the publisher wants a separate final release decision. Verify the public listing and install it in a fresh profile after approval.

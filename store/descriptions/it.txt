@@ -1,8 +1,8 @@
 Organizza i preferiti di Chrome e ritrova le pagine che hai salvato.
 
-Premi Ctrl+D o ⌘D su Mac, come sempre. Sui siti compatibili a cui hai consentito l’accesso, Foldsby ti suggerisce una cartella direttamente nella pagina solo quando è chiaramente la più adatta. Ti spiega anche perché, ad esempio se ci hai già salvato altre pagine dello stesso sito.
+Premi Ctrl+D o ⌘D, come sempre. Sui siti compatibili a cui hai consentito l’accesso, Foldsby ti suggerisce una cartella direttamente nella pagina solo quando è chiaramente la più adatta. Ti spiega anche perché, ad esempio se ci hai già salvato altre pagine dello stesso sito.
 
-Puoi spostare il preferito nella cartella suggerita, lasciarlo dov’è o scegliere un’altra cartella disponibile. Foldsby impara dalle tue correzioni su questo dispositivo. Puoi annullare l’ultimo spostamento effettuato con l’estensione.
+Puoi spostare il preferito nella cartella suggerita, lasciarlo dov’è o scegliere un’altra cartella disponibile. Foldsby impara dalle tue correzioni su questo dispositivo. Durante la stessa sessione di navigazione puoi annullare l’ultimo spostamento effettuato con l’estensione.
 
 Al primo avvio Foldsby ti chiede il consenso per usare i dati dei preferiti. Puoi rinominare e spostare le cartelle e aggiungere parole chiave locali valide anche per le sottocartelle.
 
@@ -10,6 +10,10 @@ Nelle impostazioni, Foldsby analizza i preferiti sul dispositivo e suggerisce no
 
 Cerca per titolo, nota, sito, cartella o URL. Esamina i possibili duplicati e confronta i link prima di eliminarli.
 
-Foldsby funziona in locale, anche offline, senza bisogno di un account. In base alle tue impostazioni, Chrome può sincronizzare i preferiti tra i tuoi dispositivi indipendentemente da Foldsby.
+Usa il riquadro laterale oppure digita fb nella barra degli indirizzi e premi Tab. La ricerca tiene conto anche delle tue etichette.
 
-La versione 1.1.0 aggiunge una scheda raccolta riutilizzabile, il riquadro laterale, la ricerca nella barra degli indirizzi, etichette, descrizioni di pagina facoltative, backup locale crittografato, annullamento dei duplicati e applicazione della pulizia con annullamento di sessione. La ricerca può trovare etichette e descrizioni autorizzate, anche con un errore di un carattere nei termini lunghi. Consenti o revoca l’accesso facoltativo ai siti in Impostazioni → Preferenze.
+Dopo il salvataggio, Foldsby confronta l’indirizzo della scheda attiva con quello del preferito per mostrare il suggerimento sulla pagina giusta. Nelle impostazioni puoi concedere o revocare l’accesso ai siti. Se lo consenti e attivi l’opzione, Foldsby salva le descrizioni e le parole chiave fornite dalle pagine per aiutarti nella ricerca. Puoi cercare nella raccolta anche senza dare accesso ai siti.
+
+Foldsby cifra le tue note e le etichette su questo dispositivo. I backup esportati sono file JSON non cifrati e possono contenere URL e note private. Conservali in un luogo sicuro.
+
+Foldsby funziona in locale, anche offline, senza bisogno di un account. In base alle tue impostazioni, Chrome può sincronizzare i preferiti tra i tuoi dispositivi indipendentemente da Foldsby.

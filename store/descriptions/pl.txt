@@ -1,8 +1,8 @@
 W którym folderze jest ten artykuł? Foldsby pomaga wybrać miejsce na nową zakładkę w Chrome i odnaleźć stronę, gdy znów będzie potrzebna.
 
-Naciśnij jak zwykle Ctrl+D lub ⌘D na Macu. W obsługiwanych witrynach, do których Foldsby ma przyznany dostęp, podpowiedź pojawi się na stronie tylko wtedy, gdy jeden folder wyraźnie pasuje najlepiej. Zobaczysz też uzasadnienie, na przykład informację, że w tym folderze są już inne strony z tej witryny.
+Naciśnij jak zwykle Ctrl+D lub ⌘D. W obsługiwanych witrynach, do których Foldsby ma przyznany dostęp, podpowiedź pojawi się na stronie tylko wtedy, gdy jeden folder wyraźnie pasuje najlepiej. Zobaczysz też uzasadnienie, na przykład informację, że w tym folderze są już inne strony z tej witryny.
 
-Możesz przenieść zakładkę do proponowanego folderu, zostawić ją na miejscu lub wybrać inny dostępny folder. Foldsby uczy się na podstawie twoich poprawek na tym urządzeniu. Ostatnie przeniesienie zakładki w Foldsby możesz cofnąć.
+Możesz przenieść zakładkę do proponowanego folderu, zostawić ją na miejscu lub wybrać inny dostępny folder. Foldsby uczy się na podstawie twoich poprawek na tym urządzeniu. W tej samej sesji przeglądarki możesz cofnąć ostatnie przeniesienie zakładki w Foldsby.
 
 Przy pierwszym uruchomieniu Foldsby prosi o zgodę na korzystanie z danych zakładek. Zmieniaj nazwy folderów, przenoś je i dodawaj lokalne słowa kluczowe, które obejmują też podfoldery.
 
@@ -10,6 +10,10 @@ W ustawieniach możesz przejrzeć lokalnie wygenerowane propozycje nazw, słów 
 
 Szukaj po tytule, notatce, witrynie, folderze lub adresie URL. Przejrzyj możliwe duplikaty i porównaj adresy przed usunięciem zakładek.
 
-Foldsby działa lokalnie, także bez internetu i bez konta. W zależności od ustawień Chrome może niezależnie synchronizować zakładki między urządzeniami.
+Otwórz panel boczny lub wpisz fb w pasku adresu i naciśnij Tab. Możesz też wyszukiwać zakładki po tagach.
 
-Wersja 1.1.0 dodaje kartę biblioteki do ponownego użycia, panel boczny, wyszukiwanie na pasku adresu, tagi, opcjonalne opisy stron, lokalną zaszyfrowaną kopię zapasową, cofanie duplikatów oraz stosowanie porządków z cofnięciem w sesji. Wyszukiwanie obejmuje tagi i zatwierdzone opisy stron, także przy jednej literówce w dłuższych hasłach. Dostęp do witryn włączysz lub cofniesz w Ustawienia → Preferencje.
+Po zapisaniu zakładki Foldsby porównuje jej adres z adresem aktywnej karty, aby wyświetlić podpowiedź na właściwej stronie. W ustawieniach możesz zezwolić na dostęp do witryn lub cofnąć zgodę. Jeśli udzielisz dostępu i włączysz tę funkcję, Foldsby zapisze opisy i słowa kluczowe ze stron, aby można było je przeszukiwać. Do wyszukiwania w bibliotece dostęp do witryn nie jest potrzebny.
+
+Foldsby szyfruje notatki i tagi na tym urządzeniu. Wyeksportowane kopie zapasowe to niezaszyfrowane pliki JSON, które mogą zawierać prywatne adresy URL i notatki. Przechowuj je w bezpiecznym miejscu.
+
+Foldsby działa lokalnie, także bez internetu i bez konta. W zależności od ustawień Chrome może niezależnie synchronizować zakładki między urządzeniami.

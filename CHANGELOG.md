@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [1.1.1]
+
+### Fixed
+
+- Folder cleanup starts with no selections. The summary lists the affected paths and counts. A filter change clears approval, and removing folders requires a second confirmation.
+- Undo checks for newer Chrome edits and restores same-name folders. Duplicate deletion verifies the retained copy and saves recovery information before removing anything.
+- A failed local read no longer looks like an empty collection. Backup import checks the file and destinations before confirmation and again before a restore. Export clearly identifies plain-text JSON.
+- New saves in account-backed folders can trigger suggestions. Optional metadata capture verifies the visible page, permission and saved bookmark again before writing.
+- Offline suggestions distinguish paths on unrelated sites and abstain on ambiguous matches. Bulk filing uses evidence from the whole library. Repeated page descriptions have less influence on search order.
+
+### Improved
+
 - Search precomputes typo neighbours once per query, library loading joins tags and metadata in linear time, and backup import remaps notes by URL after a reinstall.
 - Cleanup Undo recreates parent folders first, survives closing Settings in the same session, and the library adds compact side-panel layout, bulk triage, sort and revisit filters.
 - Folder suggestions treat ambiguous words as incomplete evidence, recognize custom-named folders from their contents, and keep mixed-script libraries intact. Search reranks matched bookmarks with library-wide term statistics.
@@ -14,8 +26,6 @@
 - Duplicate deletion can be undone in the current session. Private notes, tags, folder keywords, filing rules and optional page descriptions can be exported and imported as a local JSON backup.
 - Search caches tokenized bookmarks, tolerates a one-character typo on longer terms, and can match tags and opted-in page descriptions.
 - Settings cleanup suggestions can be applied and undone after confirmation.
-- **Settings → Review cleanup → Suggested topics** offers a subject for one-bookmark folders that still have no proposed move. You can see the clues behind each topic and filter the list. Uncertain pages stay visible under **Needs more evidence**.
-- Offline matching uses a bundled vocabulary, related words and repeated patterns in sibling folders. It needs no downloads or new permissions. Topic review leaves bookmarks and search keywords untouched.
 
 ### Improved
 

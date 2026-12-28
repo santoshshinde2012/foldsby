@@ -1,8 +1,8 @@
 Met Foldsby kun je je bladwijzers in Chrome ordenen en terugvinden.
 
-Druk zoals gewoonlijk op Ctrl+D of op ⌘D op een Mac. Op ondersteunde sites waarvoor je Foldsby toegang hebt gegeven, zie je alleen een suggestie als één map duidelijk het beste past. Je ziet op de pagina ook waarom, bijvoorbeeld omdat je daar al andere pagina’s van die site hebt opgeslagen.
+Druk zoals gewoonlijk op Ctrl+D of ⌘D. Op ondersteunde sites waarvoor je Foldsby toegang hebt gegeven, zie je alleen een suggestie als één map duidelijk het beste past. Je ziet op de pagina ook waarom, bijvoorbeeld omdat je daar al andere pagina’s van die site hebt opgeslagen.
 
-Verplaats de bladwijzer naar de voorgestelde map, laat hem staan of kies een andere beschikbare map. Foldsby leert op dit apparaat van je correcties. Je kunt de laatste verplaatsing in Foldsby ongedaan maken.
+Verplaats de bladwijzer naar de voorgestelde map, laat hem staan of kies een andere beschikbare map. Foldsby leert op dit apparaat van je correcties. Je kunt de laatste verplaatsing in Foldsby tijdens dezelfde browsersessie ongedaan maken.
 
 De eerste keer vraagt Foldsby toestemming om je bladwijzergegevens te gebruiken. Je kunt mappen hernoemen, verplaatsen en lokale zoekwoorden toevoegen die ook voor submappen gelden.
 
@@ -10,6 +10,10 @@ Bekijk in de instellingen welke mapnamen, verplaatsingen naar bestaande mappen e
 
 Zoek op titel, notitie, site, map of URL. Bekijk mogelijke duplicaten en vergelijk de links voordat je iets verwijdert.
 
-Foldsby werkt lokaal, ook offline en zonder account. Afhankelijk van je instellingen kan Chrome je bladwijzers los van Foldsby synchroniseren.
+Gebruik het zijpaneel of typ fb in de adresbalk en druk op Tab. Je kunt ook op je eigen labels zoeken.
 
-Versie 1.1.0 voegt een herbruikbaar bibliotheektabblad, het zijpaneel, zoeken via de adresbalk, labels, optionele paginabeschrijvingen, een lokale versleutelde back-up, duplicaat-ongedaan maken en opruimen toepassen met sessie-ongedaan maken toe. Zoeken kan labels en toegestane paginabeschrijvingen vinden, ook bij één typefout in langere termen. Sta optionele sitetoegang toe of trek die in via Instellingen → Voorkeuren.
+Na het opslaan vergelijkt Foldsby het adres van het actieve tabblad met dat van de bladwijzer om de suggestie op de juiste pagina te tonen. In de instellingen kun je toegang tot websites geven of intrekken. Geef je toestemming en zet je de optie aan, dan slaat Foldsby ook de beschrijvingen en trefwoorden van pagina’s op zodat je erop kunt zoeken. Zoeken in de bibliotheek werkt ook zonder toegang tot websites.
+
+Foldsby bewaart je notities en labels versleuteld op dit apparaat. Een geëxporteerde back-up is een onversleuteld JSON-bestand dat persoonlijke URL’s en notities kan bevatten. Bewaar dit bestand op een veilige plek.
+
+Foldsby werkt lokaal, ook offline en zonder account. Afhankelijk van je instellingen kan Chrome je bladwijzers los van Foldsby synchroniseren.

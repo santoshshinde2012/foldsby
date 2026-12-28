@@ -125,10 +125,16 @@ current paths, bookmark counts and the reason for each suggestion.
 | **Suggested topics** | A possible subject for a one-bookmark folder that still has no proposed destination. The count includes only folders with a suggestion.       |
 | **Empty folders**    | Only folders without bookmarks **and** without subfolders. Keep any you plan to use again.                                                    |
 
-Review the suggestions, select the ones you want, then choose **Apply selected**.
-Empty folders are removed only after a second confirmation. Undo is available
-while the review stays open. **Suggested topics** stay review-only and do not
-move or rename folders.
+Start with an empty selection. Check individual suggestions or choose
+**Select visible** to include just the rows on screen. Changing the filter
+or group clears your selection. Expand the summary to check the paths,
+bookmark count and folders to remove. **Suggested topics** is read-only.
+
+Choose **Apply selected**. Removing any folder requires a second confirmation.
+Return to **Review cleanup** in the same browser session to **Undo** the
+batch or **Keep changes**. If you moved a bookmark in Chrome afterward,
+Foldsby refuses to overwrite the newer location.
+
 Foldsby keeps folders with their own search keywords in place. They can
 still be suggested as destinations. Learned destinations and managed folders
 are protected. Reopen Settings after changes in Chrome to refresh the review.
@@ -196,8 +202,9 @@ decline to undo it. Folder operations never delete or merge folders.
   **With notes** to find it later.
 - **Tidy up.** **Review filing** suggests existing folders for older saves.
   [**Review duplicates**](docs/duplicates.png) groups copies, including links with different tracking
-  parameters. Check the original URLs before deleting. Undo restores the last
-  deleted duplicate in the current session.
+  parameters. Compare the original URLs, check which copies will be removed
+  and confirm. Foldsby checks the retained copy again before deletion.
+  You can undo the latest deletion or batch within the browser session.
 
 Foldsby keeps one move available for Undo for up to seven days within the
 current browser session. Restarting Chrome or reloading the extension ends
@@ -210,6 +217,17 @@ search context and filing preferences encrypted in this browser profile. It need
 server, API key or model download. Opening a link visits its destination.
 Chrome can independently sync bookmarks and edits across devices. For a
 device-only library, turn off bookmark sync in Chrome.
+
+### Back up private data
+
+**Export backup** saves notes, tags, page descriptions, folder keywords and
+filing preferences as **unencrypted JSON**. Store the file securely. Use
+Chrome’s own bookmark export to save your bookmark tree separately.
+
+**Import backup** checks the file and its destinations before asking to
+replace private data. Foldsby checks again when you confirm. If several
+bookmarks or folders could match, resolve those duplicates first. Keep
+a recent backup until you have checked the restored library.
 
 Read [Privacy and permissions](docs/privacy.md) for storage details and
 controls, or [Architecture](docs/architecture.md) to follow a save through
@@ -224,7 +242,19 @@ pnpm e2e
 ```
 
 The browser tests load the built extension in disposable offline Chromium
-profiles. They create bookmarks through Chrome’s API. The
+profiles. They create synthetic bookmarks through Chrome’s API and block
+external requests. Linux runs the full suite directly. On macOS and Windows,
+the optional site access and Arabic interface tests use Linux Chromium in
+Docker with networking disabled. Cache the Playwright image before going
+offline. The test runner never pulls an image.
+
+```sh
+docker pull mcr.microsoft.com/playwright:v1.63.0-noble
+```
+
+Use `FOLDSBY_TEST_IMAGE` to select another cached Playwright image.
+`pnpm e2e:portable` runs only the tests that work without a Linux profile.
+The
 [native shortcut test](docs/native-test.md) also checks the browser’s own
 dialog, focus and filing behavior in a temporary profile.
 

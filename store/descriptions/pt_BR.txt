@@ -1,8 +1,8 @@
 Organize seus favoritos do Chrome e encontre artigos salvos com o Foldsby.
 
-Use Ctrl+D ou ⌘D no Mac, como de costume. Nos sites compatíveis aos quais você deu acesso, o Foldsby só sugere uma pasta se ela for claramente a melhor opção. O motivo aparece na própria página.
+Use Ctrl+D ou ⌘D, como de costume. Nos sites compatíveis aos quais você deu acesso, o Foldsby só sugere uma pasta se ela for claramente a melhor opção. O motivo aparece na própria página.
 
-Mova o favorito para a pasta sugerida, deixe onde está ou escolha outra pasta disponível. O Foldsby aprende com suas correções neste dispositivo. Você pode desfazer a última mudança de pasta feita pelo Foldsby.
+Mova o favorito para a pasta sugerida, deixe onde está ou escolha outra pasta disponível. O Foldsby aprende com suas correções neste dispositivo. Na mesma sessão do navegador, você pode desfazer a última mudança de pasta feita pelo Foldsby.
 
 No primeiro uso, o Foldsby pede permissão para usar os dados dos favoritos. Renomeie e mova pastas ou adicione palavras-chave locais que também valem para as subpastas.
 
@@ -10,6 +10,10 @@ Nas configurações, confira as sugestões de nomes, palavras-chave e mudanças 
 
 Pesquise por título, nota, site, pasta ou URL. Revise possíveis duplicatas e compare os links antes de excluir qualquer favorito.
 
-O Foldsby funciona localmente, mesmo offline, sem exigir uma conta. Conforme suas configurações, o Chrome pode sincronizar seus favoritos separadamente.
+Use o painel lateral ou digite fb na barra de endereços e pressione Tab. Você também pode pesquisar por etiquetas.
 
-A versão 1.1.0 adiciona uma aba de biblioteca reutilizável, o painel lateral, a busca na barra de endereços, etiquetas, descrições de página opcionais, backup local criptografado, desfazer duplicatas e aplicar a limpeza com desfazer na sessão. A busca encontra etiquetas e descrições autorizadas, inclusive com um erro de um caractere em termos longos. Permita ou revogue o acesso opcional aos sites em Configurações → Preferências.
+Após salvar um favorito, o Foldsby compara o endereço da guia ativa com o do favorito para mostrar a sugestão na página certa. Nas configurações, você pode conceder ou revogar o acesso aos sites. Se você permitir o acesso e ativar a opção, o Foldsby salva as descrições e palavras-chave fornecidas pelas páginas para incluir esses dados na pesquisa. A pesquisa na biblioteca funciona mesmo sem acesso aos sites.
+
+O Foldsby criptografa suas notas e etiquetas neste dispositivo. Os backups exportados são arquivos JSON sem criptografia e podem incluir URLs e notas particulares. Guarde esses arquivos em um local seguro.
+
+O Foldsby funciona localmente, mesmo offline, sem exigir uma conta. Conforme suas configurações, o Chrome pode sincronizar seus favoritos separadamente.

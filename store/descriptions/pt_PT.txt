@@ -1,8 +1,8 @@
 Organize os marcadores do Chrome e encontre as páginas guardadas com o Foldsby.
 
-Prima Ctrl+D ou ⌘D no Mac, como habitualmente. Nos sites compatíveis aos quais deu acesso, o Foldsby só sugere uma pasta se for claramente a mais adequada. A explicação aparece na própria página.
+Prima Ctrl+D ou ⌘D, como habitualmente. Nos sites compatíveis aos quais deu acesso, o Foldsby só sugere uma pasta se for claramente a mais adequada. A explicação aparece na própria página.
 
-Pode mover o marcador para a pasta sugerida, deixá-lo onde está ou escolher outra pasta disponível. O Foldsby aprende com as suas correções neste dispositivo. Pode anular a última mudança de pasta feita através do Foldsby.
+Pode mover o marcador para a pasta sugerida, deixá-lo onde está ou escolher outra pasta disponível. O Foldsby aprende com as suas correções neste dispositivo. Na mesma sessão do navegador, pode anular a última mudança de pasta feita através do Foldsby.
 
 Na primeira utilização, o Foldsby pede autorização para usar os dados dos marcadores. Mude o nome das pastas, mova-as e adicione palavras-chave locais que também se aplicam às subpastas.
 
@@ -10,6 +10,10 @@ Nas definições, reveja as sugestões de nomes, palavras-chave e mudanças para
 
 Pesquise por título, nota, site, pasta ou URL. Reveja possíveis duplicados e compare as ligações antes de eliminar marcadores.
 
-O Foldsby funciona localmente, mesmo sem ligação à Internet, e dispensa uma conta. Consoante as suas definições, o Chrome pode sincronizar os marcadores de forma independente.
+Use o painel lateral ou escreva fb na barra de endereço e prima Tab. Também pode pesquisar por etiquetas.
 
-A versão 1.1.0 acrescenta um separador de biblioteca reutilizável, o painel lateral, a pesquisa na barra de endereço, etiquetas, descrições de página opcionais, cópia de segurança local encriptada, anular duplicados e aplicar a limpeza com anulação na sessão. A pesquisa encontra etiquetas e descrições autorizadas, incluindo um erro de um carácter em termos longos. Permita ou revogue o acesso opcional a sites em Definições → Preferências.
+Depois de guardar um marcador, o Foldsby compara o endereço do separador ativo com o do marcador para apresentar a sugestão na página certa. Nas definições, pode conceder ou revogar o acesso aos sites. Se permitir o acesso e ativar a opção, o Foldsby guarda as descrições e palavras-chave fornecidas pelas páginas para as incluir na pesquisa. A pesquisa na biblioteca funciona mesmo sem acesso aos sites.
+
+O Foldsby encripta as suas notas e etiquetas neste dispositivo. As cópias de segurança exportadas são ficheiros JSON sem encriptação e podem incluir endereços e notas pessoais. Guarde os ficheiros num local seguro.
+
+O Foldsby funciona localmente, mesmo sem ligação à Internet, e dispensa uma conta. Consoante as suas definições, o Chrome pode sincronizar os marcadores de forma independente.

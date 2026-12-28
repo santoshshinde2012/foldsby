@@ -1,8 +1,8 @@
 Foldsby hilft Ihnen, Ihre Chrome-Lesezeichen zu sortieren und später wiederzufinden.
 
-Setzen Sie Ihr Lesezeichen in Chrome wie gewohnt mit Strg+D (Ctrl+D) oder auf dem Mac mit ⌘D. Auf unterstützten Websites, für die Sie den Zugriff erlaubt haben, erscheint ein Vorschlag direkt auf der Seite. Foldsby meldet sich nur, wenn ein Ordner eindeutig am besten passt, und erklärt Ihnen den Grund.
+Setzen Sie Ihr Lesezeichen in Chrome wie gewohnt mit Strg+D (Ctrl+D) oder ⌘D. Auf unterstützten Websites, für die Sie den Zugriff erlaubt haben, erscheint ein Vorschlag direkt auf der Seite. Foldsby meldet sich nur, wenn ein Ordner eindeutig am besten passt, und erklärt Ihnen den Grund.
 
-Sie können das Lesezeichen dorthin verschieben, am bisherigen Ort lassen oder einen anderen verfügbaren Ordner auswählen. Foldsby lernt auf diesem Gerät aus Ihren Korrekturen. Die letzte Verschiebung in Foldsby können Sie rückgängig machen.
+Sie können das Lesezeichen dorthin verschieben, am bisherigen Ort lassen oder einen anderen verfügbaren Ordner auswählen. Foldsby lernt auf diesem Gerät aus Ihren Korrekturen. Die letzte Verschiebung in Foldsby können Sie in derselben Browsersitzung rückgängig machen.
 
 Beim ersten Start bittet Foldsby um Ihre Zustimmung zur Nutzung Ihrer Lesezeichendaten. Sie können Ordner umbenennen, verschieben und lokale Suchbegriffe vergeben, die auch für Unterordner gelten.
 
@@ -10,6 +10,10 @@ In den Einstellungen können Sie lokal ermittelte Vorschläge für Ordnernamen, 
 
 Durchsuchen Sie Titel, Notizen, Websites, Ordner und URLs. Prüfen Sie mögliche Duplikate und vergleichen Sie die Links vor dem Löschen.
 
-Foldsby arbeitet lokal und funktioniert auch offline, ganz ohne Konto. Je nach Einstellung synchronisiert Chrome Ihre Lesezeichen unabhängig davon auf Ihren Geräten.
+Nutzen Sie die Suche in der Seitenleiste oder geben Sie fb in die Adressleiste ein und drücken Sie die Tabulatortaste. Die Suche berücksichtigt auch Ihre Schlagwörter.
 
-Version 1.1.0 ergänzt einen wiederverwendbaren Bibliotheks-Tab, die Seitenleiste, die Adressleistensuche, Schlagwörter, optionale Seitenbeschreibungen, eine lokale verschlüsselte Sicherung, Rückgängig für Duplikate und das Anwenden der Bereinigung mit Sitzungs-Rückgängig. Die Suche findet Schlagwörter und freigegebene Seitenbeschreibungen, auch bei einem Tippfehler in längeren Begriffen. Optionalen Website-Zugriff erlauben oder widerrufen Sie unter Einstellungen → Einstellungen.
+Nach dem Speichern gleicht Foldsby die Adresse des aktiven Tabs mit der des Lesezeichens ab, damit der Vorschlag auf der richtigen Seite erscheint. In den Einstellungen können Sie den Zugriff auf Websites erlauben oder entziehen. Mit Ihrer Erlaubnis und bei aktivierter Funktion speichert Foldsby Seitenbeschreibungen und Stichwörter für die Suche. Die Suche in der Bibliothek funktioniert auch ohne Websitezugriff.
+
+Foldsby speichert Ihre Notizen und Schlagwörter auf diesem Gerät verschlüsselt. Exportierte Sicherungen sind unverschlüsselte JSON-Dateien und können private URLs und Notizen enthalten. Bewahren Sie die Dateien sicher auf.
+
+Foldsby arbeitet lokal und funktioniert auch offline, ganz ohne Konto. Je nach Einstellung synchronisiert Chrome Ihre Lesezeichen unabhängig davon auf Ihren Geräten.

@@ -1,8 +1,8 @@
 Classez vos favoris dans Chrome et retrouvez facilement les pages enregistrées.
 
-Utilisez Ctrl+D ou ⌘D sur Mac, comme d’habitude. Sur les sites compatibles auxquels vous avez autorisé l’accès, Foldsby ne propose un dossier que si le choix est clair et explique pourquoi sur la page.
+Utilisez Ctrl+D ou ⌘D, comme d’habitude. Sur les sites compatibles auxquels vous avez autorisé l’accès, Foldsby ne propose un dossier que si le choix est clair et explique pourquoi sur la page.
 
-Vous pouvez déplacer le favori, le laisser à sa place ou choisir un autre dossier disponible. Foldsby apprend de vos corrections sur cet appareil. Vous pouvez annuler le dernier déplacement effectué avec l’extension.
+Vous pouvez déplacer le favori, le laisser à sa place ou choisir un autre dossier disponible. Foldsby apprend de vos corrections sur cet appareil. Vous pouvez annuler le dernier déplacement effectué avec l’extension pendant la même session de navigation.
 
 Au premier lancement, Foldsby vous demande l’autorisation d’utiliser les données de vos favoris. Renommez ou déplacez vos dossiers et ajoutez des mots-clés locaux qui s’appliquent aussi aux sous-dossiers.
 
@@ -10,6 +10,10 @@ Dans les paramètres, Foldsby analyse vos favoris sur votre appareil et propose 
 
 Recherchez un favori par titre, note, site, dossier ou URL. Examinez les doublons possibles et comparez les liens avant de les supprimer.
 
-Foldsby fonctionne en local, même hors ligne, sans compte. Selon vos réglages, Chrome peut synchroniser vos favoris entre vos appareils indépendamment de Foldsby.
+Utilisez le panneau latéral ou saisissez fb dans la barre d’adresse et appuyez sur la touche Tab. La recherche tient aussi compte de vos étiquettes.
 
-La version 1.1.0 ajoute un onglet de bibliothèque réutilisable, le panneau latéral, la recherche dans la barre d’adresse, les étiquettes, les descriptions de page facultatives, une sauvegarde locale chiffrée, l’annulation des doublons et l’application du nettoyage avec annulation de session. La recherche peut trouver des étiquettes et des descriptions autorisées, y compris avec une faute d’un caractère sur les termes longs. Autorisez ou révoquez l’accès facultatif aux sites dans Paramètres → Préférences.
+Après l’enregistrement, Foldsby compare l’adresse de l’onglet actif à celle du favori pour afficher la suggestion sur la bonne page. Dans les paramètres, vous pouvez autoriser ou retirer l’accès aux sites. Si vous l’autorisez et activez cette option, Foldsby enregistre les descriptions et les mots-clés fournis par les pages pour faciliter la recherche. La recherche dans la bibliothèque fonctionne même sans accès aux sites.
+
+Foldsby chiffre vos notes et vos étiquettes sur cet appareil. Les sauvegardes exportées sont des fichiers JSON non chiffrés qui peuvent contenir des URL et des notes privées. Conservez-les en lieu sûr.
+
+Foldsby fonctionne en local, même hors ligne, sans compte. Selon vos réglages, Chrome peut synchroniser vos favoris entre vos appareils indépendamment de Foldsby.
