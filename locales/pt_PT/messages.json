@@ -19,7 +19,7 @@
     }
   },
   "bookmarks_assistant_duplicate_hint": {
-    "message": "As cópias partilham um URL normalizado; parâmetros de rastreio e algumas variantes são ignorados. Reveja os URL e pastas originais antes de eliminar."
+    "message": "Copies share a normalized URL; tracking parameters and some URL variants are ignored. Review the original URLs and folders before deleting. Undo restores the last deleted duplicate in this session."
   },
   "bookmarks_assistant_duplicates": {
     "message": "Rever duplicados"
@@ -774,7 +774,7 @@
     "message": "Rever sugestões de limpeza"
   },
   "cleanup_intro": {
-    "message": "Esta é apenas uma pré-visualização. Nada é movido ou eliminado. Mantenha as pastas que pretende usar para guardar novos marcadores."
+    "message": "Review suggested folder cleanup, then apply the selected changes. Empty folders are removed only after confirmation."
   },
   "cleanup_merge": {
     "message": "Pastas semelhantes"
@@ -889,6 +889,60 @@
   },
   "cleanup_related": {
     "message": "Assuntos relacionados"
+  },
+  "command_open_library": {
+    "message": "Open the Foldsby library"
+  },
+  "command_open_side_panel": {
+    "message": "Open the Foldsby side panel"
+  },
+  "bookmarks_tags": {
+    "message": "Tags"
+  },
+  "bookmarks_tags_placeholder": {
+    "message": "Comma-separated tags"
+  },
+  "bookmarks_backup_export": {
+    "message": "Export backup"
+  },
+  "bookmarks_backup_import": {
+    "message": "Import backup"
+  },
+  "bookmarks_backup_failed": {
+    "message": "Could not export a backup."
+  },
+  "bookmarks_backup_invalid": {
+    "message": "That file is not a valid Foldsby backup."
+  },
+  "bookmarks_duplicate_undo": {
+    "message": "A duplicate bookmark was deleted."
+  },
+  "bookmarks_metadata_capture": {
+    "message": "Capture page descriptions when saving"
+  },
+  "bookmarks_metadata_help": {
+    "message": "When enabled, Foldsby stores the page description and keywords from the saved tab. Article text is never read."
+  },
+  "bookmarks_allow_site_access": {
+    "message": "Allow site access"
+  },
+  "cleanup_select": {
+    "message": "Select"
+  },
+  "cleanup_apply": {
+    "message": "Apply selected"
+  },
+  "cleanup_confirm_apply": {
+    "message": "Confirm empty folder removal"
+  },
+  "cleanup_confirm_empty": {
+    "message": "This will remove empty folders. Confirm to continue."
+  },
+  "bookmarks_backup_exported": {
+    "message": "Backup downloaded."
+  },
+  "bookmarks_backup_imported": {
+    "message": "Backup imported."
   },
   "semantic_tab": {
     "message": "Temas sugeridos"

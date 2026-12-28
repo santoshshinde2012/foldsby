@@ -1,6 +1,12 @@
-import { vi } from "vitest";
+import { beforeEach, vi } from "vitest";
 import catalog from "../locales/en/messages.json";
 import { TEST_MESSAGE_SOURCE } from "../src/i18n/runtime";
+import { resetMemoryIndexedDB } from "./memory-idb";
+
+resetMemoryIndexedDB();
+beforeEach(() => {
+  resetMemoryIndexedDB();
+});
 
 type Entry = { message: string; placeholders?: Record<string, { content: string }> };
 const messages: Record<string, Entry> = catalog;

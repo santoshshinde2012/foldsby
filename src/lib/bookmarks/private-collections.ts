@@ -1,6 +1,9 @@
 import { z } from "zod";
-import type { BOOKMARK_DATA_KEYS } from "./data-keys";
+import { IDB_COLLECTION_KEYS, type BOOKMARK_DATA_KEYS } from "./data-keys";
 import { collectionKey } from "./private-key";
+import type { CollectionStore } from "./collection-store";
+import { idbCollectionStore } from "./idb-collection-store";
+import { localCollectionStore } from "./local-collection-store";
 
 type Collection = (typeof BOOKMARK_DATA_KEYS)[keyof typeof BOOKMARK_DATA_KEYS];
 const envelope = z
@@ -11,6 +14,10 @@ const envelope = z
   })
   .strict();
 const utf8 = new TextEncoder();
+
+function storeFor(name: Collection): CollectionStore {
+  return IDB_COLLECTION_KEYS.has(name) ? idbCollectionStore : localCollectionStore;
+}
 
 // Chrome extension storage accepts JSON values. Chunk the conversion to
 // avoid passing an entire notebook as arguments to String.fromCharCode.
@@ -26,7 +33,7 @@ function decode(value: string): Uint8Array<ArrayBuffer> {
   return Uint8Array.from(atob(value), (char) => char.charCodeAt(0));
 }
 
-export async function writeCollection(name: Collection, rows: readonly unknown[]): Promise<void> {
+async function seal(name: Collection, rows: readonly unknown[]) {
   const key = await collectionKey(true);
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const bytes = await crypto.subtle.encrypt(
@@ -34,8 +41,23 @@ export async function writeCollection(name: Collection, rows: readonly unknown[]
     key,
     utf8.encode(JSON.stringify(rows)),
   );
-  const sealed = { version: 1, iv: encode(iv), ciphertext: encode(new Uint8Array(bytes)) };
-  await chrome.storage.local.set({ [name]: sealed });
+  return { version: 1 as const, iv: encode(iv), ciphertext: encode(new Uint8Array(bytes)) };
+}
+
+async function open(name: Collection, raw: unknown): Promise<unknown> {
+  const sealed = envelope.parse(raw);
+  const iv = decode(sealed.iv);
+  if (iv.length !== 12) throw new Error("Invalid bookmark collection IV");
+  const data = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv, additionalData: utf8.encode(name) },
+    await collectionKey(false),
+    decode(sealed.ciphertext),
+  );
+  return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(data));
+}
+
+export async function writeCollection(name: Collection, rows: readonly unknown[]): Promise<void> {
+  await storeFor(name).write(name, await seal(name, rows));
 }
 
 // The caller holds its normal collection lock for reads as well as writes.
@@ -47,20 +69,13 @@ export async function readCollection<T>(
   parse: (value: unknown) => T[],
   { migrate = true } = {},
 ): Promise<T[]> {
-  const raw: unknown = (await chrome.storage.local.get(name))[name];
+  const store = storeFor(name);
+  const raw: unknown = await store.read(name);
   if (raw === undefined) return [];
   if (Array.isArray(raw)) {
     const validated = parse(raw);
     if (migrate) await writeCollection(name, raw);
     return validated;
   }
-  const sealed = envelope.parse(raw);
-  const iv = decode(sealed.iv);
-  if (iv.length !== 12) throw new Error("Invalid bookmark collection IV");
-  const data = await crypto.subtle.decrypt(
-    { name: "AES-GCM", iv, additionalData: utf8.encode(name) },
-    await collectionKey(false),
-    decode(sealed.ciphertext),
-  );
-  return parse(JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(data)));
+  return parse(await open(name, raw));
 }

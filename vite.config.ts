@@ -23,10 +23,23 @@ const manifest = {
   icons,
   action: { default_title: "__MSG_bookmarks_local_title__", default_icon: icons },
   background: { service_worker: "worker.js", type: "module" },
-  permissions: ["bookmarks", "storage", "scripting"],
+  permissions: ["bookmarks", "storage", "scripting", "sidePanel"],
+  optional_host_permissions: ["https://*/*", "http://*/*"],
+  omnibox: { keyword: "fb" },
+  side_panel: { default_path: "src/bookmarks-local/index.html" },
+  commands: {
+    "open-library": {
+      suggested_key: { default: "Ctrl+Shift+L", mac: "Command+Shift+L" },
+      description: "__MSG_command_open_library__",
+    },
+    "open-side-panel": {
+      suggested_key: { default: "Ctrl+Shift+Y", mac: "Command+Shift+Y" },
+      description: "__MSG_command_open_side_panel__",
+    },
+  },
   // Ctrl+D belongs to Chrome. It grants no activeTab gesture to extensions.
-  // Inject once, only when the active HTTP(S) URL matches an eligible new save.
-  host_permissions: ["https://*/*", "http://*/*"],
+  // Inject once, only when the user has granted optional site access and the
+  // active HTTP(S) URL matches an eligible new save.
   content_security_policy: {
     extension_pages: [
       "default-src 'none'",

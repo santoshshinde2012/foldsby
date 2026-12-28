@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type JSX } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type JSX } from "react";
 import { ErrorState, FOCUS, FolderRail } from "../bookmarks/components";
 import { BrandMark } from "../components/ui/BrandMark";
 import { Icon } from "../components/icons";
@@ -21,10 +21,15 @@ import { useMoveReview } from "./useMoveReview";
 import { Results, Search, type ResultGroup } from "./Results";
 import { useDuplicateReview, useFilingReview } from "./review";
 import { SUGGESTION_SAMPLE_SIZE, suggestedSearches } from "./suggestions";
-import { Settings } from "./folders/Settings";
 import { editable } from "./folders/refactor";
 import { SaveReview } from "./suggestions/SaveReview";
 import { SavePopup } from "./suggestions/SavePopup";
+import { BackupPanel } from "./BackupPanel";
+import { readDeletedDuplicate, undoDeletedDuplicate } from "./duplicate-undo";
+
+const Settings = lazy(() =>
+  import("./folders/Settings").then((module) => ({ default: module.Settings })),
+);
 
 const popup = new URLSearchParams(window.location.search).has("review");
 
@@ -103,14 +108,23 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
   const [view, setView] = useState<View>("library");
   const [query, setQuery] = useState("");
   const [scopeId, setScopeId] = useState<string | null>(null);
-  const [pages, setPages] = useState(1);
   const [settings, setSettings] = useState(false);
   const [target, setTarget] = useState<ReviewTarget | null>(null);
+  const [tag, setTag] = useState<string | null>(null);
+  const [duplicateUndo, setDuplicateUndo] = useState(false);
   const { recovery, canMove, onChange, pendingId, feedback } = useMoveReview(data, refresh);
   const results = useRef<HTMLDivElement>(null);
   const search = useRef<HTMLInputElement>(null);
   const folder = data.folders.find((f) => f.id === scopeId);
-  const scope = useMemo(() => bookmarksInScope(data, scopeId), [data, scopeId]);
+  const scoped = useMemo(() => bookmarksInScope(data, scopeId), [data, scopeId]);
+  const scope = useMemo(
+    () => (tag ? scoped.filter((bookmark) => bookmark.tags?.includes(tag)) : scoped),
+    [scoped, tag],
+  );
+  const tags = useMemo(
+    () => [...new Set(data.bookmarks.flatMap((bookmark) => bookmark.tags ?? []))].sort(),
+    [data.bookmarks],
+  );
   const filing = useFilingReview(data, scopeId, query, view === "filing");
   const duplicates = useDuplicateReview(scope, query, view === "duplicates");
   const groups = useMemo<ResultGroup[]>(() => {
@@ -132,22 +146,25 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
       groups.slice(0, SUGGESTION_SAMPLE_SIZE).map((group) => group.members[0]!),
     );
   }, [groups, view, query]);
-  const pageSize = duplicates ? 10 : 60;
-  const shown = groups.slice(0, pages * pageSize);
   const total = filing && filing !== "failed" ? filing.matchCount : groups.length;
   const range = parseTemporalQuery(query.trim(), Date.now()).range;
   const changeView = (next: View) => {
-    setPages(1);
     setView(next);
   };
   const changeFolder = (id: string | null) => {
     setScopeId(id);
-    setPages(1);
   };
+  useEffect(() => {
+    const read = () => {
+      void readDeletedDuplicate().then((record) => setDuplicateUndo(!!record));
+    };
+    chrome.storage.session.onChanged.addListener(read);
+    read();
+    return () => chrome.storage.session.onChanged.removeListener(read);
+  }, []);
   useEffect(() => {
     if (scopeId !== null && !folder) {
       setScopeId(null);
-      setPages(1);
     }
   }, [scopeId, folder]);
 
@@ -228,6 +245,7 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
             {t("popup_tile_settings_title")}
             <Icon name="chevron-right" className="ms-auto text-muted" />
           </button>
+          <BackupPanel onChange={refresh} />
           <div className="space-y-3">
             <div className="flex items-center gap-2 text-caption text-muted">
               <Icon name="shield" className="shrink-0" />
@@ -257,7 +275,6 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
           query={query}
           onQuery={(next) => {
             setQuery(next);
-            setPages(1);
           }}
           onBrowse={(open) => {
             const first = results.current?.querySelector("article")?.querySelector("a");
@@ -279,6 +296,39 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
             </option>
           ))}
         </select>
+        {tags.length > 0 && (
+          <section aria-label={t("bookmarks_tags")} className="mt-3 flex flex-wrap gap-2">
+            {tags.map((item) => (
+              <Button
+                key={item}
+                size="sm"
+                variant={tag === item ? "primary" : "secondary"}
+                onClick={() => setTag(tag === item ? null : item)}
+              >
+                {item}
+              </Button>
+            ))}
+          </section>
+        )}
+        {duplicateUndo && (
+          <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-line bg-raised p-3">
+            <p className="min-w-0 flex-auto text-body">{t("bookmarks_duplicate_undo")}</p>
+            <Button
+              size="sm"
+              onClick={() =>
+                void undoDeletedDuplicate()
+                  .then((restored) => {
+                    if (!restored) return;
+                    setDuplicateUndo(false);
+                    refresh();
+                  })
+                  .catch(() => undefined)
+              }
+            >
+              {t("bookmarks_toast_undo")}
+            </Button>
+          </div>
+        )}
         {suggestions.length > 0 && (
           <section
             aria-label={t("bookmarks_local_suggestions")}
@@ -295,7 +345,6 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
                 size="sm"
                 onClick={() => {
                   setQuery(term);
-                  setPages(1);
                   search.current?.focus();
                 }}
               >
@@ -403,22 +452,14 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
               {t("bookmarks_assistant_failed")}
               <Button onClick={refresh}>{t("bookmarks_error_retry")}</Button>
             </div>
-          ) : shown.length ? (
-            <>
-              <Results
-                data={data}
-                groups={shown}
-                canMove={canMove}
-                pendingId={pendingId}
-                onReview={setTarget}
-              />
-              {shown.length < groups.length && (
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-caption text-muted">
-                  {t("bookmarks_related_showing", { shown: shown.length, total: groups.length })}
-                  <Button onClick={() => setPages(pages + 1)}>{t("bookmarks_local_more")}</Button>
-                </div>
-              )}
-            </>
+          ) : groups.length ? (
+            <Results
+              data={data}
+              groups={groups}
+              canMove={canMove}
+              pendingId={pendingId}
+              onReview={setTarget}
+            />
           ) : (
             !showPaused &&
             (view !== "filing" || filing) && (
@@ -456,12 +497,14 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
         </div>
       </main>
       {settings && (
-        <Settings
-          data={data}
-          initial={scopeId}
-          onClose={() => setSettings(false)}
-          onChange={onChange}
-        />
+        <Suspense fallback={null}>
+          <Settings
+            data={data}
+            initial={scopeId}
+            onClose={() => setSettings(false)}
+            onChange={onChange}
+          />
+        </Suspense>
       )}
       {target && (
         <BookmarkDialog

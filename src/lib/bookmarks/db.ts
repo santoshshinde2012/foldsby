@@ -203,8 +203,8 @@ function prune(input: FilingRule[]): FilingRule[] {
  * inferred floor, so every later github.com page — a Rust repo, a Go library
  * — was answered from memory at 0.88 before any classifier ran, as a quiet
  * "Saved to …" with no Change… button. And because a memory hit is never
- * re-learned, nothing short of the user correcting it would ever ask the model
- * about that host again. The precedence in `matchFilingMemory` (hostPath before
+ * re-learned, nothing short of the user correcting it would ever re-rank
+ * that host again. The precedence in `matchFilingMemory` (hostPath before
  * host) was designed for exactly these hosts, and inference never wrote the
  * scope it relies on.
  *

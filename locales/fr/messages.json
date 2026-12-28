@@ -19,7 +19,7 @@
     }
   },
   "bookmarks_assistant_duplicate_hint": {
-    "message": "Les copies partagent une URL normalisée ; les paramètres de suivi et certaines variantes sont ignorés. Vérifiez les URL et dossiers d’origine avant de supprimer."
+    "message": "Copies share a normalized URL; tracking parameters and some URL variants are ignored. Review the original URLs and folders before deleting. Undo restores the last deleted duplicate in this session."
   },
   "bookmarks_assistant_duplicates": {
     "message": "Vérifier les doublons"
@@ -774,7 +774,7 @@
     "message": "Vérifier les suggestions de nettoyage"
   },
   "cleanup_intro": {
-    "message": "Ceci est un aperçu. Aucun élément n’est déplacé ni supprimé. Gardez les dossiers que vous comptez utiliser pour vos prochains favoris."
+    "message": "Review suggested folder cleanup, then apply the selected changes. Empty folders are removed only after confirmation."
   },
   "cleanup_merge": {
     "message": "Dossiers similaires"
@@ -889,6 +889,60 @@
   },
   "cleanup_related": {
     "message": "Sujets connexes"
+  },
+  "command_open_library": {
+    "message": "Open the Foldsby library"
+  },
+  "command_open_side_panel": {
+    "message": "Open the Foldsby side panel"
+  },
+  "bookmarks_tags": {
+    "message": "Tags"
+  },
+  "bookmarks_tags_placeholder": {
+    "message": "Comma-separated tags"
+  },
+  "bookmarks_backup_export": {
+    "message": "Export backup"
+  },
+  "bookmarks_backup_import": {
+    "message": "Import backup"
+  },
+  "bookmarks_backup_failed": {
+    "message": "Could not export a backup."
+  },
+  "bookmarks_backup_invalid": {
+    "message": "That file is not a valid Foldsby backup."
+  },
+  "bookmarks_duplicate_undo": {
+    "message": "A duplicate bookmark was deleted."
+  },
+  "bookmarks_metadata_capture": {
+    "message": "Capture page descriptions when saving"
+  },
+  "bookmarks_metadata_help": {
+    "message": "When enabled, Foldsby stores the page description and keywords from the saved tab. Article text is never read."
+  },
+  "bookmarks_allow_site_access": {
+    "message": "Allow site access"
+  },
+  "cleanup_select": {
+    "message": "Select"
+  },
+  "cleanup_apply": {
+    "message": "Apply selected"
+  },
+  "cleanup_confirm_apply": {
+    "message": "Confirm empty folder removal"
+  },
+  "cleanup_confirm_empty": {
+    "message": "This will remove empty folders. Confirm to continue."
+  },
+  "bookmarks_backup_exported": {
+    "message": "Backup downloaded."
+  },
+  "bookmarks_backup_imported": {
+    "message": "Backup imported."
   },
   "semantic_tab": {
     "message": "Thèmes suggérés"

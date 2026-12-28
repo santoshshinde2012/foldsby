@@ -26,8 +26,10 @@ the bundled [welcome view](../src/bookmarks-local/Welcome.tsx). Both the library
 and worker require an explicit local agreement. Clearing that value closes any
 active suggestion. A user who defers setup can return through the toolbar.
 
-Notes, filing rules and folder context use a common
+Notes, tags, page descriptions, filing rules and folder context use a common
 [encrypted collection adapter](../src/lib/bookmarks/private-collections.ts).
+Notes, tags and page descriptions persist in IndexedDB after migration from
+`chrome.storage.local`.
 The extension generates one non-extractable AES-GCM key in IndexedDB and a
 fresh IV for every write. The collection name is authenticated with each
 record. Concurrent first writes use a single committed key. Reads validate

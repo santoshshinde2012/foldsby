@@ -1,0 +1,40 @@
+import { expect, it, vi } from "vitest";
+import { showLibrary, type LibraryTabHost } from "./library-tab";
+
+function host(overrides: Partial<LibraryTabHost> = {}): LibraryTabHost {
+  return {
+    readTabId: vi.fn(async () => undefined),
+    writeTabId: vi.fn(async () => undefined),
+    getTab: vi.fn(async () => undefined),
+    focusTab: vi.fn(async () => undefined),
+    createTab: vi.fn(async () => ({ id: 9 })),
+    libraryUrl: () => "chrome-extension://local/src/bookmarks-local/index.html",
+    ...overrides,
+  };
+}
+
+it("opens a library tab and remembers its id", async () => {
+  const api = host();
+  await showLibrary(api);
+  expect(api.createTab).toHaveBeenCalledOnce();
+  expect(api.writeTabId).toHaveBeenCalledWith(9);
+});
+
+it("focuses the existing library tab instead of opening another", async () => {
+  const api = host({
+    readTabId: vi.fn(async () => 4),
+    getTab: vi.fn(async () => ({ id: 4, windowId: 2 })),
+  });
+  await showLibrary(api);
+  expect(api.focusTab).toHaveBeenCalledWith(4, 2);
+  expect(api.createTab).not.toHaveBeenCalled();
+});
+
+it("opens a new tab when the remembered library tab is gone", async () => {
+  const api = host({
+    readTabId: vi.fn(async () => 4),
+    getTab: vi.fn(async () => undefined),
+  });
+  await showLibrary(api);
+  expect(api.createTab).toHaveBeenCalledOnce();
+});

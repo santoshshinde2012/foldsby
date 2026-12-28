@@ -1,7 +1,8 @@
 # Chrome Web Store privacy fields
 
 Each quoted field below is ready to paste. The explanations correspond to
-the manifest in version 1.0.12. Foldsby uses no optional permissions.
+the manifest in version 1.1.0. Site access is optional and requested only
+when a feature needs it.
 
 ## Single purpose
 
@@ -9,21 +10,25 @@ the manifest in version 1.0.12. Foldsby uses no optional permissions.
 
 ## bookmarks
 
-> Foldsby reads the bookmark tree after consent to search titles, URLs, folders and save dates, detect duplicates, and recommend folders. In Settings, Foldsby analyzes recurring bookmark titles and site names locally to suggest more specific folder names, moves into existing folders and search keywords. It shows a preview before making any change. It listens for saves and changes so suggestions stay current and can learn from filing corrections. It uses Chrome’s bookmark API to apply user-approved moves, folder reorganizations, renames, bookmark deletions and Undo.
+> Foldsby reads the bookmark tree after consent to search titles, URLs, folders and save dates, detect duplicates, and recommend folders. In Settings, Foldsby analyzes recurring bookmark titles and site names locally to suggest more specific folder names, moves into existing folders and search keywords. It shows a preview before making any change. It listens for saves and changes so suggestions stay current and can learn from filing corrections. It uses Chrome’s bookmark API to apply user-approved moves, folder reorganizations, cleanup, renames, bookmark deletions and Undo.
 
 ## storage
 
-> Local storage keeps setup consent, suggestion settings and encrypted notes, folder keywords and filing preferences across browser restarts. Session storage holds the latest eligible save, temporary identifiers to prevent duplicate learning, and the recovery information needed to undo a move. Foldsby does not use chrome.storage.sync.
+> Local storage keeps setup consent, suggestion settings and encrypted folder keywords and filing preferences. Larger encrypted collections such as notes, tags and optional page metadata are stored in the extension’s IndexedDB. Session storage holds the latest eligible save, the library tab id, duplicate Undo details, temporary identifiers to prevent duplicate learning, and the recovery information needed to undo a move. Foldsby does not use chrome.storage.sync.
 
 ## scripting
 
-> Foldsby injects a packaged, temporary suggestion card into the matching active page after an eligible new bookmark is created. The card allows the user to review a destination, choose a different folder or undo a move without opening the toolbar. It runs in an isolated world in the top frame, leaves focus in Chrome and does not read article text or website form fields.
+> Foldsby injects a packaged, temporary suggestion card into the matching active page after an eligible new bookmark is created, and only after the user grants optional site access. When page-description capture is enabled, the same isolated script reads only the declared description and keyword meta tags. It does not read article text or website form fields.
 
-## Host permissions
+## sidePanel
 
-Applies to both `http://*/*` and `https://*/*`.
+> The side panel shows the same local library so people can search and file bookmarks beside the current page. It uses the packaged library UI and does not load remote content.
 
-> Users can bookmark a page on any HTTP or HTTPS site. Chrome’s own bookmark shortcut and star do not grant activeTab access to an extension. Foldsby needs site access to compare the active tab’s address with the new bookmark and display the card only on the matching eligible page. It does not run a persistent site script or fetch saved pages. Users can limit site access or disable cards and still review suggestions from the toolbar.
+## Optional host permissions
+
+Applies to both `http://*/*` and `https://*/*`. Requested from Settings only when the user enables in-page review cards or opt-in page metadata capture.
+
+> Users can bookmark a page on any HTTP or HTTPS site. Chrome’s own bookmark shortcut and star do not grant activeTab access to an extension. Foldsby asks for site access only when the user wants an in-page card or optional page descriptions. Toolbar, library, side panel and address-bar search work without that access. It does not run a persistent site script or fetch saved pages.
 
 ## Remote code
 
@@ -33,7 +38,7 @@ Select **No**.
 
 ## Data use
 
-Foldsby handles user data locally. On the form asking which data is **collected or used**, disclose **Web history** for bookmark URLs, titles, save dates and the active address comparison. This describes the data category even though the extension has no Chrome history permission. The policy also covers user-authored notes, folder keywords, search terms, filing decisions and card interactions. Foldsby does not record page clicks, scrolling, keystrokes or general browsing behavior. It does not scrape website content or access personal communications.
+Foldsby handles user data locally. On the form asking which data is **collected or used**, disclose **Web history** for bookmark URLs, titles, save dates and the active address comparison. This describes the data category even though the extension has no Chrome history permission. The policy also covers user-authored notes, tags, folder keywords, optional page descriptions, search terms, filing decisions and card interactions. Foldsby does not record page clicks, scrolling, keystrokes or general browsing behavior. It does not scrape article text or access personal communications.
 
 Read the dashboard’s current definitions before certifying. If a field asks only about data **transmitted off the device by the extension**, Foldsby sends none. Do not omit the local handling described in the policy. The package has no identity, authentication, health, financial, location, analytics or advertising feature.
 

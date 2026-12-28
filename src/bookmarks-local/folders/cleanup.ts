@@ -6,8 +6,8 @@ import { groupSubjects, type SubjectGroup } from "./single-groups";
 import { suggestMerges } from "./cleanup-merges";
 import { suggestSingles } from "./cleanup-singles";
 
-// Cleanup has no edit representation. A review cannot become an implicit
-// folder deletion, move or rename in the editor's Apply selected operation.
+// Cleanup suggestions stay separate from the folder editor. Applying them is
+// an explicit, confirmed action in CleanupReview.
 export type CleanupSuggestion =
   | ContextMove
   | SubjectGroup

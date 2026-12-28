@@ -19,7 +19,7 @@
     }
   },
   "bookmarks_assistant_duplicate_hint": {
-    "message": "这些副本具有相同的规范化网址；跟踪参数和某些网址差异已忽略。删除前请核对原始网址和文件夹。"
+    "message": "Copies share a normalized URL; tracking parameters and some URL variants are ignored. Review the original URLs and folders before deleting. Undo restores the last deleted duplicate in this session."
   },
   "bookmarks_assistant_duplicates": {
     "message": "审核重复项"
@@ -742,7 +742,7 @@
     "message": "查看清理建议"
   },
   "cleanup_intro": {
-    "message": "这只是预览，不会移动或删除任何内容。请保留打算继续用来保存书签的文件夹。"
+    "message": "Review suggested folder cleanup, then apply the selected changes. Empty folders are removed only after confirmation."
   },
   "cleanup_merge": {
     "message": "相似文件夹"
@@ -857,6 +857,60 @@
   },
   "cleanup_related": {
     "message": "相关话题"
+  },
+  "command_open_library": {
+    "message": "Open the Foldsby library"
+  },
+  "command_open_side_panel": {
+    "message": "Open the Foldsby side panel"
+  },
+  "bookmarks_tags": {
+    "message": "Tags"
+  },
+  "bookmarks_tags_placeholder": {
+    "message": "Comma-separated tags"
+  },
+  "bookmarks_backup_export": {
+    "message": "Export backup"
+  },
+  "bookmarks_backup_import": {
+    "message": "Import backup"
+  },
+  "bookmarks_backup_failed": {
+    "message": "Could not export a backup."
+  },
+  "bookmarks_backup_invalid": {
+    "message": "That file is not a valid Foldsby backup."
+  },
+  "bookmarks_duplicate_undo": {
+    "message": "A duplicate bookmark was deleted."
+  },
+  "bookmarks_metadata_capture": {
+    "message": "Capture page descriptions when saving"
+  },
+  "bookmarks_metadata_help": {
+    "message": "When enabled, Foldsby stores the page description and keywords from the saved tab. Article text is never read."
+  },
+  "bookmarks_allow_site_access": {
+    "message": "Allow site access"
+  },
+  "cleanup_select": {
+    "message": "Select"
+  },
+  "cleanup_apply": {
+    "message": "Apply selected"
+  },
+  "cleanup_confirm_apply": {
+    "message": "Confirm empty folder removal"
+  },
+  "cleanup_confirm_empty": {
+    "message": "This will remove empty folders. Confirm to continue."
+  },
+  "bookmarks_backup_exported": {
+    "message": "Backup downloaded."
+  },
+  "bookmarks_backup_imported": {
+    "message": "Backup imported."
   },
   "semantic_tab": {
     "message": "建议的主题"

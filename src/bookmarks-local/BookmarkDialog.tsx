@@ -15,10 +15,12 @@ import { unopenableReason, type ManagerBookmark } from "../lib/bookmarks/search"
 import { fileBookmark } from "./moves";
 import { editBookmark } from "./mutations";
 import { relatedBookmarks } from "./related";
+import { setBookmarkTags } from "../lib/bookmarks/tags";
 
 export type ReviewTarget = { bookmark: ManagerBookmark } & (
   | { kind: "related" }
   | { kind: "note" }
+  | { kind: "tags" }
   | { kind: "manage"; copies: readonly ManagerBookmark[] }
   | { kind: "move"; folders: readonly ManagerFolder[]; proposed?: ManagerFolder }
 );
@@ -67,7 +69,13 @@ export function BookmarkDialog({
   const { bookmark } = target;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [text, setText] = useState(target.kind === "note" ? (bookmark.note ?? "") : bookmark.title);
+  const [text, setText] = useState(
+    target.kind === "note"
+      ? (bookmark.note ?? "")
+      : target.kind === "tags"
+        ? (bookmark.tags ?? []).join(", ")
+        : bookmark.title,
+  );
   const [folderId, setFolderId] = useState(
     target.kind === "move" ? (target.proposed?.id ?? "") : "",
   );
@@ -126,7 +134,9 @@ export function BookmarkDialog({
         ? t("bookmarks_local_related")
         : target.kind === "note"
           ? t("options_bookmarks_restore_note_label")
-          : t("bookmarks_rename_input_label");
+          : target.kind === "tags"
+            ? t("bookmarks_tags")
+            : t("bookmarks_rename_input_label");
   return (
     <dialog
       ref={dialog}
@@ -217,16 +227,22 @@ export function BookmarkDialog({
           </div>
         </>
       )}
-      {(target.kind === "manage" || target.kind === "note") && (
+      {(target.kind === "manage" || target.kind === "note" || target.kind === "tags") && (
         <>
-          {target.kind === "note" ? (
+          {target.kind === "note" || target.kind === "tags" ? (
             <textarea
-              aria-label={t("bookmarks_source_note_label")}
+              aria-label={
+                target.kind === "tags" ? t("bookmarks_tags") : t("bookmarks_source_note_label")
+              }
               dir="auto"
               rows={4}
-              maxLength={BOOKMARK_NOTE_MAX_CHARS}
+              maxLength={target.kind === "tags" ? 480 : BOOKMARK_NOTE_MAX_CHARS}
               className={field}
-              placeholder={t("bookmarks_source_note_placeholder")}
+              placeholder={
+                target.kind === "tags"
+                  ? t("bookmarks_tags_placeholder")
+                  : t("bookmarks_source_note_placeholder")
+              }
               value={text}
               disabled={busy}
               onChange={(event) => setText(event.target.value)}
@@ -264,17 +280,33 @@ export function BookmarkDialog({
                 variant="primary"
                 disabled={
                   busy ||
-                  !text.trim() ||
-                  text.trim() === (target.kind === "note" ? bookmark.note : bookmark.title)
+                  (target.kind !== "tags" && !text.trim()) ||
+                  text.trim() ===
+                    (target.kind === "note"
+                      ? bookmark.note
+                      : target.kind === "tags"
+                        ? (bookmark.tags ?? []).join(", ")
+                        : bookmark.title)
                 }
                 onClick={() =>
                   target.kind === "note"
                     ? void saveNote(text.trim())
-                    : void apply(
-                        () => editBookmark(bookmark, { title: text }),
-                        t("bookmarks_toast_rename_failed"),
-                        t("bookmarks_toast_renamed"),
-                      )
+                    : target.kind === "tags"
+                      ? void apply(
+                          () =>
+                            setBookmarkTags(
+                              bookmark.id,
+                              bookmark.url,
+                              text.split(",").map((item) => item.trim()),
+                            ),
+                          t("bookmarks_local_failed"),
+                          t("components_flash_saved"),
+                        )
+                      : void apply(
+                          () => editBookmark(bookmark, { title: text }),
+                          t("bookmarks_toast_rename_failed"),
+                          t("bookmarks_toast_renamed"),
+                        )
                 }
               >
                 {target.kind === "note" ? t("bookmarks_local_save") : t("bookmarks_rename")}

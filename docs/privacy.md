@@ -1,6 +1,6 @@
 # Foldsby privacy policy
 
-**Last updated December 28, 2026** · Foldsby 1.0.12 for Chrome
+**Last updated December 28, 2026** · Foldsby 1.1.0 for Chrome
 
 Foldsby helps you find and organize your Chrome bookmarks. It processes your
 data in your browser. The extension sends no bookmarks, notes, folder keywords,
@@ -38,8 +38,10 @@ the toolbar icon.
   receive suggestions while staying in place. For pages without a clear
   destination, Foldsby compares these clues with a built-in vocabulary and
   patterns in neighboring folders. The comparison runs in memory. It never
-  loads the saved pages or downloads a model. The review cannot change
-  bookmarks, folders or search keywords.
+  loads the saved pages or downloads a model. Topic review cannot change
+  bookmarks, folders or search keywords. Applying a move, merge or empty-folder
+  suggestion is a separate confirmed action. Empty folders are removed only
+  after an extra confirmation.
 - **Search, notes and keywords.** Foldsby matches queries against bookmarks,
   notes and your folder keywords. Keywords help find bookmarks in a folder and
   its subfolders. Foldsby does not keep a search history.
@@ -53,9 +55,10 @@ the toolbar icon.
 ## Background operation and site access
 
 After you agree, a background worker can respond to new saves even when the
-library is closed. Both suggestion switches are on by default. Chrome’s
-`scripting` permission and access to HTTP and HTTPS sites let Foldsby show a
-temporary card without requiring a toolbar click.
+library is closed. Both suggestion switches are on by default. In-page cards
+and optional page-description capture ask for HTTP and HTTPS site access from
+Settings. Toolbar, library, side panel and address-bar search work without
+that access.
 
 For an in-page suggestion, Foldsby compares the active tab’s full address
 with the newly saved URL. It checks the tab, frame and document identifiers,
@@ -76,9 +79,14 @@ erases saved preferences. To restrict site access itself, open
 
 Foldsby uses Chrome’s `storage` permission for local and session data.
 
-- **Notes** include the bookmark ID and original URL. You can save up to 200
-  notes of up to 1,200 characters each. A note can remain after its bookmark is
-  deleted or its address changes. Review, edit or remove notes in the library.
+- **Notes** include the bookmark ID and original URL. Notes can be up to 1,200
+  characters each. A note can remain after its bookmark is deleted or its
+  address changes. Review, edit or remove notes in the library.
+- **Tags** are short labels you add to a bookmark. They stay encrypted with the
+  other private collections and can be used to filter and search.
+- **Page descriptions** are stored only when you enable capture in Settings.
+  Foldsby then keeps the declared meta description, Open Graph description and
+  keywords from the saved tab. Article text is never read.
 - **Folder keywords** are linked to a folder ID and can contain up to 300
   characters per folder. They follow a folder across renames and moves. Clear
   the field and save to remove them. Deleted folders stop contributing to
@@ -88,11 +96,14 @@ Foldsby uses Chrome’s `storage` permission for local and session data.
   name. They include usage counts and timestamps. Foldsby retains up to 300
   rules and can update or replace them as you make choices.
 
-Foldsby encrypts these three collections with AES-256-GCM. It stores a
-non-extractable key in the extension’s local IndexedDB database. Older
-unencrypted collections migrate on their first successful read. If migration
-fails, the original data remains in place. Someone who can use your Chrome
-profile may still be able to view your data through Foldsby.
+Foldsby encrypts notes, tags, page descriptions, folder keywords and filing
+rules with AES-256-GCM. It stores a non-extractable key in the extension’s
+local IndexedDB database. Notes, tags and page descriptions are kept as
+encrypted IndexedDB records. Older `chrome.storage.local` collections migrate
+on their first successful read. If migration fails, the original data remains
+in place. Someone who can use your Chrome profile may still be able to view
+your data through Foldsby. You can export and import these private collections
+as a local JSON backup.
 
 The saved agreement, suggestion settings and theme preference also stay local.
 These settings and Chrome’s native bookmarks are outside Foldsby’s encryption.
@@ -112,8 +123,8 @@ records when it next checks them. Chrome clears session storage on browser
 restart and when the extension is disabled, reloaded, updated or removed.
 
 **Folder edits** have a separate Undo kept in memory only while the Settings
-dialog stays open. Later changes can prevent recovery. Bookmark deletion has
-no Undo in Foldsby.
+dialog stays open. Later changes can prevent recovery. Deleting a duplicate
+bookmark can be undone in the current session from the library.
 
 ## External services and Limited Use
 

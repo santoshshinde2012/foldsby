@@ -19,6 +19,7 @@ import { CardAction, type PageCardOptions } from "./page-contract";
 import { pageStyles } from "./page-styles";
 import { reason, reviewedFolders } from "./presentation";
 import { matchSave, popupsEnabled, recentSave, suggestionsEnabled, type Review } from "./session";
+import { hasSiteAccess } from "../../lib/bookmarks/site-access";
 
 // The live port owns one short-lived view. Keep privileged browser objects,
 // the exact destinations the user saw and the recovery journal in the worker.
@@ -74,7 +75,13 @@ function cardOptions({ token, review, folders, previous }: PageReview): PageCard
 }
 
 async function matchingTab(url: string): Promise<number | undefined> {
-  if (!eligibleSaveUrl(url) || !(await popupsEnabled()) || !(await suggestionsEnabled())) return;
+  if (
+    !eligibleSaveUrl(url) ||
+    !(await popupsEnabled()) ||
+    !(await suggestionsEnabled()) ||
+    !(await hasSiteAccess())
+  )
+    return;
   const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
   // Chrome omits the URL when site access is withheld. Never request the
   // tabs permission, switch tabs, or use the most recent URL as a substitute.

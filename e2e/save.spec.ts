@@ -9,6 +9,11 @@ async function openPreferences(library: Page) {
 }
 
 async function prepare(library: Page) {
+  expect(
+    await library.evaluate(() =>
+      chrome.permissions.contains({ origins: ["http://*/*", "https://*/*"] }),
+    ),
+  ).toBe(true);
   return library.evaluate(async () => {
     const root = (await chrome.bookmarks.getTree())[0]!.children!.find(
       (node) => node.folderType === "other",

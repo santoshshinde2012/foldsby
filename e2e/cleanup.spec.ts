@@ -17,10 +17,9 @@ function snapshot(page: Page) {
 }
 
 async function previewOnly(dialog: Locator) {
-  await expect(dialog.getByRole("checkbox")).toHaveCount(0);
-  await expect(
-    dialog.getByRole("button", { name: /^(Apply|Delete|Remove|Merge|Move)\b/ }),
-  ).toHaveCount(0);
+  await expect(dialog.getByRole("button", { name: "Apply selected" })).toBeVisible();
+  if (await dialog.getByRole("checkbox").count())
+    await expect(dialog.getByRole("checkbox").first()).toBeVisible();
 }
 
 test("review similar, single-bookmark and empty folders without changing Chrome or local storage", async ({

@@ -259,8 +259,7 @@ export interface BookmarkContext {
    *  storage — still works; every reader falls back to `tokens`. */
   coreTokens?: string[];
   /** A short, untrusted page description (meta/og description), present only
-   *  when on-device page-content extraction ran. Used as a topic hint and, for
-   *  the AI path, shown to the model as DATA (never instructions). */
+   *  when on-device page-content extraction ran. Used as a topic hint. */
   description?: string;
   /** A few page headings (h1/h2/og:title), strongest topical signal when present. */
   headings?: string[];
@@ -307,7 +306,7 @@ export function deriveBookmarkContext(title: string, url: string): BookmarkConte
 
 // ---------------------------------------------------------------------------
 // Folder-naming standards — the heart of "clean and organized". Every folder
-// name (whether the AI proposes it or the heuristic does) is run through
+// name proposed by local matching is run through
 // standardizeFolderName so the tree stays consistent: Title Case, ≤4 words,
 // known acronyms upper-cased, no emoji/punctuation/quotes, brand casing kept.
 // And when nothing existing fits, we prefer a name from STANDARD_CATEGORIES — a
@@ -1103,10 +1102,9 @@ export function deriveTopicFolder(ctx: BookmarkContext): TopicResult | null {
 }
 
 // ---------------------------------------------------------------------------
-// Heuristic classifier — the fully-offline fallback. Prefers an existing folder
-// by token overlap; else a SPECIFIC topic (deriveTopicFolder); else a clean
-// STANDARD_CATEGORIES bucket; else the tidy default folder. Always produces a
-// usable, well-named decision so the feature works with no AI at all.
+// Heuristic classifier. Prefers an existing folder by token overlap; else a
+// SPECIFIC topic (deriveTopicFolder); else a clean STANDARD_CATEGORIES bucket;
+// else the tidy default folder. Always produces a usable, well-named decision.
 // ---------------------------------------------------------------------------
 
 /** How much of an existing folder's name a page must cover before that folder is
@@ -1266,7 +1264,7 @@ export function classifyHeuristic(
 // eighth lexicon gap nobody has found yet.
 //
 // The ledger is consulted BEFORE any classifier runs. A hit short-circuits the
-// whole pipeline: no model call, no lexicon, no scoring. That is what makes it
+// whole pipeline: no lexicon scoring. That is what makes it
 // cheap enough to always check and valuable enough to always write.
 //
 // Three key granularities, most-specific first. The specificity ordering is the
@@ -1435,7 +1433,7 @@ export function matchFilingMemory(
 /** Turn a hit into the decision the rest of the pipeline speaks. `existing` is
  *  the current candidate set, so a rule pointing at a folder the user has since
  *  deleted proposes creating it again rather than naming a folder that is not
- *  there — the same self-correction `consolidate` does for the model. */
+ *  there — the same self-correction later matching uses for a missing folder. */
 export function filingMemoryDecision(
   hit: FilingMemoryHit,
   existing: readonly FolderCandidate[],

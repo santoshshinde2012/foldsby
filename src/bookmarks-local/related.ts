@@ -32,8 +32,10 @@ function terms(bookmark: ManagerBookmark): Set<string> {
   }
   const title = bookmark.title.slice(0, FIELD_CHARS);
   const note = bookmark.note?.slice(0, FIELD_CHARS) ?? "";
+  const tags = bookmark.tags?.join(" ").slice(0, FIELD_CHARS) ?? "";
+  const pageMeta = bookmark.pageMeta?.slice(0, FIELD_CHARS) ?? "";
   return new Set(
-    tokenize(`${title} ${note} ${path}`).filter(
+    tokenize(`${title} ${note} ${tags} ${pageMeta} ${path}`).filter(
       (word) => !GENERIC.has(word) && /\p{L}/u.test(word),
     ),
   );
