@@ -42,10 +42,10 @@ export const INK = {
   /** In-between: light `faint` — 5.13:1 on the light raised step, 5.35:1 on the canvas. */
   550: "#6A6A6A",
   /** Light captions and placeholders — ≥4.5:1 on canvas, sidebar, and chips. */
-  575: "#5A6575",
+  575: "#50617B",
   600: "#525252",
   /** Light secondary text — ≥7:1 on canvas, sidebar, and chips. */
-  625: "#3A4556",
+  625: "#3E4E66",
   700: "#404040",
 
   750: "#333333",
@@ -57,7 +57,7 @@ export const INK = {
   /** The brand's ink: light-theme text, the logo tile, and the dark canvas. */
   900: "#0A0A0A",
   /** Light primary text — ≥12:1 on canvas, sidebar, and chips. */
-  910: "#0F1115",
+  910: "#162640",
 
   925: "#141414",
   /** The deepest step — scrims behind a dialog. */
@@ -65,45 +65,35 @@ export const INK = {
   black: "#000000",
 } as const;
 
-/** Twinlight stone — the GROUNDS: every page, card, rail, field, hairline,
- *  overlay and scrim in both themes. A near-neutral graphite with a breath of
- *  warmth (OKLCH hue ~80, chroma at most 0.006), so a surface sits with the
- *  logo's cream and coral without the red-brown cast the ink ramp carried
- *  into large areas (chroma 0.014–0.023 at hue 35–55 read as muddy). TEXT
- *  stays on INK, the brand's ink; only the grounds moved here.
- *
- *  Light: a soft off-white page (50), white cards, a raised step (100) and
- *  gentle hairlines (200/300). Dark: layered near-blacks, canvas 925 → rail
- *  900 → card 875 → raised 850 → tint 800, each a clear but quiet step lighter
- *  (OKLCH lightness 0.178 / 0.201 / 0.222 / 0.256 / 0.288). */
+/** Cool neutral surfaces shared by the library, dialogs and save card. */
 export const STONE = {
-  /** The light canvas and card surface. */
-  50: "#FFFFFF",
+  /** The light canvas. */
+  50: "#F6F8FC",
   /** The light sidebar and panel. */
-  100: "#F7F8FA",
+  100: "#F1F4FA",
   /** Light chips, secondary buttons, and quiet fills. */
-  150: "#EEF1F6",
+  150: "#ECF0F7",
   /** Light hover and active control fill. */
-  175: "#E4E9F1",
+  175: "#E8EDF6",
   /** Light hairline. */
-  200: "#E2E6ED",
+  200: "#DDE4EF",
   /** Light strong hairline. */
-  300: "#C5CDD8",
+  300: "#B5C2D6",
   /** Dark strong hairline. */
   650: "#3E4858",
   700: "#3F3F3F",
   /** Dark hairline. */
-  750: "#2E3440",
+  750: "#303B52",
   /** Dark hover, active control, and icon tile. */
-  800: "#262B36",
+  800: "#242D41",
   /** Dark sidebar and panel. */
-  850: "#161920",
+  850: "#1D2639",
   /** Dark card, input, chip, and overlay surface. */
-  875: "#1E222B",
+  875: "#181F30",
 
   900: "#121212",
   /** The dark canvas. */
-  925: "#0F1115",
+  925: "#101523",
   /** Scrims behind a dialog, in both themes. */
   950: "#050505",
   /** Hairlines, washes and drops on LIGHT, always at an alpha — a neutral
@@ -148,20 +138,15 @@ export const CORAL = {
   200: "#FFD0C2",
 } as const;
 
-/**
- * The brand's text-link colour, by theme — named, so no reader has to know
- * which coral step is the link. Deep coral is the brand's link colour: the
- * exact `#E85D3C` on dark (5.11:1), and on light the AA step of the same hue,
- * `#B93A1B` (5.70:1 on white), because `#E85D3C` is 3.46:1 there. Semantic
- * `link` / `linkHover` read these; docs/explanation/design/color.md explains.
- */
-export const BRAND_LINK = {
-  /** Deep coral for AA text on light — #B93A1B. */
-  light: CORAL[700],
-  lightHover: CORAL[800],
-  /** The brand's deep coral, exactly — #E85D3C. */
-  dark: BRAND.deepCoral,
-  darkHover: CORAL[300],
+/** Interactive colors. The two-tone mark stays independent of the UI. */
+export const INDIGO = {
+  50: "#EDF0FF",
+  100: "#D8DEFF",
+  200: "#C6CCFF",
+  300: "#AFB6FF",
+  600: "#424BCC",
+  700: "#343DAF",
+  900: "#2C365B",
 } as const;
 
 /** Status ramps — emerald (success), amber (warn), red (danger). */

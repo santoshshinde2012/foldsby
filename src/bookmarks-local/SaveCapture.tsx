@@ -54,25 +54,26 @@ export function SaveCapture({
       aria-label={t("bookmarks_save_capture")}
       className="space-y-2 rounded-xl border border-line bg-raised p-3"
     >
-      <p className="text-caption font-medium text-ink">{t("bookmarks_save_capture")}</p>
+      <p className="text-body font-medium text-ink">{t("bookmarks_save_capture")}</p>
       <input
         aria-label={t("bookmarks_save_note")}
-        className={`h-9 w-full rounded-lg border border-line bg-surface px-2 text-caption ${FOCUS}`}
+        className={`h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-caption placeholder:text-faint ${FOCUS}`}
         value={note}
         maxLength={1200}
         placeholder={t("bookmarks_save_note")}
         onChange={(event) => setNote(event.target.value)}
       />
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <input
           aria-label={t("bookmarks_tags")}
-          className={`h-9 min-w-0 flex-1 rounded-lg border border-line bg-surface px-2 text-caption ${FOCUS}`}
+          className={`h-9 min-w-0 flex-[1_1_10rem] rounded-lg border border-line bg-surface px-2.5 text-caption placeholder:text-faint ${FOCUS}`}
           value={tags}
           placeholder={t("bookmarks_tags_placeholder")}
           onChange={(event) => setTags(event.target.value)}
         />
         <Button
           size="sm"
+          className="!h-auto min-h-9 max-w-full grow !whitespace-normal py-1"
           disabled={busy || (!note.trim() && !tags.trim())}
           onClick={() => void save()}
         >

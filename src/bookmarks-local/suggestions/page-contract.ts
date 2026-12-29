@@ -7,6 +7,7 @@ export interface PageCardOptions {
   token: string;
   url: string;
   css: string;
+  fonts: string[];
   dir: "ltr" | "rtl";
   lang: string;
   brand: string;

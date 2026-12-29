@@ -86,6 +86,12 @@ function inspect(file: string) {
     let target = spec.text;
     if (target.startsWith(".") || target.startsWith("@/")) {
       if (target.endsWith(".css")) return;
+      // These Vite inline imports are binary font data, not runtime modules.
+      if (
+        target === "../../ui/fonts/geist-latin.woff2?inline" ||
+        target === "../../ui/fonts/geist-latin-ext.woff2?inline"
+      )
+        return;
       const resolved = ts.resolveModuleName(target, file, options, ts.sys).resolvedModule;
       if (!resolved) throw new Error(`Unresolved import in ${id}: ${target}`);
       target = key(resolved.resolvedFileName);

@@ -169,15 +169,15 @@ export function Results({
                   aria-label={bookmarkDisplayTitle(bookmark)}
                   data-bookmark-id={bookmark.id}
                   tabIndex={focused ? 0 : -1}
-                  className={`group rounded-xl px-2 py-3 hover:bg-control focus-within:bg-control ${
+                  className={`group rounded-lg px-1.5 py-2.5 transition-colors hover:bg-raised focus-within:bg-raised sm:px-3 sm:py-3 ${
                     focused ? "bg-control ring-2 ring-accent" : ""
                   }`}
                 >
-                  <div className="flex items-start gap-2 max-md:flex-wrap">
+                  <div className="flex items-start gap-x-2 gap-y-1 max-md:flex-wrap md:items-center lg:gap-x-3">
                     {onToggle && (
                       <input
                         type="checkbox"
-                        className={`mt-2 h-4 w-4 shrink-0 accent-link ${FOCUS}`}
+                        className={`h-4 w-4 shrink-0 accent-link max-md:mt-2 ${FOCUS}`}
                         disabled={!editable || selectionLocked}
                         checked={!!editable && !!selected?.has(bookmark.id)}
                         aria-label={t("bookmarks_select_row", {
@@ -188,7 +188,7 @@ export function Results({
                     )}
                     <span
                       aria-hidden="true"
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-tint text-body font-semibold text-tint-ink"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-tint text-body font-semibold text-tint-ink"
                     >
                       {Array.from(bookmark.host || bookmark.title)[0]?.toUpperCase() || (
                         <Icon name="bookmark" />
@@ -197,14 +197,18 @@ export function Results({
                     <div className="min-w-0 flex-1 text-lead">
                       <BookmarkLink bookmark={bookmark} />
                       {reason && <p className="mt-1 text-caption text-warn-ink">{reason}</p>}
-                      <div className="mt-1 flex min-w-0 flex-col gap-0.5 text-caption text-muted sm:flex-row sm:items-center sm:gap-2">
+                      <div className="mt-1 flex min-w-0 items-center gap-1.5 text-caption text-faint sm:gap-2">
                         {bookmark.host && (
-                          <span dir="ltr" className="min-w-0 truncate" title={bookmark.host}>
+                          <span
+                            dir="ltr"
+                            className="min-w-0 max-w-[45%] truncate"
+                            title={bookmark.host}
+                          >
                             {bookmark.host}
                           </span>
                         )}
                         {bookmark.host && (
-                          <span aria-hidden="true" className="hidden sm:inline">
+                          <span aria-hidden="true" className="shrink-0">
                             ·
                           </span>
                         )}
@@ -231,7 +235,7 @@ export function Results({
                       )}
                     </div>
                     {bookmark.dateAdded > 0 && (
-                      <span className="hidden text-caption tabular-nums text-muted lg:block">
+                      <span className="hidden shrink-0 text-caption tabular-nums text-faint lg:block">
                         {formatDateTime(bookmark.dateAdded, "date")}
                       </span>
                     )}
@@ -371,10 +375,10 @@ export function Search({
             onBrowse(event.key === "Enter");
           } else if (event.key === "Escape") onQuery("");
         }}
-        className={`h-12 w-full rounded-xl border border-line bg-surface pe-4 ps-11 text-lead text-ink placeholder:text-muted focus:bg-surface ${FOCUS}`}
+        className={`h-12 w-full rounded-xl border border-line-strong bg-surface pe-4 ps-11 text-lead text-ink placeholder:text-faint focus:border-accent focus-visible:!outline-offset-0 focus-visible:!outline-accent/25 ${FOCUS}`}
       />
       {!query && (
-        <span className="pointer-events-none absolute end-4 hidden text-caption text-muted md:block">
+        <span className="pointer-events-none absolute end-4 hidden max-w-[44%] truncate text-caption text-faint lg:block">
           {t("bookmarks_search_hint")}
         </span>
       )}

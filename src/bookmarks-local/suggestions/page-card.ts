@@ -332,6 +332,33 @@ export function mountPageCard(options: PageCardOptions): boolean {
   onPress(undo, () => send({ kind: "undo" }));
   onPress(finish, () => send({ kind: "finish" }));
 
+  // Chromium resolves fonts against the document even in a closed shadow
+  // root. An independent family avoids changing page typography or using
+  // a site's own Geist rules. Never name a face with the private port token.
+  const family = "FoldsbyGeist-" + crypto.getRandomValues(new Uint32Array(2)).join("-");
+  const faces: FontFace[] = [];
+  signal.addEventListener(
+    "abort",
+    () => {
+      for (const face of faces) document.fonts.delete(face);
+    },
+    { once: true },
+  );
+  for (const data of options.fonts) {
+    try {
+      const bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+      const face = new FontFace(family, bytes, { weight: "100 900" });
+      faces.push(face);
+      document.fonts.add(face);
+      void face.loaded.catch(() => {
+        document.fonts.delete(face);
+        console.warn("Foldsby could not load a bundled font. Using the local fallback.");
+      });
+    } catch {
+      console.warn("Foldsby could not register a bundled font. Using the local fallback.");
+    }
+  }
+  card.style.setProperty("--card-family", family);
   document.documentElement.append(host);
   observer.observe(card);
   return true;

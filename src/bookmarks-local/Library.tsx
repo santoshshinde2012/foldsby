@@ -126,8 +126,15 @@ function typingInField(target: EventTarget | null): boolean {
   );
 }
 
-function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }): JSX.Element {
-  const { pref, setPref } = useTheme();
+function Workspace({
+  data,
+  refresh,
+  theme: { pref, setPref },
+}: {
+  data: LibraryData;
+  refresh: () => void;
+  theme: ReturnType<typeof useTheme>;
+}): JSX.Element {
   const [view, setView] = useState<View>("library");
   const [query, setQuery] = useState("");
   const [scopeId, setScopeId] = useState<string | null>(null);
@@ -350,7 +357,7 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
           type="button"
           aria-current={view === id ? "page" : undefined}
           onClick={() => changeView(id)}
-          className={`flex min-w-0 items-center gap-2.5 rounded-xl p-2.5 text-start text-body font-medium transition-colors ${FOCUS} ${view === id ? "bg-segment-on text-segment-on-ink" : "text-muted hover:bg-control hover:text-ink"}`}
+          className={`flex min-w-0 items-center gap-3 rounded-lg px-3 py-2.5 text-start text-body font-medium transition-colors ${FOCUS} ${view === id ? "bg-segment-on text-segment-on-ink" : "text-muted hover:bg-control hover:text-ink"}`}
         >
           <Icon className="shrink-0" name={icon} />
           <span className="min-w-0 truncate">{label}</span>
@@ -363,11 +370,11 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
   );
 
   const tools = (
-    <div className="space-y-3 border-t border-line px-2 pt-4">
+    <div className="space-y-3 border-t border-line px-1 pt-4">
       <button
         type="button"
         aria-haspopup="dialog"
-        className={`flex w-full items-center gap-2.5 rounded-xl border border-line bg-chip px-3 py-2.5 text-body font-medium hover:border-line-strong hover:bg-control ${FOCUS}`}
+        className={`flex w-full items-center gap-2.5 rounded-lg border border-line bg-chip px-3 py-2.5 text-body font-medium hover:border-line-strong hover:bg-control ${FOCUS}`}
         onClick={() => setSettings(true)}
       >
         <Icon name="settings" />
@@ -400,7 +407,7 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
   );
 
   return (
-    <div className="mx-auto min-h-screen max-w-7xl md:flex">
+    <div className="mx-auto min-h-screen max-w-screen-2xl md:flex">
       {compact && drawer && (
         <button
           type="button"
@@ -416,7 +423,7 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
               ? "fixed inset-y-0 start-0 z-50 flex w-[min(20rem,88vw)] overflow-y-auto shadow-float md:static md:z-auto md:w-64 md:shadow-none lg:w-72"
               : "hidden md:flex"
             : "flex"
-        } flex-col gap-5 border-line bg-raised px-4 py-5 md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0 md:border-e lg:w-72 lg:px-5 lg:py-7`}
+        } flex-col gap-5 overflow-y-auto border-line bg-surface px-4 py-5 md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0 md:border-e lg:w-72 lg:px-5 lg:py-7`}
       >
         {!compact && (
           <LibraryHeader
@@ -428,9 +435,9 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
         )}
         {nav}
         <div
-          className={`min-h-0 flex-1 overflow-y-auto p-1 ${compact ? "block" : "hidden md:block"}`}
+          className={`min-h-28 flex-1 overflow-y-auto p-1 ${compact ? "block" : "hidden md:block"}`}
         >
-          <h2 className="mb-2 px-2 text-micro font-semibold uppercase tracking-wide text-muted">
+          <h2 className="mb-2 px-2 text-micro font-medium uppercase tracking-wider text-faint">
             {t("bookmarks_folders_nav_label")}
           </h2>
           <FolderRail
@@ -479,25 +486,25 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
             else link?.focus();
           }}
         />
-        <select
-          aria-label={t("bookmarks_assistant_scope")}
-          value={scopeId ?? ""}
-          onChange={(e) => changeFolder(e.target.value || null)}
-          className={`mt-3 w-full rounded-xl border border-line bg-surface p-2 text-body md:hidden ${FOCUS}`}
-        >
-          <option value="">{t("bookmarks_all_bookmarks")}</option>
-          {data.folders.map((f) => (
-            <option key={f.id} value={f.id} dir="auto">
-              {f.path}
-            </option>
-          ))}
-        </select>
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <label className="flex min-w-0 items-center gap-2 text-caption text-muted">
-            {t("bookmarks_sort_label")}
+          <select
+            aria-label={t("bookmarks_assistant_scope")}
+            value={scopeId ?? ""}
+            onChange={(e) => changeFolder(e.target.value || null)}
+            className={`min-h-9 min-w-0 flex-1 truncate rounded-lg border border-line bg-surface px-2 text-caption md:hidden ${FOCUS}`}
+          >
+            <option value="">{t("bookmarks_all_bookmarks")}</option>
+            {data.folders.map((f) => (
+              <option key={f.id} value={f.id} dir="auto">
+                {f.path}
+              </option>
+            ))}
+          </select>
+          <label className="flex min-w-0 max-w-full items-center gap-2 text-caption text-muted max-md:max-w-[45%]">
+            <span className="max-md:sr-only">{t("bookmarks_sort_label")}</span>
             <select
               aria-label={t("bookmarks_sort_label")}
-              className={`max-w-full rounded-lg border border-line bg-surface px-2 py-1 text-ink ${FOCUS}`}
+              className={`h-8 min-w-0 max-w-full truncate rounded-lg border border-line bg-surface px-2 text-ink max-md:h-9 ${FOCUS}`}
               value={sort}
               onChange={(event) => setSort(event.target.value as LibrarySort)}
             >
@@ -508,22 +515,26 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
               <option value="domain">{t("bookmarks_sort_domain")}</option>
             </select>
           </label>
-          <Button
-            size="sm"
-            className="max-w-full whitespace-normal"
-            variant={untagged ? "primary" : "secondary"}
-            onClick={() => setUntagged((value) => !value)}
-          >
-            {t("bookmarks_filter_untagged")}
-          </Button>
-          <Button
-            size="sm"
-            className="max-w-full whitespace-normal"
-            variant={older ? "primary" : "secondary"}
-            onClick={() => setOlder((value) => !value)}
-          >
-            {t("bookmarks_filter_older")}
-          </Button>
+          <div className="flex min-w-0 max-w-full flex-wrap gap-2 max-md:basis-full">
+            <Button
+              size="sm"
+              aria-pressed={untagged}
+              className="!h-auto min-h-8 max-w-full !whitespace-normal py-1"
+              variant={untagged ? "primary" : "secondary"}
+              onClick={() => setUntagged((value) => !value)}
+            >
+              {t("bookmarks_filter_untagged")}
+            </Button>
+            <Button
+              size="sm"
+              aria-pressed={older}
+              className="!h-auto min-h-8 max-w-full !whitespace-normal py-1"
+              variant={older ? "primary" : "secondary"}
+              onClick={() => setOlder((value) => !value)}
+            >
+              {t("bookmarks_filter_older")}
+            </Button>
+          </div>
         </div>
         <TagFilterBar tags={tags} tag={tag} onTag={setTag} />
         {bulkError && (
@@ -571,14 +582,17 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
             aria-label={t("bookmarks_local_suggestions")}
             className="mt-3 flex flex-wrap items-center gap-2"
           >
-            <span className="me-1 flex items-center gap-1.5 text-caption text-muted">
+            <span
+              className="me-1 flex items-center gap-1.5 text-caption text-muted"
+              title={t("bookmarks_local_suggestions")}
+            >
               <Icon name="sparkles" className="text-link" />
-              {t("bookmarks_local_suggestions")}
+              <span className="max-md:sr-only">{t("bookmarks_local_suggestions")}</span>
             </span>
             {suggestions.map((term) => (
               <Button
                 key={term}
-                className="max-w-full"
+                className="max-w-full !rounded-full !border-transparent !bg-accent-soft !px-2.5 !text-accent-text hover:!border-accent/40"
                 size="sm"
                 onClick={() => {
                   setQuery(term);
@@ -594,8 +608,11 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
         {canMove && view === "library" && !query && !scopeId && (
           <SaveReview data={data} onChange={onChange} />
         )}
-        <div className="mb-3 mt-7 flex flex-wrap items-center justify-between gap-2">
-          <h2 dir="auto" className="min-w-0 truncate text-display font-semibold tracking-tight">
+        <div className="mb-3 mt-5 flex flex-wrap items-center justify-between gap-2 md:mt-7">
+          <h2
+            dir="auto"
+            className="min-w-0 truncate text-title font-semibold tracking-tight md:text-display"
+          >
             {heading}
           </h2>
           <span role="status" className="text-caption tabular-nums text-muted">
@@ -670,7 +687,7 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
         )}
         <div
           ref={results}
-          className="border-t border-line"
+          className="rounded-xl border border-line bg-surface px-1.5 sm:px-3"
           onKeyDown={(event) => {
             if (
               !(event.target instanceof HTMLAnchorElement) ||
@@ -770,6 +787,7 @@ function Workspace({ data, refresh }: { data: LibraryData; refresh: () => void }
 }
 
 export function Library(): JSX.Element {
+  const theme = useTheme();
   const { data, failed, refresh } = useLibrary();
   if (!data)
     return failed ? (
@@ -795,7 +813,7 @@ export function Library(): JSX.Element {
       {popup ? (
         <SavePopup data={data} refresh={refresh} />
       ) : (
-        <Workspace data={data} refresh={refresh} />
+        <Workspace data={data} refresh={refresh} theme={theme} />
       )}
     </>
   );

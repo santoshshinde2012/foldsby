@@ -119,72 +119,36 @@ export const ICON = {
   md: 16,
 } as const;
 
+// Shared by Tailwind and the isolated suggestion card.
 export const TEXT = {
-  label: 11,
-  /** Keyboard hints, counts, secondary metadata. */
-  micro: 11,
-  /** Captions, helper text, secondary rows. */
-  caption: 12,
-  /** Body and control labels — the default. */
-  body: 13,
-  /** Emphasised body: a card title, a tile label. */
-  lead: 14,
-  /** Section headings. */
-  heading: 16,
-  /** Surface titles. */
-  title: 18,
-  /** Page titles and empty-state headlines. */
-  display: 24,
+  label: 12,
+  micro: 12,
+  caption: 13,
+  body: 14,
+  lead: 15,
+  heading: 17,
+  title: 20,
+  display: 26,
 } as const;
 
-/**
- * Font weights.
- *
- * Four, because the fonts these surfaces render in have four masters. See the
- * header for what the half-steps cost.
- */
 export const WEIGHT = {
   normal: 400,
-  medium: 500,
-  semibold: 600,
-  bold: 700,
+  medium: 510,
+  semibold: 590,
+  bold: 650,
 } as const;
 
-/**
- * The font stacks, written once.
- *
- * `sans` and `serif` are the same two lists `tailwind.config.ts` gives the
- * React pages — the sans is the union all three hand-written stacks were
- * reaching for, and the serif is the editorial display face the brand uses for
- * the wordmark and for view titles. A surface that spells the wordmark in the
- * sans stack is not showing the same logotype as the settings page.
- */
+// The in-page card uses a private font family and the same local fallback.
+const systemSans = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 export const FONT = {
-  sans:
-    'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", ' +
-    'Roboto, "Helvetica Neue", Arial, sans-serif',
-  serif:
-    '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, ' +
-    '"Times New Roman", serif',
+  sans: "Geist, " + systemSans,
+  fallback: systemSans,
   mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace',
 } as const;
 
-/**
- * Letter-spacing.
- *
- * Two values, because the product has two jobs for tracking. The 10px
- * small-caps eyebrow (TEXT.label) is unreadable without it, and a large
- * tight-set heading needs a touch of negative. Everything between takes none.
- *
- * There were six values across the three stylesheets for the eyebrow alone —
- * .01, .03, .04, .05, .06 and .08em — on a label that is always uppercase,
- * always 10px, and always the same thing.
- */
 export const TRACK = {
-  /** Uppercase small-caps labels. Always paired with TEXT.label. */
   label: 0.06,
-  /** Headings and wordmarks at 16px and up. */
-  tight: -0.01,
+  tight: -0.018,
 } as const;
 
 /**
@@ -198,7 +162,7 @@ export const LEAD = {
   /** Single-line controls, where the box sets the height. */
   tight: 1.2,
   /** UI labels and captions that may wrap to two lines. */
-  ui: 1.35,
+  ui: 1.4,
   /** Body copy. */
   body: 1.5,
   /** Long-form prose — a result, a summary, an explanation. */
@@ -435,7 +399,7 @@ export function scaleVars(density: Density = "compact"): string {
   return (
     `${radius}--tg-r-circle:50%;${space}${control}${icon}${text}${weight}${button}${track}${lead}${motion}${shadow}` +
     `${densityVars(density)}--tg-dot:${DOT}px;` +
-    `--tg-font:${FONT.sans};--tg-font-serif:${FONT.serif};--tg-font-mono:${FONT.mono};` +
+    `--tg-font:${FONT.fallback};--tg-font-mono:${FONT.mono};` +
     `--tg-focus-w:${FOCUS.width}px;--tg-focus-o:${FOCUS.offset}px;` +
     `--tg-focus-o-tight:${FOCUS.offsetTight}px;--tg-ul-o:${UNDERLINE.offset}px;` +
     `--tg-bw:${STROKE.hairline}px;--tg-bw-2:${STROKE.strong}px;--tg-bw-3:${STROKE.heavy}px;` +

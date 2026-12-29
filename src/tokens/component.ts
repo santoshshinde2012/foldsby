@@ -3,12 +3,7 @@ import type { Role, Theme } from "./semantic.ts";
 /** A component's parts: `--<prefix>-<part>` → the semantic role it paints. */
 export type ComponentTokens = Readonly<Record<string, Role>>;
 
-/**
- * The in-page overlay's SURFACE — its grounds, text ramp, hairlines and
- * status fills. Declared on the overlay's `:host` (light) and `.pop.dark`.
- * The surface is `glass` rather than `surface` on purpose: it is the panel
- * the shadow DOM floats over a foreign page.
- */
+// Mirror the shared theme inside the closed suggestion card.
 export const OVERLAY_SURFACE = {
   canvas: "canvas",
   surface: "glass",
@@ -31,11 +26,7 @@ export const OVERLAY_SURFACE = {
   "success-ink": "successInk",
 } as const satisfies ComponentTokens;
 
-/**
- * The in-page overlay's CONTROLS — the one accent, the coral primary action
- * and the neutral chosen segment with their hover steps, the deep-coral text
- * link, the quiet icon tile, and the logo tile's ground. Declared on `.pop` and `.pop.dark`.
- */
+// Mirror the shared theme inside the closed suggestion card.
 export const OVERLAY_CONTROL = {
   accent: "accent",
   "accent-soft": "accentSoft",

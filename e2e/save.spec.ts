@@ -81,6 +81,7 @@ function inspectCard(library: Page, selector: string, tryUntrustedClick = false)
             text:
               control.getAttribute("aria-label") ??
               (control.innerText ?? control.textContent ?? "").trim(),
+            font: getComputedStyle(control).fontFamily,
             disabled: control.matches(":disabled"),
             focused: root?.activeElement === control,
             options:
@@ -145,7 +146,21 @@ test("a native save preserves focus and only a trusted click can move the bookma
   const id = await create(library, inbox, "saved");
   await expectSuggestion(library, site);
   expect(opened).toEqual([]);
-  expect(await inspectCard(library, ".brand")).toMatchObject({ text: "Foldsby" });
+  expect(await inspectCard(library, ".brand")).toMatchObject({
+    text: "Foldsby",
+    font: /^FoldsbyGeist-/,
+  });
+  const cardFonts = () =>
+    site.evaluate(
+      () =>
+        Array.from(document.fonts).filter(
+          (face) => face.family.startsWith("FoldsbyGeist-") && face.status === "loaded",
+        ).length,
+    );
+  await expect.poll(cardFonts).toBe(2);
+  expect(await draft.evaluate((input) => getComputedStyle(input).fontFamily)).not.toContain(
+    "FoldsbyGeist-",
+  );
   expect(await inspectCard(library, "svg.mark rect")).not.toBeNull();
   await expect(site.frameLocator("iframe").locator(host)).toHaveCount(0);
   expect(await site.locator(host).evaluate((node) => node.shadowRoot === null)).toBe(true);
@@ -170,6 +185,7 @@ test("a native save preserves focus and only a trusted click can move the bookma
   await expect.poll(() => parent(library, id)).toBe(inbox);
   await expect.poll(() => rules(library)).toEqual([]);
   await expect(site.locator(host)).toHaveCount(0);
+  await expect.poll(cardFonts).toBe(0);
 });
 
 test("the in-page folder chooser moves a save to a different folder and learns that choice", async ({

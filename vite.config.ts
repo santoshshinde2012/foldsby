@@ -94,6 +94,9 @@ function bookmarkBundle(): Plugin {
           source: JSON.stringify(JSON.parse(readFileSync(path, "utf8"))),
         });
       }
+      const license = resolve(src, "ui/fonts/OFL.txt");
+      this.addWatchFile(license);
+      this.emitFile({ type: "asset", fileName: "fonts/OFL.txt", source: readFileSync(license) });
       for (const fileName of Object.values(icons)) {
         const path = resolve(__dirname, fileName);
         this.addWatchFile(path);

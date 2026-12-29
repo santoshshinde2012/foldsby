@@ -49,13 +49,13 @@ export function pageStyles(): string {
       pointer-events: auto;
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--tg-sp-1_5);
-      padding: var(--tg-pad-card) var(--tg-sp-4);
+      gap: var(--tg-sp-2);
+      padding: var(--tg-sp-4);
       border: var(--tg-bw) solid var(--iw-line);
       border-radius: var(--tg-r-xl);
       background: var(--iw-surface);
       color: var(--iw-ink);
-      font: var(--tg-t-body)/var(--tg-lh-ui) var(--tg-font);
+      font: var(--tg-t-body)/var(--tg-lh-ui) var(--card-family), var(--tg-font);
       text-align: start;
       overflow-wrap: anywhere;
       -webkit-font-smoothing: antialiased;
@@ -84,7 +84,8 @@ export function pageStyles(): string {
       background: ${LIGHT.tile};
     }
     .title, .bookmark { font-size: var(--tg-t-lead); font-weight: var(--tg-w-semibold); }
-    .identity { flex: 1; }
+    .title { font-size: var(--tg-t-heading); letter-spacing: var(--tg-ls-tight); }
+    .identity { flex: 1; min-inline-size: 0; }
     .brand { display: block; font-size: var(--tg-t-caption); color: var(--iw-muted); }
     .bookmark {
       display: -webkit-box;
@@ -103,12 +104,12 @@ export function pageStyles(): string {
     }
     .path {
       border-radius: var(--tg-r-sm);
-      background: var(--iw-tint);
-      color: var(--iw-tint-ink);
+      background: var(--iw-accent-soft);
+      color: var(--iw-accent-text);
       padding: var(--tg-sp-2) var(--tg-sp-3);
     }
     .actions { flex-wrap: wrap; align-items: stretch; margin-block-start: var(--tg-sp-1_5); }
-    .actions button { flex: 1 1 ${sz("28")}; }
+    .actions button { min-block-size: var(--tg-h-md); flex: 1 1 ${sz("28")}; }
     button, .folders {
       min-inline-size: 0;
       max-inline-size: 100%;
@@ -118,7 +119,7 @@ export function pageStyles(): string {
       border-radius: var(--tg-btn-sm-r);
       background: transparent;
       color: var(--iw-ink);
-      font: var(--tg-btn-w) var(--tg-btn-sm-t)/var(--tg-lh-ui) var(--tg-font);
+      font: var(--tg-btn-w) var(--tg-btn-sm-t)/var(--tg-lh-ui) var(--card-family), var(--tg-font);
       cursor: pointer;
       overflow-wrap: anywhere;
     }

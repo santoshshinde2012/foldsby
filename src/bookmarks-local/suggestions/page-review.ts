@@ -1,6 +1,8 @@
 import { t, uiDirection, uiLanguage } from "../../i18n";
 import { getManagerData, type ManagerFolder } from "../../lib/bookmarks/manager";
 import type { TidyUndo } from "../../lib/bookmarks/tidy";
+import latin from "../../ui/fonts/geist-latin.woff2?inline";
+import extended from "../../ui/fonts/geist-latin-ext.woff2?inline";
 import { ICON_SHAPES, ICON_STROKE } from "../../ui/icons";
 import {
   MARK_TILE_VIEWBOX,
@@ -41,6 +43,8 @@ function cardOptions({ token, review, folders, previous }: PageReview): PageCard
     token,
     url: review.bookmark.url,
     css: pageStyles(),
+    // Binary input for FontFace. No extension URL is exposed to the page.
+    fonts: [extended, latin].map((font) => font.slice(font.indexOf(",") + 1)),
     dir: uiDirection(),
     lang: uiLanguage(),
     brand: t("bookmarks_local_brand"),

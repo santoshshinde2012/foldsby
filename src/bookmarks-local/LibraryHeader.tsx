@@ -19,7 +19,7 @@ export function LibraryHeader({
   children?: ReactNode;
 }): JSX.Element {
   return (
-    <header className="flex min-w-0 items-center gap-2 px-1">
+    <header className="flex min-w-0 items-center gap-2.5 px-1">
       {compact && (
         <IconButton
           size="sm"
@@ -30,17 +30,14 @@ export function LibraryHeader({
           <Icon name="list" />
         </IconButton>
       )}
-      <span
-        aria-hidden="true"
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-tile"
-      >
-        <BrandMark size={BRAND_TILE.md.mark} />
-      </span>
+      <BrandMark size={BRAND_TILE.lg.mark} />
       <div className="min-w-0 flex-1">
-        <h1 className="truncate text-heading font-semibold tracking-tight">
+        <h1 className="truncate text-title font-semibold leading-tight tracking-tight">
           {t("bookmarks_local_brand")}
         </h1>
-        <p className="truncate text-caption text-muted">{tp("bookmarks_header_status", count)}</p>
+        <p className="mt-0.5 truncate text-caption text-muted">
+          {tp("bookmarks_header_status", count)}
+        </p>
       </div>
       {children}
     </header>

@@ -19,26 +19,31 @@ export function SavePopup({
 }): JSX.Element {
   const { recovery, canMove, onChange, flash, feedback } = useMoveReview(data, refresh);
   return (
-    <main className="w-96 max-w-full space-y-4 bg-canvas p-5 text-ink">
-      <header className="flex items-center gap-2 border-b border-line pb-3 text-body font-semibold">
-        <BrandMark size={BRAND_TILE.md.mark} />
-        {t("bookmarks_local_title")}
-      </header>
-      {recovery}
-      {canMove && <SaveReview data={data} popup onChange={onChange} />}
-      <SaveCapture data={data} onChange={refresh} />
-      <footer className="space-y-3 border-t border-line pt-3">
-        <p className="flex items-start gap-2 text-caption text-muted">
-          <Icon name="shield" className="shrink-0" />
-          {t("bookmarks_save_local")}
-        </p>
+    <main className="w-96 max-w-full space-y-2 bg-surface px-3 py-2 text-ink min-[370px]:space-y-3 min-[370px]:p-4">
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2 min-[370px]:pb-3">
+        <h1
+          className="flex items-center gap-2 text-heading font-semibold tracking-tight"
+          title={t("bookmarks_local_title")}
+        >
+          <BrandMark size={BRAND_TILE.lg.mark} />
+          {t("bookmarks_local_brand")}
+        </h1>
         <Button
           size="sm"
-          className="w-full"
+          variant="ghost"
+          className="!h-auto min-h-8 max-w-full !whitespace-normal py-1"
+          trailingIcon={<Icon name="chevron-right" className="shrink-0" />}
           onClick={() => void showLibrary().catch(() => flash(t("errors_generic"), "error"))}
         >
           {t("bookmarks_save_library")}
         </Button>
+      </header>
+      {recovery}
+      {canMove && <SaveReview data={data} popup onChange={onChange} />}
+      <SaveCapture data={data} onChange={refresh} />
+      <footer className="flex items-start gap-2 text-caption leading-normal text-muted">
+        <Icon name="shield" className="mt-0.5 shrink-0" />
+        <p>{t("bookmarks_save_local")}</p>
       </footer>
       {feedback}
     </main>

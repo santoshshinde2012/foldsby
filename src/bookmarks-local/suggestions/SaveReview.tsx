@@ -1,7 +1,7 @@
 import { useEffect, useState, type JSX } from "react";
 import { Icon } from "../../components/icons";
 import { Button, IconButton } from "../../components/ui/Button";
-import { FOCUS } from "../../bookmarks/components";
+import { ALIGN_WITH_ROW, FOCUS } from "../../bookmarks/components";
 import { t } from "../../i18n";
 import type { ManagerData } from "../../lib/bookmarks/manager";
 import { reason, reviewedFolders } from "./presentation";
@@ -39,17 +39,21 @@ function Card({ data, review, onChange, popup }: ReviewProps & { review: Review 
   return (
     <section
       aria-label={t("bookmarks_save_heading")}
+      aria-busy={busy}
       className={
-        popup ? "space-y-3" : "mt-4 space-y-3 rounded-2xl border border-line bg-raised p-4"
+        popup
+          ? "space-y-2 min-[370px]:space-y-3"
+          : "mt-4 space-y-3 rounded-xl border border-line bg-surface p-4 sm:p-5"
       }
     >
       <div className="flex items-center justify-between gap-2">
-        <h2 className="flex items-center gap-2 text-body font-semibold text-link">
-          <Icon name="sparkles" />
+        <h2 className="flex min-w-0 items-center gap-2 text-body font-semibold text-link">
+          <Icon name="sparkles" className="shrink-0" />
           {t("bookmarks_save_heading")}
         </h2>
         <IconButton
           size="sm"
+          className="shrink-0"
           disabled={busy}
           aria-label={t("bookmarks_save_skip")}
           title={t("bookmarks_save_skip")}
@@ -58,41 +62,48 @@ function Card({ data, review, onChange, popup }: ReviewProps & { review: Review 
           <Icon name="x" />
         </IconButton>
       </div>
-      <div className="grid items-center gap-3 lg:grid-cols-2">
+      <div className="grid grid-cols-1 items-center gap-3 lg:grid-cols-2 lg:gap-5">
         <div className="min-w-0">
           <p
-            className="line-clamp-2 break-words text-lead font-semibold"
+            className={`line-clamp-2 break-words text-heading font-semibold leading-snug ${ALIGN_WITH_ROW}`}
             dir="auto"
             title={bookmark.title}
           >
             {bookmark.title || bookmark.host}
           </p>
-          <p dir="ltr" className="mt-0.5 truncate text-start text-caption text-muted">
-            {bookmark.host}
-          </p>
-          <p className="mt-2 break-words text-caption text-muted">
+          {bookmark.title && bookmark.title !== bookmark.host && (
+            <p dir="ltr" className={`mt-0.5 truncate text-caption text-muted ${ALIGN_WITH_ROW}`}>
+              {bookmark.host}
+            </p>
+          )}
+          <p className="mt-1.5 break-words text-caption leading-normal text-muted">
             {t("bookmarks_save_status", { folder: source.path })}
           </p>
         </div>
-        <div className="flex items-start gap-3 rounded-xl border border-line bg-surface p-3 text-ink">
-          <Icon name="folder" className="mt-0.5 shrink-0 text-link" />
+        <div className="flex min-w-0 items-start gap-2.5 rounded-xl border border-accent/20 bg-accent-soft p-3">
+          <Icon name="folder" className="mt-0.5 shrink-0 text-accent-text" />
           <div className="min-w-0 flex-1">
-            <p className="break-words text-body font-semibold" dir="auto">
+            <p
+              className={`break-words text-body font-semibold leading-snug text-accent-text ${ALIGN_WITH_ROW}`}
+              dir="auto"
+            >
               {destination.path}
             </p>
-            <p className="mt-1 break-words text-caption text-muted">{reason(proposal)}</p>
+            <p className="mt-1 break-words text-caption leading-normal text-muted">
+              {reason(proposal)}
+            </p>
           </div>
         </div>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         {folders.length > 1 &&
           (choosing ? (
-            <label className="block min-w-0 basis-full text-caption text-muted">
+            <label className="block min-w-0 basis-full text-caption font-medium text-muted">
               {t("bookmarks_save_alternate")}
               <select
                 autoFocus
                 value={folderId}
-                className={`mt-1 w-full rounded-xl border border-line bg-surface p-2 text-body text-ink ${FOCUS}`}
+                className={`mt-1.5 min-h-10 w-full rounded-lg border border-line bg-surface px-3 py-2 text-body font-normal text-ink ${FOCUS}`}
                 disabled={busy}
                 onChange={(e) => setFolderId(e.target.value)}
               >
@@ -103,7 +114,10 @@ function Card({ data, review, onChange, popup }: ReviewProps & { review: Review 
                 ))}
               </select>
               {selected && selected.id !== destination.id && (
-                <span dir="auto" className="mt-2 block break-words font-semibold text-ink">
+                <span
+                  dir="auto"
+                  className={`mt-2 block break-words font-medium text-ink ${ALIGN_WITH_ROW}`}
+                >
                   {selected.path}
                 </span>
               )}
@@ -111,29 +125,34 @@ function Card({ data, review, onChange, popup }: ReviewProps & { review: Review 
           ) : (
             <button
               type="button"
-              className={`rounded text-body font-medium text-link hover:underline ${FOCUS}`}
+              className={`min-h-8 rounded-lg text-start text-caption font-medium text-link underline-offset-4 hover:underline disabled:opacity-50 ${FOCUS}`}
               disabled={busy}
               onClick={() => setChoosing(true)}
             >
               {t("bookmarks_save_alternate")}
             </button>
           ))}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex w-full flex-wrap gap-2 sm:ms-auto sm:w-auto">
           <Button
             variant="primary"
+            className="!h-auto min-h-10 max-w-full grow !whitespace-normal py-2 sm:grow-0"
             disabled={busy || !selected}
             onClick={() => selected && void act(selected)}
-            leadingIcon={<Icon name="folder-move" />}
+            leadingIcon={<Icon name="folder-move" className="shrink-0" />}
           >
             {t(choosing ? "bookmarks_move" : "bookmarks_save_accept")}
           </Button>
-          <Button disabled={busy} onClick={() => void act("keep")}>
+          <Button
+            className="!h-auto min-h-10 max-w-full grow !whitespace-normal py-2 sm:grow-0"
+            disabled={busy}
+            onClick={() => void act("keep")}
+          >
             {t("bookmarks_save_keep")}
           </Button>
         </div>
       </div>
       {error && (
-        <p role="alert" className="text-body text-danger-ink">
+        <p role="alert" className="rounded-lg bg-danger-soft p-3 text-body text-danger-ink">
           {t("bookmarks_assistant_failed")}
         </p>
       )}
@@ -171,14 +190,18 @@ export function SaveReview(props: ReviewProps): JSX.Element | null {
   }, []);
   if (failed)
     return (
-      <p role="alert" className="text-body text-danger-ink">
+      <p role="alert" className="rounded-lg bg-danger-soft p-3 text-body text-danger-ink">
         {t("bookmarks_assistant_failed")}
       </p>
     );
   const review = saved && matchSave(props.data, saved);
   if (!review)
     return props.popup ? (
-      <p role="status" className="text-body text-muted">
+      <p
+        role="status"
+        className="flex items-center gap-2.5 rounded-xl bg-canvas p-3 text-body text-muted"
+      >
+        <Icon name="bookmark" className="shrink-0" />
         {t(saved === undefined ? "common_working" : "bookmarks_save_empty")}
       </p>
     ) : null;

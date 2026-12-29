@@ -181,6 +181,13 @@ export function Settings({
           : page === "review"
             ? t("folders_preview")
             : t("folders_title");
+  const intro =
+    page === "edit" && !preferences
+      ? t("folders_intro")
+      : page === "suggest" && rows.length
+        ? t("organize_intro")
+        : null;
+  const destination = t(preferences ? "folders_title" : "folders_preferences");
   return (
     <dialog
       ref={dialog}
@@ -192,53 +199,66 @@ export function Settings({
       }}
     >
       <div className="flex max-h-[90vh] flex-col">
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 md:px-7">
-          <div className="flex min-w-0 flex-1 items-center gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-segment-on text-segment-on-ink">
-              <Icon name={preferences ? "settings" : page === "suggest" ? "sparkles" : "folder"} />
-            </span>
-            <div className="min-w-0 break-words">
-              <h2 className="text-title font-semibold tracking-tight">{heading}</h2>
-              {page === "suggest" && rows.length > 0 && (
-                <p className="mt-0.5 text-caption text-muted">{t("organize_intro")}</p>
-              )}
-              {page === "edit" && !preferences && (
-                <p className="mt-0.5 text-caption text-muted">{t("folders_intro")}</p>
-              )}
-            </div>
-          </div>
-          {page === "edit" && (
-            <Button variant="ghost" size="sm" onClick={() => setPreferences(!preferences)}>
-              {t(preferences ? "folders_title" : "folders_preferences")}
-            </Button>
-          )}
-          {page === "cleanup" && (
-            <Button
-              variant="ghost"
-              size="sm"
-              aria-label={t("folders_back")}
-              title={t("folders_back")}
-              leadingIcon={<Icon name="chevron-right" className="rotate-180" />}
-              onClick={() => {
-                setError("");
-                setPage("edit");
-              }}
-            >
-              <span className="hidden sm:inline">{t("folders_back")}</span>
-            </Button>
-          )}
-          <IconButton
-            size="sm"
-            aria-label={t("options_bookmarks_close_button")}
-            disabled={busy}
-            onClick={close}
+        <header className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 border-b border-line px-4 py-4 sm:grid-cols-[auto_minmax(0,1fr)_auto] md:px-7 md:py-5">
+          <span
+            className={`hidden h-10 w-10 place-items-center rounded-xl bg-accent-soft text-accent-text sm:grid ${intro ? "sm:row-span-2" : ""}`}
           >
-            <Icon name="x" />
-          </IconButton>
+            <Icon
+              size={20}
+              name={preferences ? "settings" : page === "suggest" ? "sparkles" : "folder"}
+            />
+          </span>
+          <h2 className="min-w-0 break-words text-heading font-semibold leading-snug tracking-tight sm:text-title">
+            {heading}
+          </h2>
+          <div className={`flex items-center gap-2 ${intro ? "sm:row-span-2" : ""}`}>
+            {page === "edit" && (
+              <Button
+                type="button"
+                size="sm"
+                aria-label={destination}
+                title={destination}
+                leadingIcon={<Icon name={preferences ? "folder" : "settings"} />}
+                onClick={() => setPreferences(!preferences)}
+              >
+                <span className="hidden sm:inline">{destination}</span>
+              </Button>
+            )}
+            {page === "cleanup" && (
+              <Button
+                variant="ghost"
+                size="sm"
+                aria-label={t("folders_back")}
+                title={t("folders_back")}
+                leadingIcon={<Icon name="chevron-right" className="rotate-180" />}
+                onClick={() => {
+                  setError("");
+                  setPage("edit");
+                }}
+              >
+                <span className="hidden sm:inline">{t("folders_back")}</span>
+              </Button>
+            )}
+            <IconButton
+              size="sm"
+              aria-label={t("options_bookmarks_close_button")}
+              disabled={busy}
+              onClick={close}
+            >
+              <Icon name="x" />
+            </IconButton>
+          </div>
+          {intro && (
+            <p className="col-span-full text-caption leading-relaxed text-muted sm:col-span-1">
+              {intro}
+            </p>
+          )}
         </header>
         {preferences ? (
-          <div className="mx-auto w-full max-w-xl overflow-auto px-6 py-8">
-            <Preferences />
+          <div className="min-h-0 overflow-y-auto bg-canvas px-4 py-5 sm:px-7 sm:py-6">
+            <div className="mx-auto max-w-2xl">
+              <Preferences />
+            </div>
           </div>
         ) : page === "edit" ? (
           <FolderEditor
@@ -260,8 +280,12 @@ export function Settings({
             />
           </Suspense>
         ) : page === "discard" ? null : (
-          <div className="min-h-0 overflow-y-auto px-6 py-5 text-body">
-            <p role="status" className="mb-4 rounded-xl bg-surface p-3 text-lead font-medium">
+          <div className="min-h-0 space-y-4 overflow-y-auto px-4 py-5 text-body sm:px-7">
+            <p
+              role="status"
+              className="flex items-start gap-2.5 rounded-xl bg-accent-soft p-4 text-body leading-relaxed text-accent-text"
+            >
+              <Icon name={final ? "check" : "info"} className="mt-0.5 shrink-0" />
               {t(
                 page === "saved"
                   ? "folders_done"
@@ -273,9 +297,9 @@ export function Settings({
               )}
             </p>
             {page !== "undone" && (
-              <ul className="divide-y divide-line">
+              <ul className="divide-y divide-line rounded-xl border border-line px-4">
                 {preview.map(({ folder, change }) => (
-                  <li key={folder.id} className="space-y-1 break-words py-3">
+                  <li key={folder.id} className="space-y-1.5 break-words py-4">
                     {change && (
                       <div dir="auto" className="text-caption text-muted">
                         {change.before}
@@ -283,10 +307,12 @@ export function Settings({
                     )}
                     <div className="flex items-center gap-2 font-medium">
                       <Icon name="folder" className="shrink-0 text-link" />
-                      <span dir="auto">{change?.after ?? folder.path}</span>
+                      <span dir="auto" className="min-w-0">
+                        {change?.after ?? folder.path}
+                      </span>
                     </div>
                     {keywords.has(folder.id) && (
-                      <div className="text-muted">
+                      <div className="text-caption leading-relaxed text-muted">
                         <span className="font-medium">{t("folders_context")}</span>
                         {snapshot.contexts.has(folder.id) && (
                           <del className="ms-2" dir="auto">
@@ -310,13 +336,13 @@ export function Settings({
           </p>
         )}
         {page === "suggest" && !!rows.length && (
-          <p className="border-t border-line px-5 py-3 text-caption text-muted md:px-7">
+          <p className="border-t border-line px-4 py-3 text-caption leading-relaxed text-muted md:px-7">
             {t("folders_warning")}
           </p>
         )}
         {page !== "cleanup" && (
           <footer
-            className={`flex flex-wrap items-center justify-end gap-2 border-line px-5 py-4 md:px-7 ${page === "suggest" && rows.length ? "pt-0" : "border-t"}`}
+            className={`flex shrink-0 flex-wrap items-center justify-end gap-2 border-line px-4 pb-3 sm:pb-4 md:px-7 [&_button]:max-w-full [&_button]:!h-auto [&_button]:min-h-10 [&_button]:!whitespace-normal [&_button]:py-2 ${page === "suggest" && rows.length ? "pt-0" : "border-t pt-3 sm:pt-4"}`}
           >
             {preferences ? (
               <Button onClick={() => setPreferences(false)}>{t("folders_back")}</Button>

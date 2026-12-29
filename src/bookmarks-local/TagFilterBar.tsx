@@ -31,10 +31,12 @@ export function TagFilterBar({
             <Button
               key={item}
               size="sm"
+              className="max-w-full !rounded-full"
+              aria-pressed={tag === item}
               variant={tag === item ? "primary" : "secondary"}
               onClick={() => onTag(tag === item ? null : item)}
             >
-              {item}
+              <bdi className="truncate">{item}</bdi>
             </Button>
           ))}
         </div>

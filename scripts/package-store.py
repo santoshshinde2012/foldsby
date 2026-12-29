@@ -56,6 +56,7 @@ def package() -> None:
     allowed = re.compile(
         r"(?:manifest\.json|(?:worker|bookmarks)\.js|src/bookmarks-local/index\.html|"
         r"assets/(?:[\w-]+\.css|[\w-]+\.js)|"
+        r"assets/geist-latin(?:-ext)?-[\w-]+\.woff2|fonts/OFL\.txt|"
         r"icons/icon-(?:16|32|48|128)\.png|_locales/\w+/messages\.json)"
     )
     for path in DIST.rglob("*"):
@@ -67,6 +68,11 @@ def package() -> None:
     expected = {"manifest.json", "worker.js", "bookmarks.js", "src/bookmarks-local/index.html"}
     require(expected <= files.keys() and len(files) >= 26, "Incomplete or unexpected build")
     require(sum(k.startswith("assets/") and k.endswith(".css") for k in files) == 1, "Missing stylesheet")
+    fonts = ROOT / "src" / "ui" / "fonts"
+    require(files.get("fonts/OFL.txt") == (fonts / "OFL.txt").read_bytes(), "Missing Geist license")
+    packaged = [data for path, data in files.items() if path.endswith(".woff2")]
+    expected_fonts = [(fonts / name).read_bytes() for name in ("geist-latin.woff2", "geist-latin-ext.woff2")]
+    require(sorted(packaged) == sorted(expected_fonts), "Check bundled Geist subsets")
     for name, data in files.items():
         if name.endswith((".js", ".html", ".css")):
             require(b"foldsby-eval-fixture-do-not-ship" not in data, f"Eval fixture leaked into {name}")

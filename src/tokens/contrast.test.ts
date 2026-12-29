@@ -38,6 +38,16 @@ describe("theme contrast", () => {
       }
     });
 
+    it(`${name} primary actions, links and focus indicators stay distinct`, () => {
+      for (const fill of [theme.cta, theme.ctaHover])
+        expect(contrast(theme.ctaInk, fill)).toBeGreaterThanOrEqual(4.5);
+      for (const ground of grounds(theme)) {
+        expect(contrast(theme.link, ground)).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(theme.accent, ground)).toBeGreaterThanOrEqual(3);
+      }
+      expect(contrast(theme.accentText, theme.accentSoft)).toBeGreaterThanOrEqual(4.5);
+    });
+
     it(`${name} accent text stays readable on the active segment wash`, () => {
       expect(contrast(theme.segmentOnInk, theme.segmentOn)).toBeGreaterThanOrEqual(4.5);
       expect(contrast(theme.tintInk, theme.tint)).toBeGreaterThanOrEqual(4.5);

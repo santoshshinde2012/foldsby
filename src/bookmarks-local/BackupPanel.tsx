@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type JSX } from "react";
 import { BackupMatchError } from "../lib/bookmarks/backup-remap";
+import { Icon } from "../components/icons";
 import { Button } from "../components/ui/Button";
 import { formatDateTime, t } from "../i18n";
 import {
@@ -89,8 +90,8 @@ export function BackupPanel({ onChange }: { onChange: () => void }): JSX.Element
     }
   }
   return (
-    <div className="space-y-2">
-      <div className="flex flex-wrap gap-2">
+    <div className="space-y-2 break-words text-micro leading-relaxed text-muted [&_button]:!h-auto [&_button]:min-h-8 [&_button]:min-w-0 [&_button]:max-w-full [&_button]:!whitespace-normal [&_button]:py-1.5">
+      <div className="grid grid-cols-2 gap-2 [&_button]:!px-2">
         <Button size="sm" disabled={busy} onClick={() => void download()}>
           {t("bookmarks_backup_export")}
         </Button>
@@ -110,20 +111,21 @@ export function BackupPanel({ onChange }: { onChange: () => void }): JSX.Element
           }}
         />
       </div>
-      <p className="text-caption text-muted">
+      <p className="flex items-start gap-1.5 font-medium">
+        <Icon name="clock" size={14} className="mt-0.5 shrink-0" />
         {lastBackup
           ? t("bookmarks_backup_last", { when: formatDateTime(lastBackup, "dateTime") })
           : t("bookmarks_backup_never")}
       </p>
-      <p className="text-caption text-muted">{t("bookmarks_backup_plain")}</p>
+      <p>{t("bookmarks_backup_plain")}</p>
       {confirmImport && (
         <div
           role="alertdialog"
           aria-label={t("bookmarks_backup_confirm")}
-          className="space-y-2 rounded-xl border border-line bg-warn-soft p-3"
+          className="space-y-3 rounded-xl border border-warn-ink/20 bg-warn-soft p-3"
         >
           <p className="text-caption text-warn-ink">{t("bookmarks_backup_confirm")}</p>
-          <div className="flex flex-wrap gap-2">
+          <div className="grid gap-2">
             <Button
               size="sm"
               variant="danger"
@@ -139,12 +141,13 @@ export function BackupPanel({ onChange }: { onChange: () => void }): JSX.Element
         </div>
       )}
       {error && (
-        <p role="alert" className="text-caption text-danger-ink">
+        <p role="alert" className="rounded-lg bg-danger-soft p-2 text-caption text-danger-ink">
           {error}
         </p>
       )}
       {done && (
-        <p role="status" className="text-caption text-muted">
+        <p role="status" className="flex items-start gap-1.5 text-caption text-success">
+          <Icon name="check" className="mt-0.5 shrink-0" />
           {done}
         </p>
       )}

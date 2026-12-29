@@ -63,10 +63,10 @@ function Benchmark({ tested, correct, baselineCorrect }: CollectionAnalysis["ben
   return (
     <section
       aria-label={t("native_benchmark")}
-      className="rounded-xl border border-line p-4 text-caption"
+      className="rounded-xl border border-line bg-surface p-4 text-caption sm:p-5"
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-1">
-        <h3 className="flex items-center gap-2 text-body font-semibold">
+        <h3 className="flex items-center gap-2 text-lead font-semibold">
           <Icon name="cpu" className="text-link" />
           {t("native_benchmark")}
         </h3>
@@ -134,13 +134,13 @@ export function NativeAnalysis({
         {metrics.map(([label, value, icon]) => (
           <div
             key={label}
-            className="relative flex min-w-0 flex-col justify-between gap-1.5 rounded-xl bg-raised p-3"
+            className="relative flex min-w-0 flex-col justify-between gap-1.5 rounded-xl border border-line bg-canvas p-3"
           >
             <dt className="break-words text-caption text-muted">
               {label}
               <Icon name={icon} className="absolute bottom-4 end-3 text-muted" />
             </dt>
-            <dd className="break-words pe-5 text-xl font-semibold tracking-tight tabular-nums">
+            <dd className="break-words pe-5 text-title font-semibold tracking-tight tabular-nums sm:text-display">
               {formatNumber(value)}
             </dd>
           </div>

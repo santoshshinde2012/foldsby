@@ -3,6 +3,9 @@ import plugin from "tailwindcss/plugin";
 import {
   DARK,
   FONT,
+  WEIGHT,
+  TRACK,
+  LEAD,
   LIGHT,
   MOTION,
   SHADOW,
@@ -71,7 +74,16 @@ export default {
         }),
       ),
       fontFamily: { sans: FONT.sans },
-      fontSize: pixels(TEXT),
+      fontSize: Object.fromEntries(
+        Object.entries(TEXT).map(([name, size]) => [
+          name,
+          [size + "px", { lineHeight: String(size >= TEXT.heading ? LEAD.ui : LEAD.body) }],
+        ]),
+      ),
+      fontWeight: Object.fromEntries(
+        Object.entries(WEIGHT).map(([key, value]) => [key, String(value)]),
+      ),
+      letterSpacing: { tight: TRACK.tight + "em" },
       spacing: pixels(SIZE),
       borderRadius: pixels(TAILWIND_RADIUS),
       borderWidth: pixels({ DEFAULT: STROKE.hairline, 2: STROKE.strong }),

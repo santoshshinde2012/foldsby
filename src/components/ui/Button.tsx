@@ -9,7 +9,7 @@ export const BUTTON_BASE =
   // `filter` is in the list for the press (`active:brightness-95`); the hover
   // of a filled variant is a background colour, which is also in the list.
   "transition-[transform,box-shadow,background-color,border-color,color,filter] duration-150 " +
-  "motion-safe:active:scale-[0.97] " +
+  "motion-safe:enabled:active:scale-[0.98] motion-reduce:transition-none " +
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent " +
   "disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 disabled:shadow-none";
 
@@ -26,7 +26,7 @@ export const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   // point at it.
   secondary:
     "border border-line bg-chip text-ink enabled:hover:bg-control enabled:hover:border-line-strong",
-  ghost: "text-muted enabled:hover:bg-control enabled:hover:text-ink",
+  ghost: "text-faint enabled:hover:bg-control enabled:hover:text-ink",
   // The shipping destructive treatment, taken from `.iw-btn-danger`: red at
   // rest. This variant had no call sites at all and carried a neutral-at-rest
   // model that contradicted every Delete button the product actually shows, so
