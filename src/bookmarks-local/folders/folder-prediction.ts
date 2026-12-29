@@ -3,6 +3,8 @@ import type { ManagerBookmark } from "../../lib/bookmarks/search";
 import { eligibleSaveUrl } from "../suggestions/eligibility";
 import type { CleanupLibrary } from "./cleanup-signals";
 import { compareConcepts } from "./concept-space";
+import { inverseFolderFrequency } from "./folder-frequency";
+import { createPredictionGraph } from "./prediction-graph";
 import { singleSignals, type SingleSignals } from "./single-signals";
 import { subjectOf, usefulWord, type Clue } from "./single-topics";
 import { singletonPathAllowed } from "./singleton-path";
@@ -10,27 +12,44 @@ import { singletonPathAllowed } from "./singleton-path";
 type Checkpoint = () => Promise<void>;
 const trainingLimit = 32;
 const maxPostings = 128;
+const siteWeight = 1.5;
 const noAnchors = new Map<string, Clue>();
 
-// A page links to its exact site, a built-in topic and distinct safe words.
+// A page links to its site, filtered host labels, a topic and safe words.
 // A title copied into a slug gets one vote. Folder membership is the label
 // for training only, never a dimension in the vector.
 function features(page: SingleSignals) {
-  const edges = new Map<string, number>([["site:" + page.domain, 1.5]]);
+  const edges = new Map<string, number>([["site:" + page.domain, siteWeight]]);
+  for (const term of page.host) if (term.length >= 3) edges.set("host:" + term, siteWeight);
   const topic = subjectOf(page)?.name ?? compareConcepts(page, noAnchors)?.topic;
   if (topic) edges.set("topic:" + topic, 1.5);
   for (const term of page.path) if (usefulWord(term)) edges.set("word:" + term, 0.75);
   for (const term of page.title) if (usefulWord(term)) edges.set("word:" + term, 1);
-  return edges;
+  return { edges, topic };
 }
 
 type Vector = Map<string, number>;
 interface Dimension {
   documents: number;
+  // Only host labels need to distinguish a single site from several.
+  soleSite?: string | null;
   weights: Vector;
 }
 function increment(vector: Vector, key: string, amount: number) {
   vector.set(key, (vector.get(key) ?? 0) + amount);
+}
+
+// Several labels can refer to the same site. Count it once and abstain
+// from alias matching if different labels point to different sites.
+function uniqueSite(query: Vector, aliases: ReadonlyMap<string, string>) {
+  let match: string | undefined;
+  for (const key of query.keys()) {
+    const site = aliases.get(key);
+    if (!site) continue;
+    if (match && match !== site) return;
+    match = site;
+  }
+  return match;
 }
 
 interface Leader {
@@ -51,13 +70,14 @@ function winner(leader?: Leader) {
 }
 
 // The caller supplies one sync scope with disjoint, safe training pages.
-// The index only stores aggregate feature-to-folder weights.
+// The fitted index retains aggregate weights and unambiguous site aliases.
 export async function fitFolderPredictor(
   training: ReadonlyMap<string, readonly SingleSignals[]>,
   checkpoint?: Checkpoint,
 ) {
   const index = new Map<string, Dimension | null>();
   const baseline = new Map<string, Leader>();
+  const graph = createPredictionGraph(training.size, maxPostings);
   let pages = 0;
   for (const [id, examples] of training) {
     const sites: Vector = new Map();
@@ -65,12 +85,18 @@ export async function fitFolderPredictor(
       if (checkpoint && pages % 128 === 0) await checkpoint();
       pages++;
       increment(sites, page.domain, 1);
-      for (const [key, weight] of features(page)) {
+      const { edges, topic } = features(page);
+      graph.add(id, examples.length, page, topic);
+      for (const [key, weight] of edges) {
         let dim = index.get(key);
         if (dim === null) continue;
         if (!dim) {
           dim = { documents: 0, weights: new Map() };
           index.set(key, dim);
+        }
+        if (key.startsWith("host:")) {
+          if (!dim.documents) dim.soleSite = page.domain;
+          else if (dim.soleSite !== page.domain) dim.soleSite = null;
         }
         dim.documents++;
         increment(dim.weights, id, weight);
@@ -85,9 +111,10 @@ export async function fitFolderPredictor(
     }
   }
 
-  // A centroid is the mean of its binary TF-IDF page vectors. Folder size
+  // Weight by how many competing folders a feature reaches. Folder size
   // cancels under normalization, and every candidate shares the query norm.
   // Fold both IDF factors into each posting for sparse cosine ranking.
+  const aliases = new Map<string, string>();
   const square: Vector = new Map();
   let work = 0;
   for (const [key, dim] of index) {
@@ -96,7 +123,14 @@ export async function fitFolderPredictor(
       index.delete(key);
       continue;
     }
-    const idf = Math.log((1 + pages) / (1 + dim.documents));
+    // A label seen on just one site would duplicate that site's vote.
+    // Reuse its posting only for unseen hosts, after repeated evidence.
+    if (dim.soleSite) {
+      if (dim.documents >= 2) aliases.set(key, "site:" + dim.soleSite);
+      index.delete(key);
+      continue;
+    }
+    const idf = inverseFolderFrequency(training.size, dim.weights.size);
     for (const [id, tf] of dim.weights) {
       increment(square, id, (tf * idf) ** 2);
       dim.weights.set(id, tf * idf * idf);
@@ -105,13 +139,20 @@ export async function fitFolderPredictor(
 
   return (page: SingleSignals) => {
     const scores: Vector = new Map();
-    for (const [key, weight] of features(page)) {
+    const { edges: query, topic } = features(page);
+    if (!baseline.has(page.domain)) {
+      const site = uniqueSite(query, aliases);
+      if (site) query.set(site, siteWeight);
+    }
+    for (const [key, weight] of query) {
       const dim = index.get(key);
       if (!dim) continue;
       for (const [id, posting] of dim.weights) increment(scores, id, posting * weight);
     }
+    for (const [id, dot] of scores) scores.set(id, dot / Math.sqrt(square.get(id)!));
+    for (const [id, boost] of graph.evidence(page, topic, scores)) increment(scores, id, boost);
     const leader = { id: "", top: 0, second: 0 };
-    for (const [id, dot] of scores) record(leader, id, dot / Math.sqrt(square.get(id)!));
+    for (const [id, score] of scores) record(leader, id, score);
     return { folderId: winner(leader), baselineId: winner(baseline.get(page.domain)) };
   };
 }

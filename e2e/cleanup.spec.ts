@@ -481,18 +481,23 @@ for (const example of [
       library.evaluate(
         async ({ id, name }) => {
           const children = (await chrome.bookmarks.getSubTree(id))[0]!.children!;
-          const nested = children[0]?.title === name;
+          // Chrome exposes each move separately. An empty grouping folder can
+          // still exist during Undo, so report the whole intermediate state
+          // and let expect.poll wait for every original ID in order.
+          const nested = children.length === 1 && children[0]?.title === name;
           return {
             nested,
-            ids: (nested ? children[0]!.children! : children).map((node) => [
-              node.id,
-              node.children![0]!.id,
-            ]),
+            ids: (nested ? children[0]!.children! : children).map((node) => ({
+              folder: node.id,
+              bookmarks: node.children?.map((child) => child.id) ?? [],
+            })),
           };
         },
         { id: root, name: example.name },
       );
     const before = await read();
+    expect(before.ids).toHaveLength(example.items.length);
+    for (const folder of before.ids) expect(folder.bookmarks).toHaveLength(1);
     const dialog = await openCleanup(library);
     await dialog.getByRole("button", { name: /^One bookmark · 1/ }).click();
     await expect(

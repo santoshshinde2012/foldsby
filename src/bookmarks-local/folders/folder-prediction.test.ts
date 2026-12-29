@@ -207,3 +207,50 @@ it("rolls up public pages only within a permitted native path", async () => {
   data.contexts = new Map([["d", "personal"]]);
   expect(await benchmarkPredictions(data)).toEqual(zero);
 });
+
+function signal(host: string, title = "", id = 0) {
+  return singleSignals({ title, url: "https://" + host + ".test/" + id })!;
+}
+
+it("keeps a site distinctive when one folder contains many pages from it", async () => {
+  const training = new Map([
+    ["archive", Array.from({ length: 16 }, (_, i) => signal("atlas", "edition" + i, i))],
+    ["garden", [signal("north", "rhubarb"), signal("south", "rhubarb")]],
+  ]);
+  const predict = await fitFolderPredictor(training);
+  expect(predict(signal("atlas", "rhubarb")).folderId).toBe("archive");
+});
+
+it("learns a recurring hostname label across sites and keeps the exact-site control independent", async () => {
+  const predict = await fitFolderPredictor(
+    new Map([
+      ["notes", [signal("blog.atlas"), signal("blog.orchid")]],
+      ["recipes", [signal("pepper"), signal("salt")]],
+    ]),
+  );
+  expect(predict(signal("blog.north"))).toEqual({ folderId: "notes", baselineId: undefined });
+  expect(predict(signal("salt.north")).folderId).toBeUndefined();
+});
+
+it("generalizes a repeated site to an unseen host only for unambiguous labels", async () => {
+  const predict = await fitFolderPredictor(
+    new Map([
+      ["a", [signal("atlas"), signal("atlas", "", 1)]],
+      ["b", [signal("orchid"), signal("orchid", "", 1)]],
+      ["c", [signal("north"), signal("south")]],
+    ]),
+  );
+  expect(predict(signal("archive.atlas")).folderId).toBe("a");
+  expect(predict(signal("news.atlas.orchid")).folderId).toBeUndefined();
+});
+
+it("does not duplicate exact-site votes for hosts with more labels", async () => {
+  const predict = await fitFolderPredictor(
+    new Map([
+      ["a", [signal("leaf.atlas", "", 1), signal("leaf.atlas", "", 2), signal("north")]],
+      ["b", [signal("leaf.atlas", "", 3), signal("leaf.atlas", "", 4), signal("news.south")]],
+    ]),
+  );
+  expect(predict(signal("leaf.atlas"))).toEqual({ folderId: undefined, baselineId: undefined });
+  expect(predict(signal("other.leaf.atlas")).folderId).toBeUndefined();
+});

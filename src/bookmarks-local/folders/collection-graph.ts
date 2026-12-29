@@ -1,4 +1,5 @@
 import type { CleanupLibrary } from "./cleanup-signals";
+import { inverseFolderFrequency } from "./folder-frequency";
 import type { NativeCollection } from "./native-collections";
 import { singleSignals } from "./single-signals";
 import { usefulWord } from "./single-topics";
@@ -15,7 +16,7 @@ interface Document {
 }
 
 // Group -> member folder -> page -> topic, site and safe terms. The
-// reverse term index only needs document frequencies, scoped by store.
+// reverse term index counts distinct proposed parents within each store.
 // Keep site evidence separate so repeated hosts never boost similarity.
 function describe(site: string, topic: string, words: Iterable<string>): Document {
   const features = new Set(["topic:" + topic]);
@@ -42,7 +43,7 @@ async function similarity(
     const weights = new Map<string, number>();
     let squared = 0;
     for (const key of features) {
-      const weight = 1 + Math.log((1 + corpus.size) / (1 + corpus.frequency.get(key)!));
+      const weight = inverseFolderFrequency(corpus.size, corpus.frequency.get(key)!);
       squared += weight * weight;
       weights.set(key, weight);
     }
@@ -76,7 +77,6 @@ export async function rankCollections(
   }
   const topics = new Map<string, string>();
   for (const group of groups) for (const m of group.members) topics.set(m.id, m.topic);
-  const corpora = new Map<boolean | undefined, Corpus>();
   const pages = new Map<string, Document>();
   for (const [i, b] of data.bookmarks.entries()) {
     if (checkpoint && i % 128 === 0) await checkpoint();
@@ -84,27 +84,42 @@ export async function rankCollections(
     if (!topic) continue;
     const signals = singleSignals(b);
     if (!signals) throw new Error("stale");
-    const document = describe(signals.domain.split(".").slice(-2).join("."), topic, [
-      ...signals.title,
-      ...signals.path,
-    ]);
-    const scope = stores.get(b.parentId);
-    const corpus = corpora.get(scope) ?? { size: 0, frequency: new Map<string, number>() };
-    for (const feature of document.features)
-      corpus.frequency.set(feature, (corpus.frequency.get(feature) ?? 0) + 1);
-    corpus.size++;
-    corpora.set(scope, corpus);
-    pages.set(b.parentId, document);
+    pages.set(
+      b.parentId,
+      describe(signals.domain.split(".").slice(-2).join("."), topic, [
+        ...signals.title,
+        ...signals.path,
+      ]),
+    );
   }
-  const scores = [];
+  // Count a term once per proposal. Evidence repeated by sibling members
+  // should increase their cohesion without making the term look generic.
+  const corpora = new Map<boolean | undefined, Corpus>();
+  const prepared = [];
   for (const group of groups) {
     await checkpoint?.();
     const scope = stores.get(group.parentId);
-    const documents = group.members.map(({ id }) => {
+    const corpus = corpora.get(scope) ?? { size: 0, frequency: new Map<string, number>() };
+    const documents: Document[] = [];
+    const seen = new Set<string>();
+    for (const [i, { id }] of group.members.entries()) {
+      if (checkpoint && i > 0 && i % 128 === 0) await checkpoint();
       const page = pages.get(id);
       if (!page || stores.get(id) !== scope) throw new Error("stale");
-      return page;
-    });
+      documents.push(page);
+      for (const feature of page.features) {
+        if (seen.has(feature)) continue;
+        seen.add(feature);
+        corpus.frequency.set(feature, (corpus.frequency.get(feature) ?? 0) + 1);
+      }
+    }
+    corpus.size++;
+    corpora.set(scope, corpus);
+    prepared.push({ group, documents, corpus });
+  }
+  const scores = [];
+  for (const { group, documents, corpus } of prepared) {
+    await checkpoint?.();
     const counts = {
       sites: new Set(documents.map((page) => page.site)).size,
       topics: new Set(group.members.map((m) => m.topic)).size,
@@ -114,7 +129,7 @@ export async function rankCollections(
     scores.push({
       group,
       ...counts,
-      cohesion: await similarity(documents, corpora.get(scope)!, checkpoint),
+      cohesion: await similarity(documents, corpus, checkpoint),
     });
   }
   scores.sort((a, b) => a.crossings - b.crossings || b.cohesion - a.cohesion || b.sites - a.sites);
