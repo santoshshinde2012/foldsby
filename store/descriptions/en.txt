@@ -1,27 +1,22 @@
-Foldsby suggests a folder when you save a bookmark in Chrome. It looks at the pages you’ve already saved and learns from the folders you choose.
+Save a page with Ctrl+D, ⌘D or Chrome’s star. Foldsby suggests a folder based on your existing bookmarks and the choices you’ve made on this device. See why it picked that folder, then move the bookmark, choose another folder or leave it where it is.
 
-Save the way you already do
+Find a page by what you remember
 
-Press Ctrl+D or ⌘D, or use the star in Chrome. When there’s a clear match, Foldsby explains the suggestion in a small card on the page. Move the bookmark, pick another folder, keep it where it is or dismiss the card. You can undo your last move during the same browser session.
+Search your library or side panel by title, website, URL, folder, tag or personal note. Type fb and press Tab in Chrome’s address bar to search there. Add “weekend routes” to your Travel folder to find pages in Travel and its subfolders, even when their titles never mention those words.
 
-In-page cards work on eligible HTTP and HTTPS pages with your permission. Review a missed suggestion from the toolbar. In Settings, you can turn off the cards or stop suggestions and learning from new saves.
+Organize the bookmarks you already have
 
-Give your folders some context
+• Review suggested folder names, moves and search keywords. Select just the changes you want.
+• Compare duplicate bookmarks, find empty folders and review similar folders before merging them.
+• Preview how related folders with one bookmark each would fit under a new parent in Chrome. Compare the current and proposed paths before you approve a move.
+• Prefer to keep your folder structure? Use a smart collection to find related bookmarks with a shared keyword.
 
-Open Settings to rename folders, move a whole branch or clean up several names together. Foldsby analyzes your bookmarks on this device and suggests folder names, moves into existing folders and search keywords. Review the affected paths and apply the changes you choose.
-
-Add keywords such as “weekend routes” to a Travel folder. Searching for those words now finds pages in Travel and its subfolders, even when the words never appear in the page title.
-
-Find something you saved
-
-Search the library, use the side panel or type fb in the address bar and press Tab. Search matches titles, sites, URLs, folders, tags and personal notes. Explore related bookmarks and compare possible duplicates before deciding what to delete.
+The local benchmark tests whether Foldsby can predict where you filed a sample of existing bookmarks. Running it leaves your folders untouched.
 
 Choose what Foldsby can access
 
-Foldsby asks before reading your bookmark library. It uses bookmark titles, URLs, folders and dates to find matches. After a save, it checks the active tab’s address to show the card on the right page.
+Foldsby asks before reading your library. It uses bookmark titles, URLs, folders and dates for search and suggestions. You can review suggestions from the toolbar without granting site access.
 
-You can grant or revoke site access in Settings. If you enable page descriptions and allow site access, Foldsby can also save and search the descriptions and keywords provided by the page. It reads no article text or form fields. Library search works without site access.
+With optional site access, Foldsby compares the active tab’s address with your new bookmark to show a card on the matching page. A separate opt-in lets it save the page’s declared description and keywords for search. It does not read article text or website form fields. You can revoke access in Settings.
 
-Foldsby encrypts your notes, tags, saved descriptions, folder keywords and filing preferences on this device. Exported backups are unencrypted JSON files that can include private URLs and notes. Keep them somewhere safe.
-
-Search and folder suggestions work offline without an account. Chrome can sync your bookmarks independently. Opening a link visits its destination.
+Bookmark analysis works offline without an account. Foldsby encrypts notes, tags, saved page descriptions, folder keywords and filing preferences in your browser profile. Exported backups are unencrypted JSON files. Keep them private. Chrome may independently sync bookmarks and approved edits. Opening a link visits the destination.

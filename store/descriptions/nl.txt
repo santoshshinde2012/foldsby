@@ -6,13 +6,17 @@ Verplaats de bladwijzer naar de voorgestelde map, laat hem staan of kies een and
 
 De eerste keer vraagt Foldsby toestemming om je bladwijzergegevens te gebruiken. Je kunt mappen hernoemen, verplaatsen en lokale zoekwoorden toevoegen die ook voor submappen gelden.
 
-Bekijk in de instellingen welke mapnamen, verplaatsingen naar bestaande mappen en zoekwoorden Foldsby na een lokale analyse voorstelt en pas je selectie met één klik toe.
+In de instellingen stelt Foldsby op basis van een offline analyse nieuwe mapnamen, verplaatsingen en zoekwoorden voor. Je kiest zelf welke wijzigingen je toepast.
+
+Kies ‘Opruimvoorstellen bekijken’ om vergelijkbare of lege mappen te vinden. Onder ‘Chrome-mappen’ zie je stap voor stap hoe je verwante mappen met elk één bladwijzer in een nieuwe map kunt groeperen. Vergelijk de huidige en voorgestelde locaties voordat je bevestigt.
+
+Met ‘Slimme collecties’ vind je de pagina’s terug via een gedeeld zoekwoord, zonder de mappen te verplaatsen.
 
 Zoek op titel, notitie, site, map of URL. Bekijk mogelijke duplicaten en vergelijk de links voordat je iets verwijdert.
 
 Gebruik het zijpaneel of typ fb in de adresbalk en druk op Tab. Je kunt ook op je eigen labels zoeken.
 
-Na het opslaan vergelijkt Foldsby het adres van het actieve tabblad met dat van de bladwijzer om de suggestie op de juiste pagina te tonen. In de instellingen kun je toegang tot websites geven of intrekken. Geef je toestemming en zet je de optie aan, dan slaat Foldsby ook de beschrijvingen en trefwoorden van pagina’s op zodat je erop kunt zoeken. Zoeken in de bibliotheek werkt ook zonder toegang tot websites.
+Om een suggestie op de juiste pagina te tonen, vergelijkt Foldsby het adres van het actieve tabblad met dat van de nieuwe bladwijzer. In de instellingen kun je toegang tot websites geven of intrekken. Geef je toestemming en zet je de optie aan, dan slaat Foldsby ook de beschrijvingen en trefwoorden van pagina’s op zodat je erop kunt zoeken. Zoeken in de bibliotheek werkt ook zonder toegang tot websites.
 
 Foldsby bewaart je notities en labels versleuteld op dit apparaat. Een geëxporteerde back-up is een onversleuteld JSON-bestand dat persoonlijke URL’s en notities kan bevatten. Bewaar dit bestand op een veilige plek.
 

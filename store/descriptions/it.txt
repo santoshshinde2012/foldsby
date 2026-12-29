@@ -6,13 +6,17 @@ Puoi spostare il preferito nella cartella suggerita, lasciarlo dov’è o scegli
 
 Al primo avvio Foldsby ti chiede il consenso per usare i dati dei preferiti. Puoi rinominare e spostare le cartelle e aggiungere parole chiave locali valide anche per le sottocartelle.
 
-Nelle impostazioni, Foldsby analizza i preferiti sul dispositivo e suggerisce nomi, spostamenti in cartelle esistenti e parole chiave che puoi selezionare e applicare con un clic.
+Nelle impostazioni, Foldsby analizza i preferiti offline e suggerisce nomi per le cartelle, spostamenti e parole chiave. Scegli quali modifiche applicare.
+
+Seleziona «Esamina le proposte di pulizia» per individuare le cartelle simili o vuote. In «Cartelle di Chrome», un’anteprima guidata mostra come riunire in una nuova cartella quelle di argomento affine che contengono un solo preferito ciascuna. Confronta i percorsi attuali con quelli proposti prima di confermare.
+
+Con le «Raccolte intelligenti» puoi ritrovare le pagine tramite una parola chiave comune senza spostare le cartelle.
 
 Cerca per titolo, nota, sito, cartella o URL. Esamina i possibili duplicati e confronta i link prima di eliminarli.
 
 Usa il riquadro laterale oppure digita fb nella barra degli indirizzi e premi Tab. La ricerca tiene conto anche delle tue etichette.
 
-Dopo il salvataggio, Foldsby confronta l’indirizzo della scheda attiva con quello del preferito per mostrare il suggerimento sulla pagina giusta. Nelle impostazioni puoi concedere o revocare l’accesso ai siti. Se lo consenti e attivi l’opzione, Foldsby salva le descrizioni e le parole chiave fornite dalle pagine per aiutarti nella ricerca. Puoi cercare nella raccolta anche senza dare accesso ai siti.
+Per mostrare il suggerimento sulla pagina giusta, Foldsby confronta l’indirizzo della scheda attiva con quello del nuovo preferito. Nelle impostazioni puoi concedere o revocare l’accesso ai siti. Se lo consenti e attivi l’opzione, Foldsby salva le descrizioni e le parole chiave fornite dalle pagine per aiutarti nella ricerca. Puoi cercare nella raccolta anche senza dare accesso ai siti.
 
 Foldsby cifra le tue note e le etichette su questo dispositivo. I backup esportati sono file JSON non cifrati e possono contenere URL e note private. Conservali in un luogo sicuro.
 

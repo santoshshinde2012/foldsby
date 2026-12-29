@@ -5,264 +5,813 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
     />
-    <title>Foldsby • Store submission</title>
+    <title>Foldsby · Store review</title>
     <style>
+      @font-face {
+        font-family: Geist;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("data:font/woff2;base64,FOLDSBY_FONT") format("woff2");
+      }
       * {
         box-sizing: border-box;
       }
+      :root {
+        --ink: #182944;
+        --muted: #526382;
+        --accent: #414acd;
+        --tint: #eef0ff;
+        --line: #d9e1ef;
+        --canvas: #f5f7fc;
+        --paper: #fff;
+      }
       body {
-        font: 16px/1.55 system-ui;
-        color: #212126;
-        background: #faf9f8;
         margin: 0;
+        background: var(--canvas);
+        color: var(--ink);
+        font:
+          420 15px/1.55 Geist,
+          system-ui,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
       }
       main {
-        max-width: 980px;
+        max-width: 1140px;
         margin: auto;
-        padding: 40px 24px 120px;
+        padding: 0 26px 70px;
       }
       header,
-      section,
-      figure {
-        margin: 0 0 32px;
+      .row,
+      nav,
+      .tools,
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
       }
-      header,
-      aside,
-      .bar,
-      nav {
+      header {
+        height: auto;
+        padding: 22px 0 20px;
+        letter-spacing: -0.03em;
+        font-weight: 640;
+        font-size: 21px;
+        border-bottom: 1px solid var(--line);
+      }
+      header span {
+        font-size: 14px;
+        font-weight: 475;
+        letter-spacing: 0;
+        color: var(--muted);
+        border-left: 1px solid var(--line);
+        padding-left: 15px;
+        margin-left: 4px;
+      }
+      header small {
+        margin-left: auto;
+        font:
+          560 13px/1.6 Geist,
+          system-ui,
+          sans-serif;
+        letter-spacing: 0;
+        background: #dcf7ee;
+        color: #06604e;
+        padding: 4px 12px;
+        border-radius: 18px;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        letter-spacing: -0.03em;
+        line-height: 1.22;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(27px, 4vw, 36px);
+        font-weight: 665;
+      }
+      h2 {
+        font-size: 22px;
+        font-weight: 620;
+      }
+      h3 {
+        font-size: 17px;
+        font-weight: 610;
+      }
+      p {
+        color: var(--muted);
+        margin: 8px 0 16px;
+      }
+      a {
+        color: var(--accent);
+        font-weight: 535;
+        text-underline-offset: 3px;
+        overflow-wrap: anywhere;
+      }
+      .intro {
+        margin: 28px 0 16px;
         display: flex;
         align-items: center;
+        justify-content: space-between;
         gap: 12px;
         flex-wrap: wrap;
       }
-      header {
-        font-size: 21px;
-        font-weight: 650;
-        letter-spacing: -0.5px;
-      }
-      header img {
-        width: 48px;
-        border-radius: 14px;
-        background: #211e2e;
-        padding: 4px;
-      }
-      header small {
-        font-size: 14px;
-        font-weight: 500;
-        color: #625f6a;
-        margin-left: auto;
-      }
-      h1 {
-        font-size: clamp(27px, 4vw, 46px);
-        line-height: 1.08;
-        letter-spacing: -0.05em;
-        margin: 12px 0 20px;
-      }
-      h2 {
-        letter-spacing: -0.03em;
-        margin: 36px 0 12px;
-      }
-      p {
-        max-width: 76ch;
-        color: #565461;
-      }
-      a {
-        color: #5238b2;
-        text-underline-offset: 3px;
+      .intro p {
+        margin: 8px 0 0;
       }
       nav {
-        gap: 22px;
+        gap: 0 26px;
+        margin-bottom: 22px;
+        border-bottom: 1px solid var(--line);
+      }
+      nav a {
+        padding: 12px 0;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        border-bottom: 3px solid transparent;
         font-size: 14px;
+        color: var(--muted);
+        text-decoration: none;
+      }
+      nav a[aria-current] {
+        border-color: var(--accent);
+        color: var(--accent);
+        font-weight: 610;
+      }
+      nav b {
+        border-radius: 50%;
+        display: inline-grid;
+        place-items: center;
+        background: #e8edf6;
+        width: 23px;
+        height: 23px;
+        font-weight: 580;
+        font-size: 12px;
+      }
+      nav [aria-current] b {
+        color: white;
+        background: var(--accent);
       }
       section {
-        background: white;
-        border: 1px solid #e6e3df;
-        padding: 20px 24px;
-        border-radius: 18px;
+        display: grid;
+        gap: 18px;
       }
-      textarea,
-      select,
-      button {
-        font: inherit;
-        color: inherit;
-        border: 1px solid #dedbe0;
+      [hidden] {
+        display: none !important;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1.64fr) minmax(280px, 1fr);
+        gap: 18px;
+      }
+      .panel {
+        min-width: 0;
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        background: var(--paper);
+        padding: 23px;
+      }
+      .panel > p:last-child {
+        margin-bottom: 0;
+      }
+      button,
+      .primary,
+      select {
+        appearance: auto;
+        cursor: pointer;
+        font:
+          545 14px/1.4 Geist,
+          system-ui,
+          sans-serif;
+        padding: 8px 13px;
+        color: var(--ink);
         border-radius: 10px;
+        border: 1px solid var(--line);
         background: white;
-        padding: 9px 12px;
+      }
+      button:hover,
+      select:hover,
+      nav a:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      button:focus-visible,
+      a:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 580;
+        padding: 11px 17px;
+        background: var(--accent);
+        color: white;
+        border: 0;
+        text-decoration: none;
+      }
+      .primary:hover {
+        background: #3239af;
+        color: white;
+      }
+      .primary svg {
+        stroke: currentColor;
+        stroke-width: 1.7;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #hero {
+        display: block;
+        margin-top: 16px;
+      }
+      #large {
+        display: block;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        aspect-ratio: 1.6;
+      }
+      #thumbs {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 9px;
+        margin: 13px 0 0;
+      }
+      #thumbs button {
+        padding: 3px;
+        border-radius: 8px;
+        min-width: 0;
+      }
+      #thumbs button[aria-pressed="true"] {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent);
+      }
+      #thumbs img {
+        width: 100%;
+        display: block;
+        border-radius: 5px;
+      }
+      #caption {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 9px 0;
+      }
+      .row {
+        justify-content: space-between;
+      }
+      small,
+      .sub {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .stamp {
+        padding: 5px 10px;
+        color: var(--accent);
+        background: var(--tint);
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 560;
+      }
+      dl {
+        margin: 12px 0 18px;
+      }
+      dl div {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 11px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+      dt {
+        color: var(--muted);
+      }
+      dd {
+        margin: 0;
+        text-align: right;
+        font-weight: 575;
+      }
+      .notice {
+        background: #fff6e8;
+        color: #81460a;
+        border-radius: 12px;
+        padding: 15px 17px;
+        font-size: 14px;
+      }
+      .notice a {
+        color: inherit;
+      }
+      .notice strong {
+        display: block;
+        margin: 0 0 4px;
+      }
+      code {
+        word-break: break-all;
+        font:
+          12px/1.6 ui-monospace,
+          monospace;
       }
       textarea {
         width: 100%;
-        font-size: 15px;
-        line-height: 1.65;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        background: var(--canvas);
+        border-radius: 10px;
+        font:
+          415 14px/1.6 Geist,
+          system-ui,
+          sans-serif;
+        padding: 10px 13px;
         resize: vertical;
-        margin: 10px 0;
-        background: #fcfbfb;
-      }
-      button,
-      .download {
-        cursor: pointer;
-        font-size: 14px;
-        font-weight: 600;
-        padding: 8px 14px;
-        text-decoration: none;
-        border-radius: 10px;
-      }
-      .download {
-        background: #ff805e;
-        color: #15131d;
-        display: inline-block;
-      }
-      button:hover {
-        border-color: #7b6cff;
-      }
-      .bar button {
-        margin-left: auto;
-      }
-      .bar {
-        margin-top: 15px;
-      }
-      .bar:first-child {
-        margin-top: 0;
-      }
-      #images {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(226px, 1fr));
-        gap: 16px;
-      }
-      #images img {
-        width: 100%;
         display: block;
-        border-radius: 10px;
-        border: 1px solid #dedbe0;
+        margin: 8px 0 16px;
       }
-      figure {
+      .tools {
+        margin-top: 17px;
+        gap: 10px;
+      }
+      .tools strong {
+        font-size: 15px;
+        word-break: break-word;
+      }
+      .tools button {
+        margin-left: auto;
+        padding: 6px 12px;
+        font-size: 13px;
+      }
+      #metadata {
+        background: var(--tint);
+        padding: 20px;
+        border-radius: 12px;
+        margin: 16px 0;
+      }
+      #metadata p {
+        margin-bottom: 0;
+      }
+      #art {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      #promos {
+        display: grid;
+        grid-template-columns: minmax(0, 440px) auto;
+        gap: 14px 26px;
+      }
+      #promos figure:first-child {
+        grid-column: 1 / -1;
+      }
+      #promos img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      #promos figure,
+      #art figure {
         margin: 0;
+        min-width: 0;
+      }
+      #art img {
+        display: block;
+        max-width: 100%;
+        max-height: 270px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
       }
       figcaption {
-        font-size: 13px;
-        padding: 6px 0;
-      }
-      select {
+        margin: 7px 0 12px;
         font-size: 14px;
+      }
+      ul {
+        padding-left: 22px;
+      }
+      li {
+        margin: 7px 0;
+      }
+      #tasks label {
+        display: flex;
+        align-items: flex-start;
+        padding: 15px 0;
+        gap: 13px;
+        border-bottom: 1px solid var(--line);
+      }
+      input {
+        flex: none;
+        accent-color: var(--accent);
+        width: 18px;
+        height: 18px;
+        margin: 3px 0 0;
+      }
+      footer {
+        margin-top: 20px;
+        justify-content: space-between;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      @media (max-width: 830px) {
+        .two {
+          grid-template-columns: 1fr;
+        }
+        main {
+          padding: 0 16px 50px;
+        }
+        nav {
+          gap: 0 18px;
+        }
+        .panel {
+          padding: 17px;
+        }
+        #promos,
+        #art {
+          grid-template-columns: 1fr;
+        }
+        nav a {
+          padding: 8px 0;
+        }
+        header span {
+          display: none;
+        }
+        .tools {
+          gap: 6px;
+        }
+        textarea {
+          min-height: 66px;
+        }
       }
     </style>
   </head>
   <body data-listing="FOLDSBY_LISTING_DATA">
     <main>
-      <header><img src="icons/icon-128.png" alt="" /> Foldsby <small id="ver"></small></header>
-      <h1>Chrome Web Store submission</h1>
-      <p>
-        Upload only the extension ZIP. The screenshots, descriptions and privacy answers belong in
-        the listing. This guide runs offline and never submits anything.
-      </p>
-      <aside>
-        <a class="download" id="zip">Extension ZIP</a
-        ><a href="https://chrome.google.com/webstore/devconsole" target="_blank" rel="noreferrer"
-          >Open developer dashboard ↗</a
+      <header>
+        <img src="icons/icon-128.png" width="32" height="32" alt="" /> Foldsby
+        <span>Chrome Web Store</span>
+        <small>Offline · Review only</small>
+      </header>
+      <div class="intro">
+        <div>
+          <h1>Release review</h1>
+          <p id="version"></p>
+        </div>
+        <a id="zip" class="primary" download
+          ><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg
+          >Download extension ZIP</a
         >
-      </aside>
-      <hr style="border: 0; border-top: 1px solid #dedbe0; margin: 26px 0" />
-      <nav>
-        <a href="#listing">Listing</a><a href="#media">Artwork</a><a href="#permissions">Privacy</a
-        ><a href="#review">Reviewer notes</a><a href="store/README.md">Checklist</a>
+      </div>
+      <nav aria-label="Review steps">
+        <a href="#overview"><b>1</b>Overview</a>
+        <a href="#listing"><b>2</b>Store listing</a>
+        <a href="#media"><b>3</b>Artwork</a>
+        <a href="#privacy"><b>4</b>Privacy</a>
+        <a href="#checks"><b>5</b>Final checks</a>
       </nav>
-      <h2 id="listing">01 &nbsp; Store listing</h2>
-      <p><strong id="title"></strong><br /><span id="summary"></span></p>
-      <p>Suggested category <strong>Workflow &amp; Planning</strong> · English default · Free</p>
-      <section id="description"></section>
-      <h2 id="media">02 &nbsp; Artwork</h2>
-      <p>Select any thumbnail to open its full-size upload file.</p>
-      <div id="images"></div>
-      <h2 id="permissions">03 &nbsp; Privacy and permissions</h2>
-      <p>
-        Select <strong>No</strong> for remote code. Review the
-        <a href="store/permissions.md">data declarations</a> and the
-        <a href="docs/privacy.md">privacy policy</a> before certifying.
-      </p>
-      <section id="privacy"></section>
-      <h2 id="review">04 &nbsp; Reviewer notes</h2>
-      <section id="testing"></section>
-      <p>
-        Verify the publisher account, region availability and data use declarations. Use the
-        dashboard preview to check all fields before submitting for review.
-      </p>
+      <section id="overview" class="two">
+        <div class="panel">
+          <div class="row">
+            <h2>Screenshot preview</h2>
+            <span class="stamp" id="position"></span>
+          </div>
+          <a id="hero" target="_blank" rel="noreferrer"><img id="large" alt="" /></a>
+          <p id="caption" aria-live="polite"></p>
+          <div id="thumbs" aria-label="Choose a screenshot"></div>
+        </div>
+        <div class="panel">
+          <h2>Package details</h2>
+          <dl>
+            <div>
+              <dt>Extension</dt>
+              <dd id="name"></dd>
+            </div>
+            <div>
+              <dt>Upload file</dt>
+              <dd id="filename"></dd>
+            </div>
+            <div>
+              <dt>Compatibility</dt>
+              <dd>Chrome 116+</dd>
+            </div>
+            <div>
+              <dt>Languages</dt>
+              <dd id="count"></dd>
+            </div>
+            <div>
+              <dt>Permissions</dt>
+              <dd>4 APIs · Optional sites</dd>
+            </div>
+            <div>
+              <dt>Remote code</dt>
+              <dd>No</dd>
+            </div>
+          </dl>
+          <aside class="notice">
+            <strong>Before submission</strong>Publish the
+            <a href="docs/privacy.html" target="_blank" rel="noreferrer">approved privacy policy</a>
+            and check its public URL. Confirm the account declarations yourself.
+          </aside>
+          <p class="sub">
+            Only the extension ZIP goes in the package field. Keep this kit for review. Nothing here
+            uploads or submits your work.
+          </p>
+          <details>
+            <summary>SHA-256 checksum</summary>
+            <code id="digest"></code>
+          </details>
+        </div>
+      </section>
+      <section hidden id="listing">
+        <div class="panel">
+          <div class="row">
+            <h2>Store listing</h2>
+            <select aria-label="Listing language" id="language"></select>
+          </div>
+          <p>
+            Chrome reads the name and summary from the localized manifest. Copy the matching
+            description into each locale.
+          </p>
+          <div id="metadata" dir="auto">
+            <h3 id="title"></h3>
+            <p id="summary"></p>
+          </div>
+          <div id="copy"></div>
+        </div>
+        <div id="links" class="panel">
+          <h2>Category and links</h2>
+          <p>
+            Suggested category <strong>Workflow &amp; Planning</strong> · English default · Free ·
+            Public, subject to publisher approval
+          </p>
+        </div>
+      </section>
+      <section hidden id="media">
+        <div class="panel">
+          <h2>Five global screenshots</h2>
+          <p>
+            Each screenshot is a full-bleed 1280 × 800 PNG from a disposable browser profile. Open
+            an image for full size. The benchmark is an example from a sample library.
+          </p>
+          <div id="art"></div>
+        </div>
+        <div class="panel">
+          <h2>Icon and promotional artwork</h2>
+          <p>
+            The icon is included in the extension. The text-free tiles can be used for all locales.
+          </p>
+          <div id="promos"></div>
+        </div>
+      </section>
+      <section hidden id="privacy">
+        <div class="panel" id="policy">
+          <h2>Privacy policy</h2>
+          <p>
+            Compare the
+            <a href="docs/privacy.html" target="_blank" rel="noreferrer">prepared policy</a> with
+            the <a id="public" target="_blank" rel="noreferrer">public page</a>. Use the public URL
+            after the approved text is live. The <a href="docs/privacy.md">Markdown source</a> is
+            included.
+          </p>
+        </div>
+        <div class="panel" id="answers">
+          <h2>Permission justifications</h2>
+          <p>
+            Use the same optional site explanation for HTTP and HTTPS. Select
+            <strong>No</strong> for remote code. No additional API permissions were added.
+          </p>
+        </div>
+        <div class="panel">
+          <h2>Data use to review</h2>
+          <p>
+            For questions about data collected or used, review these local uses against the
+            dashboard definitions.
+          </p>
+          <ul>
+            <li>
+              <strong>Web history</strong> covers saved titles, addresses, dates and active address
+              checks. The extension has no history permission.
+            </li>
+            <li>
+              <strong>Website content</strong> includes page descriptions and keywords when
+              separately enabled.
+            </li>
+            <li>
+              <strong>User activity</strong> includes filing choices and corrections, card
+              interactions and searches in Foldsby. It does not monitor general browsing behavior.
+            </li>
+          </ul>
+          <p>
+            Review the <a href="store/permissions.md">complete data use notes</a>, including local
+            notes, tags, Chrome Sync and user-exported files. The publisher must check the Limited
+            Use commitments.
+          </p>
+        </div>
+      </section>
+      <section hidden id="checks">
+        <div class="panel" id="review">
+          <h2>Reviewer instructions</h2>
+          <p>
+            No login, payment or API key is needed. See the
+            <a href="store/test-plan.txt">extended test plan</a> for a disposable profile.
+          </p>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <h2>Publisher checklist</h2>
+            <span id="progress" class="stamp" aria-live="polite"></span>
+          </div>
+          <p>
+            These reminders reset when you close or reload the page. Checking an item does not
+            certify it with Google.
+          </p>
+          <div id="tasks">
+            <label
+              ><input type="checkbox" />Confirm the publisher account, contact details, verification
+              and existing item. Check the proposed version against any prior uploads.</label
+            >
+            <label
+              ><input type="checkbox" />Approve the privacy policy, publish the reviewed text and
+              open the public link while signed out.</label
+            >
+            <label
+              ><input type="checkbox" />Verify the optional permissions and actual data use. Confirm
+              restrictions on sale, unrelated uses and credit or lending decisions.</label
+            >
+            <label
+              ><input type="checkbox" />Approve the localized descriptions, screenshots, promotional
+              artwork and support links.</label
+            >
+            <label
+              ><input type="checkbox" />Choose pricing, visibility, regions and publication timing.
+              After approval, upload the extension ZIP and preview the dashboard before
+              submitting.</label
+            >
+          </div>
+          <p>
+            <a href="store/README.md">Submission instructions</a> ·
+            <a href="SHA256SUMS.txt">Checksums</a> ·
+            <a href="https://chrome.google.com/webstore/devconsole" target="_blank" rel="noreferrer"
+              >Open Developer Dashboard ↗</a
+            >
+          </p>
+        </div>
+      </section>
+      <footer>
+        <span>Review kit · <a href="fonts/OFL.txt">Geist license</a></span
+        ><a id="next" class="primary"></a>
+      </footer>
     </main>
     <script>
       const data = JSON.parse(document.body.dataset.listing);
       const el = (id) => document.getElementById(id);
-      const add = (parent, tag, txt = "") => {
-        const child = document.createElement(tag);
-        child.textContent = txt;
-        parent.append(child);
-        return child;
-      };
-      el("ver").textContent = "Version " + data.version;
+      function add(container, tag, text = "") {
+        const item = document.createElement(tag);
+        item.textContent = text;
+        container.append(item);
+        return item;
+      }
+      el("version").textContent =
+        "Foldsby " + data.version + " · Manifest V3 · Prepared for final review";
       el("zip").href = data.installer;
-      el("zip").textContent = data.installer;
-      el("title").textContent = data.title;
-      el("summary").textContent = data.summary;
-      function field(parent, label, value, rows) {
-        const bar = add(el(parent), "div");
-        bar.className = "bar";
-        add(bar, "strong", label);
-        const control = add(bar, "button", "Copy");
+      el("name").textContent = data.listing.en.title;
+      el("filename").textContent = data.installer;
+      el("digest").textContent = data.digest;
+      el("count").textContent = Object.keys(data.listing).length + " localized listings";
+      const steps = [...document.querySelectorAll("nav a")];
+      function show() {
+        const current = Math.max(
+          steps.findIndex((link) => link.hash === location.hash),
+          0,
+        );
+        steps.forEach((link, i) => {
+          if (i === current) link.setAttribute("aria-current", "step");
+          else link.removeAttribute("aria-current");
+          el(link.hash.slice(1)).hidden = i !== current;
+        });
+        const next = steps[(current + 1) % steps.length];
+        el("next").href = next.hash;
+        el("next").textContent =
+          (current === steps.length - 1 ? "Back to " : "Next · ") +
+          next.lastChild.textContent +
+          " →";
+        window.scrollTo(0, 0);
+      }
+      addEventListener("hashchange", show);
+      show();
+
+      function field(parent, label, rows) {
+        const tools = add(el(parent), "div");
+        tools.className = "tools";
+        add(tools, "strong", label);
+        const count = add(tools, "small");
+        const control = add(tools, "button", "Copy");
+        control.setAttribute("aria-label", "Copy " + label);
         const box = add(el(parent), "textarea");
         box.readOnly = true;
-        box.value = value;
         box.rows = rows;
-        box.setAttribute("aria-label", label);
         box.dir = "auto";
+        box.setAttribute("aria-label", label);
         control.onclick = async () => {
           try {
             await navigator.clipboard.writeText(box.value);
             control.textContent = "Copied";
           } catch {
+            box.focus();
             box.select();
             control.textContent = "Press Ctrl/Cmd+C";
           }
           setTimeout(() => (control.textContent = "Copy"), 1700);
         };
-        return { box, bar, control };
+        return function set(text) {
+          box.value = text;
+          box.scrollTop = 0;
+          count.textContent = text.length + " characters";
+          control.textContent = "Copy";
+        };
       }
-      const desc = field("description", "Detailed description", data.descriptions.en, 12);
-      const languages = add(desc.bar, "select");
-      languages.setAttribute("aria-label", "Language");
-      desc.bar.insertBefore(languages, desc.control);
-      const names = new Intl.DisplayNames(["en"], { type: "language" });
-      for (const code of Object.keys(data.descriptions)) {
-        const opt = add(languages, "option", names.of(code.replace("_", "-")));
+      function displayField(parent, label, value, rows) {
+        field(parent, label, rows)(value);
+      }
+      const description = field("copy", "Detailed description", 13);
+      const languages = el("language");
+      const labels = new Intl.DisplayNames(["en"], { type: "language" });
+      for (const code of Object.keys(data.listing)) {
+        const opt = add(languages, "option", labels.of(code.replace("_", "-")));
         opt.value = code;
       }
       languages.value = "en";
       languages.onchange = () => {
-        desc.box.value = data.descriptions[languages.value];
-        desc.box.scrollTop = 0;
+        const locale = languages.value;
+        const entry = data.listing[locale];
+        el("title").textContent = entry.title;
+        el("summary").textContent = entry.summary;
+        el("metadata").lang = locale.replace("_", "-");
+        el("copy").querySelector("textarea").lang = el("metadata").lang;
+        description(entry.description);
       };
-      function picture(src, label) {
-        const figure = add(el("images"), "figure");
-        const a = add(figure, "a");
+      languages.onchange();
+      const repo = "https://github.com/santoshshinde2012/foldsby";
+      displayField("links", "Homepage", repo, 1);
+      displayField("links", "Support", repo + "/issues", 1);
+      displayField("links", "Release notes", data.changes, 8);
+      const policy = repo + "/blob/main/docs/privacy.md";
+      el("public").href = policy;
+      displayField("policy", "Privacy policy URL", policy, 2);
+      for (const [key, value] of data.fields)
+        displayField("answers", key, value, Math.ceil(value.length / 102) + 1);
+      displayField("review", "Optional testing instructions", data.review, 10);
+
+      const captions = [
+        "Foldsby suggests Travel while Chrome’s bookmark editor stays open.",
+        "Add search terms to Travel and its subfolders.",
+        "Find six saved pages with the words “weekend routes”.",
+        "Compare predictions in a sample library of 52 bookmarks.",
+        "Check both folder paths before moving anything.",
+      ];
+      function picture(parent, src, label) {
+        const fig = add(el(parent), "figure");
+        const a = add(fig, "a");
         a.href = src;
+        a.target = "_blank";
+        a.rel = "noreferrer";
         const img = add(a, "img");
         img.src = src;
         img.alt = label;
-        add(figure, "figcaption", label);
+        add(fig, "figcaption", label);
       }
-      for (const file of data.shots)
-        picture(
-          "store/screenshots/" + file,
-          file.replace(".png", "").replaceAll("-", " ") + " · 1280 × 800",
-        );
-      picture("store/promos/small.png", "Small promo · 440 × 280");
-      picture("store/promos/marquee.png", "Marquee · 1400 × 560");
-      const repo = "https://github.com/santoshshinde2012/foldsby";
-      field("description", "Homepage", repo, 1);
-      field("description", "Support", repo + "/issues", 1);
-      field("privacy", "Privacy policy URL", repo + "/blob/main/docs/privacy.md", 2);
-      for (const [label, value] of data.fields)
-        field("privacy", label, value, Math.ceil(value.length / 100) + 1);
-      field("testing", "Optional testing instructions", data.review, 10);
+      const thumbs = data.shots.map((name, i) => {
+        const src = "store/screenshots/" + name;
+        const thumb = add(el("thumbs"), "button");
+        const img = add(thumb, "img");
+        img.src = src;
+        img.alt = captions[i];
+        thumb.onclick = () => {
+          el("large").src = src;
+          el("large").alt = captions[i];
+          el("hero").href = src;
+          el("caption").textContent = captions[i];
+          el("position").textContent = i + 1 + " of " + data.shots.length;
+          thumbs.forEach((t) => t.setAttribute("aria-pressed", String(t === thumb)));
+        };
+        picture("art", src, i + 1 + " · " + captions[i]);
+        return thumb;
+      });
+      thumbs[0].onclick();
+      picture("promos", "store/promos/marquee.png", "Marquee · 1400 × 560");
+      picture("promos", "store/promos/small.png", "Small tile · 440 × 280");
+      picture("promos", "icons/icon-128.png", "Store icon · 128 × 128");
+      const checks = [...el("tasks").querySelectorAll("input")];
+      function update() {
+        el("progress").textContent =
+          checks.filter((check) => check.checked).length + " of " + checks.length + " reviewed";
+      }
+      el("tasks").onchange = update;
+      update();
     </script>
   </body>
 </html>

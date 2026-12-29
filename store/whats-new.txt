@@ -1,0 +1,8 @@
+Foldsby 1.2.0
+
+• Compare folder paths before and after a move. A guided review shows which folders would change and lets you undo an approved batch.
+• Bring related bookmarks together with shared search keywords while keeping the original folders.
+• See how well a local model predicts your existing folder choices. Your bookmarks stay on this device during analysis.
+• Use the refreshed library, side panel and save popup in light or dark mode. Geist fonts are bundled for offline use.
+
+No new permissions are required.

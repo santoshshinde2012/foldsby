@@ -6,13 +6,17 @@ Sie können das Lesezeichen dorthin verschieben, am bisherigen Ort lassen oder e
 
 Beim ersten Start bittet Foldsby um Ihre Zustimmung zur Nutzung Ihrer Lesezeichendaten. Sie können Ordner umbenennen, verschieben und lokale Suchbegriffe vergeben, die auch für Unterordner gelten.
 
-In den Einstellungen können Sie lokal ermittelte Vorschläge für Ordnernamen, Verschiebungen in bestehende Ordner und Suchbegriffe prüfen und Ihre Auswahl mit einem Klick übernehmen.
+In den Einstellungen schlägt Foldsby nach einer Offline-Analyse neue Ordnernamen, passende Zielordner und Suchbegriffe vor. Sie entscheiden, welche Änderungen Sie übernehmen.
+
+Unter „Aufräumvorschläge prüfen“ finden Sie ähnliche und leere Ordner. Unter „Chrome-Ordner“ sehen Sie Schritt für Schritt, wie sich thematisch verwandte Ordner mit je einem Lesezeichen in einem neuen Ordner zusammenfassen lassen. Vergleichen Sie die bisherigen und die vorgeschlagenen Pfade, bevor Sie bestätigen.
+
+Mit der Funktion „Intelligente Sammlungen“ finden Sie die Seiten über einen gemeinsamen Suchbegriff, ohne Ordner zu verschieben.
 
 Durchsuchen Sie Titel, Notizen, Websites, Ordner und URLs. Prüfen Sie mögliche Duplikate und vergleichen Sie die Links vor dem Löschen.
 
 Nutzen Sie die Suche in der Seitenleiste oder geben Sie fb in die Adressleiste ein und drücken Sie die Tabulatortaste. Die Suche berücksichtigt auch Ihre Schlagwörter.
 
-Nach dem Speichern gleicht Foldsby die Adresse des aktiven Tabs mit der des Lesezeichens ab, damit der Vorschlag auf der richtigen Seite erscheint. In den Einstellungen können Sie den Zugriff auf Websites erlauben oder entziehen. Mit Ihrer Erlaubnis und bei aktivierter Funktion speichert Foldsby Seitenbeschreibungen und Stichwörter für die Suche. Die Suche in der Bibliothek funktioniert auch ohne Websitezugriff.
+Für Vorschläge auf der Seite gleicht Foldsby die Adresse des aktiven Tabs mit der des neuen Lesezeichens ab. In den Einstellungen können Sie den Zugriff auf Websites erlauben oder entziehen. Mit Ihrer Erlaubnis und bei aktivierter Funktion speichert Foldsby Seitenbeschreibungen und Stichwörter für die Suche. Die Suche in der Bibliothek funktioniert auch ohne Websitezugriff.
 
 Foldsby speichert Ihre Notizen und Schlagwörter auf diesem Gerät verschlüsselt. Exportierte Sicherungen sind unverschlüsselte JSON-Dateien und können private URLs und Notizen enthalten. Bewahren Sie die Dateien sicher auf.
 

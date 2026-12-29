@@ -6,13 +6,17 @@ Vous pouvez déplacer le favori, le laisser à sa place ou choisir un autre doss
 
 Au premier lancement, Foldsby vous demande l’autorisation d’utiliser les données de vos favoris. Renommez ou déplacez vos dossiers et ajoutez des mots-clés locaux qui s’appliquent aussi aux sous-dossiers.
 
-Dans les paramètres, Foldsby analyse vos favoris sur votre appareil et propose des noms, des déplacements vers des dossiers existants et des mots-clés à sélectionner et à appliquer en un clic.
+Dans les paramètres, Foldsby analyse vos favoris hors ligne et vous propose des noms de dossiers, des déplacements et des mots-clés. Vous choisissez les modifications à appliquer.
+
+Sélectionnez « Vérifier les suggestions de nettoyage » pour repérer les dossiers similaires ou vides. Dans « Dossiers Chrome », examinez étape par étape les regroupements proposés. Les dossiers traitant de sujets proches et contenant chacun un seul favori peuvent rejoindre un nouveau dossier parent. Comparez les emplacements actuels et proposés avant de confirmer.
+
+Avec les « Collections intelligentes », retrouvez ces pages grâce à un mot-clé commun sans déplacer les dossiers.
 
 Recherchez un favori par titre, note, site, dossier ou URL. Examinez les doublons possibles et comparez les liens avant de les supprimer.
 
 Utilisez le panneau latéral ou saisissez fb dans la barre d’adresse et appuyez sur la touche Tab. La recherche tient aussi compte de vos étiquettes.
 
-Après l’enregistrement, Foldsby compare l’adresse de l’onglet actif à celle du favori pour afficher la suggestion sur la bonne page. Dans les paramètres, vous pouvez autoriser ou retirer l’accès aux sites. Si vous l’autorisez et activez cette option, Foldsby enregistre les descriptions et les mots-clés fournis par les pages pour faciliter la recherche. La recherche dans la bibliothèque fonctionne même sans accès aux sites.
+Pour afficher une suggestion sur la bonne page, Foldsby compare l’adresse de l’onglet actif à celle du nouveau favori. Dans les paramètres, vous pouvez autoriser ou retirer l’accès aux sites. Si vous l’autorisez et activez cette option, Foldsby enregistre les descriptions et les mots-clés fournis par les pages pour faciliter la recherche. La recherche dans la bibliothèque fonctionne même sans accès aux sites.
 
 Foldsby chiffre vos notes et vos étiquettes sur cet appareil. Les sauvegardes exportées sont des fichiers JSON non chiffrés qui peuvent contenir des URL et des notes privées. Conservez-les en lieu sûr.
 

@@ -31,11 +31,27 @@ taking focus. Clicking it can close Chrome’s editor, just like clicking
 elsewhere on the page. You can also review a suggestion from the toolbar
 or library without granting site access.
 
-Already have a library? [Preview a new folder structure](#group-folders-in-chrome)
-or [group related pages with search keywords](#find-related-folders-across-the-library).
-Foldsby analyzes your bookmarks on the device without opening saved pages.
+## What’s new in Foldsby 1.2.0
 
-[Architecture](docs/architecture.md) · [Changelog](CHANGELOG.md) · [Chrome Web Store materials](store/)
+Open **Settings → Review cleanup** to explore your library offline.
+The preview leaves your bookmarks in place and never opens the saved pages.
+
+- **[Compare folder paths](#group-folders-in-chrome).** In **Chrome folders**,
+  review the analysis, choose groups and compare each move before approving
+  it. You can undo the batch in the same browser session.
+- **[Find related pages without moving them](#find-related-folders-across-the-library).**
+  Give several folders a shared keyword with **Smart collections**. Search
+  for `collection:Visual arts` to find their contents across the library.
+- **[Check the local benchmark](#read-the-local-benchmark).** See how often
+  site and topic clues predict your past folder choices compared with
+  site matching alone. Both methods use the same sample.
+- **[See the refreshed interface](#screenshots).** The popup, library, side
+  panel, settings and in-page card use locally bundled Geist fonts.
+
+Version 1.2.0 adds no permissions. See the [privacy policy](docs/privacy.md)
+for what stays in your browser and how to control optional site access.
+
+[Changelog](CHANGELOG.md) · [Architecture](docs/architecture.md) · [Chrome Web Store materials](store/)
 
 ## Install
 
@@ -64,8 +80,9 @@ pnpm build
 If a shortcut is already in use or remains unassigned after an update,
 choose a free combination in `chrome://extensions/shortcuts`.
 
-For an in-page card or optional page descriptions, allow site access from
-Settings. Toolbar, library, side panel and address-bar search work without it.
+For on-page suggestions, choose **Settings → Preferences → Allow site access**.
+Saving a page’s description and keywords requires a separate opt-in.
+Toolbar, library, side panel and address-bar search work without site access.
 After rebuilding, select **Reload** on Foldsby’s card in `chrome://extensions`.
 
 ## Screenshots
@@ -460,9 +477,10 @@ index, external service or access to any bookmarked page.
 
 Open **Settings → Folders & search**. Select any editable folder, change its
 name or parent, or add up to 300 characters of keywords. Try adding
-`weekend routes` to **Travel**. That search now includes bookmarks in
-**Travel / Italy**, even if their titles never use those words. Clearing the
-field removes the keywords. Keywords follow the folder when you move it.
+`weekend routes` to **Travel**. Review and apply the change, then
+[search for those words](store/screenshots/03-search.png). The results include
+bookmarks in **Travel / Italy**, even if their titles never use those words.
+Keywords follow the folder when you move it. Clear the field and save to remove them.
 
 **Bulk rename** applies to all matching folders, including matches beyond
 the first screen. Filter first to narrow the selection. Clean up spacing,
@@ -530,10 +548,17 @@ that window. Confirm **Keep move** when you’re done.
 
 ## How it stays local
 
-Foldsby ranks matches using bookmark data and your previous choices. It
-analyzes the library without fetching saved pages or sending bookmark data
-to a server. It needs no account, API key or model download. Notes, search
-context and filing preferences are encrypted in this browser profile.
+Foldsby asks for your agreement before loading the bookmark tree. It ranks
+matches in your browser without fetching saved pages or sending bookmark
+data to a server. It needs no account, API key or model download. The
+analysis graph and benchmark scores stay in memory. Foldsby encrypts saved
+notes, tags, page descriptions, folder keywords and filing preferences in
+this browser profile.
+
+With optional site access, Foldsby checks that the active tab matches the
+new bookmark before showing the suggestion card. If you also enable page
+description capture, it reads the page’s declared description and keywords.
+Choose **Settings → Preferences → Revoke site access** to stop both features.
 
 Opening a link visits its destination. Chrome can independently sync
 bookmarks and edits across devices. For a device-only library, turn off
@@ -550,9 +575,9 @@ replace private data. Foldsby checks again when you confirm. If several
 bookmarks or folders could match, resolve those duplicates first. Keep
 a recent backup until you have checked the restored library.
 
-Read [Privacy and permissions](docs/privacy.md) for storage details and
-controls, or [Architecture](docs/architecture.md) to follow a save through
-the extension.
+Read the [privacy policy](docs/privacy.md) for details on storage, Undo
+records and deletion. The [permission guide](store/permissions.md) explains
+why Foldsby requests each Chrome permission.
 
 ## Development
 
@@ -611,6 +636,14 @@ dialog, focus and filing behavior in a temporary profile.
 ## Package Foldsby for the Chrome Web Store
 
 After `pnpm check`, run `python3 scripts/package-store.py` with Python 3.10
-or later. The script creates the extension ZIP and a separate kit with the
-listing, screenshots and review instructions. Upload only the extension ZIP.
-See the [store guide](store/) for the submission checklist.
+or later. The script checks the manifest, bundled assets and listing files
+and creates two archives for 1.2.0.
+
+| Archive                       | Purpose                                                                                                                             |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `foldsby-1.2.0.zip`           | The only file to upload to the Chrome Web Store.                                                                                    |
+| `foldsby-1.2.0-store-kit.zip` | Extract and open `start.html` offline to review the 16 localized listings, five screenshots, privacy policy and permission answers. |
+
+From the extracted kit, run `shasum -a 256 -c SHA256SUMS.txt` to verify
+the files. Before submission, check that the [public privacy policy](https://github.com/santoshshinde2012/foldsby/blob/main/docs/privacy.md)
+matches the copy in the kit. See the [store guide](store/) for the publisher checklist.

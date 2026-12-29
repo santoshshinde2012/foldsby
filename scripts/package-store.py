@@ -1,4 +1,5 @@
 """Validate an existing production build and package it separately from listing assets."""
+from base64 import b64encode
 from hashlib import sha256
 from html import escape
 from pathlib import Path
@@ -40,16 +41,71 @@ def zip_bytes(files: dict[str, bytes], target: Path) -> None:
     print(target.name, len(files), "files", sha256(target.read_bytes()).hexdigest())
 
 
+def policy_html(source: str) -> bytes:
+    """Render only the heading, paragraph, list and inline syntax in docs/privacy.md."""
+    def inline(text: str) -> str:
+        value = escape(" ".join(line.strip() for line in text.splitlines()))
+        value = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", value)
+        value = re.sub(r"`([^`]+)`", r"<code>\1</code>", value)
+        return re.sub(r"\[([^\]]+)\]\((https://[^\s)]+)\)", r'<a href="\2">\1</a>', value)
+
+    blocks = []
+    for block in source.strip().split("\n\n"):
+        if block.startswith("## "):
+            blocks.append(f"<h2>{inline(block[3:])}</h2>")
+        elif block.startswith("# "):
+            blocks.append(f"<h1>{inline(block[2:])}</h1>")
+        elif block.startswith("- "):
+            items = [f"<li>{inline(item)}</li>" for item in block[2:].split("\n- ")]
+            blocks.append("<ul>" + "".join(items) + "</ul>")
+        else:
+            blocks.append(f"<p>{inline(block)}</p>")
+    template = (ROOT / "scripts/privacy-page.html").read_text(encoding="utf8")
+    require(template.count("FOLDSBY_POLICY") == 1, "Missing privacy placeholder")
+    return template.replace("FOLDSBY_POLICY", "\n".join(blocks)).encode()
+
+
+def review_guide(kit: dict[str, bytes], version: str, installer: str,
+                 listing: dict[str, dict[str, str]], shots: list[Path]) -> bytes:
+    """Use the same localized metadata and answers that will be handed to the reviewer."""
+    privacy = kit["store/permissions.md"].decode()
+    fields = re.findall(r"^## ([^\n]+)\n(?:(?!^## ).)*?^> ([^\n]+)$", privacy, re.M | re.S)
+    labels = ["Single purpose", "bookmarks", "storage", "scripting", "sidePanel",
+              "Optional host permissions", "Remote code"]
+    require([label for label, _ in fields] == labels, "Check privacy field names")
+    require(all(0 < len(body) <= 1000 for _, body in fields), "Check privacy answer length")
+    review = kit["store/reviewer-notes.txt"].decode().strip()
+    require(0 < len(review) <= 1000, "Check reviewer instructions")
+    for path in ("docs/privacy.md", "store/README.md", "store/permissions.md", "store/whats-new.txt"):
+        require(version in kit[path].decode(), f"Update version in {path}")
+    require(all(listing["en"][field] in kit["store/README.md"].decode()
+                for field in ("title", "summary")), "Update listing metadata in the store guide")
+    data = {"version": version, "installer": installer, "digest": sha256(kit[installer]).hexdigest(),
+            "listing": listing, "fields": fields, "shots": [p.name for p in shots],
+            "changes": kit["store/whats-new.txt"].decode().strip(), "review": review}
+    template = (ROOT / "scripts/store-guide.html").read_text(encoding="utf8")
+    require(template.count("FOLDSBY_LISTING_DATA") == 1 and template.count("FOLDSBY_FONT") == 1,
+            "Missing store guide placeholder")
+    font = (ROOT / "src/ui/fonts/geist-latin.woff2").read_bytes()
+    template = template.replace("FOLDSBY_FONT", b64encode(font).decode())
+    return template.replace("FOLDSBY_LISTING_DATA", escape(json.dumps(data, ensure_ascii=False))).encode()
+
+
 def package() -> None:
     manifest = json.loads((DIST / "manifest.json").read_bytes())
     version = json.loads((ROOT / "package.json").read_bytes())["version"]
     require(manifest["version"] == version and manifest["manifest_version"] == 3, "Build first")
+    require(manifest.get("minimum_chrome_version") == "116", "Review Chrome compatibility")
+    require(manifest.get("default_locale") == "en", "Review listing language")
+    require(not manifest.get("web_accessible_resources"), "Review exposed extension resources")
     require(set(manifest["permissions"]) == {"bookmarks", "storage", "scripting", "sidePanel"}, "Check disclosures")
     require(not manifest.get("host_permissions"), "Host access must stay optional")
     require(set(manifest["optional_host_permissions"]) == {"https://*/*", "http://*/*"}, "Check host access")
     require(manifest.get("omnibox") == {"keyword": "fb"}, "Check omnibox")
     require(manifest.get("side_panel") == {"default_path": "src/bookmarks-local/index.html"}, "Check side panel")
-    require("connect-src 'none'" in manifest["content_security_policy"]["extension_pages"], "Check CSP")
+    policy = manifest["content_security_policy"]["extension_pages"]
+    require(all(rule in policy.split("; ") for rule in (
+        "connect-src 'none'", "script-src 'self'", "font-src 'self'")), "Check CSP")
     require(not {"key", "externally_connectable", "content_scripts", "optional_permissions",
                  "update_url"} & manifest.keys(), "Unexpected manifest change")
     files = {}
@@ -86,7 +142,7 @@ def package() -> None:
     png(DIST / "icons/icon-128.png", (128, 128), 6)
     locales = sorted(p.parent.name for p in (ROOT / "locales").glob("*/messages.json"))
     require(len(locales) == 16, "Review supported languages")
-    text = {}
+    listing = {}
     for locale in locales:
         messages = json.loads(files[f"_locales/{locale}/messages.json"])
         require(messages == json.loads((ROOT / "locales" / locale / "messages.json").read_bytes()),
@@ -96,9 +152,14 @@ def package() -> None:
             require(0 < len(value.encode("utf-16le")) // 2 <= limit, f"Check {locale} {field}")
         copy = (STORE / "descriptions" / f"{locale}.txt").read_text(encoding="utf8").strip()
         require(100 <= len(copy) <= 16000 and "Foldsby" in copy, f"Review description for {locale}")
-        text[locale] = copy
+        listing[locale] = {
+            "title": messages["bookmarks_local_title"]["message"],
+            "summary": messages["bookmarks_local_description"]["message"],
+            "description": copy,
+        }
     shots = sorted((STORE / "screenshots").glob("*.png"))
-    require(len(shots) == 5, "Expected five screenshots")
+    require([s.name[:3] for s in shots] == ["01-", "02-", "03-", "04-", "05-"],
+            "Expected five ordered screenshots")
     for shot in shots:
         png(shot, (1280, 800))
     png(STORE / "promos/small.png", (440, 280))
@@ -106,21 +167,17 @@ def package() -> None:
     installer = ROOT / f"foldsby-{version}.zip"
     zip_bytes(files, installer)
     kit = {installer.name: installer.read_bytes(), "icons/icon-128.png": files["icons/icon-128.png"],
-           "docs/privacy.md": (ROOT / "docs/privacy.md").read_bytes()}
-    for path in [*shots, *sorted((STORE / "promos").glob("*.png")),
+           "fonts/OFL.txt": files["fonts/OFL.txt"], "docs/privacy.md": (ROOT / "docs/privacy.md").read_bytes()}
+    for path in [*shots, STORE / "promos/small.png", STORE / "promos/marquee.png",
                  *[STORE / "descriptions" / f"{code}.txt" for code in locales],
-                 STORE / "README.md", STORE / "permissions.md", STORE / "reviewer-notes.txt"]:
+                 STORE / "README.md", STORE / "permissions.md", STORE / "reviewer-notes.txt",
+                 STORE / "test-plan.txt", STORE / "whats-new.txt"]:
         kit[path.relative_to(ROOT).as_posix()] = path.read_bytes()
-    disclosures = (STORE / "permissions.md").read_text(encoding="utf8")
-    fields = re.findall(r"^## (.+?)\n(?:(?!^## ).)*?^> (.+?)$", disclosures, re.M | re.S)
-    require(len(fields) == 7 and all(len(body) <= 1000 for _, body in fields), "Check privacy answers")
-    data = {"version": version, "installer": installer.name, "descriptions": text, "fields": fields,
-            "shots": [p.name for p in shots], "review": kit["store/reviewer-notes.txt"].decode().strip(),
-            "title": json.loads(files["_locales/en/messages.json"])["bookmarks_local_title"]["message"],
-            "summary": json.loads(files["_locales/en/messages.json"])["bookmarks_local_description"]["message"]}
-    template = (ROOT / "scripts/store-guide.html").read_text(encoding="utf8")
-    guide = template.replace("FOLDSBY_LISTING_DATA", escape(json.dumps(data, ensure_ascii=False), quote=True))
-    kit["start.html"] = guide.encode()
+    require(all(shot.name in kit["store/README.md"].decode() for shot in shots),
+            "Update the artwork list")
+    kit["store/listing.json"] = json.dumps(listing, ensure_ascii=False, indent=2).encode()
+    kit["docs/privacy.html"] = policy_html(kit["docs/privacy.md"].decode())
+    kit["start.html"] = review_guide(kit, version, installer.name, listing, shots)
     kit["SHA256SUMS.txt"] = "".join(
         f"{sha256(content).hexdigest()}  {path}\n" for path, content in sorted(kit.items())
     ).encode()

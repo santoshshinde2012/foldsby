@@ -6,13 +6,17 @@ Puedes mover el marcador a esa carpeta, dejarlo donde está o elegir otra carpet
 
 Al empezar, Foldsby pide tu permiso para usar los datos de tus marcadores. Puedes renombrar y mover carpetas y añadir palabras clave locales que también se aplican a las subcarpetas.
 
-En Configuración, Foldsby analiza tus marcadores en el dispositivo y propone nombres, traslados a carpetas existentes y palabras clave para que elijas qué cambios aplicar con un clic.
+En Configuración, Foldsby analiza tus marcadores sin conexión y sugiere nombres de carpetas, cambios de ubicación y palabras clave. Tú eliges qué cambios aplicar.
+
+Selecciona «Revisar la limpieza» para detectar carpetas similares o vacías. En «Carpetas de Chrome», una vista previa te muestra paso a paso cómo agrupar en una nueva carpeta las que tratan temas afines y contienen un solo marcador cada una. Compara las rutas actuales con las propuestas antes de confirmar.
+
+Con «Colecciones inteligentes» puedes encontrar esas páginas por una palabra clave común sin mover las carpetas.
 
 Busca por título, nota, sitio, carpeta o URL. Revisa los posibles duplicados y compara los enlaces antes de borrar nada.
 
 Usa el panel lateral o escribe fb en la barra de direcciones y pulsa Tab. La búsqueda también tiene en cuenta tus etiquetas.
 
-Al guardar un marcador, Foldsby compara su URL con la de la pestaña activa para mostrar la sugerencia en la página correcta. En Configuración puedes conceder o retirar el acceso a los sitios. Si das permiso y activas la opción, Foldsby guarda las descripciones y palabras clave que ofrecen las páginas para que puedas buscarlas. La búsqueda en la biblioteca funciona sin acceso a los sitios.
+Para mostrar la sugerencia en la página correcta, Foldsby compara la URL de la pestaña activa con la del nuevo marcador. En Configuración puedes conceder o retirar el acceso a los sitios. Si das permiso y activas la opción, Foldsby guarda las descripciones y palabras clave que ofrecen las páginas para que puedas buscarlas. La búsqueda en la biblioteca funciona sin acceso a los sitios.
 
 Foldsby cifra tus notas y etiquetas en este dispositivo. Las copias de seguridad que exportas son archivos JSON sin cifrar y pueden incluir URL y notas privadas. Guárdalas en un lugar seguro.
 

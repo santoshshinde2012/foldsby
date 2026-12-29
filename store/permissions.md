@@ -1,55 +1,76 @@
-# Chrome Web Store privacy fields
+# Foldsby privacy and permission answers
 
-Each quoted field below is ready to paste. The explanations correspond to
-the manifest in version 1.1.1. Site access is optional and requested only
-when a feature needs it.
+These fields describe the 1.2.0 Manifest V3 package. Each block quote is a
+separate answer for the Chrome Web Store dashboard. The data use section is
+a review aid for the publisher. No account declarations have been made.
 
 ## Single purpose
 
-> Help people organize and find their existing Chrome bookmarks by suggesting folders, reviewing duplicates and searching their library on this device.
+> Help people organize and find their Chrome bookmarks on this device by suggesting folders, searching saved pages and previewing changes to their bookmark library.
 
 ## bookmarks
 
-> Foldsby reads the bookmark tree after consent to search titles, URLs, folders and save dates, detect duplicates, and recommend folders. Save suggestions can also use notes, tags, folder keywords, and optional page descriptions already stored on the device. In Settings, Foldsby analyzes recurring bookmark titles and site names locally to suggest more specific folder names, moves into existing folders and search keywords. Cleanup starts with nothing selected and requires a second confirmation before any folder removal. Duplicate strategies preview the copies to delete before confirmation. It listens for saves and changes so suggestions stay current and can learn from filing corrections. It uses Chrome’s bookmark API to apply user-approved moves, folder reorganizations, cleanup, renames, bookmark deletions and Undo.
+> After setup consent, Foldsby reads bookmark titles, URLs, folder paths, save dates and identifiers to search the library, detect duplicates and recommend folders. It listens for new saves and folder changes so suggestions stay current and can learn from filing corrections. Local analysis can propose names and groups and compare existing placements without editing bookmarks. Foldsby uses the bookmarks API to carry out the user’s approved moves, folder creation, renames, merges and deletions, and to undo supported changes. The history API cannot provide or edit this folder structure.
 
 ## storage
 
-> Local storage keeps setup consent, suggestion settings and encrypted folder keywords and filing preferences. Larger encrypted collections such as notes, tags and optional page metadata are stored in the extension’s IndexedDB. Session storage holds the latest eligible save, the library tab ID, temporary learning identifiers and recovery data for moves, cleanup and deletions. Deleted bookmark snapshots may include URLs, notes, tags and page descriptions. User-requested backups are unencrypted local JSON files. Foldsby does not use chrome.storage.sync.
+> Foldsby uses chrome.storage.local to remember consent, settings, encrypted folder keywords and filing rules between sessions. chrome.storage.session holds the library tab ID, recent saves and temporary recovery records, which can include bookmark URLs, titles and annotations needed for Undo. Encrypted notes, tags and optional page descriptions live in the extension’s IndexedDB. No chrome.storage.sync or external storage service is used. The user can export an unencrypted local JSON backup.
 
 ## scripting
 
-> Foldsby injects a packaged, temporary suggestion card into the matching active page after an eligible new bookmark is created, and only after the user grants optional site access. If the user separately enables capture, an isolated script reads only the matching active page’s declared description, Open Graph description and keyword meta tags. It does not read article text or website form fields.
+> Foldsby runs packaged code in an isolated world on the matching active page after an eligible new save, with optional site access. One script displays a temporary folder suggestion and handles the user’s choice. If the user separately enables page description capture, another reads the page’s declared description, Open Graph description and keyword metadata for local search. Neither reads article text or website form fields. The extension does not install a persistent content script.
 
 ## sidePanel
 
-> The side panel shows the same local library so people can search and file bookmarks beside the current page. It uses the packaged library UI and does not load remote content.
+> Foldsby opens its packaged bookmark library in Chrome’s side panel so users can search, annotate and organize bookmarks beside their current page. The panel works without site access and needs no remote content.
 
 ## Optional host permissions
 
-Applies to both `http://*/*` and `https://*/*`. Requested from Settings only when the user enables in-page review cards or opt-in page metadata capture.
+The same answer covers `http://*/*` and `https://*/*`. Neither is a required
+host permission. Use this explanation for each origin if shown separately.
 
-> Users can bookmark a page on any HTTP or HTTPS site. Chrome’s own bookmark shortcut and star do not grant activeTab access to an extension. Foldsby asks for site access only when the user wants an in-page card or optional page descriptions. Toolbar, library, side panel and address-bar search work without that access. It does not run a persistent site script or fetch saved pages.
+> Users can save pages on different HTTP and HTTPS sites. Chrome’s bookmark star and Ctrl+D or Command+D do not grant an extension activeTab access. Foldsby requests optional access in Settings so it can compare the active tab’s URL with a new save and show a temporary suggestion on the matching eligible page. Saving that page’s declared description and keywords requires a separate opt-in. Users can revoke site access. The toolbar, library, side panel and address-bar search work without it. Foldsby never fetches saved pages for analysis.
 
 ## Remote code
 
-Select **No**.
+Select **No** for the included build.
 
-> All executable code, ranking logic, translations and styles are bundled in the extension. Foldsby does not download scripts, models, remote configuration or executable content. Its extension pages block outbound connections through their content security policy.
+> All executable code, ranking logic, dictionaries, styles, translations, icons and fonts are packaged with Foldsby. It downloads no scripts, models, remote configuration or executable content. Extension pages block outbound connections through their content security policy. Opening a bookmark is a user-directed navigation.
 
 ## Data use
 
-Foldsby handles user data locally. On the form asking which data is **collected or used**, disclose **Web history** for bookmark URLs, titles, save dates and the active address comparison. This describes the data category even though the extension has no Chrome history permission. The policy also covers website content such as opt-in descriptions and keywords, user-authored notes, tags, folder keywords, search terms, filing decisions and card interactions. Foldsby does not record page clicks, scrolling, keystrokes or general browsing behavior. It does not scrape article text or access personal communications.
+Review the current dashboard wording against the packaged policy. Local
+processing still needs to be disclosed. For fields asking about data
+**collected or used**, review these categories.
 
-Read the dashboard’s current definitions before certifying. If a field asks only about data **transmitted off the device by the extension**, Foldsby sends none. Do not omit the local handling described in the policy. The package has no identity, authentication, health, financial, location, analytics or advertising feature.
+| Category        | What Foldsby uses on the device                                                                                                                                                         |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Web history     | Bookmark URLs, titles, folder paths and dates, plus the active URL comparison for eligible saves. Foldsby has no history permission and does not read Chrome’s browsing history.        |
+| Website content | Saved titles and, only with optional site access and separate capture consent, declared page descriptions and keywords. It does not read full articles or website form fields.          |
+| User activity   | Deliberate filing decisions and corrections, card actions and search input used to provide bookmark features. No general website click, scroll or keystroke logging. No search history. |
 
-The implementation supports the following developer declarations. The account holder should verify these commitments for the publisher before submitting.
+Foldsby also processes user-written notes, tags and folder keywords locally.
+Free-form text can contain personal details. The extension does not request
+identity, payment, health, authentication, location or communication data.
+If a specific question asks about information **transmitted off the device
+by Foldsby**, no such transfer is used to process or store bookmarks.
+Opening a link visits the destination. Chrome Sync, if enabled, operates
+independently. Backups chosen by the user are unencrypted local files.
 
-- No sale or transfer of user data to third parties.
+## Publisher review
+
+Only the publisher can confirm statements about their use of data. Review
+these commitments before checking any certification boxes.
+
+- No sale of user data or transfer to third parties outside approved uses.
 - No use or transfer for purposes unrelated to organizing and finding bookmarks.
-- No use or transfer for creditworthiness or lending decisions.
+- No use or transfer to determine creditworthiness or for lending.
 
-## Public privacy policy URL
+Publish the approved [privacy policy](../docs/privacy.md) at the
+[public policy URL](https://github.com/santoshshinde2012/foldsby/blob/main/docs/privacy.md)
+before submission. Verify it opens without signing in and matches this build.
 
-<https://github.com/santoshshinde2012/foldsby/blob/main/docs/privacy.md>
-
-The public project homepage links directly to the policy. Keep it in sync with the product, including Chrome Sync, local encryption, retention and deletion. See the [privacy form instructions](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy), [user data FAQ](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), [Limited Use policy](https://developer.chrome.com/docs/webstore/program-policies/limited-use) and [activeTab documentation](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab).
+See Google’s [privacy form guide](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy),
+[user data FAQ](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq),
+[Limited Use policy](https://developer.chrome.com/docs/webstore/program-policies/limited-use)
+and [activeTab guidance](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab).

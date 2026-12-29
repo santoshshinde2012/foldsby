@@ -6,13 +6,17 @@ Możesz przenieść zakładkę do proponowanego folderu, zostawić ją na miejsc
 
 Przy pierwszym uruchomieniu Foldsby prosi o zgodę na korzystanie z danych zakładek. Zmieniaj nazwy folderów, przenoś je i dodawaj lokalne słowa kluczowe, które obejmują też podfoldery.
 
-W ustawieniach możesz przejrzeć lokalnie wygenerowane propozycje nazw, słów kluczowych i przeniesienia folderów do już istniejących, a następnie zastosować wybrane zmiany jednym kliknięciem.
+W ustawieniach Foldsby analizuje zakładki bez połączenia z internetem i proponuje nazwy folderów, nowe lokalizacje i słowa kluczowe. Ty wybierasz, które zmiany zastosować.
+
+Wybierz „Sprawdź propozycje porządkowania”, aby znaleźć podobne lub puste foldery. W sekcji „Foldery Chrome” zobaczysz krok po kroku, jak umieścić w nowym folderze powiązane tematycznie foldery z jedną zakładką w każdym. Przed zatwierdzeniem porównaj obecne i proponowane ścieżki.
+
+Dzięki funkcji „Inteligentne kolekcje” znajdziesz te strony po wspólnym słowie kluczowym bez przenoszenia folderów.
 
 Szukaj po tytule, notatce, witrynie, folderze lub adresie URL. Przejrzyj możliwe duplikaty i porównaj adresy przed usunięciem zakładek.
 
 Otwórz panel boczny lub wpisz fb w pasku adresu i naciśnij Tab. Możesz też wyszukiwać zakładki po tagach.
 
-Po zapisaniu zakładki Foldsby porównuje jej adres z adresem aktywnej karty, aby wyświetlić podpowiedź na właściwej stronie. W ustawieniach możesz zezwolić na dostęp do witryn lub cofnąć zgodę. Jeśli udzielisz dostępu i włączysz tę funkcję, Foldsby zapisze opisy i słowa kluczowe ze stron, aby można było je przeszukiwać. Do wyszukiwania w bibliotece dostęp do witryn nie jest potrzebny.
+Aby wyświetlić podpowiedź na właściwej stronie, Foldsby porównuje adres aktywnej karty z adresem nowej zakładki. W ustawieniach możesz zezwolić na dostęp do witryn lub cofnąć zgodę. Jeśli udzielisz dostępu i włączysz tę funkcję, Foldsby zapisze opisy i słowa kluczowe ze stron, aby można było je przeszukiwać. Do wyszukiwania w bibliotece dostęp do witryn nie jest potrzebny.
 
 Foldsby szyfruje notatki i tagi na tym urządzeniu. Wyeksportowane kopie zapasowe to niezaszyfrowane pliki JSON, które mogą zawierać prywatne adresy URL i notatki. Przechowuj je w bezpiecznym miejscu.
 

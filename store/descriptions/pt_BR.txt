@@ -6,13 +6,17 @@ Mova o favorito para a pasta sugerida, deixe onde está ou escolha outra pasta d
 
 No primeiro uso, o Foldsby pede permissão para usar os dados dos favoritos. Renomeie e mova pastas ou adicione palavras-chave locais que também valem para as subpastas.
 
-Nas configurações, confira as sugestões de nomes, palavras-chave e mudanças para pastas existentes geradas no seu dispositivo e aplique as que escolher com um clique.
+Nas configurações, o Foldsby analisa seus favoritos offline e sugere nomes de pastas, mudanças de local e palavras-chave. Você escolhe quais alterações aplicar.
+
+Selecione “Revisar sugestões de limpeza” para identificar pastas semelhantes ou vazias. Em “Pastas do Chrome”, uma prévia mostra passo a passo como reunir em uma nova pasta aquelas que tratam de assuntos relacionados e têm apenas um favorito cada. Compare os locais atuais com os sugeridos antes de confirmar.
+
+Com as “Coleções inteligentes”, você encontra essas páginas por uma palavra-chave em comum sem mover as pastas.
 
 Pesquise por título, nota, site, pasta ou URL. Revise possíveis duplicatas e compare os links antes de excluir qualquer favorito.
 
 Use o painel lateral ou digite fb na barra de endereços e pressione Tab. Você também pode pesquisar por etiquetas.
 
-Após salvar um favorito, o Foldsby compara o endereço da guia ativa com o do favorito para mostrar a sugestão na página certa. Nas configurações, você pode conceder ou revogar o acesso aos sites. Se você permitir o acesso e ativar a opção, o Foldsby salva as descrições e palavras-chave fornecidas pelas páginas para incluir esses dados na pesquisa. A pesquisa na biblioteca funciona mesmo sem acesso aos sites.
+Para mostrar a sugestão na página certa, o Foldsby compara o endereço da guia ativa com o do novo favorito. Nas configurações, você pode conceder ou revogar o acesso aos sites. Se você permitir o acesso e ativar a opção, o Foldsby salva as descrições e palavras-chave fornecidas pelas páginas para incluir esses dados na pesquisa. A pesquisa na biblioteca funciona mesmo sem acesso aos sites.
 
 O Foldsby criptografa suas notas e etiquetas neste dispositivo. Os backups exportados são arquivos JSON sem criptografia e podem incluir URLs e notas particulares. Guarde esses arquivos em um local seguro.
 

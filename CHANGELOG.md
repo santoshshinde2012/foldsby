@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.2.0]
+
 ### Improved
 
 - The library, side panel, save popup, settings and in-page suggestion card share locally bundled Geist typography, clearer keyboard focus and an indigo theme. Narrow panels keep the folder and sort selectors together, leaving more room for results.

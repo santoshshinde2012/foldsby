@@ -6,13 +6,17 @@ Pode mover o marcador para a pasta sugerida, deixá-lo onde está ou escolher ou
 
 Na primeira utilização, o Foldsby pede autorização para usar os dados dos marcadores. Mude o nome das pastas, mova-as e adicione palavras-chave locais que também se aplicam às subpastas.
 
-Nas definições, reveja as sugestões de nomes, palavras-chave e mudanças para pastas existentes geradas no seu dispositivo e aplique as que escolher com um clique.
+Nas definições, o Foldsby analisa os marcadores sem ligação à Internet e sugere nomes de pastas, mudanças de localização e palavras-chave. Escolha as alterações que pretende aplicar.
+
+Selecione «Rever sugestões de limpeza» para identificar pastas semelhantes ou vazias. Em «Pastas do Chrome», veja passo a passo como agrupar numa nova pasta as que tratam de temas relacionados e têm apenas um marcador cada. Compare as localizações atuais com as propostas antes de confirmar.
+
+Com as «Coleções inteligentes», pode encontrar essas páginas através de uma palavra-chave comum sem mover as pastas.
 
 Pesquise por título, nota, site, pasta ou URL. Reveja possíveis duplicados e compare as ligações antes de eliminar marcadores.
 
 Use o painel lateral ou escreva fb na barra de endereço e prima Tab. Também pode pesquisar por etiquetas.
 
-Depois de guardar um marcador, o Foldsby compara o endereço do separador ativo com o do marcador para apresentar a sugestão na página certa. Nas definições, pode conceder ou revogar o acesso aos sites. Se permitir o acesso e ativar a opção, o Foldsby guarda as descrições e palavras-chave fornecidas pelas páginas para as incluir na pesquisa. A pesquisa na biblioteca funciona mesmo sem acesso aos sites.
+Para apresentar a sugestão na página certa, o Foldsby compara o endereço do separador ativo com o do novo marcador. Nas definições, pode conceder ou revogar o acesso aos sites. Se permitir o acesso e ativar a opção, o Foldsby guarda as descrições e palavras-chave fornecidas pelas páginas para as incluir na pesquisa. A pesquisa na biblioteca funciona mesmo sem acesso aos sites.
 
 O Foldsby encripta as suas notas e etiquetas neste dispositivo. As cópias de segurança exportadas são ficheiros JSON sem encriptação e podem incluir endereços e notas pessoais. Guarde os ficheiros num local seguro.
 
