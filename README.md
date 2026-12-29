@@ -11,31 +11,31 @@
 
 <p align="center">
   <a href="#install">Install</a> ·
+  <a href="#screenshots">Screenshots</a> ·
   <a href="#try-it">Try it</a> ·
   <a href="#organize-folders-and-improve-search">Organize folders</a> ·
-  <a href="#group-folders-in-chrome">Chrome folders</a> ·
   <a href="#how-the-offline-engine-works">Offline engine</a> ·
   <a href="#read-the-local-benchmark">Benchmark</a> ·
   <a href="docs/privacy.md">Privacy</a> ·
-  <a href="docs/architecture.md">Architecture</a> ·
-  <a href="CHANGELOG.md">Changelog</a> ·
-  <a href="store/">Store materials</a>
+  <a href="#development">Development</a>
 </p>
 
 Press <kbd>Ctrl</kbd> + <kbd>D</kbd> or <kbd>⌘</kbd> + <kbd>D</kbd> as usual.
-Foldsby looks at your folders and previous saves, suggests a destination and
-explains why. **You decide whether the bookmark moves.** The card appears
-in the saved page without taking focus. Clicking a card control can close
-Chrome’s editor just like clicking anywhere else on the page.
+Foldsby checks where you’ve saved similar pages. When one folder stands out,
+it suggests that folder and explains why. **You decide whether to move the bookmark.**
 
-Already have a library? Open **Settings → Review cleanup** to
-[group existing folders in Chrome](#group-folders-in-chrome) or
-[find related bookmarks by a shared keyword](#find-related-folders-across-the-library).
-A guided preview shows the size of your library, the evidence for each group
-and the exact paths that would change.
-Foldsby analyzes the library on your device without opening saved pages.
+![Chrome’s bookmark editor stays open while Foldsby suggests moving Walking the Dolomites from Inbox to Travel](docs/native-save.png)
 
-![A folder suggestion on the page just saved in Chrome](docs/native-save.png)
+With optional site access, the card appears on supported pages without
+taking focus. Clicking it can close Chrome’s editor, just like clicking
+elsewhere on the page. You can also review a suggestion from the toolbar
+or library without granting site access.
+
+Already have a library? [Preview a new folder structure](#group-folders-in-chrome)
+or [group related pages with search keywords](#find-related-folders-across-the-library).
+Foldsby analyzes your bookmarks on the device without opening saved pages.
+
+[Architecture](docs/architecture.md) · [Changelog](CHANGELOG.md) · [Chrome Web Store materials](store/)
 
 ## Install
 
@@ -68,10 +68,54 @@ For an in-page card or optional page descriptions, allow site access from
 Settings. Toolbar, library, side panel and address-bar search work without it.
 After rebuilding, select **Reload** on Foldsby’s card in `chrome://extensions`.
 
+## Screenshots
+
+The **save popup** explains a suggestion and lets you add a note or tags.
+The **side panel** keeps search, folders and filters beside the current page.
+
+<table>
+  <thead>
+    <tr>
+      <th width="50%">Save popup</th>
+      <th width="50%">Side panel</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="docs/save-popup-dark.png">
+          <img src="docs/save-popup.png" alt="Foldsby suggests Travel for Walking the Dolomites, with a note and two tags ready to save">
+        </picture>
+      </td>
+      <td>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="docs/side-panel-dark.png">
+          <img src="docs/side-panel.png" alt="Searching for walking in the side panel finds three bookmarks in Reading and Travel">
+        </picture>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+The library, settings, popup, side panel and in-page card share **Geist**
+typography, indigo controls and visible keyboard focus. Both variable font
+files (Latin and Latin Extended) ship [inside the extension](src/ui/fonts/)
+under the [SIL Open Font License](src/ui/fonts/OFL.txt). Other scripts use
+fonts already on your device. No font or icon downloads are needed.
+
+Choose **Light**, **Dark** or **Auto** in the library. The side panel
+and save popup follow that choice. The in-page card follows your system
+theme and leaves the site’s typography alone.
+
+These screenshots use sample bookmarks in disposable Chromium profiles.
+See the [full library](#rediscover-your-bookmarks), [folder settings](#edit-folders-yourself)
+and [before-and-after review](#group-folders-in-chrome).
+
 ## Try it
 
-Save two different pages from one site in **Research**. Now save a third page
-from that site in **Inbox**. If **Research** is the clear match, Foldsby will
+Save two different pages from one site in **Travel**. Now save a third page
+from that site in **Inbox**. If **Travel** is the clear match, Foldsby will
 suggest it. If the evidence is weak or two folders tie, it stays quiet.
 Create a third folder, such as **Reading**, to try **Choose another folder**.
 That option appears when there’s another eligible destination.
@@ -85,9 +129,19 @@ That option appears when there’s another eligible destination.
 | **Undo**                  | Restore the bookmark’s previous position and reverse what Foldsby learned from the move.                       |
 
 Missed the card? Click the **1** on the toolbar icon to review the latest
-suggestion. In **Settings → Preferences**, turn off **Show in-page suggestions** for toolbar and library
-review only. Turn off **Suggest folders on save** to stop both new-save
-suggestions and learning from Chrome’s folder changes.
+suggestion. In **Settings → Preferences**, turn off **Show in-page suggestions**
+for toolbar and library review only. Turn off **Suggest folders on save** to
+stop both new-save suggestions and learning from Chrome’s folder changes.
+
+<details>
+<summary>See suggestion, learning and site access preferences</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/preferences-dark.png">
+  <img src="docs/preferences.png" alt="Preferences for folder suggestions, in-page cards, learning from choices and optional page descriptions">
+</picture>
+
+</details>
 
 ## Organize folders and improve search
 
@@ -102,11 +156,14 @@ leaves your Chrome bookmarks untouched and never loads the saved pages.
 
 ### Review folder suggestions
 
-Suppose **New folder** holds five React pages and you already have a
+Suppose **New folder** holds three React pages and you already have a
 **Development** folder. Foldsby can suggest the name **React**, move the
 folder under **Development** and add keywords such as `hooks` and `Front End`.
 
-![Reviewing proposed folder names, parent folders and search keywords](store/screenshots/04-folder-suggestions.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/folder-suggestions-dark.png">
+  <img src="docs/folder-suggestions.png" alt="Three matching pages support renaming New folder to React, moving it under Development and adding search terms">
+</picture>
 
 1. Open **Settings → Review suggestions**. Check the supporting pages and
    expand **Affected folder paths** to see where nested folders will end up.
@@ -117,7 +174,16 @@ folder under **Development** and add keywords such as `hooks` and `Front End`.
 
 ### How the offline engine works
 
-The folder scan covers the whole library, even during a filtered search.
+**When you save a page**, Foldsby checks the folder choices it has learned
+on this device. It then looks for a clear majority among distinct pages
+from the same site or on the same topic. If those signals are sparse, it
+can compare the new page with folder names and contents using BM25, a
+text ranking method that accounts for folder size. It stays quiet when
+the best match is already the current folder.
+[See the save ranking rules](docs/suggestion-ranking.md).
+
+**When you organize existing folders**, Foldsby scans the whole library,
+even during a filtered search.
 It compares saved titles, site names, folder paths and your search keywords.
 For one-bookmark folders, the engine also looks for topic clues in safe URL
 path words. It ignores query strings, fragments and sensitive routes when
@@ -129,15 +195,19 @@ group. If a page has no clear home, the engine compares its subject with
 a built-in vocabulary and patterns in nearby folders. A topic can be useful
 for search even when there is too little evidence to move a folder.
 
-For Chrome folder proposals, Foldsby builds a small knowledge graph in
-memory. It links folders to pages, sites and topics. Groups requiring
-fewer moves between Chrome roots appear first. For groups with the same
-number of crossings, the engine favors those with stronger shared topics
-and terms, then broader site coverage. It gives uncommon words more weight
-using TF-IDF and compares pages by cosine similarity. This ranking only
-orders groups that already passed the [safety checks](docs/architecture.md#native-folder-collections).
-The graph is discarded after analysis. No model download or second copy
-of the library is required.
+**When you review Chrome folders**, a temporary knowledge graph connects
+folders to pages, sites and topics. Foldsby [ranks the proposed groups](src/bookmarks-local/folders/collection-graph.ts)
+in three steps.
+
+1. Prefer groups that move fewer folders between the bookmarks bar and Other bookmarks.
+2. Compare shared topics and terms using cosine similarity. A term shared by
+   only two groups carries more weight than one shared by ten.
+3. Break remaining ties in favor of groups supported by more distinct sites.
+
+Only proposals that pass the [safety checks](docs/architecture.md#native-folder-collections)
+enter this ranking. The graph orders them for review and is discarded
+after analysis. The [local benchmark](#read-the-local-benchmark) separately
+tests how well Foldsby can predict existing placements.
 
 To replace a generic name, a topic needs at least two distinct pages and
 support from at least two thirds of the eligible pages in that folder.
@@ -151,7 +221,7 @@ Foldsby suggests a move only when there’s a clear destination.
 | **React Form Validation** beside **React**                 | Suggest **React / Form Validation**. Skipping the move also skips the shorter name.            |
 | Technical Q&A and an existing **Documentation** folder     | Group verified reference material under **Documentation**. Ambiguous destinations are skipped. |
 
-**One-bookmark exception.** If a folder has a short uppercase brand name,
+If a one-bookmark folder has a short uppercase brand name,
 Foldsby can check it against the saved title and landing page address.
 For example, if a folder called **ACME** holds a matching insurance
 homepage, Foldsby can suggest **ACME Insurance** and terms such as `coverage`, `policies` and
@@ -164,7 +234,10 @@ and learned destinations are protected.
 Open **Settings → Review cleanup** with no pending edits. The review shows
 current paths, bookmark counts and the reason for each suggestion.
 
-![Reviewing similar folders without editing bookmarks](docs/cleanup.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/cleanup-dark.png">
+  <img src="docs/cleanup.png" alt="Review cleanup proposes merging Docs into Documentation and leaves the proposal unchecked">
+</picture>
 
 | Group                 | What to look for                                                                                                                              |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -266,10 +339,10 @@ topics from at least two independent sites in the same Chrome sync scope.
 For example, a photography guide and a diagramming tool saved on different
 sites could bring these two folders together under **Visual arts**.
 
-| Before                                  | After approval                              |
-| --------------------------------------- | ------------------------------------------- |
-| Other bookmarks / Hobbies / Photography | Other bookmarks / Visual arts / Photography |
-| Other bookmarks / Tools / Diagrams      | Other bookmarks / Visual arts / Diagrams    |
+| Before                            | After approval                        |
+| --------------------------------- | ------------------------------------- |
+| Other bookmarks / Hobbies / Links | Other bookmarks / Visual arts / Links |
+| Other bookmarks / Tools / Saved   | Other bookmarks / Visual arts / Saved |
 
 In this example, **Hobbies** and **Tools** both keep other bookmarks.
 Both original folders keep their names and bookmarks. This action creates
@@ -306,15 +379,35 @@ Changes to the library invalidate the old selection and trigger a fresh review.
 
 #### Read the local benchmark
 
-The benchmark asks a narrow question. **Can Foldsby recover the existing
-folder for a bookmark it left out of training?** It hides the newest
-eligible bookmark in each participating folder and learns from up to 32
-older examples per folder. Both methods predict the same hidden pages.
+**Can Foldsby predict which folder you chose for a page?** The benchmark
+hides the newest eligible bookmark in each participating folder and learns
+from up to 32 older examples per folder. Both methods predict the same
+hidden pages.
+Foldsby checks each prediction against the original folder. Folder names,
+notes and tags are excluded from the prediction features.
 
-| Method               | How it predicts a folder                                                                                         |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Site and topic graph | Compares the site, topic and filtered words in the title and URL path with each folder’s learned TF-IDF profile. |
-| Site alone           | Picks the folder with the most examples from the same hostname.                                                  |
+| Method               | How it predicts a folder                                                                                       |
+| -------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Site and topic graph | Compares sites, recurring hostname terms, topics and filtered title and path words with each folder’s profile. |
+| Site alone           | Picks the folder with the most examples from the same hostname.                                                |
+
+The [prediction graph](src/bookmarks-local/folders/prediction-graph.ts)
+gives distinctive clues more weight. For example, two sites such as
+`blog.atlas.test` and `blog.orchid.test` can establish a recurring
+hostname term that helps place `blog.north.test`. A single occurrence
+cannot establish that pattern.
+
+The graph also checks three kinds of semantic evidence.
+
+| Signal           | Example                                                                                            | Safeguard                                                                                                                  |
+| ---------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Resource type    | A folder of webinars and screencasts can match a video on a new subject.                           | The format must recur across sites. To nominate a folder on its own, it must appear on every training page in that folder. |
+| Specialist topic | A programming reference folder can match a related title and a recurring URL path.                 | All examples must share the topic. Words copied from a title into the URL cannot count as independent evidence.            |
+| Related subjects | A folder containing PostgreSQL and MySQL can match SQLite through their shared Databases category. | At least two distinct subjects must support the category, and there must be no direct match, even a tie.                   |
+
+These signals are evaluated in the benchmark. They never approve a move.
+The graph uses the strongest applicable semantic match for each folder,
+so overlapping clues do not accumulate extra votes.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/folder-analysis-dark.png">
@@ -323,7 +416,7 @@ older examples per folder. Both methods predict the same hidden pages.
 
 In this [reproducible synthetic example](src/bookmarks-local/folders/collection-analysis.test.ts)
 several subjects share one site. The graph recovered **7 of 8** placements
-and site matching recovered **3 of 8**. Actual scores depend on how you
+(87.5%) and site matching recovered **3 of 8** (37.5%). Actual scores depend on how you
 file pages. The result measures prediction of existing placements. It
 cannot tell you whether you’ll like a proposed group or predict the
 accuracy of the save card.
@@ -360,7 +453,10 @@ index, external service or access to any bookmarked page.
 
 ### Edit folders yourself
 
-![Editing the search context for a folder](store/screenshots/02-folder-context.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/settings-dark.png">
+  <img src="docs/settings.png" alt="Travel selected in folder settings with weekend routes, alpine hikes and walking guides entered as local search context">
+</picture>
 
 Open **Settings → Folders & search**. Select any editable folder, change its
 name or parent, or add up to 300 characters of keywords. Try adding
@@ -381,7 +477,10 @@ decline to undo it. Only **Review cleanup** offers folder removals and merges.
 
 ## Rediscover your bookmarks
 
-![The Foldsby library with bookmark search and folder navigation](docs/library.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/library-dark.png">
+  <img src="docs/library.png" alt="Foldsby library with recent bookmarks, suggested searches, folder counts, filters and a theme selector">
+</picture>
 
 - **Search by what you remember.** Search titles, notes, tags, sites, folders
   and URLs. Try `javascript` to find “ES6 handbook”, a one-character typo on a
@@ -397,10 +496,20 @@ decline to undo it. Only **Review cleanup** offers folder removals and merges.
   sites in recent saves.
 - **Add context.** Write a searchable note about why a page mattered. Use
   **With notes** to find it later.
-- **Review duplicates.** [Compare copies](docs/duplicates.png) of the same
+- **Review duplicates.** Compare copies of the same
   page, including links with different tracking parameters. Foldsby checks
   the retained copy again before deletion. You can undo the latest deletion
   or batch within the browser session.
+
+<details>
+<summary>See the duplicate review before deletion</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/duplicates-dark.png">
+  <img src="docs/duplicates.png" alt="Foldsby compares copies in Inbox and Travel, with one selected for removal">
+</picture>
+
+</details>
 
 ### Keep folders populated
 
@@ -465,6 +574,11 @@ local settings are unchanged. Compare results on the same machine.
 pnpm build
 pnpm exec playwright test e2e/cleanup.spec.ts --grep "benchmark analysis"
 ```
+
+The [typography test](e2e/typography.spec.ts) checks that both Geist
+subsets load from the extension offline, that the layout fits a narrow
+panel and that theme changes reach an open popup. The [save tests](e2e/save.spec.ts)
+also check that closing the page card removes its temporary fonts.
 
 The [dependency tests](tests/boundaries.test.ts) check the production import
 graph for cycles and keep view and storage code out of the ranking and

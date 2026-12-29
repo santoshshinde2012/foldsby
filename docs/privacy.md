@@ -7,6 +7,10 @@ data in your browser. The extension sends no bookmarks, notes, folder keywords,
 searches or browsing activity to the developer or any external service.
 It has no account system, analytics, advertising or remote model.
 
+Foldsby bundles its fonts and icons. The temporary suggestion card registers
+its own font faces while open and removes them on dismissal. It never
+requests a font from the saved site or a third-party service.
+
 ## Your choice at setup
 
 Foldsby opens a welcome page when installed. It also asks after an update if
@@ -46,8 +50,10 @@ the toolbar icon.
   filtered title and path words of saved pages to order proposed groups.
   When enough folders qualify, it sets aside one bookmark per folder and
   tests how often a local classifier and a site-only comparison can predict
-  the original folder. This test leaves every bookmark in place. It excludes
-  private addresses, sensitive paths, duplicate pages and protected folders.
+  the original folder. The classifier looks for recurring hostname terms,
+  resource types and related subjects using bundled vocabulary. This test
+  leaves every bookmark in place. It excludes private addresses, sensitive
+  paths, duplicate pages and protected folders.
   Foldsby keeps the graph, classifier, scores and elapsed time in memory
   only. It does not save them, send them anywhere or contact the saved sites.
 - **Collections and topics.** In **Chrome folders**, select **Next**, choose

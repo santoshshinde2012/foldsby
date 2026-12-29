@@ -269,12 +269,12 @@ rendering the review and writing approved changes fall outside that interval.
 The [collection graph](../src/bookmarks-local/folders/collection-graph.ts)
 links each proposed group to its folders, pages, sites and topics. It builds
 a sparse TF-IDF vector per page from its topic and distinct filtered title
-and path words. Document frequencies come from candidate pages in the same
-sync scope. A running sum of unit vectors gives the mean pairwise cosine
-similarity without storing every pair. Groups with fewer moves between
-roots come first, followed by higher similarity and then more distinct
-site suffixes. Sites count separately from similarity. Ranking can reorder
-validated groups only.
+and path words. Each feature counts once per proposed parent in the same
+sync scope when estimating its rarity. A running sum of unit vectors gives
+the mean pairwise cosine similarity without storing every pair. Groups
+with fewer moves between roots come first, followed by higher similarity
+and then more distinct site suffixes. Sites count separately from
+similarity. Ranking can reorder validated groups only.
 
 The [guided review](../src/bookmarks-local/folders/NativeCollections.tsx)
 starts with nothing selected. When proposals exist, **Next** opens **Choose
@@ -305,13 +305,43 @@ quality of proposed groups or approve an edit.
 2. Hold out each folder’s newest eligible page, breaking date ties by
    native ID. Fit both methods on up to 32 earlier pages per folder.
    The graph uses hostname, topic and distinct title and path terms.
-   Only training pages contribute to document frequencies and folder
-   centroids. Folder names and saved annotations supply no features.
-3. Predict the nearest TF-IDF centroid by cosine similarity. The inverted
-   index drops features present in every training page or in more than
-   128 folders. The site baseline chooses the folder with the most training
-   pages on the exact normalized hostname. Both methods test the same
-   pages. Ties and missing evidence count as misses.
+   Only training pages contribute to feature counts and folder centroids.
+   Folder names and saved annotations supply no features.
+3. Learn filtered hostname terms of at least three characters. A term
+   shared by multiple hosts is a separate feature. A term seen on a
+   single host duplicates the exact site, so it only acts as an alias
+   after two or more training examples. An unseen host can borrow one
+   site match when all matching aliases agree. This is a text clue for
+   ranking and never establishes site identity or grants permissions.
+4. Sum each feature’s page weights per folder, then weight by
+   `1 + ln((1 + folder count) / (1 + folders with feature))`. The
+   [same weighting](../src/bookmarks-local/folders/folder-frequency.ts)
+   applies to proposed groups in the separate review ranking. Repeated
+   examples in one folder keep their influence without increasing the
+   number of folders that share the feature.
+5. Rank weighted centroids by cosine similarity, omitting the common
+   query normalization. Add the strongest qualifying path from the
+   [semantic graph](../src/bookmarks-local/folders/prediction-graph.ts)
+   for each folder. Multiply its weight by the same inverse folder
+   frequency and the fraction of training pages supporting that path.
+   Both indexes drop features present on every training page or in more
+   than 128 folders. At least two examples and half the folder must
+   support a semantic path.
+
+   | Graph path       | Weight | Required evidence                                                                                                                     |
+   | ---------------- | -----: | ------------------------------------------------------------------------------------------------------------------------------------- |
+   | Resource type    |   0.75 | Distinct hostnames share a type such as video or reference. Without a direct match to this folder, every page must support that type. |
+   | Specialist topic |    1.5 | All pages and the query share the subject, a title term and a path term absent from their titles.                                     |
+   | Parent topic     |   0.25 | Two distinct child topics point to the parent and there are no direct candidates in the scope.                                        |
+
+   Resource types come from the strongest matching sets of bundled
+   terms. Each term counts once across the title, hostname and path.
+   Tied sets remain eligible, but overlapping paths never add up.
+
+6. The site baseline chooses the folder with the most training pages on
+   the exact normalized hostname. Both methods test the same pages. Ties
+   and missing evidence count as misses. These scores cannot approve a
+   change or affect the save card.
 
 #### Why the graph lives in memory
 
@@ -439,6 +469,16 @@ checks the active tab and saved URL before injecting a temporary view into
 the top frame. The isolated script renders a closed shadow root with
 packaged styles and text. It leaves focus alone. Chrome can close its native
 editor when the user clicks the page, including the card.
+
+The [shared stylesheet](../src/ui/global.css) loads Geist from local WOFF2
+assets under the extension's self-only font policy. The two Latin subsets
+use a variable weight axis. System fonts cover other scripts. The
+[page card](../src/bookmarks-local/suggestions/page-card.ts) uses the same
+files as binary inputs to the browser’s FontFace API. The worker bundles
+those bytes so the page needs no extension URL, network access or change
+to its content policy. The card registers a separate random family for its
+lifetime. It never derives that name from the port token. Disposal removes
+its font faces without changing the host’s existing font rules.
 
 The worker checks the port token, extension ID, tab, frame, document and
 URL. A strict schema validates every action. The worker resolves the selected

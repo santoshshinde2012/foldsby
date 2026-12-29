@@ -4,6 +4,9 @@
 
 ### Improved
 
+- The library, side panel, save popup, settings and in-page suggestion card share locally bundled Geist typography, clearer keyboard focus and an indigo theme. Narrow panels keep the folder and sort selectors together, leaving more room for results.
+- The offline prediction benchmark recognizes resource types across sites, specialist folders with recurring title and path terms, and related topics such as different databases.
+- The local benchmark learns recurring hostname terms and gives more weight to clues shared by fewer folders. Chrome folder review also measures how distinctive a topic is across proposed groups when ordering them.
 - **Analysis → Choose groups → Review → Done** guides Chrome folder changes. Compare before-and-after totals, inspect the paths in light or dark mode, and go back without losing your choices.
 - A temporary graph ranks eligible groups by moves between roots, topic similarity and site coverage. A separate local benchmark compares predictions from site and topic features with a site-only baseline and shows the sample size.
 - **Chrome folders** in Review cleanup can place related one-bookmark folders from different branches under a shared parent. It previews each path, flags moves between the bookmarks bar and Other bookmarks, and supports Undo.
