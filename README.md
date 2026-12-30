@@ -5,11 +5,12 @@
 <h1 align="center">Foldsby</h1>
 
 <p align="center">
-  <strong>Find the right folder when you save. Find the page when you need it.</strong><br>
+  <strong>Organize the bookmarks you have. Find them in your own words.</strong><br>
   A Chrome extension for your existing bookmarks. Works offline in 16 languages.
 </p>
 
 <p align="center">
+  <a href="#watch-the-demo">Watch the demo</a> ·
   <a href="#install">Install</a> ·
   <a href="#screenshots">Screenshots</a> ·
   <a href="#try-it">Try it</a> ·
@@ -20,16 +21,34 @@
   <a href="#development">Development</a>
 </p>
 
-Press <kbd>Ctrl</kbd> + <kbd>D</kbd> or <kbd>⌘</kbd> + <kbd>D</kbd> as usual.
-Foldsby checks where you’ve saved similar pages. When one folder stands out,
-it suggests that folder and explains why. **You decide whether to move the bookmark.**
+A folder called **New folder** holds three React guides. Foldsby can suggest
+**Development / React**, show how many pages support that choice and preview
+the new path. You can keep the current folder and accept just the search
+keywords. Foldsby runs the review locally without opening the saved pages.
 
-![Chrome’s bookmark editor stays open while Foldsby suggests moving Walking the Dolomites from Inbox to Travel](docs/native-save.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/organize-dark.png">
+  <img src="docs/organize-home.png" alt="Foldsby library with folder reviews, My topics, and searchable keywords on individual bookmarks">
+</picture>
 
-With optional site access, the card appears on supported pages without
-taking focus. Clicking it can close Chrome’s editor, just like clicking
-elsewhere on the page. You can also review a suggestion from the toolbar
-or library without granting site access.
+## Watch the demo
+
+**[Watch the captioned walkthrough (MP4, 1 min 6 sec)](https://raw.githubusercontent.com/santoshshinde2012/foldsby/main/docs/foldsby-tour.mp4)** · [Read the captions](docs/foldsby-tour.srt)
+
+This light-theme recording uses the extension from `main` with sample bookmarks
+in an offline Chromium profile. The folder shortcuts, topic editor and automatic
+search context are in the **development build**, ahead of the 1.2.0 package.
+
+| Time  | Try it in the library                                              | What to look for                                                                                |
+| ----- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| 00:06 | [Review folder names](#review-folder-suggestions)                  | Compare **New folder** with **Development / React** and choose edits separately.                |
+| 00:19 | [Group folders](#group-folders-in-chrome)                          | Inspect the local benchmark and preview **Photography** and **Diagrams** under **Visual arts**. |
+| 00:29 | [My topics → Suggest topics](#discover-topics-from-your-bookmarks) | Select **Redux**, see its parents and inspect the matching bookmark before saving.              |
+| 00:44 | [Search by topic](#define-your-own-topics)                         | Find the Redux tutorial under **React** even though the title never says React.                 |
+| 00:51 | [Bookmark context](#automatic-search-context)                      | Search for `"web interface"` and see why **Orchard - Front End** matched.                       |
+
+[Build the current version](#install) to try the workflow. The demo saves the
+selected topics locally and leaves the Chrome bookmark tree intact.
 
 ## What’s new in Foldsby 1.2.0
 
@@ -131,6 +150,26 @@ and [before-and-after review](#group-folders-in-chrome).
 
 ## Try it
 
+1. Open **All bookmarks → Review folder names** to inspect name, location and keyword suggestions. Expand **Affected folder paths** to see the proposed tree. Closing the review leaves Chrome unchanged.
+2. Choose **Group folders** to see library counts and, where enough evidence exists, a local prediction benchmark and suggested groups. Select groups to compare paths before making any changes.
+3. Open **My topics → Suggest topics**. Choose relevant topics, inspect the matching bookmarks and review the hierarchy. You can also define a topic, alias or broader subject yourself.
+4. Open **Bookmark context** on a saved page. Review its keywords and add a topic or tag. Try a search for an alias or a broader subject.
+
+In a narrow side panel, expand **Organize your library** to reach these tools.
+
+### Save another page
+
+Press <kbd>Ctrl</kbd> + <kbd>D</kbd> or <kbd>⌘</kbd> + <kbd>D</kbd> as usual.
+Foldsby checks where you’ve saved similar pages. When one folder stands out,
+it suggests that folder and explains why. **You decide whether to move the bookmark.**
+
+![Chrome’s bookmark editor stays open while Foldsby suggests moving Walking the Dolomites from Inbox to Travel](docs/native-save.png)
+
+With optional site access, the card appears on supported pages without
+taking focus. Clicking it can close Chrome’s editor, just like clicking
+elsewhere on the page. You can also review a suggestion from the toolbar
+or library without granting site access.
+
 Save two different pages from one site in **Travel**. Now save a third page
 from that site in **Inbox**. If **Travel** is the clear match, Foldsby will
 suggest it. If the evidence is weak or two folders tie, it stays quiet.
@@ -165,11 +204,103 @@ stop both new-save suggestions and learning from Chrome’s folder changes.
 Choose a review based on what you want to organize. Opening a review
 leaves your Chrome bookmarks untouched and never loads the saved pages.
 
-| Where to start                    | What you can review                                         | What starts selected                                   |
-| --------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------ |
-| **Settings → Review suggestions** | Folder names, parent folders and search keywords            | All proposed edits except those based on one bookmark. |
-| **Settings → Review cleanup**     | Similar folders, collections, topic ideas and empty folders | Nothing. Review each group before approval.            |
-| **Review filing** in the library  | A better existing folder for an older bookmark              | You review each move individually.                     |
+| Where to start                   | What you can review                                         | What starts selected                                         |
+| -------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------ |
+| **Review folder names**          | Folder names, parent folders and search keywords            | Edits based on one page or a personal topic start unchecked. |
+| **Group folders**                | Similar folders, collections, topic ideas and empty folders | Nothing. Review each group before approval.                  |
+| **Review filing** in the library | A better existing folder for an older bookmark              | You review each move individually.                           |
+
+### Discover topics from your bookmarks
+
+**My topics → Suggest topics** starts automatic ontology generation. An
+ontology is a map of the names you use, their aliases and how subjects fit
+together. It lives in Foldsby, separately from your Chrome folders. One
+bookmark can match several topics without duplicating the link.
+
+For example, selecting **Redux** can include this entire path. Searching
+for `ReactJS`, an alias of **React**, then finds the Redux guide.
+
+**Software engineering → Web development → Frontend → React → Redux**
+
+![The Suggested topics preview includes Redux and its parents, matching page counts and aliases](docs/organize-auto-topics.png)
+
+1. Filter by name, alias or parent. Every suggestion starts unchecked.
+2. Select a child to include its parents. Deselecting a parent also clears
+   its selected descendants.
+3. Choose **Review changes**. Expand **Matching pages** to inspect the
+   titles and folders for a topic.
+4. Choose **Back** to adjust the draft or **Save changes** to add the topics
+   to your local vocabulary. Saving leaves the Chrome folder tree and link
+   tags untouched. Existing topic names and aliases take priority.
+
+The coverage count includes your saved topics and the proposed additions.
+Each matching bookmark counts once, even when multiple branches match.
+The [local benchmark](#read-the-local-benchmark) tests folder predictions separately.
+
+### Automatic search context
+
+Open **Bookmark context** to see suggested keywords for a saved page. If a
+bookmark has no direct personal topic match, Foldsby can infer a subject,
+page role or resource type from its saved details. Try these quoted searches.
+
+| Search                                | Example of a match  | Evidence                                                      |
+| ------------------------------------- | ------------------- | ------------------------------------------------------------- |
+| `"Web interface"`                     | Orchard - Front End | A short title ending in Front End on an eligible IPv4 address |
+| `"Application programming interface"` | Orchard API         | A short API title on an eligible IPv4 address                 |
+| `"Server side"`                       | Orchard - Back End  | A matching Back End label on an eligible IPv4 address         |
+| `"Chrome diagnostics"`                | Inspect devices     | A supported Chrome inspection tool                            |
+| `"Storefront"`                        | Shop-Petal          | A shop homepage whose title agrees with the domain            |
+
+![Bookmark context shows the inferred Web interface keyword for Orchard - Front End and an empty Tags field](docs/organize-context.png)
+
+A broad hint like `Local files` or `Private network` describes a resource.
+Use a note or tag to record why you saved it. Inferred keywords stay in memory.
+They never become personal tags, change titles or influence folder moves.
+
+### Define your own topics
+
+Suppose your library has a **Design** folder and a **New folder** with
+three pages about lettering. In **My topics**, create **Design** with
+the alias `Creative arts`. Create **Lettering** with the aliases
+`Calligraphy, Brushwork` and select **Design** as its broader topic.
+
+![My topics shows the Lettering aliases and Design as the broader topic](docs/organize-topics.png)
+
+- **Review structure.** When a clear majority of distinct pages supports
+  Lettering, Foldsby can propose **New folder → Design / Lettering**.
+  A name, a move and a local keyword can be selected independently. The personal
+  topic requires at least two distinct pages, at least two thirds of eligible
+  pages and a unique winner. Its parent must be a single matching sibling
+  folder in the same Chrome sync scope. Defining a topic creates no Chrome folders.
+- **Describe a folder.** Select the folder, open **Search context**, pick
+  **Add a topic** and review the change. Its bookmarks and subfolders inherit
+  the keyword. This can organize search without changing a single Chrome path.
+- **Describe one link.** Use **Bookmark context → Add a topic** to save the
+  label as a tag. The note button lets you record why you saved that specific
+  link. Automatic keywords come from the bundled vocabulary when the page
+  title, site, resource type or safe path provides evidence. They stay in memory and never become tags.
+- **Search by meaning.** Searching `"creative arts"` also finds lettering
+  resources. Searching `Brushwork` finds Lettering and its subtopics without
+  adding unrelated Design pages. Quotation marks require a whole phrase within
+  one field or label. The address bar uses the same local search after `fb` + **Tab**.
+
+![Preview of New folder moving under Design and becoming Lettering](docs/organize-review.png)
+
+<details>
+<summary>See the context of a bookmark and the results of an alias search</summary>
+
+![The bookmark context panel previews Lettering and Design](docs/organize-link.png)
+
+![Searching for creative arts matches the broader subject across folders](docs/organize-search.png)
+
+</details>
+
+You can define up to 128 topics. Each can have one parent and up to
+12 aliases. Names and aliases must be unique and can have up to
+40 characters. A bookmark can have up to 12 explicit tags. When renaming
+a topic, keep its old name as an alias to preserve existing matches.
+Deleting a topic promotes its children one level. Tags, folder keywords,
+notes and Chrome bookmarks remain intact.
 
 ### Review folder suggestions
 
@@ -182,7 +313,7 @@ folder under **Development** and add keywords such as `hooks` and `Front End`.
   <img src="docs/folder-suggestions.png" alt="Three matching pages support renaming New folder to React, moving it under Development and adding search terms">
 </picture>
 
-1. Open **Settings → Review suggestions**. Check the supporting pages and
+1. Open **Review folder names** or **Settings → Review suggestions**. Check the match count and
    expand **Affected folder paths** to see where nested folders will end up.
 2. Select the changes you want. You can accept keywords while keeping a
    folder’s name and location. Choose **Edit first** to adjust the proposal.
@@ -211,6 +342,14 @@ Foldsby checks for a clear existing destination before proposing a new
 group. If a page has no clear home, the engine compares its subject with
 a built-in vocabulary and patterns in nearby folders. A topic can be useful
 for search even when there is too little evidence to move a folder.
+
+**When you generate topics**, Foldsby checks your saved web bookmarks
+against a [bundled vocabulary](src/bookmarks-local/topic-vocabulary.ts).
+A folder name can supply a new term when the full phrase occurs in titles
+on at least two independent hosts. The [topic generator](src/bookmarks-local/auto-topics.ts)
+leaves out notes, captured page metadata and folder search keywords.
+A broader subject can find its descendants. A match on one child never
+automatically adds its siblings.
 
 **When you review Chrome folders**, a temporary knowledge graph connects
 folders to pages, sites and topics. Foldsby [ranks the proposed groups](src/bookmarks-local/folders/collection-graph.ts)
@@ -552,7 +691,7 @@ Foldsby asks for your agreement before loading the bookmark tree. It ranks
 matches in your browser without fetching saved pages or sending bookmark
 data to a server. It needs no account, API key or model download. The
 analysis graph and benchmark scores stay in memory. Foldsby encrypts saved
-notes, tags, page descriptions, folder keywords and filing preferences in
+notes, tags, personal topics, page descriptions, folder keywords and filing preferences in
 this browser profile.
 
 With optional site access, Foldsby checks that the active tab matches the
@@ -566,14 +705,16 @@ bookmark sync in Chrome.
 
 ### Back up private data
 
-**Export backup** saves notes, tags, page descriptions, folder keywords and
+**Export backup** saves notes, tags, topics, page descriptions, folder keywords and
 filing preferences as **unencrypted JSON**. Store the file securely. Use
 Chrome’s own bookmark export to save your bookmark tree separately.
 
 **Import backup** checks the file and its destinations before asking to
 replace private data. Foldsby checks again when you confirm. If several
 bookmarks or folders could match, resolve those duplicates first. Keep
-a recent backup until you have checked the restored library.
+a recent backup until you have checked the restored library. Older backups
+without a topic catalog preserve your current topics. Backups containing topics
+require a build that supports them, including when the catalog is empty.
 
 Read the [privacy policy](docs/privacy.md) for details on storage, Undo
 records and deletion. The [permission guide](store/permissions.md) explains
@@ -634,6 +775,11 @@ dialog, focus and filing behavior in a temporary profile.
 | [`src/shared/bookmarks.ts`](src/shared/bookmarks.ts)                   | Topic matching and filing preferences                              |
 
 ## Package Foldsby for the Chrome Web Store
+
+The current store materials describe 1.2.0. To reproduce those archives, use
+the [1.2.0 source](https://github.com/santoshshinde2012/foldsby/tree/0cd6cd02300cf0710d7d7e058f7ef3e86a49fac1).
+The demo above shows newer work on `main`. Packaging `main` with the existing
+version number would replace the local 1.2.0 archives.
 
 After `pnpm check`, run `python3 scripts/package-store.py` with Python 3.10
 or later. The script checks the manifest, bundled assets and listing files

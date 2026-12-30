@@ -1,0 +1,78 @@
+1
+00:00:00,380 --> 00:00:01,800
+Meet Foldsby.
+
+2
+00:00:01,800 --> 00:00:05,250
+Let’s organize the bookmarks already saved in Chrome.
+
+3
+00:00:05,600 --> 00:00:07,250
+Open Review folder names.
+
+4
+00:00:07,250 --> 00:00:11,970
+These three pages are about React,
+so Foldsby suggests a clearer name.
+
+5
+00:00:12,550 --> 00:00:15,770
+Expand the preview and compare both locations.
+
+6
+00:00:15,770 --> 00:00:18,240
+You decide which changes to keep.
+
+7
+00:00:19,170 --> 00:00:22,620
+Group folders analyzes your library on this device.
+
+8
+00:00:22,620 --> 00:00:27,930
+You can review the suggestions
+without moving a single bookmark.
+
+9
+00:00:28,700 --> 00:00:32,479
+Now open My topics and choose Suggest topics.
+
+10
+00:00:32,479 --> 00:00:35,820
+Foldsby builds a hierarchy from your saved links.
+
+11
+00:00:36,010 --> 00:00:39,270
+Select Redux, and its parent topics come along.
+
+12
+00:00:39,270 --> 00:00:43,330
+Review the matching pages before saving.
+
+13
+00:00:44,270 --> 00:00:46,220
+Now search for React.
+
+14
+00:00:46,220 --> 00:00:50,550
+Even the Redux guide appears,
+because it belongs under React.
+
+15
+00:00:51,050 --> 00:00:52,800
+Or try “web interface”.
+
+16
+00:00:52,800 --> 00:00:54,850
+Here’s the front end we saved.
+
+17
+00:00:54,850 --> 00:00:59,320
+Open Bookmark context to see why it matched.
+
+18
+00:01:00,030 --> 00:01:02,230
+Your bookmarks stay in Chrome.
+
+19
+00:01:02,230 --> 00:01:05,379
+Foldsby works offline, with no account required.
