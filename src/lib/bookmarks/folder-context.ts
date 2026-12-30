@@ -59,6 +59,7 @@ export function inheritedContexts(
 export async function saveContexts(
   expected: ReadonlyMap<string, string>,
   edits: ReadonlyMap<string, string>,
+  guard?: (write: () => Promise<void>) => Promise<void>,
 ): Promise<void> {
   if (!edits.size) return;
   const changes = Array.from(edits, ([folderId, value]) => ({
@@ -77,9 +78,11 @@ export async function saveContexts(
       else stored.delete(folderId);
     }
     const records = Array.from(stored, ([folderId, context]) => ({ folderId, context }));
-    await writeCollection(
-      key,
-      records.filter((row) => live.has(row.folderId)),
-    );
+    const write = () =>
+      writeCollection(
+        key,
+        records.filter((row) => live.has(row.folderId)),
+      );
+    return guard ? guard(write) : write();
   });
 }

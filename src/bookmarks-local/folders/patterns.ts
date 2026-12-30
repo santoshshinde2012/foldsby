@@ -15,6 +15,7 @@ interface Count {
 }
 type Counts = Map<string, Count>;
 export interface Pattern {
+  personal?: Count | undefined;
   pages: number;
   topic: Count | undefined;
   category: Count | undefined;
@@ -61,8 +62,7 @@ const filler = new Set(
   ),
 );
 
-function count(table: Counts, label: string) {
-  const key = label.normalize("NFKC").toLowerCase();
+function count(table: Counts, label: string, key = label.normalize("NFKC").toLowerCase()) {
   const value = table.get(key);
   if (value) value.count++;
   else table.set(key, { label, count: 1 });
@@ -143,6 +143,7 @@ export function pageSignals(bm: Pick<ManagerBookmark, "title" | "url">) {
 
 interface Bucket {
   seen: Set<string>;
+  personal: Counts;
   topic: Counts;
   category: Counts;
   words: Counts;
@@ -177,6 +178,7 @@ export async function collectPatterns(
     if (!bucket) {
       bucket = {
         seen: new Set(),
+        personal: new Map(),
         topic: new Map(),
         category: new Map(),
         words: new Map(),
@@ -188,6 +190,10 @@ export async function collectPatterns(
     const unique = canonicalBookmarkUrl(bm.url);
     if (bucket.seen.has(unique)) continue;
     bucket.seen.add(unique);
+    // The topic index supplies canonical names from sanitized titles, hosts
+    // and explicit tags. Compatibility folding would merge distinct topics.
+    if (bm.namingTopicNames)
+      for (const name of new Set(bm.namingTopicNames)) count(bucket.personal, name, name);
     const { host, topic, category, words, phrases } = pageSignals(bm);
     if (topic) count(bucket.topic, topic);
     if (category) count(bucket.category, category);
@@ -222,7 +228,10 @@ export async function collectPatterns(
       words[0] && words[0].count !== words[1]?.count && words[0].count * 3 >= pages * 2
         ? words[0]
         : undefined;
+    const personal = [...bucket.personal.values()].sort(compare);
     result.set(id, {
+      personal:
+        personal[0]?.count !== personal[1]?.count ? majority(bucket.personal, pages) : undefined,
       pages,
       topic: majority(bucket.topic, pages),
       category: majority(bucket.category, pages),

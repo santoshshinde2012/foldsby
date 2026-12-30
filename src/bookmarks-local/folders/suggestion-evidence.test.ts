@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { BOOKMARK_DATA_KEYS } from "../../lib/bookmarks/data-keys";
+import { BOOKMARK_DATA_KEYS, COLLECTION_LOCKS } from "../../lib/bookmarks/data-keys";
 import { projectTree } from "../../lib/bookmarks/manager";
 import { CONSENT_KEY } from "../consent";
 import { applyBatch } from "./changes";
@@ -56,15 +56,21 @@ function fixture() {
     Object.assign(local, entries);
   });
   const locked = vi.fn(() => {});
+  const held = new Set<string>();
   vi.stubGlobal("navigator", {
     locks: {
-      request(
+      async request(
         name: string,
         operation: (() => Promise<unknown>) | object,
         callback?: (lock: object) => Promise<unknown>,
       ) {
         if (name === "foldsby-bookmark-operation") locked();
-        return typeof operation === "function" ? operation() : callback!({});
+        held.add(name);
+        try {
+          return await (typeof operation === "function" ? operation() : callback!({}));
+        } finally {
+          held.delete(name);
+        }
       },
     },
   });
@@ -80,7 +86,7 @@ function fixture() {
       session: { get: async () => ({}) },
     },
   });
-  return { batch, first, second, a, b, bar, getTree, update, set, local, locked, tree };
+  return { batch, first, second, a, b, bar, getTree, update, set, local, locked, held, tree };
 }
 
 afterEach(() => {
@@ -215,3 +221,92 @@ it.each(["context", "source", "target", "managed"])(
     expect(set).not.toHaveBeenCalled();
   },
 );
+
+it.each(["topic", "tag"])(
+  "rejects a stale personal %s before an approved rename",
+  async (field) => {
+    const { batch, local, first, update } = fixture();
+    const topics = [{ name: "UI frameworks", aliases: ["React"] }];
+    local[BOOKMARK_DATA_KEYS.topics] = field === "topic" ? [] : topics;
+    if (field === "tag")
+      local[BOOKMARK_DATA_KEYS.tags] = [{ bookmarkId: first.id, url: first.url, tags: ["Later"] }];
+    const personal = { topics, folders: new Set(["a"]) };
+    await expect(applyBatch({ ...batch, personal })).rejects.toMatchObject({ code: "stale" });
+    expect(update).not.toHaveBeenCalled();
+  },
+);
+
+it("approves the reviewed personal signal when other folders' tags change", async () => {
+  const { batch, local, second, update } = fixture();
+  const topics = [{ name: "UI frameworks", aliases: ["React"] }];
+  local[BOOKMARK_DATA_KEYS.topics] = topics;
+  local[BOOKMARK_DATA_KEYS.tags] = [{ bookmarkId: second.id, url: second.url, tags: ["Later"] }];
+  await applyBatch({ ...batch, personal: { topics, folders: new Set(["a"]) } });
+  expect(update).toHaveBeenCalledTimes(1);
+});
+
+it.each([
+  ["native", "topic"],
+  ["native", "tag"],
+  ["keywords", "topic"],
+  ["keywords", "tag"],
+  ["mixed", "topic"],
+] as const)(
+  "rechecks %s evidence when a %s changes during the last Chrome read",
+  async (mode, field) => {
+    const { batch, first, getTree, local, set, tree, update, a } = fixture();
+    const topics = [{ name: "UI frameworks", aliases: ["React"] }];
+    local[BOOKMARK_DATA_KEYS.topics] = topics;
+    const personal = { topics, folders: new Set(["a"]) };
+    if (mode !== "native") batch.keywords.set("a", "UI frameworks");
+    if (mode === "keywords") batch.edits = [];
+    // Native and keyword-only reviews each check the tree once. The context
+    // store reads it again before saving, after any approved native edits.
+    if (mode !== "native") getTree.mockImplementationOnce(async () => structuredClone(tree));
+    getTree.mockImplementationOnce(async () => {
+      if (field === "topic") local[BOOKMARK_DATA_KEYS.topics] = [];
+      else
+        local[BOOKMARK_DATA_KEYS.tags] = [
+          { bookmarkId: first.id, url: first.url, tags: ["Later"] },
+        ];
+      return structuredClone(tree);
+    });
+    await expect(applyBatch({ ...batch, personal })).rejects.toMatchObject({ code: "stale" });
+    expect(set).not.toHaveBeenCalled();
+    expect(update).toHaveBeenCalledTimes(mode === "mixed" ? 2 : 0);
+    expect(a.title).toBe("Learning");
+  },
+);
+
+it("holds the reviewed topic and tag locks until each write finishes", async () => {
+  const { batch, a, update, set, local, held } = fixture();
+  const topics = [{ name: "UI frameworks", aliases: ["React"] }];
+  local[BOOKMARK_DATA_KEYS.topics] = topics;
+  const personal = { topics, folders: new Set(["a"]) };
+  batch.keywords.set("a", "UI frameworks");
+  const observed: boolean[] = [];
+  const observe = () =>
+    observed.push(held.has(COLLECTION_LOCKS.tags) && held.has(COLLECTION_LOCKS.topics));
+  update.mockImplementationOnce(async (_, change) => {
+    observe();
+    return Object.assign(a, change);
+  });
+  set.mockImplementationOnce(async () => {
+    observe();
+  });
+  await applyBatch({ ...batch, personal });
+  expect(observed).toEqual([true, true]);
+  expect(held.size).toBe(0);
+});
+
+it("freezes the reviewed tags when a caller mutates the original array", async () => {
+  const { batch, local, first, update } = fixture();
+  const tags = ["Original"];
+  batch.evidence[0]!.tags = tags;
+  const personal = { topics: [], folders: new Set(["a"]) };
+  local[BOOKMARK_DATA_KEYS.tags] = [{ bookmarkId: first.id, url: first.url, tags }];
+  const applying = applyBatch({ ...batch, personal });
+  tags.push("Later");
+  await expect(applying).rejects.toMatchObject({ code: "stale" });
+  expect(update).not.toHaveBeenCalled();
+});

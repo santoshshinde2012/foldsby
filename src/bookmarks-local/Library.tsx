@@ -13,6 +13,7 @@ import {
 } from "../lib/bookmarks/knowledge";
 import { bookmarksInScope } from "../lib/bookmarks/scope";
 import { isSafeBookmarkUrl, parseTemporalQuery, searchBookmarks } from "../lib/bookmarks/search";
+import { extractPhrases } from "../lib/bookmarks/search-phrases";
 import { BOOKMARK_ASSISTANT_LIMITS } from "./assistant";
 import { BookmarkDialog, type ReviewTarget } from "./BookmarkDialog";
 import type { LibraryData } from "./library-data";
@@ -39,6 +40,12 @@ import {
   deleteDuplicates,
 } from "./bulk-triage";
 import { isOlderThanSixMonths, sortBookmarks, type LibrarySort } from "./library-sort";
+
+import { OrganizeBar, type LibraryTool } from "./OrganizeBar";
+
+const TopicEditor = lazy(() =>
+  import("./folders/TopicEditor").then((module) => ({ default: module.TopicEditor })),
+);
 
 const Settings = lazy(() =>
   import("./folders/Settings").then((module) => ({ default: module.Settings })),
@@ -138,7 +145,7 @@ function Workspace({
   const [view, setView] = useState<View>("library");
   const [query, setQuery] = useState("");
   const [scopeId, setScopeId] = useState<string | null>(null);
-  const [settings, setSettings] = useState(false);
+  const [tool, setTool] = useState<LibraryTool | null>(null);
   const [target, setTarget] = useState<ReviewTarget | null>(null);
   const [tag, setTag] = useState<string | null>(null);
   const [preview, setPreview] = useState<DuplicatePreview>();
@@ -234,7 +241,7 @@ function Workspace({
     );
   }, [groups, view, query]);
   const total = filing && filing !== "failed" ? filing.matchCount : groups.length;
-  const range = parseTemporalQuery(query.trim(), Date.now()).range;
+  const range = parseTemporalQuery(extractPhrases(query.trim()).text, Date.now()).range;
   const changeView = (next: View) => {
     setView(next);
     setSelected(new Set());
@@ -375,7 +382,7 @@ function Workspace({
         type="button"
         aria-haspopup="dialog"
         className={`flex w-full items-center gap-2.5 rounded-lg border border-line bg-chip px-3 py-2.5 text-body font-medium hover:border-line-strong hover:bg-control ${FOCUS}`}
-        onClick={() => setSettings(true)}
+        onClick={() => setTool("edit")}
       >
         <Icon name="settings" />
         {t("popup_tile_settings_title")}
@@ -463,13 +470,14 @@ function Workspace({
                 aria-haspopup="dialog"
                 aria-label={t("popup_tile_settings_title")}
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-chip hover:border-line-strong hover:bg-control ${FOCUS}`}
-                onClick={() => setSettings(true)}
+                onClick={() => setTool("edit")}
               >
                 <Icon name="settings" />
               </button>
             </LibraryHeader>
           </div>
         )}
+        {view === "library" && !scopeId && <OrganizeBar data={data} open={setTool} />}
         <Search
           inputRef={search}
           query={query}
@@ -609,10 +617,7 @@ function Workspace({
           <SaveReview data={data} onChange={onChange} />
         )}
         <div className="mb-3 mt-5 flex flex-wrap items-center justify-between gap-2 md:mt-7">
-          <h2
-            dir="auto"
-            className="min-w-0 truncate text-title font-semibold tracking-tight md:text-display"
-          >
+          <h2 dir="auto" className="min-w-0 truncate text-title font-semibold tracking-tight">
             {heading}
           </h2>
           <span role="status" className="text-caption tabular-nums text-muted">
@@ -639,7 +644,7 @@ function Workspace({
           <button
             type="button"
             className={`mb-4 flex w-full items-center gap-2 rounded-xl border border-line bg-raised px-3 py-2 text-start text-caption text-muted hover:border-line-strong ${FOCUS}`}
-            onClick={() => setSettings(true)}
+            onClick={() => setTool("edit")}
           >
             <Icon name="sparkles" className="shrink-0 text-link" />
             <span className="font-medium text-ink">{t("folders_context")}</span>
@@ -762,12 +767,23 @@ function Workspace({
           )}
         </div>
       </main>
-      {settings && (
+      {tool === "topics" && (
+        <Suspense fallback={null}>
+          <TopicEditor
+            bookmarks={data.bookmarks}
+            topics={data.topics ?? []}
+            onClose={() => setTool(null)}
+            onChange={refresh}
+          />
+        </Suspense>
+      )}
+      {tool && tool !== "topics" && (
         <Suspense fallback={null}>
           <Settings
             data={data}
             initial={scopeId}
-            onClose={() => setSettings(false)}
+            start={tool}
+            onClose={() => setTool(null)}
             onChange={onChange}
           />
         </Suspense>

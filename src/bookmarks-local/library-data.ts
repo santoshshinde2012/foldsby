@@ -13,12 +13,19 @@ import {
 } from "../lib/bookmarks/page-metadata";
 import { readBookmarkTags, type BookmarkTagRecord } from "../lib/bookmarks/tags";
 
+import type { Topic } from "../lib/bookmarks/topic-catalog";
+import { readTopics } from "../lib/bookmarks/topic-store";
+import { withLinkContext } from "./link-context";
+import { withTopics } from "../lib/bookmarks/topic-index";
+
 export interface LibraryData extends ManagerData {
+  topics?: readonly Topic[];
   paused: BookmarkKnowledgeReviewItem[];
   contexts: ReadonlyMap<string, string>;
 }
 
 interface PrivateSnapshot {
+  topics: Topic[];
   notes: BookmarkKnowledgeReviewItem[];
   contexts: ReadonlyMap<string, string>;
   tags: BookmarkTagRecord[];
@@ -64,13 +71,14 @@ async function readPrivate(
   if (cached && previous && foldersKey(previous) === foldersKey(data)) {
     return { ...cached, notes: restatusNotes(cached.notes, data.bookmarks) };
   }
-  const [notes, contexts, tags, metadata] = await Promise.all([
+  const [notes, contexts, tags, metadata, topics] = await Promise.all([
     getBookmarkKnowledgeReview(data.bookmarks),
     readContexts(data.folders),
     readBookmarkTags(),
     readPageMetadata(),
+    readTopics(),
   ]);
-  return { notes, contexts, tags, metadata };
+  return { notes, contexts, tags, metadata, topics };
 }
 
 // A delayed native notification can arrive after an explicit refresh has
@@ -110,7 +118,7 @@ export async function loadLibrary(previous?: LibraryData | null): Promise<Librar
   const data = await getManagerData();
   if (previous && snapshots.has(previous) && sameNativeTree(previous, data)) return previous;
   const snapshot = await readPrivate(data, previous);
-  const { notes, contexts, tags, metadata } = snapshot;
+  const { notes, contexts, tags, metadata, topics } = snapshot;
   const inherited = inheritedContexts(data.folders, contexts);
   const live = new Map(notes.filter((n) => n.status === "live").map((n) => [n.bookmarkId, n.note]));
   const liveById = new Map(data.bookmarks.map((bookmark) => [bookmark.id, bookmark]));
@@ -127,20 +135,26 @@ export async function loadLibrary(previous?: LibraryData | null): Promise<Librar
   const library = {
     folders: data.folders,
     contexts,
-    bookmarks: data.bookmarks.map((bookmark) => {
-      const note = live.get(bookmark.id);
-      const folderContext = inherited.get(bookmark.parentId);
-      const bookmarkTags = tagMap.get(bookmark.id);
-      const pageMeta = metaMap.get(bookmark.id);
-      if (!note && !folderContext && !bookmarkTags && !pageMeta) return bookmark;
-      return {
-        ...bookmark,
-        ...(note ? { note } : {}),
-        ...(folderContext ? { folderContext } : {}),
-        ...(bookmarkTags?.length ? { tags: bookmarkTags } : {}),
-        ...(pageMeta ? { pageMeta } : {}),
-      };
-    }),
+    topics,
+    bookmarks: withLinkContext(
+      withTopics(
+        data.bookmarks.map((bookmark) => {
+          const note = live.get(bookmark.id);
+          const folderContext = inherited.get(bookmark.parentId);
+          const bookmarkTags = tagMap.get(bookmark.id);
+          const pageMeta = metaMap.get(bookmark.id);
+          if (!note && !folderContext && !bookmarkTags && !pageMeta) return bookmark;
+          return {
+            ...bookmark,
+            ...(note ? { note } : {}),
+            ...(folderContext ? { folderContext } : {}),
+            ...(bookmarkTags?.length ? { tags: bookmarkTags } : {}),
+            ...(pageMeta ? { pageMeta } : {}),
+          };
+        }),
+        topics,
+      ),
+    ),
     paused: notes.filter((n) => n.status !== "live"),
   };
   snapshots.set(library, snapshot);

@@ -86,7 +86,12 @@ export async function readCollection<T>(
   return validated;
 }
 
-type CollectionSnapshot = Record<keyof typeof BOOKMARK_DATA_KEYS, readonly unknown[]>;
+type CollectionSnapshot = Record<
+  Exclude<keyof typeof BOOKMARK_DATA_KEYS, "topics">,
+  readonly unknown[]
+> & {
+  topics: readonly unknown[] | undefined;
+};
 
 function withCollectionLocks(operation: () => Promise<void>): Promise<void> {
   const locks = globalThis.navigator?.locks;
@@ -112,7 +117,11 @@ export async function replaceCollections(snapshot: CollectionSnapshot): Promise<
     const absent: Collection[] = [];
     for (const field of Object.keys(BOOKMARK_DATA_KEYS) as (keyof CollectionSnapshot)[]) {
       const name = BOOKMARK_DATA_KEYS[field];
-      const sealed = await seal(name, snapshot[field]);
+      const rows = snapshot[field];
+      // Legacy backups predate topics. Leave the existing encrypted value
+      // untouched, even when it cannot currently be read.
+      if (rows === undefined) continue;
+      const sealed = await seal(name, rows);
       if (IDB_COLLECTION_KEYS.has(name)) {
         idb.set(name, sealed);
       } else {

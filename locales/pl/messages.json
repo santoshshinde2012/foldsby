@@ -1246,5 +1246,106 @@
   },
   "bookmarks_backup_restore_error": {
     "message": "Nie udało się przywrócić danych. Przed kolejną próbą sprawdź dane lokalne."
+  },
+  "topics_title": {
+    "message": "Moje tematy"
+  },
+  "topics_help": {
+    "message": "Dodaj temat lub alias do tagów zakładki albo kontekstu wyszukiwania folderu. Wyszukaj temat nadrzędny, aby znaleźć też jego podtematy."
+  },
+  "topics_add": {
+    "message": "Nowy temat"
+  },
+  "topics_name": {
+    "message": "Nazwa tematu"
+  },
+  "topics_aliases": {
+    "message": "Aliasy (oddzielone przecinkami)"
+  },
+  "topics_parent": {
+    "message": "Temat nadrzędny"
+  },
+  "topics_root": {
+    "message": "Brak tematu nadrzędnego"
+  },
+  "topics_invalid": {
+    "message": "Użyj unikalnych nazw i aliasów o długości do 40 znaków każdy. Zacznij od litery lub cyfry. Każdy temat może mieć do 12 aliasów."
+  },
+  "topics_failed": {
+    "message": "Nie udało się zapisać tematów. Otwórz edytor ponownie i spróbuj jeszcze raz."
+  },
+  "topics_delete": {
+    "message": "Istniejące tagi i słowa kluczowe folderów pozostaną jako tekst. Podtematy zostaną przeniesione o jeden poziom wyżej."
+  },
+  "topics_limit": {
+    "message": "Możesz utworzyć do 128 tematów."
+  },
+  "topics_rename": {
+    "message": "Zachowaj poprzednią nazwę jako alias, aby uwzględnić w wyszukiwaniu istniejące tagi i słowa kluczowe."
+  },
+  "organize_library": {
+    "message": "Uporządkuj bibliotekę"
+  },
+  "organize_help": {
+    "message": "Przejrzyj proponowane zmiany w folderach i określ własne tematy wyszukiwania."
+  },
+  "organize_names": {
+    "message": "Sprawdź nazwy folderów"
+  },
+  "organize_groups": {
+    "message": "Grupuj foldery"
+  },
+  "topics_coverage": {
+    "message": "Zakładki pasujące do Twoich tematów — $matched$ z $total$",
+    "placeholders": {
+      "matched": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "topics_add_to_context": {
+    "message": "Dodaj temat"
+  },
+  "topics_matched": {
+    "message": "Pasujące tematy"
+  },
+  "topics_link": {
+    "message": "Kontekst zakładki"
+  },
+  "topics_tags_help": {
+    "message": "Dodaj tagi oddzielone przecinkami lub wybierz temat."
+  },
+  "topics_backup": {
+    "message": "Ta kopia zapasowa zastąpi również Twoje tematy."
+  },
+  "topics_inferred": {
+    "message": "Proponowane słowa kluczowe"
+  },
+  "topics_description": {
+    "message": "Szczegóły zapisanej strony"
+  },
+  "topics_tags_invalid": {
+    "message": "Użyj do 12 tagów po 40 znaków. Zacznij od litery lub cyfry."
+  },
+  "topics_suggest": {
+    "message": "Zaproponuj tematy"
+  },
+  "topics_suggestions": {
+    "message": "Proponowane tematy"
+  },
+  "topics_filter": {
+    "message": "Filtruj tematy i aliasy"
+  },
+  "topics_filter_empty": {
+    "message": "Brak pasujących tematów. Spróbuj innego słowa."
+  },
+  "topics_suggest_help": {
+    "message": "Foldsby wykrywa tematy na tym urządzeniu. Wybór tematu obejmuje również jego tematy nadrzędne. Liczby obejmują podtematy."
+  },
+  "topics_save_help": {
+    "message": "Zostaną dodane tylko wybrane tematy i ich aliasy. Istniejące tematy i zakładki Chrome pozostaną bez zmian."
   }
 }

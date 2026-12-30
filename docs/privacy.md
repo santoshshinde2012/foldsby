@@ -1,10 +1,12 @@
 # Foldsby privacy policy
 
-**Last updated December 29, 2026** · Foldsby 1.2.0 for Chrome
+**Updated December 30, 2026** · Foldsby for Chrome
+
+The personal topic features described here apply to the development build after 1.2.0.
 
 Foldsby helps you find and organize your Chrome bookmarks. It processes your
 data in your browser. Foldsby does not transmit bookmarks, notes, folder
-keywords, search queries or browsing activity to the developer or a third
+keywords, personal topics, search queries or browsing activity to the developer or a third
 party for processing or storage. It has no account system, analytics,
 advertising or remote model.
 
@@ -29,13 +31,15 @@ the toolbar icon.
   folders, find related pages and identify duplicates. Foldsby asks before
   moving, renaming or deleting bookmarks or creating, renaming, moving or
   removing folders.
-- **Folder suggestions in Settings.** When you open Settings, Foldsby checks
+- **Folder suggestions.** When you open **Review folder names** or Settings, Foldsby checks
   the bookmark library on this device for recurring topics, title words and
   hostnames. It uses URLs to avoid counting common tracking copies twice.
-  It does not visit saved pages, use private notes to generate suggestions or
-  store a separate analysis history. You choose which names, moves and
+  If you define topics, matching tags, titles and sites can support a proposed
+  folder name or parent. These proposals start unchecked. Foldsby excludes
+  private notes, page descriptions and URL paths from personal naming evidence.
+  It never opens saved links for analysis or saves an analysis history. You choose which names, moves and
   keywords to apply. Chrome may sync approved folder edits independently.
-- **Folder cleanup.** When you choose **Review cleanup**, Foldsby checks
+- **Folder cleanup.** When you choose **Group folders** or **Review cleanup**, Foldsby checks
   the Settings snapshot for similar folders, empty folders and folders with
   one bookmark. To suggest a destination, it compares title words, hostnames,
   filtered URL paths, folder names, saved keywords and recurring terms in
@@ -67,6 +71,26 @@ the toolbar icon.
   notes, tags, folder keywords and saved page descriptions. Keywords help
   find bookmarks in a folder and its subfolders. Foldsby does not keep a
   search history.
+- **Personal topics.** In **My topics**, you can enter names, aliases and
+  broader topics. Foldsby matches these against titles, sites, URL path
+  segments, tags, notes, optional saved descriptions, folder names and
+  inherited keywords. This lets the library and address bar find a bookmark
+  using an alias or broader topic. Suggested keywords based on the built-in
+  vocabulary can use eligible titles, sites, non-sensitive path segments
+  and folder names. For some local resources, Foldsby derives a broad
+  search label from the address type without extracting private paths.
+  Known Chrome tools can match diagnostic terms. For some IPv4 bookmarks
+  Foldsby checks whether a short saved title ends in a recognized role
+  such as API or Front End. These checks emit only predefined search
+  terms. They do not open the destination or add the address, port,
+  path or original title to the generated keywords.
+  Computed matches stay in memory.
+  **Suggest topics** builds a local preview from eligible web links,
+  folder names, tags and a bundled vocabulary. Notes, saved descriptions
+  and inherited keywords can contribute to preview counts but never supply
+  new topic names. Only **Save changes** stores the selected additions.
+  Saving a topic by itself leaves the Chrome tree unchanged. If you approve
+  a topic as a Chrome folder name, Chrome may sync that name.
 - **Folder choices.** Foldsby learns from approved moves and choices such as
   **Keep here** in an eligible folder. Keeping a bookmark, or moving it to a
   folder other than the one suggested, records that the suggested folder was
@@ -116,6 +140,9 @@ Foldsby uses Chrome’s `storage` permission for local and session data.
   address changes. Review, edit or remove notes in the library.
 - **Tags** are short labels you add to a bookmark. They stay encrypted with the
   other private collections and can be used to filter and search.
+- **My topics** stores your vocabulary and parent relationships locally.
+  Removing a topic preserves the text of existing tags and folder keywords.
+  You can remove those independently on the bookmark or folder.
 - **Page descriptions** are optional. If you enable capture and allow site
   access, Foldsby checks that the visible active page matches the new
   bookmark. It reads the page’s declared description, Open Graph description
@@ -130,9 +157,10 @@ Foldsby uses Chrome’s `storage` permission for local and session data.
   name. They include usage counts and timestamps. Foldsby retains up to 300
   rules and can update or replace them as you make choices.
 
-Foldsby encrypts notes, tags, page descriptions, folder keywords and filing
+Foldsby encrypts notes, tags, topics, page descriptions, folder keywords and filing
 rules with AES-256-GCM. It stores a non-extractable key in the extension’s
-local IndexedDB database. Notes, tags and page descriptions are kept as
+local IndexedDB database. Topics, folder keywords and filing rules are stored
+as encrypted values in Chrome’s local extension storage. Notes, tags and page descriptions are kept as
 encrypted IndexedDB records. Older `chrome.storage.local` collections migrate
 on their first successful read. If migration fails, the original data remains
 in place. Someone who can use your Chrome profile may still be able to view
@@ -146,12 +174,14 @@ data, including the key. Changes to Chrome’s bookmarks and folders remain.
 
 ## Backup files
 
-**Export backup** downloads an unencrypted JSON file containing these five
+**Export backup** downloads an unencrypted JSON file containing these six
 collections. Anyone with the file can read its contents, including private
 URLs and notes. Store it securely. Uninstalling Foldsby leaves downloaded
 files in place.
 
-**Replace local data** replaces the five collections after confirmation.
+**Replace local data** replaces the included collections after confirmation.
+Older backups without topics preserve your existing topics. A backup containing
+an empty topic catalog clears your topics when you approve the import.
 Chrome bookmarks, settings and Undo records are outside the backup. Import
 checks destinations before showing the confirmation and again before
 writing. Ambiguous destinations or missing folders for saved keywords can

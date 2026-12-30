@@ -2,8 +2,9 @@ import { z } from "zod";
 import { BOOKMARK_DATA_KEYS, COLLECTION_LOCKS } from "./data-keys";
 import { getManagerData } from "./manager";
 import { readCollection, writeCollection } from "./private-collections";
+import { TagTextSchema } from "./tag-text";
 
-export const BOOKMARK_TAG_MAX_CHARS = 40;
+export { BOOKMARK_TAG_MAX_CHARS } from "./tag-text";
 export const BOOKMARK_TAGS_PER_BOOKMARK = 12;
 export const BOOKMARK_TAGS_MAX_SOURCES = 50_000;
 
@@ -11,18 +12,11 @@ const MAX_BOOKMARK_ID_CHARS = 256;
 const MAX_BOOKMARK_URL_CHARS = 2048;
 const LOCK = COLLECTION_LOCKS.tags;
 
-const tagText = z
-  .string()
-  .trim()
-  .min(1)
-  .max(BOOKMARK_TAG_MAX_CHARS)
-  .regex(/^[\p{L}\p{M}\p{N}][\p{L}\p{M}\p{N} +#._-]*$/u);
-
 export const BookmarkTagRecordSchema = z
   .object({
     bookmarkId: z.string().min(1).max(MAX_BOOKMARK_ID_CHARS),
     url: z.string().min(1).max(MAX_BOOKMARK_URL_CHARS),
-    tags: z.array(tagText).max(BOOKMARK_TAGS_PER_BOOKMARK),
+    tags: z.array(TagTextSchema).max(BOOKMARK_TAGS_PER_BOOKMARK),
   })
   .strict();
 
@@ -76,6 +70,13 @@ function withLock<T>(fn: () => Promise<T>): Promise<T> {
 
 export async function readBookmarkTags(): Promise<BookmarkTagRecord[]> {
   return withLock(readStored);
+}
+
+/** Keep tag edits out while a reviewed change uses the current values. */
+export function withBookmarkTagsLocked<T>(
+  use: (records: readonly BookmarkTagRecord[]) => Promise<T>,
+): Promise<T> {
+  return withLock(async () => use(await readStored()));
 }
 
 export async function tagsForBookmark(bookmarkId: string, url: string): Promise<readonly string[]> {

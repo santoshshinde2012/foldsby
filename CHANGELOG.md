@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+### Added
+
+- Find supported Chrome tools, IPv4 application links and shop homepages through additional offline search terms. These hints leave Chrome bookmarks and personal tags untouched.
+- Preview suggested topic hierarchies and aliases from existing bookmarks. Inspect matching titles by topic before saving selected additions.
+- Find more bookmarks using local search hints for page roles, development environments and resource types. Filter filename extensions, sensitive paths and generic subdomains out of topic evidence.
+- Open folder name and grouping previews directly from the library or side panel. Personal topic suggestions require opt-in and show their supporting page counts.
+- Define topics, aliases and parent topics offline. Attach labels to a folder or a bookmark, inspect the link’s context and find it by a broader subject or quoted phrase.
+- Assign temporary search keywords to bookmarks with clear title or site evidence. Notes and URL paths can inform personal topic search while remaining excluded from suggested names.
+- Encrypt personal topics with the other private collections. New JSON exports include them. Importing a legacy file preserves existing topics.
+
+### Fixed
+
+- Recheck personal tags and topics before writing a reviewed folder change. If another tab changes the evidence, Foldsby stops and rolls back earlier edits in that batch.
+- Count each distinct page once per personal topic, including when different topic names have similar Unicode spellings.
+
 ## [1.2.0]
 
 ### Improved

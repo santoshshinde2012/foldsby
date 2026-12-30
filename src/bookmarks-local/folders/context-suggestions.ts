@@ -52,6 +52,7 @@ export function suggestionsForContext(
 ): string | undefined {
   if (!pattern) return undefined;
   const pool = candidates(folder.name, pattern, product, branch);
+  if (pattern.personal && !branch) pool.unshift(pattern.personal.label);
   // Cap before skipping existing terms to make repeated scans idempotent.
   const existing = new Set([folder.name, ...current.split(/[,;،、\n]/u)].map(normalizeFolderName));
   const text =

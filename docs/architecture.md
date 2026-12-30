@@ -54,7 +54,7 @@ active suggestion. A user who defers setup can return through the toolbar.
 The [collection adapter](../src/lib/bookmarks/private-collections.ts) encrypts
 each collection with AES-GCM, a fresh IV and the collection name as
 authenticated data. Concurrent writers share one non-extractable key in
-IndexedDB. Rules and folder keywords live in `chrome.storage.local`. Notes,
+IndexedDB. Rules, topics and folder keywords live in `chrome.storage.local`. Notes,
 tags and page descriptions live in IndexedDB. A successful read of a missing
 IndexedDB key permits a legacy lookup. A read error stops the edit. Migration
 validates plaintext arrays or decrypts and validates older envelopes before
@@ -62,7 +62,7 @@ committing the IndexedDB copy and removing the old value.
 
 ### Export and restore
 
-[Backup files](../src/lib/bookmarks/backup.ts) contain the five collections
+[Backup files](../src/lib/bookmarks/backup.ts) contain the six collections
 as plain JSON. The library limits imports and exports to 25,000,000 bytes.
 After confirmation, the importer validates the document before and after
 [matching native IDs](../src/lib/bookmarks/backup-remap.ts). It checks a
@@ -73,19 +73,72 @@ After deletion Undo, a backup may contain the original and recreated IDs.
 If the backup already identifies a live owner of that URL, rows for a missing
 ID remain inactive. Non-live notes export as paused.
 
-All five collection locks cover replacement. The adapter stages encrypted
-values, writes the two local collections together and commits the other
+All six collection locks cover replacement. Older v1 backups omit the topic
+catalog. In that case the importer preserves the existing encrypted value. An
+explicit empty array clears the catalog. The adapter stages encrypted values,
+writes the supplied local collections together and commits the other
 three in one strict IndexedDB transaction. If that transaction fails, it
 restores the previous raw local values. This allows an explicit restore
 when existing ciphertext is unreadable. The stores have no shared transaction.
 A browser interruption between commits or a failed rollback can leave a
 partial restore.
 
+## Personal topics and search context
+
+The [catalog](../src/lib/bookmarks/topic-catalog.ts) validates 128 or fewer
+topics with unique names and aliases. Each node may have one broader topic.
+Parent references resolve after validation, so order is immaterial. Cycles
+and missing parents are rejected. The [editor](../src/bookmarks-local/folders/topic-drafts.ts)
+repoints children on rename or deletion. The [store](../src/lib/bookmarks/topic-store.ts)
+compares the reviewed catalog under a Web Lock before saving. Tags and
+folder context stay readable without the catalog.
+
+[Topic discovery](../src/bookmarks-local/auto-topics.ts) runs on request. It
+prunes a [bundled vocabulary](../src/bookmarks-local/topic-vocabulary.ts)
+using eligible public web bookmarks, including tags and folder paths. A
+custom folder name needs supporting titles on at least two distinct hosts.
+Notes, page descriptions, inherited keywords and earlier inferred labels
+cannot seed new topics. Saved labels take precedence. Each candidate must
+fit with all its required ancestors inside the catalog limit.
+
+The [review](../src/bookmarks-local/folders/topic-review.ts) recomputes
+coverage from the selected subset against the original snapshot, including
+its private search fields. This avoids double-counting shared ancestors or
+continuing to count deselected branches. Saving uses the existing revision
+check and encrypted topic store.
+
+The library and address bar share one [snapshot](../src/bookmarks-local/library-data.ts).
+A [phrase index](../src/lib/bookmarks/topic-index.ts) uses three evidence sets.
+
+- Sanitized title, hostname and user tags provide evidence for folder suggestions.
+- Link evidence adds notes, saved metadata and path segments. These can improve retrieval and related results.
+- Search adds the folder path and inherited keywords, then expands matches
+  to ancestors and their aliases. A parent match never expands down to sibling
+  branches. Generated aliases are never used as input to a second match.
+
+[Built-in subject matching](../src/bookmarks-local/link-context.ts) adds a small
+set of known keywords when an eligible bookmark has reliable title or host
+evidence and no direct personal match. [Search hints](../src/bookmarks-local/search-hints.ts)
+add fallback terms using the concept index and page role rules. A shop
+homepage needs a two-part title corroborated by its root domain.
+
+[Resource hints](../src/bookmarks-local/resource-hints.ts) use a fixed
+allowlist of Chrome tool hosts and coarse resource types. Eligible IPv4
+links can additionally match a short, plain title ending in a known
+application role. Private network ranges get only a broad type. Generated
+terms come from constants. No address, port, path, query or free-form title
+text becomes a generated label. These hints never supply candidates for
+personal topics, tags or folder naming. Ambiguous evidence can stay unclassified.
+All projections are ephemeral. Search checks the extra labels after literal
+and context hits. Quoted phrases must match one field or label. Topic labels
+do not populate the typo dictionary, change BM25 frequencies or broaden
+`collection:` filters.
+
 ## Folder organization
 
 ### From bookmarks to proposals
 
-Opening Settings after consent starts a cancellable pass over a fixed library
+Opening **Review folder names** or Settings after consent starts a cancellable pass over a fixed library
 snapshot. [The hook](../src/bookmarks-local/folders/useSuggestions.ts) schedules
 work in chunks and stops stale runs. The
 [pattern collector](../src/bookmarks-local/folders/patterns.ts) uses the
@@ -94,8 +147,20 @@ content, browsing history, remote model or persistent analysis cache is involved
 
 - Only eligible web bookmarks directly in each editable folder count. The
   canonical URL identifies duplicate pages within that folder. Titles and
-  hostnames supply the evidence. Personal notes and URL paths or queries
-  do not supply keywords.
+  hostnames supply the evidence. Personal topics can also use explicit tags.
+  Notes, inherited terms, metadata and URL paths do not vote for a name.
+- A unique personal topic with the same two-page, two-thirds majority can name
+  a generic leaf. Its parent must match a unique editable sibling by canonical
+  name or alias. Existing collision and sync checks still apply. The review
+  starts these edits unchecked. Each distinct URL supplies at most one vote
+  per canonical topic. Compatibility lookalikes in different catalog names
+  do not combine into a majority.
+- After reading the Chrome tree, [the batch writer](../src/bookmarks-local/folders/changes.ts)
+  locks tags and then topics, checks the reviewed evidence again and retains
+  the locks through the write. A keyword update takes the context lock first,
+  in the same order as backup restore. If evidence changes between a folder
+  edit and a keyword update, the batch attempts to roll back the earlier edit
+  and reports any incomplete rollback.
 - Replacing a generic name requires two or more distinct pages and at least two thirds support.
   A repeated two-word phrase must occur in that order in the titles. Tied
   words alone cannot replace a folder name. The collector retains candidate

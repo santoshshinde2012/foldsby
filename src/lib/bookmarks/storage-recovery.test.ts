@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { exportBackup, importBackup, type BookmarkBackup } from "./backup";
+import { exportBackup, importBackup, previewBackup, type BookmarkBackup } from "./backup";
 import { BOOKMARK_DATA_KEYS as keys, COLLECTION_LOCKS } from "./data-keys";
 import { localCollectionStore } from "./local-collection-store";
 import { readCollection } from "./private-collections";
@@ -7,6 +7,7 @@ import { readPageMetadata, savePageMetadata } from "./page-metadata";
 import { idbCollectionStore } from "./idb-collection-store";
 import { getBookmarkKnowledgeReview, setBookmarkKnowledge } from "./knowledge";
 import { readBookmarkTags, setBookmarkTags } from "./tags";
+import { readTopics, saveTopics, TopicConflictError } from "./topic-store";
 import { loadLibrary } from "../../bookmarks-local/library-data";
 import { deleteReviewed } from "../../bookmarks-local/deletion";
 import { undoDeletedDuplicate } from "../../bookmarks-local/duplicate-undo";
@@ -186,6 +187,40 @@ it("leaves encrypted legacy data intact during preview, validation failure and m
   expect(local.has(keys.tags)).toBe(false);
 });
 
+const topics = [
+  { name: "Engineering", aliases: ["Development"] },
+  { name: "TypeScript", aliases: ["TS"], parent: "Engineering" },
+];
+
+it("stores only encrypted topic data while holding the topic writer lock", async () => {
+  expect(await readTopics()).toEqual([]);
+  const write = localCollectionStore.write.bind(localCollectionStore);
+  vi.spyOn(localCollectionStore, "write").mockImplementationOnce((key, rows) => {
+    expect(locked.has(COLLECTION_LOCKS.topics)).toBe(true);
+    return write(key, rows);
+  });
+  await saveTopics([], topics);
+  expect(local.get(keys.topics)).toMatchObject({ version: 1, ciphertext: expect.any(String) });
+  expect(JSON.stringify([...local.values()])).not.toMatch(/TypeScript|Engineering|Development/);
+  expect(await readTopics()).toEqual(topics);
+  expect(await exportBackup(1)).toMatchObject({ topics });
+});
+
+it("does not overwrite concurrent edits, invalid graphs or unreadable topics", async () => {
+  await saveTopics([], topics);
+  const before = structuredClone(local);
+  await expect(saveTopics([], [])).rejects.toBeInstanceOf(TopicConflictError);
+  await expect(saveTopics(topics, [topics[1]!])).rejects.toThrow();
+  expect(local).toEqual(before);
+  for (const bad of [[topics[1]], { version: 1, ciphertext: "unreadable" }]) {
+    local.set(keys.topics, bad);
+    await expect(readTopics()).rejects.toThrow();
+    await expect(exportBackup()).rejects.toThrow();
+    await expect(saveTopics([], [])).rejects.toThrow();
+    expect(local.get(keys.topics)).toEqual(bad);
+  }
+});
+
 function sample(): BookmarkBackup {
   const ref = { bookmarkId: a.id, url: a.url };
   return {
@@ -206,10 +241,11 @@ function sample(): BookmarkBackup {
     ],
     tags: [{ ...ref, tags: ["tag"] }],
     metadata: [{ ...ref, ...metadata, capturedAt: 1 }],
+    topics,
   };
 }
 
-it("restores all five collections under the writer locks and reexports the same data", async () => {
+it("restores all collections under the writer locks and reexports the same data", async () => {
   const open = indexedDB.open.bind(indexedDB);
   const held: Set<string>[] = [];
   vi.spyOn(indexedDB, "open").mockImplementation((name, version) => {
@@ -221,7 +257,25 @@ it("restores all five collections under the writer locks and reexports the same 
     new Set(["foldsby-bookmark-operation", ...Object.values(COLLECTION_LOCKS)]),
   ]);
   expect(await exportBackup(1)).toEqual(sample());
-  expect(JSON.stringify([...local.values()])).not.toMatch(/example\.test|Personal|keywords/);
+  expect(JSON.stringify([...local.values()])).not.toMatch(
+    /example\.test|Personal|keywords|TypeScript/,
+  );
+});
+
+it("keeps topics on legacy import and resets them only after reviewing an explicit empty catalog", async () => {
+  await saveTopics([], topics);
+  const original = structuredClone(local.get(keys.topics));
+  const legacy = sample();
+  delete legacy.topics;
+  const review = await previewBackup(legacy);
+  await importBackup(review.backup, review.resolved);
+  expect(local.get(keys.topics)).toEqual(original);
+  const reset = { ...sample(), topics: [] };
+  await expect(importBackup(reset, review.resolved)).rejects.toThrow("Backup destinations changed");
+  expect(await readTopics()).toEqual(topics);
+  const approved = await previewBackup(reset);
+  await importBackup(approved.backup, approved.resolved);
+  expect(await readTopics()).toEqual([]);
 });
 
 it("validates the resulting native IDs before writing any encrypted collection", async () => {

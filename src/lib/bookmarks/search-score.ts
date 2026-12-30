@@ -1,6 +1,8 @@
 import { TOPIC_LEXICON } from "@/shared";
 import { cacheBookmark, type CachedBookmark } from "./search-cache";
 import { typoCandidates } from "./search-typo";
+import { containsPhrase, topicTermMatches } from "./search-phrases";
+import { topicKey } from "./topic-catalog";
 import { tokenizeQuery } from "./search-query";
 import { ENGLISH_ONLY, type DateRange } from "./search-temporal";
 import type { ManagerBookmark } from "./search";
@@ -166,6 +168,27 @@ function temporalBoost(dateAdded: number, range: DateRange | null): number {
   return distance <= margin ? TEMPORAL_NEAR_BOOST : 0;
 }
 
+/** Quoted terms must match within one source, in order. They cannot be
+ * satisfied by a synonym, typo, adjacent tags or different topic labels. */
+export function phraseScore(row: CachedBookmark, phrases: readonly string[]): number {
+  let score = 0;
+  const { bookmark } = row;
+  for (const phrase of phrases) {
+    const hit = (value: string) => !!value && containsPhrase(topicKey(value), phrase);
+    if (hit(row.title)) score += WEIGHT.title;
+    else if (hit(row.note)) score += WEIGHT.note;
+    else if (bookmark.tags?.some(hit)) score += WEIGHT.tags;
+    else if (hit(row.host)) score += WEIGHT.host;
+    else if ((bookmark.folderNames ?? row.folder.split(" / ")).some(hit)) score += WEIGHT.folder;
+    else if (hit(row.url)) score += WEIGHT.url;
+    else if (hit(row.pageMeta)) score += WEIGHT.pageMeta;
+    else if (containsPhrase(bookmark.topicTerms ?? "", phrase) || row.context.split("\n").some(hit))
+      score += WEIGHT.context;
+    else return 0;
+  }
+  return score;
+}
+
 export function scoreBookmark(
   bm: ManagerBookmark,
   tokens: readonly string[],
@@ -213,6 +236,13 @@ export function scoreBookmark(
     const inherited = contextHit(token);
     if (inherited) {
       score += inherited;
+      continue;
+    }
+
+    // Read the fresh projection on each query. Topics are search evidence
+    // only and do not alter vocabulary, typo candidates or BM25 frequencies.
+    if (bm.topicTerms && topicTermMatches(bm.topicTerms, token)) {
+      score += WEIGHT.context;
       continue;
     }
 

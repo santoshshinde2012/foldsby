@@ -82,5 +82,5 @@ it("imports a backup even when the pre-import snapshot cannot be read", async ()
   });
   expect(imported.notes[0]).toMatchObject({ bookmarkId: "3", note: "pack" });
   expect(imported.contexts[0]).toMatchObject({ folderId: "2" });
-  expect(await exportBackup(1)).toEqual(imported);
+  expect(await exportBackup(1)).toEqual({ ...imported, topics: [] });
 });

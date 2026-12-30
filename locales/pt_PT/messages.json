@@ -1230,5 +1230,106 @@
   },
   "bookmarks_backup_restore_error": {
     "message": "O restauro falhou. Verifique os dados locais antes de tentar novamente."
+  },
+  "topics_title": {
+    "message": "Os meus temas"
+  },
+  "topics_help": {
+    "message": "Use um tema ou nome alternativo nas etiquetas de um marcador ou no contexto de pesquisa de uma pasta. Pesquise um tema mais abrangente para encontrar também os respetivos subtemas."
+  },
+  "topics_add": {
+    "message": "Novo tema"
+  },
+  "topics_name": {
+    "message": "Nome do tema"
+  },
+  "topics_aliases": {
+    "message": "Nomes alternativos (separados por vírgulas)"
+  },
+  "topics_parent": {
+    "message": "Tema superior"
+  },
+  "topics_root": {
+    "message": "Sem tema superior"
+  },
+  "topics_invalid": {
+    "message": "Use nomes e nomes alternativos únicos com até 40 carateres cada. Comece por uma letra ou um número. Cada tema pode ter até 12 nomes alternativos."
+  },
+  "topics_failed": {
+    "message": "Não foi possível guardar os temas. Volte a abrir o editor e tente novamente."
+  },
+  "topics_delete": {
+    "message": "As etiquetas e as palavras-chave das pastas mantêm-se como texto. Os subtemas sobem um nível."
+  },
+  "topics_limit": {
+    "message": "Pode criar até 128 temas."
+  },
+  "topics_rename": {
+    "message": "Manter o nome anterior como nome alternativo para incluir nas pesquisas as etiquetas e palavras-chave existentes."
+  },
+  "organize_library": {
+    "message": "Organize a sua biblioteca"
+  },
+  "organize_help": {
+    "message": "Pré-visualize as alterações às pastas e defina os seus próprios temas de pesquisa."
+  },
+  "organize_names": {
+    "message": "Rever nomes das pastas"
+  },
+  "organize_groups": {
+    "message": "Agrupar pastas"
+  },
+  "topics_coverage": {
+    "message": "$matched$ de $total$ marcadores correspondem aos seus temas",
+    "placeholders": {
+      "matched": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "topics_add_to_context": {
+    "message": "Adicionar um tema"
+  },
+  "topics_matched": {
+    "message": "Temas correspondentes"
+  },
+  "topics_link": {
+    "message": "Contexto do marcador"
+  },
+  "topics_tags_help": {
+    "message": "Adicione etiquetas separadas por vírgulas ou escolha um tema."
+  },
+  "topics_backup": {
+    "message": "Esta cópia de segurança também irá substituir os seus temas."
+  },
+  "topics_inferred": {
+    "message": "Palavras-chave sugeridas"
+  },
+  "topics_description": {
+    "message": "Detalhes da página guardada"
+  },
+  "topics_tags_invalid": {
+    "message": "Use até 12 etiquetas de 40 carateres cada. Comece com uma letra ou um número."
+  },
+  "topics_suggest": {
+    "message": "Sugerir tópicos"
+  },
+  "topics_suggestions": {
+    "message": "Tópicos sugeridos"
+  },
+  "topics_filter": {
+    "message": "Filtrar tópicos e nomes alternativos"
+  },
+  "topics_filter_empty": {
+    "message": "Nenhum tópico correspondente. Experimente outra palavra."
+  },
+  "topics_suggest_help": {
+    "message": "O Foldsby identificou estes tópicos no seu dispositivo. Ao escolher um tópico, seleciona também os tópicos superiores. As contagens incluem os subtópicos."
+  },
+  "topics_save_help": {
+    "message": "Apenas serão adicionados os tópicos selecionados e os respetivos nomes alternativos. Os tópicos existentes e os marcadores do Chrome permanecem inalterados."
   }
 }

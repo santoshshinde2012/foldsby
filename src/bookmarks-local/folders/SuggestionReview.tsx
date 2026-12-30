@@ -77,9 +77,16 @@ export function SuggestionReview({ snapshot, rows, keys, skipped, change, paths,
                     <bdi className="break-words">{folder.path}</bdi>
                   </h3>
                   <span
-                    title={row.subject ? t("organize_source") : undefined}
+                    title={
+                      row.personal
+                        ? t("topics_matched")
+                        : row.subject
+                          ? t("organize_source")
+                          : undefined
+                    }
                     className="min-w-0 break-words text-caption text-muted"
                   >
+                    {row.personal && <>{t("topics_title")} · </>}
                     {row.branch && <>{t("organize_branch")} · </>}
                     {row.subject ? (
                       <>
@@ -143,7 +150,7 @@ export function SuggestionReview({ snapshot, rows, keys, skipped, change, paths,
                             <span className="sr-only">{t("organize_after")}</span>
                             <bdi
                               className={
-                                skipped.has(key) && row.pages !== 1
+                                skipped.has(key) && row.pages !== 1 && !row.personal
                                   ? "break-words text-muted line-through"
                                   : "break-words font-medium text-ink"
                               }

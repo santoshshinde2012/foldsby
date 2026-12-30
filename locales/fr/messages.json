@@ -1230,5 +1230,106 @@
   },
   "bookmarks_backup_restore_error": {
     "message": "Échec de la restauration. Vérifiez vos données locales avant de réessayer."
+  },
+  "topics_title": {
+    "message": "Mes thèmes"
+  },
+  "topics_help": {
+    "message": "Utilisez un thème ou un alias dans les étiquettes d’un favori ou le contexte de recherche d’un dossier. Recherchez un thème plus général pour retrouver aussi ses sous-thèmes."
+  },
+  "topics_add": {
+    "message": "Nouveau thème"
+  },
+  "topics_name": {
+    "message": "Nom du thème"
+  },
+  "topics_aliases": {
+    "message": "Alias (séparés par des virgules)"
+  },
+  "topics_parent": {
+    "message": "Thème parent"
+  },
+  "topics_root": {
+    "message": "Aucun thème parent"
+  },
+  "topics_invalid": {
+    "message": "Choisissez des noms et alias uniques de 40 caractères maximum chacun. Commencez par une lettre ou un chiffre. Chaque thème accepte jusqu’à 12 alias."
+  },
+  "topics_failed": {
+    "message": "Impossible d’enregistrer les thèmes. Rouvrez l’éditeur et réessayez."
+  },
+  "topics_delete": {
+    "message": "Les étiquettes et les mots-clés des dossiers sont conservés sous forme de texte. Les sous-thèmes remontent d’un niveau."
+  },
+  "topics_limit": {
+    "message": "Vous pouvez créer jusqu’à 128 thèmes."
+  },
+  "topics_rename": {
+    "message": "Conserver l’ancien nom comme alias pour inclure les étiquettes et mots-clés existants dans les recherches."
+  },
+  "organize_library": {
+    "message": "Organisez votre bibliothèque"
+  },
+  "organize_help": {
+    "message": "Prévisualisez les modifications de dossiers et définissez vos propres thèmes de recherche."
+  },
+  "organize_names": {
+    "message": "Vérifier les noms des dossiers"
+  },
+  "organize_groups": {
+    "message": "Regrouper les dossiers"
+  },
+  "topics_coverage": {
+    "message": "$matched$ favoris sur $total$ correspondent à vos thèmes",
+    "placeholders": {
+      "matched": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "topics_add_to_context": {
+    "message": "Ajouter un thème"
+  },
+  "topics_matched": {
+    "message": "Thèmes correspondants"
+  },
+  "topics_link": {
+    "message": "Contexte du favori"
+  },
+  "topics_tags_help": {
+    "message": "Ajoutez des étiquettes séparées par des virgules ou choisissez un thème."
+  },
+  "topics_backup": {
+    "message": "Cette sauvegarde remplacera aussi vos thèmes."
+  },
+  "topics_inferred": {
+    "message": "Mots-clés suggérés"
+  },
+  "topics_description": {
+    "message": "Détails de la page enregistrée"
+  },
+  "topics_tags_invalid": {
+    "message": "Ajoutez jusqu’à 12 étiquettes de 40 caractères chacune. Commencez par une lettre ou un chiffre."
+  },
+  "topics_suggest": {
+    "message": "Suggérer des thèmes"
+  },
+  "topics_suggestions": {
+    "message": "Thèmes suggérés"
+  },
+  "topics_filter": {
+    "message": "Filtrer les thèmes et les alias"
+  },
+  "topics_filter_empty": {
+    "message": "Aucun thème correspondant. Essayez un autre mot."
+  },
+  "topics_suggest_help": {
+    "message": "Foldsby a identifié ces thèmes sur votre appareil. Sélectionner un thème inclut ses thèmes parents. Les chiffres incluent les sous-thèmes."
+  },
+  "topics_save_help": {
+    "message": "Seuls les thèmes sélectionnés et leurs alias seront ajoutés. Vos thèmes existants et vos favoris Chrome resteront inchangés."
   }
 }

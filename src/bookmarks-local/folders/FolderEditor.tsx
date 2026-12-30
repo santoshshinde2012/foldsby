@@ -6,6 +6,7 @@ import { MAX_CONTEXT_CHARS } from "../../lib/bookmarks/folder-limits";
 import { bookmarksInScope } from "../../lib/bookmarks/scope";
 import { BOOKMARK_LIMITS } from "../../shared";
 import type { LibraryData } from "../library-data";
+import { TopicPicker } from "../TopicPicker";
 import { suggestedSearches } from "../suggestions";
 import { type Draft, original, normalizeName } from "./drafts";
 import { editable } from "./refactor";
@@ -194,6 +195,12 @@ export function FolderEditor({
             <p id="context-help" className="text-caption font-normal leading-relaxed text-muted">
               {t("folders_help")}
             </p>
+            <TopicPicker
+              topics={data.topics}
+              value={draft.context}
+              folder
+              onChange={(context) => update([{ ...draft, context }])}
+            />
             <div className="flex flex-wrap gap-2 pt-1">
               {picks.map((word) => {
                 const next = [draft.context.trim(), word].filter(Boolean).join(", ");

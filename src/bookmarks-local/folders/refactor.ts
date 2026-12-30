@@ -222,6 +222,7 @@ export async function applyFolders(
   folders: readonly ManagerFolder[],
   edits: readonly FolderEdit[],
   evidence?: readonly ManagerBookmark[],
+  guard?: (write: () => Promise<FolderReceipt>) => Promise<FolderReceipt>,
 ): Promise<FolderReceipt> {
   const plan = reviewFolders(folders, edits);
   if (plan.error || !plan.edits.length) throw new FolderRefactorError(plan.error ?? "invalid");
@@ -239,7 +240,8 @@ export async function applyFolders(
       if (before.name !== name) steps.push({ id, title: name });
       if (before.parentId !== parentId) steps.push({ id, parentId });
     }
-    return run(snapshot(tree), steps);
+    const write = () => run(snapshot(tree), steps);
+    return guard ? guard(write) : write();
   });
 }
 

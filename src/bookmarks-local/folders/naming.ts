@@ -8,6 +8,10 @@ import { vocabulary, type Vocabulary } from "./vocabulary";
 const placeholder =
   /^(?:new folder|folder|collection|untitled(?: folder)?|stuff|misc(?:ellaneous)?|unsorted|links|bookmarks|other|temp|new|neuer ordner|nueva carpeta|carpeta nueva|nouveau dossier|nuova cartella|nieuwe map|nowy folder|nova pasta|новая папка|新しいフォルダ|新建文件夹|新資料夾|새 폴더|مجلد جديد|नया फ़ोल्डर)(?:[ \-_]*(?:\(\d+\)|\d+))?$/iu;
 
+export function isPlaceholder(folder: ManagerFolder) {
+  return folder.untitled || placeholder.test(folder.name.trim());
+}
+
 const collection =
   /^(learn|learning|tutorials?|courses?|resources?|tools?|docs|guides?|development|software|programming|education|study)$/i;
 export function recognize(
@@ -71,10 +75,10 @@ export function proposedName({
   language,
 }: NamingInput): { name: string; requiresMove?: true } | undefined {
   const current = folder.name;
-  if (folder.untitled || placeholder.test(current.trim())) {
+  if (isPlaceholder(folder)) {
     // Direct bookmarks cannot describe the children of a generic folder.
     if (branch || !pattern) return undefined;
-    const subject = pattern.topic ?? pattern.word ?? pattern.category;
+    const subject = pattern.personal ?? pattern.topic ?? pattern.word ?? pattern.category;
     if (!subject) return undefined;
     return {
       name:

@@ -1,3 +1,4 @@
+import { topicKey } from "../../lib/bookmarks/topic-catalog";
 import { retainedChildren } from "./retain-children";
 import type { ManagerFolder } from "../../lib/bookmarks/manager";
 import {
@@ -10,7 +11,13 @@ import {
 } from "../../shared/bookmarks";
 import { editable, siblingKey } from "./refactor-plan";
 
-export type Signal = { topic?: string; category?: string; reference?: boolean; pages?: number };
+export type Signal = {
+  personalParents?: ReadonlySet<string>;
+  topic?: string;
+  category?: string;
+  reference?: boolean;
+  pages?: number;
+};
 
 const label = (name: string) =>
   name
@@ -163,6 +170,10 @@ export function suggestParents(
     return scopes.get(folder.id) ?? null;
   }
 
+  // Index possible personal parents once, including duplicates and
+  // protected siblings. Large imports can have thousands of loose leaves.
+  const personalTargets = new Map<string, ManagerFolder | null>();
+  const needsPersonal = Array.from(signals.values()).some((signal) => signal.personalParents?.size);
   const children = new Map<string, ManagerFolder[]>();
   for (const f of folders) {
     const list = children.get(f.parentId);
@@ -199,6 +210,10 @@ export function suggestParents(
   const key = (id: string, name: string) => JSON.stringify([id, name]);
   for (const folder of folders) {
     taken.add(siblingKey(folder));
+    if (needsPersonal) {
+      const slot = key(folder.parentId, topicKey(folder.name));
+      personalTargets.set(slot, personalTargets.has(slot) ? null : folder);
+    }
     // Reparenting a version folder moves its whole subtree. Mark ancestors
     // once so no proposal carries a protected or cross-scope child along.
     let parent = byId.get(folder.parentId);
@@ -226,6 +241,34 @@ export function suggestParents(
   }
 
   function destination(folder: ManagerFolder, signal: Signal): string | null | undefined {
+    if (signal.personalParents) {
+      // User-defined relationships only qualify a unique matching sibling.
+      // Never jump out of a collection, create a folder or cross a sync boundary.
+      if (children.has(folder.id) || !signal.personalParents.size) return;
+      let target: ManagerFolder | undefined;
+      for (const alias of signal.personalParents) {
+        const candidate = personalTargets.get(key(folder.parentId, alias));
+        if (candidate === undefined) continue;
+        if (!candidate || target) return;
+        target = candidate;
+      }
+      if (!target || !editable(target) || target.untitled || target.syncing !== folder.syncing)
+        return;
+      let parent = byId.get(folder.parentId);
+      while (parent) {
+        if (
+          parent.unmodifiable ||
+          parent.folderType === "managed" ||
+          parent.syncing !== folder.syncing
+        )
+          return;
+        if (parent.depth === 0) return parent.parentId === "0" ? target.id : undefined;
+        const above = byId.get(parent.parentId);
+        if (!above || above.depth + 1 !== parent.depth) return;
+        parent = above;
+      }
+      return;
+    }
     const location = scope(folder);
     if (!location || (signal.pages !== undefined && signal.pages < 2)) return;
     const title = label(folder.name);

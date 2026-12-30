@@ -34,7 +34,9 @@ export function CleanupReview({
   snapshot,
   onChange,
   previewTopics,
+  preferNative = false,
 }: {
+  preferNative?: boolean;
   snapshot: LibraryData;
   onChange: () => void;
   previewTopics: PreviewTopics;
@@ -45,7 +47,7 @@ export function CleanupReview({
   );
   // The library can refresh more than once after a native batch. Preserve
   // the user's tab across rescans, but never carry approvals into new rows.
-  const [tab, setTab] = useState<Group>();
+  const [tab, setTab] = useState<Group | undefined>(preferNative ? "native" : undefined);
   if (receipt)
     return (
       <section className="min-h-0 space-y-4 overflow-y-auto p-6">

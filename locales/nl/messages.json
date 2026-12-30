@@ -1214,5 +1214,106 @@
   },
   "bookmarks_backup_restore_error": {
     "message": "Herstellen is mislukt. Controleer je lokale gegevens voordat je het opnieuw probeert."
+  },
+  "topics_title": {
+    "message": "Mijn onderwerpen"
+  },
+  "topics_help": {
+    "message": "Gebruik een onderwerp of alias in de labels van een bladwijzer of de zoekcontext van een map. Zoek naar een overkoepelend onderwerp om ook de subonderwerpen te vinden."
+  },
+  "topics_add": {
+    "message": "Nieuw onderwerp"
+  },
+  "topics_name": {
+    "message": "Naam van het onderwerp"
+  },
+  "topics_aliases": {
+    "message": "Aliassen (gescheiden door komma’s)"
+  },
+  "topics_parent": {
+    "message": "Bovenliggend onderwerp"
+  },
+  "topics_root": {
+    "message": "Geen bovenliggend onderwerp"
+  },
+  "topics_invalid": {
+    "message": "Gebruik unieke namen en aliassen van elk maximaal 40 tekens. Begin met een letter of cijfer. Elk onderwerp kan maximaal 12 aliassen hebben."
+  },
+  "topics_failed": {
+    "message": "Kan onderwerpen niet opslaan. Open de editor opnieuw en probeer het nog eens."
+  },
+  "topics_delete": {
+    "message": "Bestaande labels en zoekwoorden van mappen blijven als tekst behouden. Subonderwerpen gaan één niveau omhoog."
+  },
+  "topics_limit": {
+    "message": "Je kunt maximaal 128 onderwerpen maken."
+  },
+  "topics_rename": {
+    "message": "Vorige naam als alias behouden om bestaande labels en zoekwoorden in zoekopdrachten mee te nemen."
+  },
+  "organize_library": {
+    "message": "Je bibliotheek ordenen"
+  },
+  "organize_help": {
+    "message": "Bekijk de voorgestelde mapwijzigingen en bepaal je eigen zoekonderwerpen."
+  },
+  "organize_names": {
+    "message": "Mapnamen controleren"
+  },
+  "organize_groups": {
+    "message": "Mappen groeperen"
+  },
+  "topics_coverage": {
+    "message": "$matched$ van de $total$ bladwijzers komen overeen met je onderwerpen",
+    "placeholders": {
+      "matched": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "topics_add_to_context": {
+    "message": "Onderwerp toevoegen"
+  },
+  "topics_matched": {
+    "message": "Overeenkomende onderwerpen"
+  },
+  "topics_link": {
+    "message": "Context van bladwijzer"
+  },
+  "topics_tags_help": {
+    "message": "Voeg labels toe, gescheiden door komma’s, of kies een onderwerp."
+  },
+  "topics_backup": {
+    "message": "Deze back-up vervangt ook je onderwerpen."
+  },
+  "topics_inferred": {
+    "message": "Voorgestelde zoekwoorden"
+  },
+  "topics_description": {
+    "message": "Details van opgeslagen pagina"
+  },
+  "topics_tags_invalid": {
+    "message": "Gebruik maximaal 12 tags van elk 40 tekens. Begin met een letter of cijfer."
+  },
+  "topics_suggest": {
+    "message": "Onderwerpen voorstellen"
+  },
+  "topics_suggestions": {
+    "message": "Voorgestelde onderwerpen"
+  },
+  "topics_filter": {
+    "message": "Onderwerpen en aliassen filteren"
+  },
+  "topics_filter_empty": {
+    "message": "Geen overeenkomende onderwerpen. Probeer een ander woord."
+  },
+  "topics_suggest_help": {
+    "message": "Foldsby heeft deze onderwerpen op je apparaat gevonden. Als je een onderwerp kiest, selecteer je ook de bovenliggende onderwerpen. De aantallen omvatten subonderwerpen."
+  },
+  "topics_save_help": {
+    "message": "Alleen de geselecteerde onderwerpen en hun aliassen worden toegevoegd. Je bestaande onderwerpen en Chrome-bladwijzers blijven ongewijzigd."
   }
 }

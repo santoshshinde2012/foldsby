@@ -10,7 +10,10 @@ import {
   bookmarkDisplayTitle,
   setBookmarkKnowledge,
 } from "../lib/bookmarks/knowledge";
-import type { ManagerData, ManagerFolder } from "../lib/bookmarks/manager";
+import type { LibraryData } from "./library-data";
+import { LinkContext } from "./LinkContext";
+import { draftTags, TAG_INPUT_LIMIT, tagsFit } from "./tag-draft";
+import type { ManagerFolder } from "../lib/bookmarks/manager";
 import { unopenableReason, type ManagerBookmark } from "../lib/bookmarks/search";
 import { emptiedByMove } from "./bulk-triage";
 import { MoveImpactWarning } from "./MoveImpactWarning";
@@ -62,7 +65,7 @@ export function BookmarkDialog({
   onChange,
 }: {
   target: ReviewTarget;
-  data: ManagerData;
+  data: LibraryData;
   canMove: boolean;
   onClose: () => void;
   onChange: (message?: string) => void;
@@ -144,7 +147,7 @@ export function BookmarkDialog({
         : target.kind === "note"
           ? t("options_bookmarks_restore_note_label")
           : target.kind === "tags"
-            ? t("bookmarks_tags")
+            ? t("topics_link")
             : t("bookmarks_rename_input_label");
   return (
     <dialog
@@ -154,7 +157,7 @@ export function BookmarkDialog({
         event.preventDefault();
         if (!busy) onClose();
       }}
-      className="m-auto w-full max-w-lg rounded-2xl border border-line bg-surface p-5 text-ink shadow-float backdrop:bg-scrim/60"
+      className="m-auto max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-line bg-surface p-5 text-ink shadow-float backdrop:bg-scrim/60"
     >
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-title font-semibold">{heading}</h2>
@@ -255,8 +258,8 @@ export function BookmarkDialog({
                 target.kind === "tags" ? t("bookmarks_tags") : t("bookmarks_source_note_label")
               }
               dir="auto"
-              rows={4}
-              maxLength={target.kind === "tags" ? 480 : BOOKMARK_NOTE_MAX_CHARS}
+              rows={target.kind === "tags" ? 2 : 4}
+              maxLength={target.kind === "tags" ? TAG_INPUT_LIMIT : BOOKMARK_NOTE_MAX_CHARS}
               className={field}
               placeholder={
                 target.kind === "tags"
@@ -275,6 +278,15 @@ export function BookmarkDialog({
               value={text}
               disabled={busy}
               onChange={(event) => setText(event.target.value)}
+            />
+          )}
+          {target.kind === "tags" && (
+            <LinkContext
+              bookmark={bookmark}
+              topics={data.topics}
+              tags={text}
+              update={setText}
+              busy={busy}
             />
           )}
           <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
@@ -300,6 +312,7 @@ export function BookmarkDialog({
                 variant="primary"
                 disabled={
                   busy ||
+                  (target.kind === "tags" && !tagsFit(text)) ||
                   (target.kind !== "tags" && !text.trim()) ||
                   text.trim() ===
                     (target.kind === "note"
@@ -313,12 +326,7 @@ export function BookmarkDialog({
                     ? void saveNote(text.trim())
                     : target.kind === "tags"
                       ? void apply(
-                          () =>
-                            setBookmarkTags(
-                              bookmark.id,
-                              bookmark.url,
-                              text.split(",").map((item) => item.trim()),
-                            ),
+                          () => setBookmarkTags(bookmark.id, bookmark.url, draftTags(text)),
                           t("bookmarks_local_failed"),
                           t("components_flash_saved"),
                         )

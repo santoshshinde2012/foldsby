@@ -1190,5 +1190,106 @@
   },
   "bookmarks_backup_restore_error": {
     "message": "還原失敗。請先檢查本機資料再試一次。"
+  },
+  "topics_title": {
+    "message": "我的主題"
+  },
+  "topics_help": {
+    "message": "在書籤標籤或資料夾的搜尋關鍵字中加入主題名稱或別名。搜尋上層主題時，也能找到其子主題。"
+  },
+  "topics_add": {
+    "message": "新增主題"
+  },
+  "topics_name": {
+    "message": "主題名稱"
+  },
+  "topics_aliases": {
+    "message": "別名（以逗號分隔）"
+  },
+  "topics_parent": {
+    "message": "上層主題"
+  },
+  "topics_root": {
+    "message": "無上層主題"
+  },
+  "topics_invalid": {
+    "message": "名稱和別名不得重複，每個最多 40 個字元，且須以文字或數字開頭。每個主題最多可有 12 個別名。"
+  },
+  "topics_failed": {
+    "message": "無法儲存主題。請重新開啟編輯器後再試一次。"
+  },
+  "topics_delete": {
+    "message": "現有標籤和資料夾關鍵字會保留為文字。子主題將移至上一層。"
+  },
+  "topics_limit": {
+    "message": "最多可建立 128 個主題。"
+  },
+  "topics_rename": {
+    "message": "保留原名稱作為別名，讓搜尋結果包含現有標籤和關鍵字。"
+  },
+  "organize_library": {
+    "message": "整理書籤庫"
+  },
+  "organize_help": {
+    "message": "預覽資料夾變更，並自訂搜尋主題。"
+  },
+  "organize_names": {
+    "message": "檢查資料夾名稱"
+  },
+  "organize_groups": {
+    "message": "將資料夾分組"
+  },
+  "topics_coverage": {
+    "message": "共 $total$ 個書籤，其中 $matched$ 個符合您的主題",
+    "placeholders": {
+      "matched": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "topics_add_to_context": {
+    "message": "新增主題"
+  },
+  "topics_matched": {
+    "message": "相符的主題"
+  },
+  "topics_link": {
+    "message": "書籤脈絡"
+  },
+  "topics_tags_help": {
+    "message": "輸入標籤並以逗號分隔，或選擇一個主題。"
+  },
+  "topics_backup": {
+    "message": "還原這份備份也會取代您的主題。"
+  },
+  "topics_inferred": {
+    "message": "建議的關鍵字"
+  },
+  "topics_description": {
+    "message": "已儲存的網頁詳細資料"
+  },
+  "topics_tags_invalid": {
+    "message": "最多可新增 12 個標籤，每個不超過 40 個字元。請以字母、漢字或數字開頭。"
+  },
+  "topics_suggest": {
+    "message": "推薦主題"
+  },
+  "topics_suggestions": {
+    "message": "推薦的主題"
+  },
+  "topics_filter": {
+    "message": "篩選主題和別名"
+  },
+  "topics_filter_empty": {
+    "message": "沒有相符的主題。請試試其他字詞。"
+  },
+  "topics_suggest_help": {
+    "message": "Foldsby 在這部裝置上辨識出這些主題。選擇主題時會一併選取其上層主題。計數包含子主題。"
+  },
+  "topics_save_help": {
+    "message": "只會新增所選主題及其別名。現有主題和 Chrome 書籤會維持不變。"
   }
 }

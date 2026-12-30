@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "../../components/icons";
 import { Button, IconButton } from "../../components/ui/Button";
 import { formatNumber, t } from "../../i18n";
@@ -7,7 +7,7 @@ import { Preferences } from "../suggestions/Preferences";
 import { initiallySkipped, selectedDrafts } from "./analysis";
 import { useSuggestions } from "./useSuggestions";
 import { FolderEditor } from "./FolderEditor";
-import { applyBatch, undoBatch, type AppliedBatch } from "./changes";
+import { applyBatch, undoBatch, type AppliedBatch, type PersonalEvidence } from "./changes";
 import { editsFor, original, type Draft } from "./drafts";
 import { planFolders } from "./refactor";
 
@@ -38,29 +38,34 @@ function message(code: unknown) {
   }
 }
 
-type Page = "cleanup" | "suggest" | "edit" | "review" | "saved" | "undone" | "discard";
+type Page = "scanning" | "cleanup" | "suggest" | "edit" | "review" | "saved" | "undone" | "discard";
 
 export function Settings({
   data,
   initial,
+  start = "edit",
   onChange,
   onClose,
 }: {
   data: LibraryData;
   initial: string | null;
+  start?: "edit" | "suggest" | "cleanup";
   onChange: () => void;
   onClose: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [snapshot, setSnapshot] = useState(data);
-  const { rows, keys, loading, failed } = useSuggestions(snapshot);
+  const [page, setPage] = useState<Page>(start === "suggest" ? "scanning" : start);
+  const { rows, keys, loading, failed } = useSuggestions(snapshot, page !== "cleanup");
   const [skipped, setSkipped] = useState<ReadonlySet<string>>(() => new Set());
   // Capture the reviewed one-page sources with the draft, independently
   // of the background organizer scan and any subsequent manual edits.
-  const [assisted, setAssisted] = useState<{ singletons: ReadonlyMap<string, string> }>();
+  const [assisted, setAssisted] = useState<{
+    singletons: ReadonlyMap<string, string>;
+    personal?: PersonalEvidence;
+  }>();
   const selected = keys.length - skipped.size;
   const [drafts, setDrafts] = useState<ReadonlyMap<string, Draft>>(() => new Map());
-  const [page, setPage] = useState<Page>("edit");
   const [preferences, setPreferences] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -91,17 +96,36 @@ export function Settings({
       return next;
     });
   }
-  function choose(skip: ReadonlySet<string>) {
-    setError("");
-    setSkipped(skip);
-    const next = selectedDrafts(snapshot, rows, skip);
-    const singletons = new Map<string, string>();
-    for (const row of rows) {
-      if (row.pages === 1 && row.name && next.has(row.id)) singletons.set(row.id, row.name);
+  const choose = useCallback(
+    (skip: ReadonlySet<string>) => {
+      setError("");
+      setSkipped(skip);
+      const next = selectedDrafts(snapshot, rows, skip);
+      const singletons = new Map<string, string>();
+      for (const row of rows) {
+        if (row.pages === 1 && row.name && next.has(row.id)) singletons.set(row.id, row.name);
+      }
+      const folders = new Set(
+        rows.filter((row) => row.personal && next.has(row.id)).map((row) => row.id),
+      );
+      setAssisted(
+        folders.size
+          ? { singletons, personal: { folders, topics: snapshot.topics ?? [] } }
+          : { singletons },
+      );
+      setDrafts(next);
+    },
+    [rows, snapshot],
+  );
+  useEffect(() => {
+    if (page !== "scanning" || loading) return;
+    if (failed) {
+      setPage("edit");
+      return;
     }
-    setAssisted({ singletons });
-    setDrafts(next);
-  }
+    choose(initiallySkipped(rows));
+    setPage("suggest");
+  }, [page, loading, failed, choose, rows]);
   function previewTopics(topics: ReadonlyMap<string, string>) {
     if (page !== "cleanup" || busy || dirty || !topics.size) return;
     const next = new Map<string, Draft>();
@@ -174,7 +198,7 @@ export function Settings({
     ? t("folders_preferences")
     : page === "cleanup"
       ? t("cleanup_title")
-      : page === "suggest"
+      : page === "suggest" || page === "scanning"
         ? t("organize_title")
         : page === "discard"
           ? t("folders_leave")
@@ -192,7 +216,7 @@ export function Settings({
     <dialog
       ref={dialog}
       className="m-auto w-full max-w-4xl overflow-hidden rounded-2xl border border-line bg-surface p-0 text-ink shadow-float backdrop:bg-scrim/60"
-      aria-label={t("popup_tile_settings_title")}
+      aria-label={start === "edit" ? t("popup_tile_settings_title") : heading}
       onCancel={(event) => {
         event.preventDefault();
         close();
@@ -260,6 +284,10 @@ export function Settings({
               <Preferences />
             </div>
           </div>
+        ) : page === "scanning" ? (
+          <p role="status" className="p-6 text-body text-muted">
+            {t("organize_scanning")}
+          </p>
         ) : page === "edit" ? (
           <FolderEditor
             data={snapshot}
@@ -269,7 +297,12 @@ export function Settings({
           />
         ) : page === "cleanup" ? (
           <Suspense fallback={<p className="p-6 text-body text-muted">{t("common_working")}</p>}>
-            <CleanupReview snapshot={snapshot} onChange={onChange} previewTopics={previewTopics} />
+            <CleanupReview
+              preferNative={start === "cleanup"}
+              snapshot={snapshot}
+              onChange={onChange}
+              previewTopics={previewTopics}
+            />
           </Suspense>
         ) : page === "suggest" ? (
           <Suspense fallback={<p className="p-6 text-body text-muted">{t("common_working")}</p>}>
@@ -340,7 +373,7 @@ export function Settings({
             {t("folders_warning")}
           </p>
         )}
-        {page !== "cleanup" && (
+        {page !== "scanning" && page !== "cleanup" && (
           <footer
             className={`flex shrink-0 flex-wrap items-center justify-end gap-2 border-line px-4 pb-3 sm:pb-4 md:px-7 [&_button]:max-w-full [&_button]:!h-auto [&_button]:min-h-10 [&_button]:!whitespace-normal [&_button]:py-2 ${page === "suggest" && rows.length ? "pt-0" : "border-t pt-3 sm:pt-4"}`}
           >

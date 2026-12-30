@@ -1230,5 +1230,106 @@
   },
   "bookmarks_backup_restore_error": {
     "message": "No se pudo restaurar la copia. Revisa los datos locales antes de volver a intentarlo."
+  },
+  "topics_title": {
+    "message": "Mis temas"
+  },
+  "topics_help": {
+    "message": "Usa un tema o un alias en las etiquetas de un marcador o en el contexto de búsqueda de una carpeta. Busca un tema más amplio para encontrar también sus subtemas."
+  },
+  "topics_add": {
+    "message": "Nuevo tema"
+  },
+  "topics_name": {
+    "message": "Nombre del tema"
+  },
+  "topics_aliases": {
+    "message": "Alias (separados por comas)"
+  },
+  "topics_parent": {
+    "message": "Tema superior"
+  },
+  "topics_root": {
+    "message": "Sin tema superior"
+  },
+  "topics_invalid": {
+    "message": "Usa nombres y alias únicos de hasta 40 caracteres cada uno. Empieza con una letra o un número. Cada tema admite hasta 12 alias."
+  },
+  "topics_failed": {
+    "message": "No se pudieron guardar los temas. Vuelve a abrir el editor e inténtalo de nuevo."
+  },
+  "topics_delete": {
+    "message": "Las etiquetas y las palabras clave de las carpetas se conservarán como texto. Los subtemas subirán un nivel."
+  },
+  "topics_limit": {
+    "message": "Puedes crear hasta 128 temas."
+  },
+  "topics_rename": {
+    "message": "Conservar el nombre anterior como alias para incluir en las búsquedas las etiquetas y palabras clave existentes."
+  },
+  "organize_library": {
+    "message": "Organiza tu biblioteca"
+  },
+  "organize_help": {
+    "message": "Revisa los cambios en las carpetas y define tus propios temas de búsqueda."
+  },
+  "organize_names": {
+    "message": "Revisar nombres de carpetas"
+  },
+  "organize_groups": {
+    "message": "Agrupar carpetas"
+  },
+  "topics_coverage": {
+    "message": "$matched$ de $total$ marcadores coinciden con tus temas",
+    "placeholders": {
+      "matched": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "topics_add_to_context": {
+    "message": "Añadir un tema"
+  },
+  "topics_matched": {
+    "message": "Temas coincidentes"
+  },
+  "topics_link": {
+    "message": "Contexto del marcador"
+  },
+  "topics_tags_help": {
+    "message": "Añade etiquetas separadas por comas o elige un tema."
+  },
+  "topics_backup": {
+    "message": "Esta copia de seguridad también sustituirá tus temas."
+  },
+  "topics_inferred": {
+    "message": "Palabras clave sugeridas"
+  },
+  "topics_description": {
+    "message": "Detalles de la página guardada"
+  },
+  "topics_tags_invalid": {
+    "message": "Usa hasta 12 etiquetas de 40 caracteres cada una. Empieza con una letra o un número."
+  },
+  "topics_suggest": {
+    "message": "Sugerir temas"
+  },
+  "topics_suggestions": {
+    "message": "Temas sugeridos"
+  },
+  "topics_filter": {
+    "message": "Filtrar temas y alias"
+  },
+  "topics_filter_empty": {
+    "message": "No hay temas que coincidan. Prueba con otra palabra."
+  },
+  "topics_suggest_help": {
+    "message": "Foldsby detectó estos temas en tu dispositivo. Al elegir un tema, se incluyen sus temas superiores. Los recuentos incluyen los subtemas."
+  },
+  "topics_save_help": {
+    "message": "Solo se añadirán los temas seleccionados y sus alias. Tus temas actuales y marcadores de Chrome no cambiarán."
   }
 }

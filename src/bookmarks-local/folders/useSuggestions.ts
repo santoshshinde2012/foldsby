@@ -13,8 +13,8 @@ async function scan(
   return analyzeLibrary(snapshot, uiLanguage(), checkpoint, await learnedFolderNames());
 }
 
-export function useSuggestions(snapshot: LibraryData) {
-  const result = useFolderScan(snapshot, scan);
+export function useSuggestions(snapshot: LibraryData, enabled = true) {
+  const result = useFolderScan(snapshot, scan, enabled);
   return useMemo(() => {
     const rows = Array.isArray(result) ? result : [];
     const keys = rows.flatMap((row) =>

@@ -1190,5 +1190,106 @@
   },
   "bookmarks_backup_restore_error": {
     "message": "復元に失敗しました。再試行する前にローカルデータを確認してください。"
+  },
+  "topics_title": {
+    "message": "マイトピック"
+  },
+  "topics_help": {
+    "message": "ブックマークのタグやフォルダの検索用キーワードに、トピック名または別名を追加します。上位トピックを検索すると、下位トピックも見つかります。"
+  },
+  "topics_add": {
+    "message": "新しいトピック"
+  },
+  "topics_name": {
+    "message": "トピック名"
+  },
+  "topics_aliases": {
+    "message": "別名（カンマ区切り）"
+  },
+  "topics_parent": {
+    "message": "上位トピック"
+  },
+  "topics_root": {
+    "message": "上位トピックなし"
+  },
+  "topics_invalid": {
+    "message": "トピック名と別名はそれぞれ重複しないようにし、文字または数字で始めて、40文字以内にしてください。別名はトピックごとに12個までです。"
+  },
+  "topics_failed": {
+    "message": "トピックを保存できませんでした。エディタを開き直してもう一度お試しください。"
+  },
+  "topics_delete": {
+    "message": "既存のタグとフォルダのキーワードはテキストとして残ります。下位トピックは1つ上の階層に移動します。"
+  },
+  "topics_limit": {
+    "message": "トピックは128個まで作成できます。"
+  },
+  "topics_rename": {
+    "message": "以前の名前を別名として残し、既存のタグやキーワードも検索対象に含めます。"
+  },
+  "organize_library": {
+    "message": "ライブラリを整理"
+  },
+  "organize_help": {
+    "message": "フォルダの変更をプレビューし、独自の検索トピックを設定できます。"
+  },
+  "organize_names": {
+    "message": "フォルダ名を確認"
+  },
+  "organize_groups": {
+    "message": "フォルダをグループ化"
+  },
+  "topics_coverage": {
+    "message": "ブックマーク $total$ 件中 $matched$ 件がマイトピックに一致",
+    "placeholders": {
+      "matched": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "topics_add_to_context": {
+    "message": "トピックを追加"
+  },
+  "topics_matched": {
+    "message": "一致するトピック"
+  },
+  "topics_link": {
+    "message": "ブックマークの検索情報"
+  },
+  "topics_tags_help": {
+    "message": "カンマ区切りでタグを追加するか、トピックを選択してください。"
+  },
+  "topics_backup": {
+    "message": "このバックアップでマイトピックも置き換えられます。"
+  },
+  "topics_inferred": {
+    "message": "おすすめのキーワード"
+  },
+  "topics_description": {
+    "message": "保存したページの詳細"
+  },
+  "topics_tags_invalid": {
+    "message": "タグは各40文字以内で12個までです。先頭は文字または数字にしてください。"
+  },
+  "topics_suggest": {
+    "message": "トピックを提案"
+  },
+  "topics_suggestions": {
+    "message": "トピックの候補"
+  },
+  "topics_filter": {
+    "message": "トピックと別名で絞り込む"
+  },
+  "topics_filter_empty": {
+    "message": "一致するトピックがありません。別の単語をお試しください。"
+  },
+  "topics_suggest_help": {
+    "message": "Foldsby がこのデバイス上で見つけたトピックです。トピックを選択すると上位のトピックも選択されます。件数にはサブトピックも含まれます。"
+  },
+  "topics_save_help": {
+    "message": "選択したトピックと別名のみを追加します。既存のトピックと Chrome のブックマークは変更されません。"
   }
 }

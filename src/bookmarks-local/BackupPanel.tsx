@@ -125,6 +125,9 @@ export function BackupPanel({ onChange }: { onChange: () => void }): JSX.Element
           className="space-y-3 rounded-xl border border-warn-ink/20 bg-warn-soft p-3"
         >
           <p className="text-caption text-warn-ink">{t("bookmarks_backup_confirm")}</p>
+          {confirmImport.backup.topics && (
+            <p className="text-caption text-warn-ink">{t("topics_backup")}</p>
+          )}
           <div className="grid gap-2">
             <Button
               size="sm"

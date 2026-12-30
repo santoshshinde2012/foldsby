@@ -3,7 +3,7 @@ import { Icon } from "../../components/icons";
 import { Button } from "../../components/ui/Button";
 import { BrandMark } from "../../components/ui/BrandMark";
 import { t } from "../../i18n";
-import type { ManagerData } from "../../lib/bookmarks/manager";
+import type { LibraryData } from "../library-data";
 import { BRAND_TILE } from "../../tokens/scale";
 import { useMoveReview } from "../useMoveReview";
 import { SaveReview } from "./SaveReview";
@@ -14,7 +14,7 @@ export function SavePopup({
   data,
   refresh,
 }: {
-  data: ManagerData;
+  data: LibraryData;
   refresh: () => void;
 }): JSX.Element {
   const { recovery, canMove, onChange, flash, feedback } = useMoveReview(data, refresh);

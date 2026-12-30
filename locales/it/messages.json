@@ -1230,5 +1230,106 @@
   },
   "bookmarks_backup_restore_error": {
     "message": "Ripristino non riuscito. Controlla i dati locali prima di riprovare."
+  },
+  "topics_title": {
+    "message": "I miei argomenti"
+  },
+  "topics_help": {
+    "message": "Usa un argomento o un alias nelle etichette di un preferito o nel contesto di ricerca di una cartella. Cerca un argomento più ampio per trovare anche i suoi sottoargomenti."
+  },
+  "topics_add": {
+    "message": "Nuovo argomento"
+  },
+  "topics_name": {
+    "message": "Nome dell’argomento"
+  },
+  "topics_aliases": {
+    "message": "Alias (separati da virgole)"
+  },
+  "topics_parent": {
+    "message": "Argomento superiore"
+  },
+  "topics_root": {
+    "message": "Nessun argomento superiore"
+  },
+  "topics_invalid": {
+    "message": "Usa nomi e alias univoci di massimo 40 caratteri ciascuno. Inizia con una lettera o un numero. Ogni argomento può avere fino a 12 alias."
+  },
+  "topics_failed": {
+    "message": "Impossibile salvare gli argomenti. Riapri l’editor e riprova."
+  },
+  "topics_delete": {
+    "message": "Le etichette e le parole chiave delle cartelle restano come testo. I sottoargomenti salgono di un livello."
+  },
+  "topics_limit": {
+    "message": "Puoi creare fino a 128 argomenti."
+  },
+  "topics_rename": {
+    "message": "Mantieni il nome precedente come alias per includere le etichette e le parole chiave esistenti nelle ricerche."
+  },
+  "organize_library": {
+    "message": "Organizza la tua raccolta"
+  },
+  "organize_help": {
+    "message": "Visualizza l’anteprima delle modifiche alle cartelle e definisci i tuoi argomenti di ricerca."
+  },
+  "organize_names": {
+    "message": "Controlla i nomi delle cartelle"
+  },
+  "organize_groups": {
+    "message": "Raggruppa cartelle"
+  },
+  "topics_coverage": {
+    "message": "$matched$ preferiti su $total$ corrispondono ai tuoi argomenti",
+    "placeholders": {
+      "matched": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "topics_add_to_context": {
+    "message": "Aggiungi un argomento"
+  },
+  "topics_matched": {
+    "message": "Argomenti corrispondenti"
+  },
+  "topics_link": {
+    "message": "Contesto del preferito"
+  },
+  "topics_tags_help": {
+    "message": "Aggiungi etichette separate da virgole o scegli un argomento."
+  },
+  "topics_backup": {
+    "message": "Questo backup sostituirà anche i tuoi argomenti."
+  },
+  "topics_inferred": {
+    "message": "Parole chiave suggerite"
+  },
+  "topics_description": {
+    "message": "Dettagli della pagina salvata"
+  },
+  "topics_tags_invalid": {
+    "message": "Usa fino a 12 tag di 40 caratteri ciascuno. Inizia con una lettera o un numero."
+  },
+  "topics_suggest": {
+    "message": "Suggerisci argomenti"
+  },
+  "topics_suggestions": {
+    "message": "Argomenti suggeriti"
+  },
+  "topics_filter": {
+    "message": "Filtra argomenti e alias"
+  },
+  "topics_filter_empty": {
+    "message": "Nessun argomento corrispondente. Prova con un’altra parola."
+  },
+  "topics_suggest_help": {
+    "message": "Foldsby ha individuato questi argomenti sul dispositivo. Selezionando un argomento includi quelli di livello superiore. I conteggi includono i sottoargomenti."
+  },
+  "topics_save_help": {
+    "message": "Verranno aggiunti solo gli argomenti selezionati e i relativi alias. Gli argomenti esistenti e i preferiti di Chrome resteranno invariati."
   }
 }

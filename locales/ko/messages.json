@@ -1190,5 +1190,106 @@
   },
   "bookmarks_backup_restore_error": {
     "message": "복원하지 못했습니다. 다시 시도하기 전에 로컬 데이터를 확인하세요."
+  },
+  "topics_title": {
+    "message": "내 주제"
+  },
+  "topics_help": {
+    "message": "북마크 태그나 폴더 검색 키워드에 주제 이름 또는 별칭을 추가하세요. 상위 주제를 검색하면 하위 주제도 찾을 수 있습니다."
+  },
+  "topics_add": {
+    "message": "새 주제"
+  },
+  "topics_name": {
+    "message": "주제 이름"
+  },
+  "topics_aliases": {
+    "message": "별칭(쉼표로 구분)"
+  },
+  "topics_parent": {
+    "message": "상위 주제"
+  },
+  "topics_root": {
+    "message": "상위 주제 없음"
+  },
+  "topics_invalid": {
+    "message": "이름과 별칭은 중복 없이 각각 40자 이내로 작성하세요. 글자나 숫자로 시작하세요. 주제마다 별칭을 최대 12개까지 추가할 수 있습니다."
+  },
+  "topics_failed": {
+    "message": "주제를 저장할 수 없습니다. 편집기를 다시 열고 시도하세요."
+  },
+  "topics_delete": {
+    "message": "기존 태그와 폴더 키워드는 텍스트로 남습니다. 하위 주제는 한 단계 위로 이동합니다."
+  },
+  "topics_limit": {
+    "message": "주제를 최대 128개까지 만들 수 있습니다."
+  },
+  "topics_rename": {
+    "message": "기존 태그와 키워드도 검색되도록 이전 이름을 별칭으로 유지합니다."
+  },
+  "organize_library": {
+    "message": "라이브러리 정리"
+  },
+  "organize_help": {
+    "message": "폴더 변경 사항을 미리 보고 나만의 검색 주제를 설정하세요."
+  },
+  "organize_names": {
+    "message": "폴더 이름 검토"
+  },
+  "organize_groups": {
+    "message": "폴더 그룹화"
+  },
+  "topics_coverage": {
+    "message": "북마크 $total$개 중 $matched$개가 내 주제와 일치합니다",
+    "placeholders": {
+      "matched": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "topics_add_to_context": {
+    "message": "주제 추가"
+  },
+  "topics_matched": {
+    "message": "일치하는 주제"
+  },
+  "topics_link": {
+    "message": "북마크 검색 정보"
+  },
+  "topics_tags_help": {
+    "message": "태그를 쉼표로 구분해 추가하거나 주제를 선택하세요."
+  },
+  "topics_backup": {
+    "message": "이 백업으로 내 주제도 교체됩니다."
+  },
+  "topics_inferred": {
+    "message": "추천 키워드"
+  },
+  "topics_description": {
+    "message": "저장된 페이지 세부정보"
+  },
+  "topics_tags_invalid": {
+    "message": "태그는 최대 12개까지, 각각 40자 이내로 입력하세요. 문자나 숫자로 시작하세요."
+  },
+  "topics_suggest": {
+    "message": "주제 추천"
+  },
+  "topics_suggestions": {
+    "message": "추천 주제"
+  },
+  "topics_filter": {
+    "message": "주제 및 별칭 필터링"
+  },
+  "topics_filter_empty": {
+    "message": "일치하는 주제가 없습니다. 다른 단어를 입력해 보세요."
+  },
+  "topics_suggest_help": {
+    "message": "Foldsby가 이 기기에서 찾은 주제입니다. 주제를 선택하면 상위 주제도 선택됩니다. 개수에 하위 주제가 포함됩니다."
+  },
+  "topics_save_help": {
+    "message": "선택한 주제와 별칭만 추가됩니다. 기존 주제와 Chrome 북마크는 그대로 유지됩니다."
   }
 }

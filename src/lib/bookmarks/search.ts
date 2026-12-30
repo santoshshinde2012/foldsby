@@ -1,7 +1,8 @@
 import { bookmarkSearchCache, type CachedBookmark } from "./search-cache";
 import { QUERY_LIMITS } from "./search-limits";
+import { extractPhrases } from "./search-phrases";
 import { tokenizeQuery } from "./search-query";
-import { recencyBoost, scoreBookmark } from "./search-score";
+import { phraseScore, recencyBoost, scoreBookmark } from "./search-score";
 import { activeQueryLanguage, parseTemporalQuery } from "./search-temporal";
 import { typoCandidates } from "./search-typo";
 
@@ -21,7 +22,7 @@ import { typoCandidates } from "./search-typo";
 //   scoreBookmark ─────  AND over the required terms, boosts for everything else
 //
 // Matching: every required token must hit somewhere (title / host /
-// folder / url / note / tags / page metadata / folder context) — AND semantics, so "react hooks" doesn't surface a generic
+// folder / url / note / tags / page metadata / folder context / local topics) — AND semantics, so "react hooks" doesn't surface a generic
 // React page. Each hit is weighted by field (title > note > host > folder > url > context) with a
 // word-boundary/prefix bonus; the date range, the soft terms and a gentle
 // recency nudge then order the survivors. Nothing but a required token can
@@ -58,6 +59,16 @@ export interface ManagerBookmark {
   pageMeta?: string;
   /** Searchable descriptions from this folder and its ancestors. */
   folderContext?: string;
+  /** Only sanitized title, hostname and explicit tag evidence may inform folder names. */
+  namingTopicNames?: string[];
+  /** Explicit evidence on this link, excluding the folder and broader topics. */
+  directTopicNames?: string[];
+  /** Canonical topics, including folder evidence and broader topics. */
+  topicNames?: string[];
+  /** Inferred from built-in vocabulary, never counted as explicit user labels. */
+  suggestedKeywords?: string[];
+  /** Normalized topic labels and aliases, one phrase per line. Never persisted. */
+  topicTerms?: string;
   /** chrome.bookmarks dateAdded (ms epoch); 0 when unknown. */
   dateAdded: number;
 }
@@ -148,23 +159,17 @@ export function searchBookmarks(
   // One reading of the interface language for both stages, so a date phrase
   // and the filler around it are judged by the same table.
   const language = activeQueryLanguage();
-  const temporal = parseTemporalQuery(trimmed, now, language);
+  const { text, phrases } = extractPhrases(trimmed);
+  const temporal = parseTemporalQuery(text, now, language);
   const { required, soft } = tokenizeQuery(temporal.text, language);
 
-  // What is allowed to gate, in order of preference: the content terms; then
-  // nothing at all, because "saved last week" legitimately has no content terms
-  // and the window is meant to rank every bookmark rather than exclude any;
-  // then the filler, when filler is the whole query ("the" is still a thing the
-  // user typed and expects an answer to); and failing all of that the raw text,
-  // because tokenizing must never silently turn a query into match-everything.
-  const tokens =
-    required.length > 0
-      ? required
-      : temporal.range
-        ? []
-        : soft.length > 0
-          ? soft
-          : [trimmed.toLowerCase()];
+  // Exact phrases gate separately and share the plain query's token budget.
+  // A date alone ranks every bookmark. Otherwise a filler-only query still
+  // searches that word, and punctuation cannot silently match everything.
+  let tokens = required;
+  if (phrases.length) tokens = required.slice(0, QUERY_LIMITS.MAX_TOKENS - phrases.length);
+  else if (!required.length && !temporal.range)
+    tokens = soft.length ? soft : [trimmed.toLowerCase()];
 
   const extra: string[] = [];
   const seen = new Set<string>();
@@ -186,6 +191,8 @@ export function searchBookmarks(
   const typos = typoCandidatesForQuery(tokens, vocabulary);
   const scored: ScoredBookmark[] = [];
   for (const row of cached) {
+    const quoted = phrases.length ? phraseScore(row, phrases) : 0;
+    if (phrases.length && !quoted) continue;
     const score = scoreBookmark(
       row.bookmark,
       tokens,
@@ -197,7 +204,7 @@ export function searchBookmarks(
       vocabulary,
       typos,
     );
-    if (score > 0) scored.push({ bm: row.bookmark, score });
+    if (score > 0) scored.push({ bm: row.bookmark, score: score + quoted });
   }
   if (scored.length > 1 && tokens.length)
     rerankWithContext(scored, cached, tokens, bookmarkSearchCache.libraryStats(cached));

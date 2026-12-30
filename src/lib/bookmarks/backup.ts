@@ -22,6 +22,8 @@ import {
   readBookmarkTags,
 } from "./tags";
 import { replaceCollections } from "./private-collections";
+import { TopicCatalogSchema } from "./topic-catalog";
+import { readTopics } from "./topic-store";
 import { withBookmarkOperation } from "./operation-lock";
 import { BackupMatchError, BookmarkRemapper, indexLiveLibrary } from "./backup-remap";
 
@@ -74,6 +76,8 @@ export const BackupSchema = z
       .refine((rows) => unique(rows.map((row) => row.scope + "\0" + row.key))),
     tags: TagSchema.array().max(BOOKMARK_TAGS_MAX_SOURCES).refine(distinctBookmarks),
     metadata: MetadataSchema.array().max(PAGE_METADATA_MAX_SOURCES).refine(distinctBookmarks),
+    // Older v1 files have no topic catalog. An explicit [] restores an empty catalog.
+    topics: TopicCatalogSchema.optional(),
   })
   .strict();
 
@@ -84,12 +88,13 @@ export const BACKUP_MAX_BYTES = 25_000_000;
 
 export async function exportBackup(now = Date.now()): Promise<BookmarkBackup> {
   const data = await getManagerData();
-  const [notes, contexts, rules, tags, metadata] = await Promise.all([
+  const [notes, contexts, rules, tags, metadata, topics] = await Promise.all([
     getBookmarkKnowledgeReview(data.bookmarks),
     readContexts(data.folders),
     getFilingRulesForRecovery(),
     readBookmarkTags(),
     readPageMetadata(),
+    readTopics(),
   ]);
   const pathById = new Map(data.folders.map((folder) => [folder.id, folder.path]));
   return BackupSchema.parse({
@@ -109,6 +114,7 @@ export async function exportBackup(now = Date.now()): Promise<BookmarkBackup> {
     rules,
     tags,
     metadata,
+    topics,
   });
 }
 
@@ -141,7 +147,8 @@ function sameTargets(before: BookmarkBackup, after: BookmarkBackup): boolean {
         (row, i) => row.bookmarkId === after[key][i]?.bookmarkId && row.url === after[key][i]?.url,
       ),
     ) &&
-    before.notes.every((row, i) => row.paused === after.notes[i]?.paused)
+    before.notes.every((row, i) => row.paused === after.notes[i]?.paused) &&
+    JSON.stringify(before.topics) === JSON.stringify(after.topics)
   );
 }
 
@@ -160,6 +167,7 @@ export async function importBackup(
       rules: remapped.rules,
       tags: remapped.tags,
       metadata: remapped.metadata,
+      topics: remapped.topics,
     });
     return remapped;
   });

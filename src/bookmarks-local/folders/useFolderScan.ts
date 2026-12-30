@@ -6,11 +6,13 @@ import type { LibraryData } from "../library-data";
 export function useFolderScan<Result>(
   snapshot: LibraryData,
   analyze: (data: LibraryData, checkpoint: () => Promise<void>) => Promise<Result>,
+  enabled = true,
 ) {
   const [result, setResult] = useState<{ snapshot: LibraryData; rows: Result | "failed" } | null>(
     null,
   );
   useEffect(() => {
+    if (!enabled) return;
     let active = true;
     let lastYield = performance.now();
     setResult(null);
@@ -35,7 +37,7 @@ export function useFolderScan<Result>(
       active = false;
       clearTimeout(timer);
     };
-  }, [snapshot, analyze]);
+  }, [snapshot, analyze, enabled]);
   // Never render an earlier scan against a newer set of native IDs.
   return result?.snapshot === snapshot ? result.rows : null;
 }

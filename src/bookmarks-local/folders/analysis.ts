@@ -1,6 +1,7 @@
+import { topicKey, type Topic } from "../../lib/bookmarks/topic-catalog";
 import { brandExpansions } from "./brand-folders";
 import { suggestionsForContext } from "./context-suggestions";
-import { apiReference, proposedName, recognize } from "./naming";
+import { apiReference, proposedName, recognize, isPlaceholder } from "./naming";
 import type { Vocabulary } from "./vocabulary";
 import type { ManagerData, ManagerFolder } from "../../lib/bookmarks/manager";
 import { BOOKMARK_LIMITS } from "../../shared/bookmark-settings";
@@ -9,11 +10,12 @@ import { collectPatterns } from "./patterns";
 import { editable, siblingKey } from "./refactor-plan";
 import { suggestParents, type Signal } from "./structure";
 
-type Library = ManagerData & { contexts: ReadonlyMap<string, string> };
+type Library = ManagerData & { topics?: readonly Topic[]; contexts: ReadonlyMap<string, string> };
 export interface Recommendation {
   id: string;
   pages: number;
   subject?: string;
+  personal?: true;
   support?: number;
   name?: string;
   parentId?: string;
@@ -79,10 +81,23 @@ export async function analyzeLibrary(
   const branches = new Set(data.folders.map((f) => f.parentId));
   const products = new Map<string, Vocabulary>();
   const signals = new Map<string, Signal>();
+  const catalog = new Map(data.topics?.map((t) => [t.name, t]));
   for (const [id, p] of patterns) {
     const f = byId.get(id)!;
     const product = recognize(f, byId.get(f.parentId)?.name ?? "", p);
     if (product) products.set(id, product);
+    const custom = p.personal && catalog.get(p.personal.label);
+    if (
+      custom &&
+      !branches.has(id) &&
+      (isPlaceholder(f) ||
+        [custom.name, ...custom.aliases].some((name) => topicKey(name) === topicKey(f.name)))
+    ) {
+      const parent = custom.parent && catalog.get(custom.parent);
+      const personalParents = new Set(parent ? [parent.name, ...parent.aliases].map(topicKey) : []);
+      signals.set(id, { personalParents, pages: p.pages });
+      continue;
+    }
     const topic = p.topic ?? p.word;
     const reference = product?.reference || apiReference(f.name, p);
     if (topic || p.category || reference)
@@ -135,7 +150,11 @@ export async function analyzeLibrary(
     if (branch) row.branch = true;
     if (parentId) row.parentId = parentId;
     const evidence = p?.topic ?? p?.word ?? p?.category ?? p?.terms[0];
-    if (product) {
+    if (p?.personal && !branch && !receiving.has(f.id)) {
+      row.personal = true;
+      row.subject = p.personal.label;
+      row.support = p.personal.count;
+    } else if (product) {
       row.subject = product.label;
       row.support = product.support;
     } else if (evidence) {
@@ -161,7 +180,9 @@ export async function analyzeLibrary(
 export function initiallySkipped(rows: readonly Recommendation[]) {
   const skipped = new Set<string>();
   for (const row of rows) {
-    if (row.pages !== 1) continue;
+    // Personal labels might contain private information. Keep every field
+    // sourced from them optional until the user explicitly selects it.
+    if (row.pages !== 1 && !row.personal) continue;
     for (const field of fields)
       if (row[field] !== undefined) skipped.add(selectionKey(row.id, field));
   }

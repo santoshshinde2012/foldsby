@@ -5,6 +5,7 @@ export const BOOKMARK_DATA_KEYS = {
   rules: "bookmarks.rules",
   tags: "bookmarks.tags",
   metadata: "bookmarks.pageMetadata",
+  topics: "bookmarks.topics",
 } as const;
 
 export const IDB_COLLECTION_KEYS = new Set<string>([
@@ -20,4 +21,5 @@ export const COLLECTION_LOCKS = {
   rules: "foldsby-bookmarks-store",
   tags: "foldsby-bookmark-tags",
   metadata: "foldsby-page-metadata",
+  topics: "foldsby-topics",
 } as const satisfies Record<keyof typeof BOOKMARK_DATA_KEYS, string>;

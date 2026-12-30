@@ -1214,5 +1214,106 @@
   },
   "bookmarks_backup_restore_error": {
     "message": "Restore failed. Check your local data before trying again."
+  },
+  "topics_title": {
+    "message": "My topics"
+  },
+  "topics_help": {
+    "message": "Use a topic or alias in bookmark tags or folder search context. Search a broader topic to find its subtopics too."
+  },
+  "topics_add": {
+    "message": "New topic"
+  },
+  "topics_name": {
+    "message": "Topic name"
+  },
+  "topics_aliases": {
+    "message": "Aliases (comma separated)"
+  },
+  "topics_parent": {
+    "message": "Broader topic"
+  },
+  "topics_root": {
+    "message": "No broader topic"
+  },
+  "topics_invalid": {
+    "message": "Use unique names and aliases of up to 40 characters each. Start with a letter or number. Each topic can have up to 12 aliases."
+  },
+  "topics_failed": {
+    "message": "Couldn’t save topics. Reopen the editor and try again."
+  },
+  "topics_delete": {
+    "message": "Existing tags and folder keywords stay as text. Subtopics move up one level."
+  },
+  "topics_limit": {
+    "message": "You can create up to 128 topics."
+  },
+  "topics_rename": {
+    "message": "Keep the previous name as an alias to include existing tags and keywords in searches."
+  },
+  "organize_library": {
+    "message": "Organize your library"
+  },
+  "organize_help": {
+    "message": "Preview folder changes and define your own search topics."
+  },
+  "organize_names": {
+    "message": "Review folder names"
+  },
+  "organize_groups": {
+    "message": "Group folders"
+  },
+  "topics_coverage": {
+    "message": "$matched$ of $total$ bookmarks match your topics",
+    "placeholders": {
+      "matched": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "topics_add_to_context": {
+    "message": "Add a topic"
+  },
+  "topics_matched": {
+    "message": "Matching topics"
+  },
+  "topics_link": {
+    "message": "Bookmark context"
+  },
+  "topics_tags_help": {
+    "message": "Add tags separated by commas, or choose a topic."
+  },
+  "topics_backup": {
+    "message": "This backup will also replace your topics."
+  },
+  "topics_inferred": {
+    "message": "Suggested keywords"
+  },
+  "topics_description": {
+    "message": "Saved page details"
+  },
+  "topics_tags_invalid": {
+    "message": "Use up to 12 tags of 40 characters each. Start each with a letter or number."
+  },
+  "topics_suggest": {
+    "message": "Suggest topics"
+  },
+  "topics_suggestions": {
+    "message": "Suggested topics"
+  },
+  "topics_filter": {
+    "message": "Filter topics and aliases"
+  },
+  "topics_filter_empty": {
+    "message": "No matching topics. Try another word."
+  },
+  "topics_suggest_help": {
+    "message": "Foldsby found these topics on this device. Choosing a topic includes its parents. Counts include subtopics."
+  },
+  "topics_save_help": {
+    "message": "Only the selected topics and their aliases will be added. Your existing topics and Chrome bookmarks stay unchanged."
   }
 }

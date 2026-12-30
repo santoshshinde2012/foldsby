@@ -69,8 +69,15 @@ it.each([
   ],
   ["competing rules", { rules: [rule, { ...rule, folderName: "Elsewhere" }] }],
   ["empty filing destination", { rules: [{ ...rule, folderName: " " }] }],
+  ["orphan topic", { topics: [{ name: "Trips", aliases: [], parent: "Missing" }] }],
+  ["ambiguous alias", { topics: [{ name: "Trips", aliases: ["TRIPS"] }] }],
 ] as const)("rejects %s before remapping", (_name, rows) => {
   expect(() => parseBackup({ ...valid, ...rows })).toThrow();
+});
+
+it("distinguishes a legacy backup from an explicitly empty topic catalog", () => {
+  expect(parseBackup(valid).topics).toBeUndefined();
+  expect(parseBackup({ ...valid, topics: [] }).topics).toEqual([]);
 });
 
 it("can restore existing bulk tags for Chrome bookmarks and normalizes tag spelling", () => {

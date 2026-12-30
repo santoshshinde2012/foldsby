@@ -17,6 +17,7 @@ import { unopenableReason, QUERY_LIMITS } from "../lib/bookmarks/search";
 import type { FilingRecommendation } from "./assistant";
 import { BookmarkLink, type ReviewTarget } from "./BookmarkDialog";
 import type { LibraryData } from "./library-data";
+import { topicKey } from "../lib/bookmarks/topic-catalog";
 import { canFileIn } from "./moves";
 
 export interface ResultGroup {
@@ -163,6 +164,10 @@ export function Results({
                   ...(proposal ? { proposed: proposal.destination } : {}),
                 });
               const focused = focusedId === bookmark.id;
+              const tags = new Set(bookmark.tags?.map(topicKey));
+              const topics = (bookmark.topicNames ?? bookmark.suggestedKeywords ?? []).filter(
+                (name) => !tags.has(topicKey(name)),
+              );
               return (
                 <article
                   key={bookmark.id}
@@ -224,10 +229,24 @@ export function Results({
                           {bookmark.note}
                         </p>
                       )}
-                      {bookmark.tags && bookmark.tags.length > 0 && (
+                      {(!!bookmark.tags?.length || topics.length > 0) && (
                         <p className="mt-1 flex flex-wrap gap-1 text-caption text-muted">
-                          {bookmark.tags.map((item) => (
-                            <span key={item} className="rounded-md bg-chip px-1.5 py-0.5 text-ink">
+                          {topics.slice(0, 3).map((name) => (
+                            <span
+                              dir="auto"
+                              key={"topic-" + name}
+                              title={t(bookmark.topicNames ? "topics_matched" : "topics_inferred")}
+                              className={`min-w-0 max-w-full truncate rounded-md px-1.5 py-0.5 ${bookmark.topicNames ? "bg-accent-soft text-accent-text" : "bg-raised text-muted"}`}
+                            >
+                              {name}
+                            </span>
+                          ))}
+                          {bookmark.tags?.map((item) => (
+                            <span
+                              dir="auto"
+                              key={"tag-" + item}
+                              className="max-w-full truncate rounded-md bg-chip px-1.5 py-0.5 text-ink"
+                            >
                               {item}
                             </span>
                           ))}
@@ -263,17 +282,29 @@ export function Results({
                         </IconButton>
                       )}
                       {supportsNote(bookmark.url) && (
-                        <IconButton
+                        <Button
                           size="sm"
-                          aria-label={t("bookmarks_tags")}
-                          title={t("bookmarks_tags")}
+                          variant="ghost"
+                          aria-haspopup="dialog"
+                          aria-label={t("topics_link") + " · " + t("bookmarks_tags")}
+                          title={t("topics_link")}
+                          className="!px-1.5"
+                          leadingIcon={
+                            <Icon
+                              name="sparkles"
+                              className={
+                                bookmark.tags?.length || bookmark.topicNames?.length
+                                  ? "text-link"
+                                  : ""
+                              }
+                            />
+                          }
                           onClick={() => onReview({ bookmark, kind: "tags" })}
                         >
-                          <Icon
-                            name="sparkles"
-                            className={bookmark.tags?.length ? "text-link" : ""}
-                          />
-                        </IconButton>
+                          <span className="hidden max-w-40 truncate xl:inline">
+                            {t("topics_link")}
+                          </span>
+                        </Button>
                       )}
                       {editable && !proposal && (
                         <IconButton

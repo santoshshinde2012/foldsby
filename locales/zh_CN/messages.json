@@ -1190,5 +1190,106 @@
   },
   "bookmarks_backup_restore_error": {
     "message": "恢复失败。请先检查本地数据，然后重试。"
+  },
+  "topics_title": {
+    "message": "我的主题"
+  },
+  "topics_help": {
+    "message": "将主题名称或别名添加到书签标签或文件夹的搜索关键词中。搜索上级主题时，也能找到它的子主题。"
+  },
+  "topics_add": {
+    "message": "新建主题"
+  },
+  "topics_name": {
+    "message": "主题名称"
+  },
+  "topics_aliases": {
+    "message": "别名（用逗号分隔）"
+  },
+  "topics_parent": {
+    "message": "上级主题"
+  },
+  "topics_root": {
+    "message": "无上级主题"
+  },
+  "topics_invalid": {
+    "message": "名称和别名不能重复，每个最多 40 个字符，且须以文字或数字开头。每个主题最多可有 12 个别名。"
+  },
+  "topics_failed": {
+    "message": "无法保存主题。请重新打开编辑器并重试。"
+  },
+  "topics_delete": {
+    "message": "现有标签和文件夹关键词将作为文本保留。子主题将上移一级。"
+  },
+  "topics_limit": {
+    "message": "最多可创建 128 个主题。"
+  },
+  "topics_rename": {
+    "message": "保留原名称作为别名，以便搜索时也能找到现有标签和关键词。"
+  },
+  "organize_library": {
+    "message": "整理书签库"
+  },
+  "organize_help": {
+    "message": "预览文件夹更改，并自定义搜索主题。"
+  },
+  "organize_names": {
+    "message": "检查文件夹名称"
+  },
+  "organize_groups": {
+    "message": "为文件夹分组"
+  },
+  "topics_coverage": {
+    "message": "$total$ 个书签中有 $matched$ 个与您的主题匹配",
+    "placeholders": {
+      "matched": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "topics_add_to_context": {
+    "message": "添加主题"
+  },
+  "topics_matched": {
+    "message": "匹配的主题"
+  },
+  "topics_link": {
+    "message": "书签上下文"
+  },
+  "topics_tags_help": {
+    "message": "用逗号分隔多个标签，或选择一个主题。"
+  },
+  "topics_backup": {
+    "message": "恢复此备份也会替换您的主题。"
+  },
+  "topics_inferred": {
+    "message": "建议的关键词"
+  },
+  "topics_description": {
+    "message": "已保存的网页详情"
+  },
+  "topics_tags_invalid": {
+    "message": "最多可添加 12 个标签，每个不超过 40 个字符。请以字母、汉字或数字开头。"
+  },
+  "topics_suggest": {
+    "message": "推荐主题"
+  },
+  "topics_suggestions": {
+    "message": "推荐的主题"
+  },
+  "topics_filter": {
+    "message": "筛选主题和别名"
+  },
+  "topics_filter_empty": {
+    "message": "没有匹配的主题。请尝试其他词语。"
+  },
+  "topics_suggest_help": {
+    "message": "Foldsby 在此设备上识别了这些主题。选择主题时会同时选中其上级主题。计数包含子主题。"
+  },
+  "topics_save_help": {
+    "message": "仅添加所选主题及其别名。现有主题和 Chrome 书签将保持不变。"
   }
 }

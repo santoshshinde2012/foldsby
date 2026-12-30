@@ -1214,5 +1214,106 @@
   },
   "bookmarks_backup_restore_error": {
     "message": "Wiederherstellung fehlgeschlagen. Prüfe vor einem neuen Versuch deine lokalen Daten."
+  },
+  "topics_title": {
+    "message": "Meine Themen"
+  },
+  "topics_help": {
+    "message": "Verwenden Sie ein Thema oder einen Alias in den Schlagwörtern eines Lesezeichens oder im Suchkontext eines Ordners. Die Suche nach einem übergeordneten Thema findet auch seine Unterthemen."
+  },
+  "topics_add": {
+    "message": "Neues Thema"
+  },
+  "topics_name": {
+    "message": "Themenname"
+  },
+  "topics_aliases": {
+    "message": "Aliasse (durch Kommas getrennt)"
+  },
+  "topics_parent": {
+    "message": "Übergeordnetes Thema"
+  },
+  "topics_root": {
+    "message": "Kein übergeordnetes Thema"
+  },
+  "topics_invalid": {
+    "message": "Verwenden Sie eindeutige Namen und Aliasse mit je bis zu 40 Zeichen. Beginnen Sie mit einem Buchstaben oder einer Zahl. Pro Thema sind bis zu 12 Aliasse möglich."
+  },
+  "topics_failed": {
+    "message": "Themen konnten nicht gespeichert werden. Öffnen Sie den Editor erneut und versuchen Sie es noch einmal."
+  },
+  "topics_delete": {
+    "message": "Schlagwörter und Suchbegriffe in Ordnern bleiben als Text erhalten. Unterthemen rücken eine Ebene nach oben."
+  },
+  "topics_limit": {
+    "message": "Sie können bis zu 128 Themen erstellen."
+  },
+  "topics_rename": {
+    "message": "Bisherigen Namen als Alias behalten, damit die Suche vorhandene Schlagwörter und Suchbegriffe berücksichtigt."
+  },
+  "organize_library": {
+    "message": "Bibliothek organisieren"
+  },
+  "organize_help": {
+    "message": "Prüfen Sie die vorgeschlagenen Ordneränderungen und legen Sie eigene Suchthemen fest."
+  },
+  "organize_names": {
+    "message": "Ordnernamen prüfen"
+  },
+  "organize_groups": {
+    "message": "Ordner gruppieren"
+  },
+  "topics_coverage": {
+    "message": "$matched$ von $total$ Lesezeichen passen zu Ihren Themen",
+    "placeholders": {
+      "matched": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "topics_add_to_context": {
+    "message": "Thema hinzufügen"
+  },
+  "topics_matched": {
+    "message": "Passende Themen"
+  },
+  "topics_link": {
+    "message": "Lesezeichenkontext"
+  },
+  "topics_tags_help": {
+    "message": "Geben Sie Schlagwörter durch Kommas getrennt ein oder wählen Sie ein Thema."
+  },
+  "topics_backup": {
+    "message": "Diese Sicherung ersetzt auch Ihre Themen."
+  },
+  "topics_inferred": {
+    "message": "Vorgeschlagene Suchbegriffe"
+  },
+  "topics_description": {
+    "message": "Details zur gespeicherten Seite"
+  },
+  "topics_tags_invalid": {
+    "message": "Bis zu 12 Tags mit je 40 Zeichen. Beginne mit einem Buchstaben oder einer Ziffer."
+  },
+  "topics_suggest": {
+    "message": "Themen vorschlagen"
+  },
+  "topics_suggestions": {
+    "message": "Vorgeschlagene Themen"
+  },
+  "topics_filter": {
+    "message": "Themen und Aliasse filtern"
+  },
+  "topics_filter_empty": {
+    "message": "Keine passenden Themen. Versuche ein anderes Wort."
+  },
+  "topics_suggest_help": {
+    "message": "Foldsby hat diese Themen auf diesem Gerät ermittelt. Übergeordnete Themen werden mit ausgewählt. Die Zahlen schließen Unterthemen ein."
+  },
+  "topics_save_help": {
+    "message": "Nur die ausgewählten Themen und ihre Aliasse werden hinzugefügt. Deine bisherigen Themen und Chrome-Lesezeichen bleiben unverändert."
   }
 }
