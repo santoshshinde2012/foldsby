@@ -150,7 +150,7 @@
     "message": "Foldsby"
   },
   "bookmarks_local_description": {
-    "message": "Find bookmarks and get folder suggestions as you save. Foldsby learns your choices locally and works offline."
+    "message": "Organize bookmarks with folder suggestions. Search by topic from Chrome’s address bar. Foldsby works offline without an account."
   },
   "bookmarks_local_empty": {
     "message": "Press Ctrl/⌘+D on a page to save your first bookmark."

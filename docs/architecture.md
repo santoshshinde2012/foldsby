@@ -547,7 +547,7 @@ request, including `? system design`, and an unmatched search use the
 same transient delivery path as a right-click search. If Chrome declines
 to open the panel, the normal library entry remains available.
 
-In the development build after 1.2.0, the `contextMenus` permission adds
+In Foldsby 1.3.0, the `contextMenus` permission adds
 **Search bookmarks with Foldsby** for selected text. After consent, using
 this command opens the Chrome side panel in the originating window.
 The [selection handler](../src/bookmarks-local/selection-search.ts)

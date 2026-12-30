@@ -1,23 +1,25 @@
-Organizza i preferiti di Chrome e ritrova le pagine che hai salvato.
+Rinomina “Nuova cartella” in “System Design” e ritrova la guida che hai salvato anche se ne hai dimenticato il titolo. Con Foldsby puoi organizzare i preferiti di Chrome e cercarli offline.
 
-Premi Ctrl+D o ⌘D, come sempre. Sui siti compatibili a cui hai consentito l’accesso, Foldsby ti suggerisce una cartella direttamente nella pagina solo quando è chiaramente la più adatta. Ti spiega anche perché, ad esempio se ci hai già salvato altre pagine dello stesso sito.
+Metti in ordine i tuoi preferiti
 
-Puoi spostare il preferito nella cartella suggerita, lasciarlo dov’è o scegliere un’altra cartella disponibile. Foldsby impara dalle tue correzioni su questo dispositivo. Durante la stessa sessione di navigazione puoi annullare l’ultimo spostamento effettuato con l’estensione.
+• Scegli “Controlla i nomi delle cartelle” per vedere i nomi, gli spostamenti e le parole chiave suggeriti. Confronta i percorsi attuali con quelli proposti e applica solo le modifiche che desideri.
+• Usa “Raggruppa cartelle” per riunire cartelle affini in una cartella comune. Prima di fare pulizia, controlla le cartelle simili o vuote e i preferiti duplicati.
+• Per mantenere la struttura attuale, aggiungi parole chiave. Ti aiuteranno a trovare anche le pagine nelle sottocartelle.
 
-Al primo avvio Foldsby ti chiede il consenso per usare i dati dei preferiti. Puoi rinominare e spostare le cartelle e aggiungere parole chiave locali valide anche per le sottocartelle.
+Cerca direttamente in Chrome
 
-Nelle impostazioni, Foldsby analizza i preferiti offline e suggerisce nomi per le cartelle, spostamenti e parole chiave. Scegli quali modifiche applicare.
+• Digita fb nella barra degli indirizzi e premi Tab. Quando appare Foldsby, prova a cercare “System Design” o “Design Patterns”. Premi Invio per aprire il primo risultato.
+• Per confrontare i risultati senza lasciare la pagina, digita “? system design” in modalità Foldsby e premi Invio.
+• Seleziona del testo su una pagina, fai clic con il pulsante destro e scegli “Cerca nei preferiti con Foldsby”. I risultati appaiono nel pannello laterale.
 
-Seleziona «Esamina le proposte di pulizia» per individuare le cartelle simili o vuote. In «Cartelle di Chrome», un’anteprima guidata mostra come riunire in una nuova cartella quelle di argomento affine che contengono un solo preferito ciascuna. Confronta i percorsi attuali con quelli proposti prima di confermare.
+In “I miei argomenti”, scegli “Suggerisci argomenti” per esaminare nomi, alias e argomenti più generali. Salva quelli che ti interessano. Aggiungi note e tag ai preferiti per ricordare perché hai salvato ogni pagina.
 
-Con le «Raccolte intelligenti» puoi ritrovare le pagine tramite una parola chiave comune senza spostare le cartelle.
+Salva le pagine come sempre con Ctrl+D o ⌘D. Se una cartella è particolarmente adatta, Foldsby ti spiega perché. Puoi spostare il preferito in quella cartella, sceglierne un’altra o lasciarlo dov’è. Foldsby impara dalle tue scelte su questo dispositivo.
 
-Cerca per titolo, nota, sito, cartella o URL. Esamina i possibili duplicati e confronta i link prima di eliminarli.
+Dati e autorizzazioni
 
-Usa il riquadro laterale oppure digita fb nella barra degli indirizzi e premi Tab. La ricerca tiene conto anche delle tue etichette.
+Foldsby chiede il tuo consenso prima di leggere i preferiti. Puoi organizzarli e cercarli senza account e senza concedere l’accesso ai siti. Foldsby usa il testo selezionato solo quando scegli il comando di ricerca e non conserva la cronologia delle ricerche.
 
-Per mostrare il suggerimento sulla pagina giusta, Foldsby confronta l’indirizzo della scheda attiva con quello del nuovo preferito. Nelle impostazioni puoi concedere o revocare l’accesso ai siti. Se lo consenti e attivi l’opzione, Foldsby salva le descrizioni e le parole chiave fornite dalle pagine per aiutarti nella ricerca. Puoi cercare nella raccolta anche senza dare accesso ai siti.
+L’accesso facoltativo ai siti permette di mostrare suggerimenti sulla pagina. Per salvare la descrizione e le parole chiave fornite dalla pagina devi attivare un’opzione separata. Puoi revocare l’accesso nelle impostazioni.
 
-Foldsby cifra le tue note e le etichette su questo dispositivo. I backup esportati sono file JSON non cifrati e possono contenere URL e note private. Conservali in un luogo sicuro.
-
-Foldsby funziona in locale, anche offline, senza bisogno di un account. In base alle tue impostazioni, Chrome può sincronizzare i preferiti tra i tuoi dispositivi indipendentemente da Foldsby.
+Foldsby cifra note, tag, argomenti, parole chiave delle cartelle, descrizioni salvate e preferenze di archiviazione nel tuo profilo del browser. I backup esportati in formato JSON non sono cifrati. Conservali al sicuro. Chrome può sincronizzare i preferiti e le modifiche approvate. Quando apri un risultato, visiti il sito salvato.

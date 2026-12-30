@@ -1,20 +1,19 @@
 # Foldsby privacy policy
 
-**Updated December 30, 2026** · Foldsby for Chrome
+**Updated December 30, 2026** · Foldsby for Chrome 1.3.0
 
-Personal topics and search from selected text are features of the development
-build after 1.2.0. The original 1.2.0 package supports address-bar search and
-does not request the `contextMenus` permission.
+Foldsby helps you organize and find the bookmarks in your Chrome profile.
+It analyzes your library and answers searches on your device. Foldsby never
+sends your bookmarks, notes, tags, topics, keywords, page descriptions,
+search queries, selected text or filing choices
+to the developer or a third party for processing or storage. It has no
+account system, analytics, advertising or remote model. Foldsby bundles its code,
+fonts, icons and built-in topic vocabulary with the extension.
 
-Foldsby helps you find and organize your Chrome bookmarks. It processes your
-data in your browser. Foldsby does not transmit bookmarks, notes, folder
-keywords, personal topics, search queries or browsing activity to the developer or a third
-party for processing or storage. It has no account system, analytics,
-advertising or remote model.
-
-Foldsby bundles its fonts and icons. The temporary suggestion card registers
-its own font faces while open and removes them on dismissal. It never
-requests a font from the saved site or a third-party service.
+You can review folder suggestions without changing Chrome. If you approve
+edits, Chrome may sync them to other devices. If you open a saved site,
+Chrome visits it. Your private Foldsby data stays in this profile unless
+you choose to export a backup.
 
 ## Your choice at setup
 
@@ -25,25 +24,26 @@ read your bookmark library, suggest folders and learn from your choices.
 tree, generate suggestions or learn filing preferences. You can return through
 the toolbar icon.
 
-## What Foldsby accesses and why
+## Organizing existing bookmarks
 
-- **Bookmarks and folders.** The `bookmarks` permission lets Foldsby read the
-  tree and listen for changes. It uses titles, full URLs, folder paths, IDs,
-  positions, save dates, sync status and editing restrictions to search, suggest
-  folders, find related pages and identify duplicates. Foldsby asks before
-  moving, renaming or deleting bookmarks or creating, renaming, moving or
-  removing folders.
+The `bookmarks` permission lets Foldsby read the bookmark tree and listen
+for changes. It uses titles, full URLs, folder paths, IDs, positions, save
+dates, sync status and editing restrictions to search, suggest folders,
+find related pages and identify duplicates. Foldsby changes bookmarks or
+folders only when you choose to make an edit, apply changes or undo them.
+You can close a preview without applying anything.
+
 - **Folder suggestions.** When you open **Review folder names** or Settings, Foldsby checks
   the bookmark library on this device for recurring topics, title words and
   hostnames. It uses URLs to avoid counting common tracking copies twice.
   If you define topics, matching tags, titles and sites can support a proposed
   folder name or parent. These proposals start unchecked. Foldsby excludes
   private notes, page descriptions and URL paths from personal naming evidence.
-  It never opens saved links for analysis or saves an analysis history. You choose which names, moves and
-  keywords to apply. Chrome may sync approved folder edits independently.
+  It never opens saved links for analysis or saves an analysis history.
+  You choose which names, moves and keywords to apply.
 - **Folder cleanup.** When you choose **Group folders** or **Review cleanup**, Foldsby checks
-  the Settings snapshot for similar folders, empty folders and folders with
-  one bookmark. To suggest a destination, it compares title words, hostnames,
+  a local snapshot of your library for similar folders, empty folders and
+  folders with one bookmark. To suggest a destination, it compares title words, hostnames,
   filtered URL paths, folder names, saved keywords and recurring terms in
   nearby bookmarks. Query strings and fragments are excluded from topic
   matching. Learned destinations are protected. Folders with keywords can
@@ -69,28 +69,35 @@ the toolbar icon.
   in Chrome. Chrome may sync these edits. In **Suggested topics** and **Smart
   collections**, Foldsby saves only the folder keywords you approve in
   this browser profile. These keyword edits leave the Chrome tree intact.
-- **Search, notes and keywords.** Foldsby matches queries against bookmarks,
-  notes, tags, folder keywords and saved page descriptions. Keywords help
-  find bookmarks in a folder and its subfolders. Foldsby does not keep a
-  search history.
+
+## Searching your library
+
+Foldsby matches queries against bookmarks, notes, tags, folder keywords and
+saved page descriptions. Folder keywords apply to bookmarks in that folder
+and its subfolders. Foldsby keeps no search history.
+
 - **Address bar.** Type `fb` and press **Tab** to activate Foldsby before
   typing a query. Foldsby matches the query locally. To open a result safely,
   it temporarily holds the query and displayed destinations in memory for
   the active search and up to 750 milliseconds after cancellation. If you pause
   on a review row, Foldsby can keep the window number alone for up to 15
   seconds after cancellation. Chrome supplies the text again when you press
-  Enter. The panel receives a query for review or correction when you ask to see all
-  matches or press Enter on a failed search. Foldsby stores no search
-  history. Chrome handles ordinary address-bar input and its own history
-  according to your browser settings.
+  Enter. You can send a query to the side panel by choosing the review
+  option, typing a query such as `? system design` in Foldsby mode or
+  pressing Enter on a search with no matches. Chrome handles ordinary
+  address-bar input and its own history according to your browser settings.
 - **Selected text.** After setup, highlight words on a page and choose
   **Search bookmarks with Foldsby** from Chrome’s right-click menu.
   The `contextMenus` permission lets Chrome pass the selection to Foldsby
   when you choose this command. Selected text can contain private information.
-  Foldsby briefly holds the query in memory to deliver it to the side panel
-  in the same window. It stays in the panel while you search. Foldsby does
-  not put it in a URL, save it to disk or send it to a search service.
-  This action works without site access.
+  This action works without site access or clipboard access.
+- **Side panel.** The `sidePanel` permission lets Foldsby open its library
+  beside your current page. For a selection or address-bar search sent to
+  the panel, the worker prepares a query of up to 200 characters and keeps
+  it in memory for delivery to the same window. It discards the pending
+  copy after delivery or after a 15-second timeout. The query stays visible
+  in the panel while you search. Foldsby does not put it in a URL,
+  save it to disk or send it to a search service.
 - **Personal topics.** In **My topics**, you can enter names, aliases and
   broader topics. Foldsby matches these against titles, sites, URL path
   segments, tags, notes, optional saved descriptions, folder names and
@@ -105,12 +112,15 @@ the toolbar icon.
   terms. They do not open the destination or add the address, port,
   path or original title to the generated keywords.
   Computed matches stay in memory.
-  **Suggest topics** builds a local preview from eligible web links,
+- **Suggest topics** builds a local preview from eligible web links,
   folder names, tags and a bundled vocabulary. Notes, saved descriptions
   and inherited keywords can contribute to preview counts but never supply
   new topic names. Only **Save changes** stores the selected additions.
   Saving a topic by itself leaves the Chrome tree unchanged. If you approve
   a topic as a Chrome folder name, Chrome may sync that name.
+
+## When you save a bookmark
+
 - **Folder choices.** Foldsby learns from approved moves and choices such as
   **Keep here** in an eligible folder. Keeping a bookmark, or moving it to a
   folder other than the one suggested, records that the suggested folder was
@@ -128,19 +138,24 @@ the toolbar icon.
 
 After you agree, a background worker can respond to new saves even when the
 library is closed. Both suggestion switches are on by default. You can grant
-optional HTTP and HTTPS access in **Settings → Preferences** using **Allow
-site access** or when enabling a feature that needs it. The in-page card
-needs site access. Saving page descriptions also needs its own separate
+optional access to HTTP and HTTPS sites in **Settings → Preferences**
+using **Allow site access** or when enabling a feature that needs it.
+Access covers these sites because you can bookmark pages on many domains.
+The in-page card needs site access. Saving page descriptions also needs its own separate
 opt-in. The toolbar, library, side panel, address-bar search and selected
 text search work without that access.
 
 For an in-page suggestion, Foldsby compares the active tab’s full address
 with the newly saved URL. It checks the tab, frame and document identifiers,
-page visibility and interactions with the card. An isolated script displays
-the card in the matching page’s top frame. The card displays the bookmark
-title, folder paths and a reason, which can include a matching keyword. A
-site may detect the card and observe interactions with it. Foldsby does not
-record your general clicks, keystrokes or scrolling on websites. Its page
+page visibility and interactions with the card. The `scripting` permission
+lets Foldsby run packaged code in an isolated environment in the matching
+page’s top frame. This code runs only for the card or optional metadata
+capture. Both checks skip incognito tabs.
+
+The card displays the bookmark title, folder paths and a reason, which
+can include a matching keyword. A site may detect the card and observe
+interactions with it. Foldsby does not record your general clicks,
+keystrokes or scrolling on websites. Its page
 scripts do not read article text or website form entries. Foldsby does not
 read Chrome’s browsing history or send your notes, keyword lists, filing
 rules or Undo records to the site.
@@ -154,6 +169,7 @@ in-page cards and new captures. These controls leave saved data intact.
 ## What stays on your device
 
 Foldsby uses Chrome’s `storage` permission for local and session data.
+It does not use `chrome.storage.sync`.
 
 - **Notes** include the bookmark ID and original URL. Notes can be up to 1,200
   characters each. A note can remain after its bookmark is deleted or its
@@ -177,8 +193,8 @@ Foldsby uses Chrome’s `storage` permission for local and session data.
   name. They include usage counts and timestamps. Foldsby retains up to 300
   rules and can update or replace them as you make choices.
 
-Foldsby encrypts notes, tags, topics, page descriptions, folder keywords and filing
-rules with AES-256-GCM. It stores a non-extractable key in the extension’s
+Foldsby encrypts notes, tags, topics, page descriptions, folder keywords
+and filing rules with AES-256-GCM. It stores a non-extractable key in the extension’s
 local IndexedDB database. Topics, folder keywords and filing rules are stored
 as encrypted values in Chrome’s local extension storage. Notes, tags and page descriptions are kept as
 encrypted IndexedDB records. Older `chrome.storage.local` collections migrate
@@ -186,18 +202,19 @@ on their first successful read. If migration fails, the original data remains
 in place. Someone who can use your Chrome profile may still be able to view
 your data through Foldsby.
 
-Foldsby also stores your agreement, settings, theme, last export date
-and a revision marker for changes to private data on this device.
+Foldsby also stores your agreement, settings, last export date and a
+revision marker for changes to private data on this device. Your theme
+preference is kept in the extension’s local browser storage.
 These values and Chrome’s native bookmarks are outside Foldsby’s encryption.
 Local records have no scheduled expiry. Removing Foldsby clears its extension
 data, including the key. Changes to Chrome’s bookmarks and folders remain.
 
-## Backup files
+## Exporting and replacing your data
 
-**Export backup** downloads an unencrypted JSON file containing these six
-collections. Anyone with the file can read its contents, including private
-URLs and notes. Store it securely. Uninstalling Foldsby leaves downloaded
-files in place.
+**Export backup** downloads an unencrypted JSON file containing your notes,
+tags, topics, page descriptions, folder keywords and filing rules. Anyone
+with the file can read its contents, including private URLs and notes.
+Store it securely. Uninstalling Foldsby leaves downloaded files in place.
 
 **Replace local data** replaces the included collections after confirmation.
 Older backups without topics preserve your existing topics. A backup containing

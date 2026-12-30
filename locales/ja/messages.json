@@ -142,7 +142,7 @@
     "message": "Foldsby"
   },
   "bookmarks_local_description": {
-    "message": "ブックマークを検索し、保存時におすすめのフォルダを確認できます。Foldsby は選んだフォルダをこのデバイス上で学習し、オフラインでも動作します。"
+    "message": "Foldsby が提案するフォルダでブックマークを整理。Chrome のアドレスバーからトピックで検索できます。オフラインで動作し、アカウントは不要です。"
   },
   "bookmarks_local_empty": {
     "message": "ページで Ctrl/⌘+D を押して最初のブックマークを保存します。"

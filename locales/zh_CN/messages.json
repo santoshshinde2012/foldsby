@@ -142,7 +142,7 @@
     "message": "Foldsby"
   },
   "bookmarks_local_description": {
-    "message": "查找书签，保存时获取文件夹建议。Foldsby 会在本机学习您的选择，离线也能使用。"
+    "message": "通过 Foldsby 的文件夹建议整理书签，直接在 Chrome 地址栏按主题搜索。无需账号，离线即可使用。"
   },
   "bookmarks_local_empty": {
     "message": "在网页上按 Ctrl/⌘+D 即可保存首个书签。"

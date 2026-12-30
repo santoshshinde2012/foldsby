@@ -166,7 +166,7 @@
     "message": "Foldsby"
   },
   "bookmarks_local_description": {
-    "message": "Wyszukuj zakładki. Foldsby podpowiada foldery przy zapisie, uczy się lokalnie na podstawie twoich wyborów i działa offline."
+    "message": "Foldsby proponuje foldery na zakładki. Szukaj według tematu na pasku adresu Chrome. Działa offline, bez konta."
   },
   "bookmarks_local_empty": {
     "message": "Naciśnij Ctrl/⌘+D na stronie, aby zapisać pierwszą zakładkę."

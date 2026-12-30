@@ -1,0 +1,21 @@
+Foldsby for Chrome | Organize bookmarks and search from the address bar
+
+Turn “New folder” and “Misc” into System Design and Design Patterns. Review proposed names and keywords, check the new paths in Chrome, then find a guide to load balancing without remembering its title.
+
+To search, type fb in the Chrome address bar, press Tab and wait for Foldsby to appear. Enter a topic to see your saved pages. Choose “Review results in the side panel” to compare matches beside the current page.
+
+The demo uses six sample bookmarks in a disposable Chrome profile. Foldsby analyzes and searches bookmarks locally, without an account or a model download. Chrome may sync approved changes. Opening a saved website can use the network.
+
+00:00 Organize six bookmarks
+00:16 Review folder paths and choose changes
+00:28 Search by topic in Chrome
+00:40 Compare Design Patterns results in the side panel
+
+Project and installation
+https://github.com/santoshshinde2012/foldsby
+
+Privacy
+https://github.com/santoshshinde2012/foldsby/blob/main/docs/privacy.md
+
+Support
+https://github.com/santoshshinde2012/foldsby/issues

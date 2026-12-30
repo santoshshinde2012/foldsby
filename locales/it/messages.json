@@ -158,7 +158,7 @@
     "message": "Foldsby"
   },
   "bookmarks_local_description": {
-    "message": "Cerca preferiti e ottieni suggerimenti di cartelle al salvataggio. Foldsby impara in locale dalle tue scelte e funziona offline."
+    "message": "Foldsby suggerisce cartelle per i preferiti. Cerca per tema nella barra degli indirizzi di Chrome. Offline, senza account."
   },
   "bookmarks_local_empty": {
     "message": "Premi Ctrl/⌘+D su una pagina per salvare il tuo primo preferito."

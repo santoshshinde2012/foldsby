@@ -1,87 +1,90 @@
-# Foldsby · Chrome Web Store review
+# Foldsby 1.3.0 · Chrome Web Store review
 
-This draft covers development after 1.2.0. The manifest still reads 1.2.0.
-The original [1.2.0 package and listing](https://github.com/santoshshinde2012/foldsby/tree/0cd6cd02300cf0710d7d7e058f7ef3e86a49fac1/store)
-used four required APIs. The development build adds `contextMenus` for
-selected text search in Chrome’s side panel. Site access remains optional.
+Open **start.html** in the extracted review kit. The five steps let you check
+the package, switch between 16 listings, play the demo, compare screenshots
+and review privacy answers. No step uploads files or signs declarations.
 
-Use **foldsby-1.2.0-dev.zip** for local testing only. Extract
-**foldsby-1.2.0-dev-store-kit.zip** and open **start.html** offline to
-inspect the draft listing, artwork and privacy answers. Before upload,
-assign a new version, update the translated descriptions and check the
-screenshots against the final build. Rebuild and review both release archives.
+**Upload only `foldsby-1.3.0.zip` after approval.** It contains the extension
+with its manifest at the root. The separate `foldsby-1.3.0-store-kit.zip`
+contains that same ZIP plus the review materials.
 
 ## Listing fields
 
-| Field                 | Prepared value                                                                                                |
-| --------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Name                  | Foldsby · Smart Bookmarks                                                                                     |
-| Summary               | Find bookmarks and get folder suggestions as you save. Foldsby learns your choices locally and works offline. |
-| Package               | Development build · Manifest V3 · Chrome 116 or later                                                         |
-| Suggested category    | Workflow & Planning                                                                                           |
-| Language              | English default, [16 localized descriptions](descriptions/)                                                   |
-| Detailed description  | [English listing](descriptions/en.txt)                                                                        |
-| Release notes         | [Changes since 1.2.0](whats-new.txt)                                                                          |
-| Homepage              | <https://github.com/santoshshinde2012/foldsby>                                                                |
-| Support               | <https://github.com/santoshshinde2012/foldsby/issues>                                                         |
-| Privacy policy        | <https://github.com/santoshshinde2012/foldsby/blob/main/docs/privacy.md>                                      |
-| Proposed distribution | Free, public, all publisher-approved regions, no in-app purchases                                             |
-| Optional fields       | Leave video, analytics ID and verified site blank unless the publisher supplies them                          |
+| Field                | Proposed value                                                                                                                   |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Name                 | Foldsby · Smart Bookmarks                                                                                                        |
+| Summary              | Organize bookmarks with folder suggestions. Search by topic from Chrome’s address bar. Foldsby works offline without an account. |
+| Version              | 1.3.0 · Manifest V3 · Chrome 116+                                                                                                |
+| Category             | Workflow & Planning                                                                                                              |
+| Language             | English default · [16 localized descriptions](descriptions/)                                                                     |
+| Detailed description | [English listing](descriptions/en.txt)                                                                                           |
+| Release notes        | [Changes since 1.2.0](whats-new.txt)                                                                                             |
+| Homepage             | <https://github.com/santoshshinde2012/foldsby>                                                                                   |
+| Support              | <https://github.com/santoshshinde2012/foldsby/issues>                                                                            |
+| Privacy policy       | <https://github.com/santoshshinde2012/foldsby/blob/main/docs/privacy.md>                                                         |
+| Distribution         | Free, public, all publisher-approved regions · No in-app purchases                                                               |
+| Content              | No mature content supplied by the extension                                                                                      |
+| Optional fields      | Leave analytics and verified site blank unless the publisher supplies them.                                                      |
 
-The name and summary come from the extension. The English description
-includes the new search command. The other languages still describe 1.2.0.
-All five English screenshots show the development build in disposable
-Chromium profiles with networking disabled and sample bookmarks.
+Chrome reads the localized name and summary from the package. Review the
+matching description for each language. Check the dashboard preview and
+confirm the publisher, contact details, visibility, country selection and
+content rating.
 
 ## Global screenshots in upload order
 
-| File                                                      | What it demonstrates                                                                 |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| [01 · Save](screenshots/01-save.png)                      | Chrome’s Ctrl+D editor stays open while Foldsby suggests Design Patterns.            |
-| [02 · Folder context](screenshots/02-folder-context.png)  | Edit the System Design folder’s search context.                                      |
-| [03 · Search](screenshots/03-search.png)                  | Search for “system design” and see three matches with highlighted titles and paths.  |
-| [04 · Local analysis](screenshots/04-folder-analysis.png) | Compare predictions on eight held-out bookmarks in a 52-page sample.                 |
-| [05 · Folder review](screenshots/05-folder-review.png)    | Inspect the two original paths and proposed paths under Visual arts before deciding. |
+| File                                                   | What it demonstrates                                                                         |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| [01 · Library](screenshots/01-library.png)             | Review folder names, group folders and explore topics in one library.                        |
+| [02 · Folder names](screenshots/02-folder-names.png)   | Compare the proposed names System Design and Design Patterns with the original folder paths. |
+| [03 · Group folders](screenshots/03-group-folders.png) | Review two folder moves under Visual arts before changing Chrome.                            |
+| [04 · Address bar](screenshots/04-address-bar.png)     | Search for system design in Chrome with fb and Tab.                                          |
+| [05 · Side panel](screenshots/05-side-panel.png)       | Search selected text beside the article without leaving the page.                            |
 
-These are full-bleed 1280 × 800 RGB PNGs. The example scores describe
-only this sample. They do not predict the accuracy of a user's save
-suggestions. The [128 × 128 icon](../icons/icon-128.png) is packaged.
-Use the text-free [small tile](promos/small.png) (440 × 280) and
-[marquee](promos/marquee.png) (1400 × 560) in the promotional fields.
+These are full-bleed 1280 × 800 RGB PNGs from disposable profiles with
+networking disabled. The bookmarks and article are examples. To emphasize
+a different feature, substitute [Ctrl+D](alternates/save.png) or
+[topic search](alternates/topic-search.png) for one of the five.
 
-## Final publisher review
+The [128 × 128 icon](../icons/icon-128.png) is in the package. Use the
+text-free [small tile](promos/small.png) (440 × 280) and
+[marquee](promos/marquee.png) (1400 × 560) across locales.
 
-1. Approve the [privacy policy](../docs/privacy.md). Publish the approved
-   text at the URL above and check the version while signed out. The
-   release kit does not change the public page.
-2. In the [Developer Dashboard](https://chrome.google.com/webstore/devconsole),
-   confirm the publisher, contact details and any required verification.
-   Open the existing Foldsby item if there is one. Check that this version
-   exceeds its last uploaded version. Create a new item only for a first listing.
-3. After approval, upload only the versioned release extension ZIP. Check the title, summary and
-   minimum Chrome version. Paste the descriptions, select a category, add
-   the images, and verify all three public links.
-4. Review the [permission answers and data use](permissions.md). The
-   extension uses no remote code. Check the dashboard definitions and
-   certify only statements you can verify for the publisher.
-5. Review the proposed price, regions and visibility. Use the
-   [short reviewer note](reviewer-notes.txt) where supported. No login
-   or payment is required. The [extended test plan](test-plan.txt)
-   uses a disposable profile and is for internal verification.
-6. Check the dashboard preview before submitting for review. Choose
-   deferred publishing if you want a separate publication decision.
+## Video
 
-## Rebuild from source
+[Watch the demo](demo/foldsby-demo.mp4) · [Captions](demo/foldsby-demo.srt) ·
+[Thumbnail](demo/foldsby-poster.png) · [YouTube title and description](demo/youtube.txt)
 
-Run `pnpm check`, the [native save check](https://github.com/santoshshinde2012/foldsby/blob/main/docs/native-test.md)
-and `pnpm e2e`. Run `python3 scripts/package-store.py` with Python 3.10 or
-later in the repository to generate the two ZIPs. After extracting the
-review kit, run `shasum -a 256 -c SHA256SUMS.txt` from its root to verify
-the package and all review materials.
+The 54-second light-theme recording shows folder previews, approved sample
+changes in Chrome’s Bookmark Manager, two address-bar queries and side-panel
+review. It uses six sample bookmarks, English on-screen captions and no
+audio. The video field is optional and takes a YouTube URL. After approval,
+publish the MP4 to the intended channel and paste the watch URL into the
+dashboard, or omit the field. Check the thumbnail and captions on playback.
 
-Google’s documentation covers the [listing](https://developer.chrome.com/docs/webstore/cws-dashboard-listing),
-[images](https://developer.chrome.com/docs/webstore/images),
-[privacy fields](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy),
-[local data handling](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq),
+## Final review before submission
+
+1. Confirm this version exceeds the last dashboard upload. Use the existing
+   Foldsby item if one exists. Check the developer account and verification.
+2. Check that the [public policy](https://github.com/santoshshinde2012/foldsby/blob/main/docs/privacy.md)
+   opens while signed out and matches the [1.3.0 policy in the kit](../docs/privacy.md).
+3. Review [permission answers and data use](permissions.md). The new
+   `contextMenus` permission enables search from selected text. HTTP and HTTPS
+   site access remain optional. Confirm the dashboard declarations yourself.
+4. Review the [short testing instructions](reviewer-notes.txt) and
+   [extended test plan](test-plan.txt). Neither login nor payment is required.
+5. After approval, upload the extension ZIP and check the store preview.
+   Choose deferred publishing if you want to approve publication separately.
+
+## Rebuild
+
+From the repository root, run `pnpm check`, `pnpm e2e` and `pnpm e2e:native`.
+Follow the [native save test](https://github.com/santoshshinde2012/foldsby/blob/main/docs/native-test.md)
+in a disposable profile. Use Python 3.10+ to run `python3 scripts/package-store.py`.
+Extract the review kit and run `shasum -a 256 -c SHA256SUMS.txt` from its root.
+
+See Google’s [store listing](https://developer.chrome.com/docs/webstore/cws-dashboard-listing),
+[graphic assets](https://developer.chrome.com/docs/webstore/images),
+[privacy](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy),
 [distribution](https://developer.chrome.com/docs/webstore/cws-dashboard-distribution)
-and [updates](https://developer.chrome.com/docs/webstore/update).
+and [version updates](https://developer.chrome.com/docs/webstore/update) guides.

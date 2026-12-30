@@ -66,6 +66,27 @@ def policy_html(source: str) -> bytes:
     return template.replace("FOLDSBY_POLICY", "\n".join(blocks)).encode()
 
 
+def media_files() -> dict[str, bytes]:
+    """Keep optional store media outside the extension archive."""
+    media = STORE / "demo"
+    png(media / "foldsby-poster.png", (1920, 1080))
+    alternates = [STORE / "alternates" / name for name in ("save.png", "topic-search.png")]
+    for path in alternates:
+        png(path, (1280, 800))
+    paths = [media / name for name in (
+        "foldsby-demo.mp4", "foldsby-demo.srt", "foldsby-poster.png", "youtube.txt"
+    )]
+    files = {path.relative_to(ROOT).as_posix(): path.read_bytes() for path in paths + alternates}
+    video = files["store/demo/foldsby-demo.mp4"]
+    require(video[4:8] == b"ftyp" and b"moov" in video and b"mdat" in video, "Invalid MP4 demo")
+    subtitles = files["store/demo/foldsby-demo.srt"].decode()
+    require(subtitles.startswith("1\n00:00:00,000 --> ") and "Foldsby" in subtitles,
+            "Check English captions")
+    title, description = files["store/demo/youtube.txt"].decode().strip().split("\n\n", 1)
+    require(0 < len(title) <= 100 and 0 < len(description) <= 5000, "Check video copy")
+    return files
+
+
 def review_guide(kit: dict[str, bytes], version: str, installer: str,
                  listing: dict[str, dict[str, str]], shots: list[Path]) -> bytes:
     """Use the same localized metadata and answers that will be handed to the reviewer."""
@@ -82,9 +103,15 @@ def review_guide(kit: dict[str, bytes], version: str, installer: str,
         require("contextMenus" in kit[path].decode(), f"Disclose contextMenus in {path}")
     require(all(listing["en"][field] in kit["store/README.md"].decode()
                 for field in ("title", "summary")), "Update listing metadata in the store guide")
+    # Use the publisher's upload order and captions in both the guide and gallery.
+    captions = dict(re.findall(r"\(screenshots/([^)]+)\)\s*\|\s*([^|\n]+?)\s*\|",
+                               kit["store/README.md"].decode()))
+    require(list(captions) == [shot.name for shot in shots], "Check screenshot order and captions")
+    video_title, video_copy = kit["store/demo/youtube.txt"].decode().strip().split("\n\n", 1)
     data = {"version": version, "installer": installer, "digest": sha256(kit[installer]).hexdigest(),
             "apiCount": len(REQUIRED_APIS), "listing": listing, "fields": fields,
-            "shots": [p.name for p in shots],
+            "shots": list(captions), "captions": list(captions.values()),
+            "videoTitle": video_title, "videoCopy": video_copy,
             "changes": kit["store/whats-new.txt"].decode().strip(), "review": review}
     template = (ROOT / "scripts/store-guide.html").read_text(encoding="utf8")
     require(template.count("FOLDSBY_LISTING_DATA") == 1 and template.count("FOLDSBY_FONT") == 1,
@@ -154,7 +181,7 @@ def package() -> None:
             value = messages[f"bookmarks_local_{field}"]["message"]
             require(0 < len(value.encode("utf-16le")) // 2 <= limit, f"Check {locale} {field}")
         copy = (STORE / "descriptions" / f"{locale}.txt").read_text(encoding="utf8").strip()
-        require(100 <= len(copy) <= 16000 and "Foldsby" in copy, f"Review description for {locale}")
+        require(100 <= len(copy) <= 16000 and all(word in copy for word in ("Foldsby", "fb", "System Design", "Design Patterns")), f"Review description for {locale}")
         listing[locale] = {
             "title": messages["bookmarks_local_title"]["message"],
             "summary": messages["bookmarks_local_description"]["message"],
@@ -167,8 +194,7 @@ def package() -> None:
         png(shot, (1280, 800))
     png(STORE / "promos/small.png", (440, 280))
     png(STORE / "promos/marquee.png", (1400, 560))
-    # This branch still uses the original 1.2.0 manifest version. Preserve its review archives.
-    archive = f"foldsby-{version}" + ("-dev" if version == "1.2.0" else "")
+    archive = f"foldsby-{version}"
     installer = ROOT / f"{archive}.zip"
     zip_bytes(files, installer)
     kit = {installer.name: installer.read_bytes(), "icons/icon-128.png": files["icons/icon-128.png"],
@@ -178,8 +204,7 @@ def package() -> None:
                  STORE / "README.md", STORE / "permissions.md", STORE / "reviewer-notes.txt",
                  STORE / "test-plan.txt", STORE / "whats-new.txt"]:
         kit[path.relative_to(ROOT).as_posix()] = path.read_bytes()
-    require(all(shot.name in kit["store/README.md"].decode() for shot in shots),
-            "Update the artwork list")
+    kit.update(media_files())
     kit["store/listing.json"] = json.dumps(listing, ensure_ascii=False, indent=2).encode()
     kit["docs/privacy.html"] = policy_html(kit["docs/privacy.md"].decode())
     kit["start.html"] = review_guide(kit, version, installer.name, listing, shots)

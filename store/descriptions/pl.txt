@@ -1,23 +1,25 @@
-W którym folderze jest ten artykuł? Foldsby pomaga wybrać miejsce na nową zakładkę w Chrome i odnaleźć stronę, gdy znów będzie potrzebna.
+Zmień nazwę „Nowy folder” na „System Design” i znajdź zapisany poradnik, nawet jeśli nie pamiętasz jego tytułu. Foldsby pozwala porządkować i przeszukiwać zakładki Chrome bez połączenia z internetem.
 
-Naciśnij jak zwykle Ctrl+D lub ⌘D. W obsługiwanych witrynach, do których Foldsby ma przyznany dostęp, podpowiedź pojawi się na stronie tylko wtedy, gdy jeden folder wyraźnie pasuje najlepiej. Zobaczysz też uzasadnienie, na przykład informację, że w tym folderze są już inne strony z tej witryny.
+Uporządkuj zapisane zakładki
 
-Możesz przenieść zakładkę do proponowanego folderu, zostawić ją na miejscu lub wybrać inny dostępny folder. Foldsby uczy się na podstawie twoich poprawek na tym urządzeniu. W tej samej sesji przeglądarki możesz cofnąć ostatnie przeniesienie zakładki w Foldsby.
+• Wybierz „Sprawdź nazwy folderów”, aby zobaczyć proponowane nazwy, lokalizacje i słowa kluczowe. Porównaj obecne i proponowane ścieżki, a następnie zatwierdź tylko wybrane zmiany.
+• Użyj opcji „Grupuj foldery”, aby umieścić powiązane foldery w jednym folderze nadrzędnym. Przed porządkowaniem przejrzyj podobne i puste foldery oraz powtarzające się zakładki.
+• Możesz też zachować obecny układ i dodać słowa kluczowe. Pozwolą Ci znaleźć również strony zapisane w podfolderach.
 
-Przy pierwszym uruchomieniu Foldsby prosi o zgodę na korzystanie z danych zakładek. Zmieniaj nazwy folderów, przenoś je i dodawaj lokalne słowa kluczowe, które obejmują też podfoldery.
+Szukaj bezpośrednio w Chrome
 
-W ustawieniach Foldsby analizuje zakładki bez połączenia z internetem i proponuje nazwy folderów, nowe lokalizacje i słowa kluczowe. Ty wybierasz, które zmiany zastosować.
+• Wpisz fb na pasku adresu i naciśnij Tab. Gdy pojawi się Foldsby, wpisz na przykład „System Design” lub „Design Patterns”. Naciśnij Enter, aby otworzyć pierwszy wynik.
+• W trybie Foldsby wpisz „? system design” i naciśnij Enter, aby porównać wyniki bez opuszczania strony.
+• Zaznacz tekst na stronie, kliknij go prawym przyciskiem myszy i wybierz „Szukaj w zakładkach za pomocą Foldsby”. Wyniki zobaczysz w panelu bocznym.
 
-Wybierz „Sprawdź propozycje porządkowania”, aby znaleźć podobne lub puste foldery. W sekcji „Foldery Chrome” zobaczysz krok po kroku, jak umieścić w nowym folderze powiązane tematycznie foldery z jedną zakładką w każdym. Przed zatwierdzeniem porównaj obecne i proponowane ścieżki.
+W sekcji „Moje tematy” wybierz „Zaproponuj tematy”. Przejrzyj nazwy, aliasy i tematy nadrzędne, a następnie zapisz wybrane propozycje. Dodaj do zakładek notatki i tagi, aby pamiętać, dlaczego dana strona jest ważna.
 
-Dzięki funkcji „Inteligentne kolekcje” znajdziesz te strony po wspólnym słowie kluczowym bez przenoszenia folderów.
+Dodawaj zakładki jak zwykle za pomocą Ctrl+D lub ⌘D. Jeśli jeden folder pasuje szczególnie dobrze, Foldsby wyjaśni dlaczego. Możesz przenieść do niego zakładkę, wybrać inny folder lub zostawić ją na miejscu. Foldsby uczy się na podstawie Twoich wyborów na tym urządzeniu.
 
-Szukaj po tytule, notatce, witrynie, folderze lub adresie URL. Przejrzyj możliwe duplikaty i porównaj adresy przed usunięciem zakładek.
+Dane i uprawnienia
 
-Otwórz panel boczny lub wpisz fb w pasku adresu i naciśnij Tab. Możesz też wyszukiwać zakładki po tagach.
+Foldsby prosi o zgodę przed odczytaniem zakładek. Do porządkowania i wyszukiwania nie potrzebujesz konta ani dostępu do witryn. Foldsby używa zaznaczonego tekstu tylko po wybraniu polecenia wyszukiwania i nie zapisuje historii wyszukiwania.
 
-Aby wyświetlić podpowiedź na właściwej stronie, Foldsby porównuje adres aktywnej karty z adresem nowej zakładki. W ustawieniach możesz zezwolić na dostęp do witryn lub cofnąć zgodę. Jeśli udzielisz dostępu i włączysz tę funkcję, Foldsby zapisze opisy i słowa kluczowe ze stron, aby można było je przeszukiwać. Do wyszukiwania w bibliotece dostęp do witryn nie jest potrzebny.
+Opcjonalny dostęp do witryn pozwala wyświetlać sugestie na stronie. Zapisywanie opisu i słów kluczowych udostępnionych przez stronę włącza się osobno. Dostęp możesz cofnąć w ustawieniach.
 
-Foldsby szyfruje notatki i tagi na tym urządzeniu. Wyeksportowane kopie zapasowe to niezaszyfrowane pliki JSON, które mogą zawierać prywatne adresy URL i notatki. Przechowuj je w bezpiecznym miejscu.
-
-Foldsby działa lokalnie, także bez internetu i bez konta. W zależności od ustawień Chrome może niezależnie synchronizować zakładki między urządzeniami.
+Foldsby szyfruje notatki, tagi, tematy, słowa kluczowe folderów, zapisane opisy i preferencje wyboru folderów w profilu przeglądarki. Eksportowane kopie zapasowe w formacie JSON nie są szyfrowane. Przechowuj je w bezpiecznym miejscu. Chrome może synchronizować zakładki i zatwierdzone zmiany. Otwarcie wyniku powoduje przejście do zapisanej witryny.

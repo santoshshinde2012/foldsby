@@ -150,7 +150,7 @@
     "message": "Foldsby"
   },
   "bookmarks_local_description": {
-    "message": "Lesezeichen suchen und beim Speichern Ordnervorschläge erhalten. Foldsby lernt lokal aus Ihrer Auswahl und läuft offline."
+    "message": "Foldsby schlägt Lesezeichenordner vor. Suchen Sie in der Chrome-Adressleiste nach Themen. Offline und ohne Konto."
   },
   "bookmarks_local_empty": {
     "message": "Drücke auf einer Seite Ctrl/⌘+D, um dein erstes Lesezeichen zu speichern."

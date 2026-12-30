@@ -7,14 +7,16 @@
 
 <p align="center">
   <a href="#install"><strong>Install</strong></a> ·
-  <a href="https://github.com/santoshshinde2012/foldsby/raw/main/docs/foldsby-native-search.mp4" title="Download the 31-second Chrome search demo">Demo (MP4)</a> ·
+  <a href="https://github.com/santoshshinde2012/foldsby/raw/main/store/demo/foldsby-demo.mp4" title="Download the 54-second Foldsby 1.3.0 walkthrough">Demo (MP4)</a> ·
   <a href="docs/user-guide.md">Guide</a> ·
   <a href="docs/privacy.md">Privacy</a>
 </p>
 
-**Foldsby** is a Chrome extension that suggests clearer folder names, groups
-related bookmarks and lets you search by topic from the address bar.
-Analysis and search work offline, with no account or model download.
+**Foldsby 1.3.0** helps you organize the bookmarks you already have in Chrome.
+Review suggested folder names and groups, then search by topic from the
+address bar. Both work offline, with no account or model download.
+
+[Release notes](CHANGELOG.md#130) · [Demo chapters and captions](docs/user-guide.md#watch-the-walkthrough)
 
 ## Organize existing bookmarks
 
@@ -34,7 +36,7 @@ just the search keywords and keep the original names. Choose **Apply selected**
 to save the checked items, or close the preview to leave everything unchanged.
 
 Use [Group folders](docs/folders.md#group-folders-in-chrome) to bring related
-folders under one parent. [Watch the walkthrough](docs/user-guide.md#watch-the-walkthrough).
+folders under one parent. You can compare both paths before moving anything.
 
 ## Search directly in Chrome
 
@@ -54,14 +56,13 @@ press <kbd>Enter</kbd> to open the side panel directly. Search works even if
 you haven’t accepted any folder changes.
 
 - **Search by topic.** In [My topics → Suggest topics](docs/user-guide.md#discover-topics-from-your-bookmarks), review **System Design** and its alias `system architecture`. Once saved, either phrase can find a guide to load balancing in that folder.
-- **Search while reading.** Select text on a page, right-click and choose **Search bookmarks with Foldsby**.
+- **Search while reading.** Select text on a page, right-click and choose **Search bookmarks with Foldsby**. [Compare the matches in the side panel](store/screenshots/05-side-panel.png) without leaving the page.
 - **Save as usual.** Press <kbd>Ctrl+D</kbd> or <kbd>⌘D</kbd>. Foldsby [suggests a folder](docs/user-guide.md#save-another-page) when it finds a clear match and learns from your choice.
 
 ## Install
 
-Use **Chrome 116+**, **Node.js 22.12+** and **pnpm 9.12.0**. Building from
-`main` gives you [features added since 1.2.0](CHANGELOG.md#unreleased),
-including personal topics and selected-text search.
+You can build Foldsby 1.3.0 from source while the Chrome Web Store submission
+is pending. Use **Chrome 116+**, **Node.js 22.12+** and **pnpm 9.12.0**.
 
 ```sh
 git clone https://github.com/santoshshinde2012/foldsby.git
@@ -80,13 +81,19 @@ pnpm build
 
 ## What stays local
 
-Foldsby analyzes saved titles, URLs and folder paths without fetching pages.
-You can search and organize without granting site access. Enable it if you
-want suggestions on the page. Saving page descriptions takes a separate opt-in.
+After setup, Foldsby analyzes saved titles, URLs and folder paths on your
+device without opening the pages. You can organize and search without site
+access. Chrome shares selected text with Foldsby only when you choose its
+search command. Foldsby keeps no search history.
 
-Chrome can sync approved bookmark changes. Opening a result visits the saved
-site. Foldsby stores notes, tags, topics and folder keywords in this profile.
-[Back up that data separately](docs/user-guide.md#back-up-private-data).
+In-page save suggestions require optional site access. Saving page descriptions
+requires a separate opt-in. Chrome may sync approved bookmark changes, and
+opening a result visits the saved site.
+
+Foldsby encrypts notes, tags, topics and folder keywords in your Chrome
+profile. [Exported backups](docs/user-guide.md#back-up-private-data) are
+unencrypted. See the [1.3.0 privacy policy](docs/privacy.md) for what is
+stored, how long it stays and how to remove it.
 
 ## Development
 

@@ -1,23 +1,25 @@
-Organiza tus marcadores de Chrome y encuentra enseguida aquel artículo que guardaste.
+Convierte «Nueva carpeta» en «System Design» y recupera esa guía aunque hayas olvidado su título. Con Foldsby puedes organizar y buscar tus marcadores de Chrome sin conexión.
 
-Pulsa Ctrl+D o ⌘D, como siempre. En los sitios compatibles a los que hayas dado acceso a Foldsby, verás una sugerencia en la propia página solo si hay una carpeta que destaca claramente. También verás el motivo, por ejemplo, que ya guardaste allí varias páginas del mismo sitio.
+Organiza los marcadores que ya tienes
 
-Puedes mover el marcador a esa carpeta, dejarlo donde está o elegir otra carpeta disponible. Foldsby aprende de tus correcciones en este dispositivo. Durante la misma sesión puedes deshacer el último cambio de carpeta que hiciste con la extensión.
+• En «Revisar nombres de carpetas» verás sugerencias de nombres, ubicaciones y palabras clave. Compara las rutas actuales con las propuestas y aplica solo los cambios que quieras.
+• Usa «Agrupar carpetas» para reunir carpetas relacionadas dentro de una misma carpeta. Revisa las carpetas similares o vacías y los marcadores duplicados antes de hacer cambios.
+• Si prefieres conservar la estructura actual, añade palabras clave. También te servirán para encontrar páginas en las subcarpetas.
 
-Al empezar, Foldsby pide tu permiso para usar los datos de tus marcadores. Puedes renombrar y mover carpetas y añadir palabras clave locales que también se aplican a las subcarpetas.
+Busca directamente en Chrome
 
-En Configuración, Foldsby analiza tus marcadores sin conexión y sugiere nombres de carpetas, cambios de ubicación y palabras clave. Tú eliges qué cambios aplicar.
+• Escribe fb en la barra de direcciones y pulsa Tab. Cuando aparezca Foldsby, prueba con «System Design» o «Design Patterns». Pulsa Intro para abrir el primer resultado.
+• Para comparar los resultados sin salir de la página, escribe «? system design» en el modo Foldsby y pulsa Intro.
+• Selecciona texto en una página, haz clic con el botón derecho y elige «Buscar en los marcadores con Foldsby». Los resultados aparecerán en el panel lateral.
 
-Selecciona «Revisar la limpieza» para detectar carpetas similares o vacías. En «Carpetas de Chrome», una vista previa te muestra paso a paso cómo agrupar en una nueva carpeta las que tratan temas afines y contienen un solo marcador cada una. Compara las rutas actuales con las propuestas antes de confirmar.
+En «Mis temas», elige «Sugerir temas» para revisar nombres, alias y temas más amplios. Guarda los que te interesen y añade notas y etiquetas a tus marcadores para recordar por qué guardaste cada página.
 
-Con «Colecciones inteligentes» puedes encontrar esas páginas por una palabra clave común sin mover las carpetas.
+Guarda páginas como siempre con Ctrl+D o ⌘D. Si una carpeta encaja especialmente bien, Foldsby te explica por qué. Puedes mover el marcador a esa carpeta, elegir otra o dejarlo donde está. Foldsby aprende de tus decisiones en este dispositivo.
 
-Busca por título, nota, sitio, carpeta o URL. Revisa los posibles duplicados y compara los enlaces antes de borrar nada.
+Tus datos y permisos
 
-Usa el panel lateral o escribe fb en la barra de direcciones y pulsa Tab. La búsqueda también tiene en cuenta tus etiquetas.
+Foldsby te pide permiso antes de leer tus marcadores. Puedes organizarlos y buscarlos sin cuenta y sin conceder acceso a los sitios web. Foldsby solo usa el texto seleccionado cuando eliges el comando de búsqueda y no guarda un historial de búsquedas.
 
-Para mostrar la sugerencia en la página correcta, Foldsby compara la URL de la pestaña activa con la del nuevo marcador. En Configuración puedes conceder o retirar el acceso a los sitios. Si das permiso y activas la opción, Foldsby guarda las descripciones y palabras clave que ofrecen las páginas para que puedas buscarlas. La búsqueda en la biblioteca funciona sin acceso a los sitios.
+El acceso opcional a los sitios permite mostrar sugerencias en la página. Para guardar la descripción y las palabras clave que ofrece la página, debes activar otra opción. Puedes retirar el acceso en la configuración.
 
-Foldsby cifra tus notas y etiquetas en este dispositivo. Las copias de seguridad que exportas son archivos JSON sin cifrar y pueden incluir URL y notas privadas. Guárdalas en un lugar seguro.
-
-Foldsby funciona en tu dispositivo, sin conexión ni cuenta. Chrome puede sincronizar tus marcadores por separado según tu configuración.
+Foldsby cifra tus notas, etiquetas, temas, palabras clave de carpetas, descripciones guardadas y preferencias de organización en tu perfil del navegador. Las copias de seguridad en JSON se exportan sin cifrar. Guárdalas en un lugar seguro. Chrome puede sincronizar los marcadores y los cambios aprobados. Al abrir un resultado, visitas el sitio guardado.

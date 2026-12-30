@@ -142,7 +142,7 @@
     "message": "Foldsby"
   },
   "bookmarks_local_description": {
-    "message": "북마크를 찾고 저장할 때 폴더를 추천받으세요. Foldsby는 이 기기에서 사용자의 선택을 학습하며 오프라인에서도 작동합니다."
+    "message": "Foldsby가 추천하는 폴더로 북마크를 정리하고 Chrome 주소 표시줄에서 주제별로 검색하세요. 계정 없이 오프라인으로 사용할 수 있습니다."
   },
   "bookmarks_local_empty": {
     "message": "페이지에서 Ctrl/⌘+D를 눌러 첫 북마크를 저장하세요."

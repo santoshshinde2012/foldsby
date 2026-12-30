@@ -158,7 +158,7 @@
     "message": "Foldsby"
   },
   "bookmarks_local_description": {
-    "message": "Retrouvez vos favoris. Foldsby suggère des dossiers à l’enregistrement, apprend de vos choix en local et fonctionne hors ligne."
+    "message": "Foldsby suggère des dossiers pour vos favoris. Cherchez par thème dans la barre d’adresse de Chrome. Hors ligne, sans compte."
   },
   "bookmarks_local_empty": {
     "message": "Appuyez sur Ctrl/⌘+D sur une page pour enregistrer votre premier favori."

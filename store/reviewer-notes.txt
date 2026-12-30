@@ -1,7 +1,7 @@
-Use a disposable Chrome profile. No login or payment is needed. Choose Agree and open library. Approved edits change Chrome bookmarks.
+Use a disposable Chrome profile with sync off. No login or payment. Choose Agree and open library. Leave site access off.
 
-Without site access, save a page titled “Decorator Design Pattern”. In Chrome’s address bar type fb, press Tab and type “design pattern”. On a page, select “design pattern”, right-click and choose Search bookmarks with Foldsby. Check the same bookmark appears in that window’s side panel.
+In Chrome’s bookmark manager, create New folder under Other bookmarks. Add “System Design primer”, “Understanding System Design” and “A guide to load balancing” at https://systems.test/guide/0, https://systems.test/guide/1 and https://systems.test/guide/2. No site needs to load. Open Review folder names. Expect System Design (2/3). Expand Affected folder paths, then press Esc. Verify the folder name is unchanged.
 
-Create Travel and Inbox. Save two pages from one site in Travel. In Settings → Preferences, allow site access. Save an unrelated page in Inbox, then a third page from the first site with Ctrl+D or ⌘D. If saved to Inbox, expect Travel. Try Move here and Undo. Page descriptions require separate consent. Revoke site access.
+In the address bar type fb, press Tab, enter “? system design” and press Enter. Check the matches in the panel. On a web page, select “system design” and choose Search bookmarks with Foldsby from the right-click menu. Both searches work offline.
 
-In Settings → Review cleanup → Chrome folders, review proposed paths if groups qualify. Only Move selected applies these changes.
+Optional site access in Settings → Preferences enables a folder suggestion on a new save with a clear match. Page descriptions need separate consent. Revoke site access to stop both.

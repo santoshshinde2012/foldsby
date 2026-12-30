@@ -1,23 +1,25 @@
-Classez vos favoris dans Chrome et retrouvez facilement les pages enregistrées.
+Remplacez « Nouveau dossier » par « System Design » et retrouvez un guide même si vous avez oublié son titre. Foldsby vous aide à classer vos favoris Chrome et à les rechercher hors connexion.
 
-Utilisez Ctrl+D ou ⌘D, comme d’habitude. Sur les sites compatibles auxquels vous avez autorisé l’accès, Foldsby ne propose un dossier que si le choix est clair et explique pourquoi sur la page.
+Classez vos favoris
 
-Vous pouvez déplacer le favori, le laisser à sa place ou choisir un autre dossier disponible. Foldsby apprend de vos corrections sur cet appareil. Vous pouvez annuler le dernier déplacement effectué avec l’extension pendant la même session de navigation.
+• Sélectionnez « Vérifier les noms des dossiers » pour voir les noms, emplacements et mots-clés proposés. Comparez les chemins actuels et proposés, puis appliquez uniquement les changements souhaités.
+• Avec « Regrouper les dossiers », rassemblez des dossiers apparentés dans un même dossier parent. Avant de faire le tri, examinez les dossiers similaires ou vides et les favoris en double.
+• Pour conserver votre classement, ajoutez simplement des mots-clés. Ils permettent aussi de retrouver les pages des sous-dossiers.
 
-Au premier lancement, Foldsby vous demande l’autorisation d’utiliser les données de vos favoris. Renommez ou déplacez vos dossiers et ajoutez des mots-clés locaux qui s’appliquent aussi aux sous-dossiers.
+Lancez une recherche dans Chrome
 
-Dans les paramètres, Foldsby analyse vos favoris hors ligne et vous propose des noms de dossiers, des déplacements et des mots-clés. Vous choisissez les modifications à appliquer.
+• Saisissez fb dans la barre d’adresse et appuyez sur Tab. Lorsque Foldsby apparaît, essayez « System Design » ou « Design Patterns ». Appuyez sur Entrée pour ouvrir le premier résultat.
+• Pour comparer les résultats sans quitter la page, saisissez « ? system design » en mode Foldsby et appuyez sur Entrée.
+• Sélectionnez du texte sur une page, faites un clic droit et choisissez « Rechercher dans les favoris avec Foldsby ». Les résultats s’affichent dans le panneau latéral.
 
-Sélectionnez « Vérifier les suggestions de nettoyage » pour repérer les dossiers similaires ou vides. Dans « Dossiers Chrome », examinez étape par étape les regroupements proposés. Les dossiers traitant de sujets proches et contenant chacun un seul favori peuvent rejoindre un nouveau dossier parent. Comparez les emplacements actuels et proposés avant de confirmer.
+Dans « Mes thèmes », choisissez « Suggérer des thèmes » pour examiner les noms, les alias et les thèmes plus généraux proposés. Enregistrez ceux qui vous intéressent. Ajoutez des notes et des étiquettes à vos favoris pour vous rappeler pourquoi vous avez gardé chaque page.
 
-Avec les « Collections intelligentes », retrouvez ces pages grâce à un mot-clé commun sans déplacer les dossiers.
+Ajoutez une page à vos favoris avec Ctrl+D ou ⌘D, comme d’habitude. Si un dossier se démarque, Foldsby vous explique pourquoi. Vous pouvez y déplacer le favori, choisir un autre dossier ou laisser le favori à sa place. Foldsby apprend de vos choix sur cet appareil.
 
-Recherchez un favori par titre, note, site, dossier ou URL. Examinez les doublons possibles et comparez les liens avant de les supprimer.
+Vos données et vos autorisations
 
-Utilisez le panneau latéral ou saisissez fb dans la barre d’adresse et appuyez sur la touche Tab. La recherche tient aussi compte de vos étiquettes.
+Foldsby demande votre accord avant de lire vos favoris. Vous pouvez les classer et les rechercher sans compte ni autorisation d’accès aux sites. Foldsby utilise le texte sélectionné uniquement si vous choisissez la commande de recherche et ne conserve aucun historique de recherche.
 
-Pour afficher une suggestion sur la bonne page, Foldsby compare l’adresse de l’onglet actif à celle du nouveau favori. Dans les paramètres, vous pouvez autoriser ou retirer l’accès aux sites. Si vous l’autorisez et activez cette option, Foldsby enregistre les descriptions et les mots-clés fournis par les pages pour faciliter la recherche. La recherche dans la bibliothèque fonctionne même sans accès aux sites.
+L’accès facultatif aux sites permet d’afficher les suggestions sur la page. Pour enregistrer la description et les mots-clés fournis par la page, activez une option distincte. Vous pouvez révoquer l’accès dans les paramètres.
 
-Foldsby chiffre vos notes et vos étiquettes sur cet appareil. Les sauvegardes exportées sont des fichiers JSON non chiffrés qui peuvent contenir des URL et des notes privées. Conservez-les en lieu sûr.
-
-Foldsby fonctionne en local, même hors ligne, sans compte. Selon vos réglages, Chrome peut synchroniser vos favoris entre vos appareils indépendamment de Foldsby.
+Foldsby chiffre vos notes, étiquettes, thèmes, mots-clés de dossiers, descriptions enregistrées et préférences de classement dans votre profil de navigateur. Les sauvegardes exportées au format JSON ne sont pas chiffrées. Conservez-les en lieu sûr. Chrome peut synchroniser vos favoris et les modifications approuvées. L’ouverture d’un résultat vous conduit sur le site enregistré.

@@ -142,7 +142,7 @@
     "message": "Foldsby"
   },
   "bookmarks_local_description": {
-    "message": "搜尋書籤，儲存時取得資料夾建議。Foldsby 會在這部裝置上學習您的選擇，離線也能使用。"
+    "message": "透過 Foldsby 的資料夾建議整理書籤，直接在 Chrome 網址列依主題搜尋。可離線使用，無須帳戶。"
   },
   "bookmarks_local_empty": {
     "message": "在網頁上按 Ctrl/⌘+D 即可儲存第一個書籤。"

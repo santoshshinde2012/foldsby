@@ -1,23 +1,25 @@
-Foldsby hilft Ihnen, Ihre Chrome-Lesezeichen zu sortieren und später wiederzufinden.
+Aus „Neuer Ordner“ wird „System Design“. Mit Foldsby ordnen Sie Ihre Chrome-Lesezeichen und finden gespeicherte Seiten auch dann wieder, wenn Sie den Titel vergessen haben. Beides funktioniert offline.
 
-Setzen Sie Ihr Lesezeichen in Chrome wie gewohnt mit Strg+D (Ctrl+D) oder ⌘D. Auf unterstützten Websites, für die Sie den Zugriff erlaubt haben, erscheint ein Vorschlag direkt auf der Seite. Foldsby meldet sich nur, wenn ein Ordner eindeutig am besten passt, und erklärt Ihnen den Grund.
+Ihre Lesezeichen ordnen
 
-Sie können das Lesezeichen dorthin verschieben, am bisherigen Ort lassen oder einen anderen verfügbaren Ordner auswählen. Foldsby lernt auf diesem Gerät aus Ihren Korrekturen. Die letzte Verschiebung in Foldsby können Sie in derselben Browsersitzung rückgängig machen.
+• Unter „Ordnernamen prüfen“ sehen Sie Vorschläge für Namen, Zielordner und Suchbegriffe. Vergleichen Sie die bisherigen und die vorgeschlagenen Pfade und übernehmen Sie nur die gewünschten Änderungen.
+• Mit „Ordner gruppieren“ fassen Sie verwandte Ordner unter einem gemeinsamen Oberordner zusammen. Prüfen Sie vor dem Aufräumen ähnliche und leere Ordner sowie doppelte Lesezeichen.
+• Wenn Sie Ihre Ordnerstruktur behalten möchten, ergänzen Sie einfach Suchbegriffe. Diese gelten auch für Unterordner.
 
-Beim ersten Start bittet Foldsby um Ihre Zustimmung zur Nutzung Ihrer Lesezeichendaten. Sie können Ordner umbenennen, verschieben und lokale Suchbegriffe vergeben, die auch für Unterordner gelten.
+Direkt in Chrome suchen
 
-In den Einstellungen schlägt Foldsby nach einer Offline-Analyse neue Ordnernamen, passende Zielordner und Suchbegriffe vor. Sie entscheiden, welche Änderungen Sie übernehmen.
+• Geben Sie fb in die Adressleiste ein und drücken Sie die Tabulatortaste. Sobald Foldsby erscheint, suchen Sie etwa nach „System Design“ oder „Design Patterns“. Die Eingabetaste öffnet den ersten Treffer.
+• Geben Sie im Foldsby-Modus „? system design“ ein und drücken Sie die Eingabetaste, um die Treffer neben der aktuellen Seite zu vergleichen.
+• Markieren Sie Text auf einer Seite, klicken Sie mit der rechten Maustaste darauf und wählen Sie „Lesezeichen mit Foldsby durchsuchen“. Die Treffer erscheinen in der Seitenleiste.
 
-Unter „Aufräumvorschläge prüfen“ finden Sie ähnliche und leere Ordner. Unter „Chrome-Ordner“ sehen Sie Schritt für Schritt, wie sich thematisch verwandte Ordner mit je einem Lesezeichen in einem neuen Ordner zusammenfassen lassen. Vergleichen Sie die bisherigen und die vorgeschlagenen Pfade, bevor Sie bestätigen.
+Unter „Meine Themen“ können Sie mit „Themen vorschlagen“ passende Begriffe, alternative Namen und Oberthemen prüfen. Speichern Sie Ihre Auswahl und ergänzen Sie einzelne Lesezeichen mit eigenen Notizen und Schlagwörtern.
 
-Mit der Funktion „Intelligente Sammlungen“ finden Sie die Seiten über einen gemeinsamen Suchbegriff, ohne Ordner zu verschieben.
+Speichern Sie Seiten wie gewohnt mit Strg+D oder ⌘D. Passt ein Ordner besonders gut, erklärt Foldsby den Vorschlag. Sie entscheiden, ob Sie das Lesezeichen verschieben, einen anderen Ordner wählen oder es an seinem Platz lassen. Foldsby lernt auf diesem Gerät aus Ihren Entscheidungen.
 
-Durchsuchen Sie Titel, Notizen, Websites, Ordner und URLs. Prüfen Sie mögliche Duplikate und vergleichen Sie die Links vor dem Löschen.
+Ihre Daten und Berechtigungen
 
-Nutzen Sie die Suche in der Seitenleiste oder geben Sie fb in die Adressleiste ein und drücken Sie die Tabulatortaste. Die Suche berücksichtigt auch Ihre Schlagwörter.
+Foldsby fragt Sie, bevor es Ihre Lesezeichen liest. Für das Ordnen und die Suche sind weder ein Konto noch eine Berechtigung für den Websitezugriff erforderlich. Foldsby verwendet markierten Text nur, wenn Sie den Suchbefehl wählen, und speichert keinen Suchverlauf.
 
-Für Vorschläge auf der Seite gleicht Foldsby die Adresse des aktiven Tabs mit der des neuen Lesezeichens ab. In den Einstellungen können Sie den Zugriff auf Websites erlauben oder entziehen. Mit Ihrer Erlaubnis und bei aktivierter Funktion speichert Foldsby Seitenbeschreibungen und Stichwörter für die Suche. Die Suche in der Bibliothek funktioniert auch ohne Websitezugriff.
+Für Vorschläge direkt auf der Seite können Sie den Websitezugriff erlauben. Das Speichern der von der Seite bereitgestellten Beschreibung und Stichwörter aktivieren Sie separat. Sie können den Zugriff in den Einstellungen widerrufen.
 
-Foldsby speichert Ihre Notizen und Schlagwörter auf diesem Gerät verschlüsselt. Exportierte Sicherungen sind unverschlüsselte JSON-Dateien und können private URLs und Notizen enthalten. Bewahren Sie die Dateien sicher auf.
-
-Foldsby arbeitet lokal und funktioniert auch offline, ganz ohne Konto. Je nach Einstellung synchronisiert Chrome Ihre Lesezeichen unabhängig davon auf Ihren Geräten.
+Foldsby verschlüsselt Notizen, Schlagwörter, Themen, Suchbegriffe für Ordner, gespeicherte Beschreibungen und Ablagepräferenzen in Ihrem Browserprofil. Exportierte JSON-Sicherungen sind unverschlüsselt. Bewahren Sie sie sicher auf. Chrome kann Lesezeichen und bestätigte Änderungen synchronisieren. Wenn Sie einen Treffer öffnen, ruft Chrome die Website auf.

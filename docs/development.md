@@ -87,18 +87,16 @@ pnpm exec playwright test e2e/cleanup.spec.ts --grep "benchmark analysis"
 
 To reproduce the original 1.2.0 archives, use
 the [1.2.0 source](https://github.com/santoshshinde2012/foldsby/tree/0cd6cd02300cf0710d7d7e058f7ef3e86a49fac1).
-Development packages use a separate `-dev` suffix while the source version
-remains 1.2.0. Review the new permission and update the translated listings before
-choosing a new release version.
 
-After `pnpm check`, run `python3 scripts/package-store.py` with Python 3.10
-or later. The script checks the manifest, bundled assets and listing files
-and creates two development archives.
+For the 1.3.0 candidate, run `pnpm check` and then
+`python3 scripts/package-store.py` with Python 3.10 or later. The script
+validates the manifest, localized metadata, disclosure fields and artwork.
+The demo, poster and captions in `store/demo/` ship only in the review kit.
 
-| Archive                           | Purpose                                                                                                                             |
-| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `foldsby-1.2.0-dev.zip`           | Unzip and load in Chrome for testing. This build is for local review.                                                               |
-| `foldsby-1.2.0-dev-store-kit.zip` | Extract and open `start.html` offline to review the 16 localized listings, five screenshots, privacy policy and permission answers. |
+| Archive                       | Purpose                                                                                                              |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `foldsby-1.3.0.zip`           | Extract for local testing. Upload the original ZIP after publisher approval.                                         |
+| `foldsby-1.3.0-store-kit.zip` | Extract and open `start.html` offline to review listings, screenshots, video, privacy policy and permission answers. |
 
 From the extracted kit, run `shasum -a 256 -c SHA256SUMS.txt` to verify
 the files. Before submission, check that the [public privacy policy](https://github.com/santoshshinde2012/foldsby/blob/main/docs/privacy.md)

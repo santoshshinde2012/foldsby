@@ -1,0 +1,57 @@
+1
+00:00:00,000 --> 00:00:03,160
+Foldsby. Organize bookmarks. Search in Chrome.
+A walkthrough with six sample bookmarks.
+
+2
+00:00:03,200 --> 00:00:07,560
+Open Review folder names to see what your bookmarks have in common.
+
+3
+00:00:07,600 --> 00:00:11,960
+Two of three pages suggest a clearer name for “New folder” — System Design.
+
+4
+00:00:12,000 --> 00:00:15,760
+For Misc, the suggestion is Design Patterns. You can keep just the keywords.
+
+5
+00:00:15,800 --> 00:00:20,360
+Check the before and after paths, then apply only the changes you want.
+
+6
+00:00:20,400 --> 00:00:24,360
+Compare both changes. You can still choose Undo.
+
+7
+00:00:24,400 --> 00:00:27,760
+Both names now appear in Chrome’s Bookmark Manager.
+
+8
+00:00:27,800 --> 00:00:30,360
+To find a bookmark, focus Chrome’s address bar.
+
+9
+00:00:30,400 --> 00:00:34,360
+Type fb and press Tab. Wait for Foldsby to appear.
+
+10
+00:00:34,400 --> 00:00:39,560
+Search for system design. The folder helps you find the load balancing guide.
+
+11
+00:00:39,600 --> 00:00:43,560
+Try design patterns to find Decorator and Observer.
+
+12
+00:00:43,600 --> 00:00:46,760
+Choose Review results in the side panel and press Enter.
+
+13
+00:00:46,800 --> 00:00:50,760
+Compare all three matches without leaving the page.
+
+14
+00:00:50,800 --> 00:00:53,960
+Your bookmarks. Your search terms.
+Works offline in Chrome. No account needed.

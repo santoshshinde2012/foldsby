@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [1.3.0]
+
+Chrome Web Store submission is pending. This version includes updated
+listings in 16 languages, [new screenshots](store/screenshots/), a
+[captioned walkthrough](docs/user-guide.md#watch-the-walkthrough) and an
+[updated privacy policy](docs/privacy.md).
+
 ### Added
 
 - The library keeps the search field in place, highlights matches in titles and folder paths, and puts secondary filters and backup actions behind separate controls.

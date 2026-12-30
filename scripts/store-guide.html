@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; media-src 'self' file:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <title>Foldsby · Store review</title>
     <style>
@@ -228,6 +228,33 @@
         stroke-linecap: round;
         stroke-linejoin: round;
       }
+      .demo-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 17px;
+      }
+      video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: var(--tint);
+        margin: 17px 0;
+        border-radius: 12px;
+      }
+      .panel,
+      .two,
+      dl div,
+      dd,
+      .tools,
+      section {
+        min-width: 0;
+      }
+      dd {
+        overflow-wrap: anywhere;
+      }
       #hero {
         display: block;
         margin-top: 16px;
@@ -424,7 +451,31 @@
           padding: 0 16px 50px;
         }
         nav {
-          gap: 0 18px;
+          gap: 0 13px;
+        }
+        nav a {
+          font-size: 13px;
+          gap: 4px;
+        }
+        .intro {
+          margin-top: 18px;
+        }
+        header {
+          gap: 8px;
+          font-size: 18px;
+        }
+        header small {
+          font-size: 12px;
+        }
+        #filename {
+          max-width: 55%;
+        }
+        #links .tools button,
+        .tools button {
+          margin-left: 0;
+        }
+        .progress {
+          max-width: 100%;
         }
         .panel {
           padding: 17px;
@@ -457,7 +508,7 @@
       </header>
       <div class="intro">
         <div>
-          <h1>Development build review</h1>
+          <h1>Review the store release</h1>
           <p id="version"></p>
         </div>
         <a id="zip" class="primary" download
@@ -469,7 +520,7 @@
       <nav aria-label="Review steps">
         <a href="#overview"><b>1</b>Overview</a>
         <a href="#listing"><b>2</b>Store listing</a>
-        <a href="#media"><b>3</b>Artwork</a>
+        <a href="#media"><b>3</b>Video &amp; screenshots</a>
         <a href="#privacy"><b>4</b>Privacy</a>
         <a href="#checks"><b>5</b>Final checks</a>
       </nav>
@@ -482,6 +533,9 @@
           <a id="hero" target="_blank" rel="noreferrer"><img id="large" alt="" /></a>
           <p id="caption" aria-live="polite"></p>
           <div id="thumbs" aria-label="Choose a screenshot"></div>
+          <div class="demo-link">
+            <a href="#media">Watch the demo →</a><small>54 sec · 1080p · Captioned</small>
+          </div>
         </div>
         <div class="panel">
           <h2>Package details</h2>
@@ -491,7 +545,7 @@
               <dd id="name"></dd>
             </div>
             <div>
-              <dt>Review package</dt>
+              <dt>Upload package</dt>
               <dd id="filename"></dd>
             </div>
             <div>
@@ -512,13 +566,12 @@
             </div>
           </dl>
           <aside class="notice">
-            <strong>Before submission</strong>Assign a new release version, update the listing in
-            all languages and rebuild. Publish the
-            <a href="docs/privacy.html" target="_blank" rel="noreferrer">approved privacy policy</a>
-            and check its public URL. Confirm the account declarations yourself.
+            <strong>Pending your approval</strong>Review the
+            <a href="docs/privacy.html" target="_blank" rel="noreferrer">privacy policy</a>
+            and confirm the version, permissions and publisher declarations in the dashboard.
           </aside>
           <p class="sub">
-            Keep this development ZIP for testing. Nothing here uploads or submits your work.
+            Only the extension ZIP goes to Chrome. This kit does not upload or submit anything.
           </p>
           <details>
             <summary>SHA-256 checksum</summary>
@@ -546,16 +599,55 @@
           <h2>Category and links</h2>
           <p>
             Suggested category <strong>Workflow &amp; Planning</strong> · English default · Free ·
-            Public, subject to publisher approval
+            Public, subject to publisher approval. No in-app purchases or mature content provided by
+            Foldsby.
           </p>
         </div>
       </section>
       <section hidden id="media">
+        <div class="two">
+          <div class="panel">
+            <div class="row">
+              <h2>Organize, then search</h2>
+              <span class="stamp">54 sec · 1080p</span>
+            </div>
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              aria-label="Foldsby demo with English captions"
+              poster="store/demo/foldsby-poster.png"
+              src="store/demo/foldsby-demo.mp4"
+            ></video>
+            <div class="row">
+              <a href="store/demo/foldsby-demo.mp4" download>Download MP4</a>
+              <a href="store/demo/foldsby-demo.srt" download>English captions</a>
+              <a href="store/demo/foldsby-poster.png" download>Thumbnail</a>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Video for the listing</h2>
+            <p>
+              The video is silent with English captions. It uses a disposable Chrome profile and six
+              sample bookmarks.
+            </p>
+            <p>
+              Chrome accepts a YouTube link. Once approved, upload the MP4 to your channel and paste
+              its watch URL in the video field. You can also leave that field blank.
+            </p>
+            <details id="youtube"><summary>Copy YouTube title and description</summary></details>
+          </div>
+        </div>
         <div class="panel">
           <h2>Five global screenshots</h2>
           <p>
             Each screenshot is a full-bleed 1280 × 800 PNG from a disposable browser profile. Open
-            an image for full size. The benchmark is an example from a sample library.
+            an image for full size. Use these five in order, or swap one for the
+            <a href="store/alternates/save.png" target="_blank" rel="noreferrer">Ctrl+D</a> or
+            <a href="store/alternates/topic-search.png" target="_blank" rel="noreferrer"
+              >topic search</a
+            >
+            example.
           </p>
           <div id="art"></div>
         </div>
@@ -573,17 +665,17 @@
           <p>
             Compare the
             <a href="docs/privacy.html" target="_blank" rel="noreferrer">prepared policy</a> with
-            the <a id="public" target="_blank" rel="noreferrer">public page</a>. Use the public URL
-            after the approved text is live. The <a href="docs/privacy.md">Markdown source</a> is
-            included.
+            the <a id="public" target="_blank" rel="noreferrer">public page</a> while signed out.
+            Both should show the same 1.3.0 policy. The
+            <a href="docs/privacy.md">Markdown source</a> is included.
           </p>
         </div>
         <div class="panel" id="answers">
           <h2>Permission justifications</h2>
           <p>
             Use the same optional site explanation for HTTP and HTTPS. Select
-            <strong>No</strong> for remote code. The development build adds
-            <code>contextMenus</code> for selected text search. Site access stays optional.
+            <strong>No</strong> for remote code. This version adds <code>contextMenus</code> for
+            selected text search. Site access stays optional.
           </p>
         </div>
         <div class="panel">
@@ -636,8 +728,8 @@
               and existing item. Check the proposed version against any prior uploads.</label
             >
             <label
-              ><input type="checkbox" />Approve the privacy policy, publish the reviewed text and
-              open the public link while signed out.</label
+              ><input type="checkbox" />Confirm the public privacy policy opens while signed out and
+              matches this version.</label
             >
             <label
               ><input type="checkbox" />Verify required APIs, optional site access and actual data
@@ -646,7 +738,8 @@
             >
             <label
               ><input type="checkbox" />Approve the localized descriptions, screenshots, promotional
-              artwork and support links.</label
+              artwork and support links. Review the video and choose whether to include a YouTube
+              link.</label
             >
             <label
               ><input type="checkbox" />Choose pricing, visibility, regions and publication timing.
@@ -678,7 +771,7 @@
         return item;
       }
       el("version").textContent =
-        "Foldsby " + data.version + " · Manifest V3 · For local testing only";
+        "Foldsby " + data.version + " · Manifest V3 · Ready for publisher review";
       el("zip").href = data.installer;
       el("name").textContent = data.listing.en.title;
       el("filename").textContent = data.installer;
@@ -696,6 +789,7 @@
           else link.removeAttribute("aria-current");
           el(link.hash.slice(1)).hidden = i !== current;
         });
+        if (el("media").hidden) document.querySelector("video").pause();
         const next = steps[(current + 1) % steps.length];
         el("next").href = next.hash;
         el("next").textContent =
@@ -769,13 +863,9 @@
         displayField("answers", key, value, Math.ceil(value.length / 102) + 1);
       displayField("review", "Optional testing instructions", data.review, 10);
 
-      const captions = [
-        "Foldsby suggests Design Patterns beside Chrome’s bookmark editor.",
-        "Add context to the System Design folder.",
-        "Find three saved pages with “system design”.",
-        "Compare predictions in a sample library of 52 bookmarks.",
-        "Check both folder paths before moving anything.",
-      ];
+      const captions = data.captions;
+      displayField("youtube", "YouTube title", data.videoTitle, 3);
+      displayField("youtube", "YouTube description", data.videoCopy, 9);
       function picture(parent, src, label) {
         const fig = add(el(parent), "figure");
         const a = add(fig, "a");

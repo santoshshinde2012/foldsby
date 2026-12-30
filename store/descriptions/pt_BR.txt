@@ -1,23 +1,25 @@
-Organize seus favoritos do Chrome e encontre artigos salvos com o Foldsby.
+Troque “Nova pasta” por “System Design” e encontre aquele guia mesmo que você tenha esquecido o título. Com o Foldsby, você pode organizar e pesquisar seus favoritos do Chrome mesmo sem internet.
 
-Use Ctrl+D ou ⌘D, como de costume. Nos sites compatíveis aos quais você deu acesso, o Foldsby só sugere uma pasta se ela for claramente a melhor opção. O motivo aparece na própria página.
+Organize os favoritos que você já tem
 
-Mova o favorito para a pasta sugerida, deixe onde está ou escolha outra pasta disponível. O Foldsby aprende com suas correções neste dispositivo. Na mesma sessão do navegador, você pode desfazer a última mudança de pasta feita pelo Foldsby.
+• Em “Revisar nomes das pastas”, confira as sugestões de nomes, locais e palavras-chave. Compare os caminhos atuais com os propostos e aplique só as mudanças que quiser.
+• Use “Agrupar pastas” para reunir pastas relacionadas em uma pasta maior. Confira as pastas semelhantes ou vazias e os favoritos duplicados antes de fazer a limpeza.
+• Para manter a estrutura atual, adicione palavras-chave. Elas também ajudam a encontrar páginas nas subpastas.
 
-No primeiro uso, o Foldsby pede permissão para usar os dados dos favoritos. Renomeie e mova pastas ou adicione palavras-chave locais que também valem para as subpastas.
+Pesquise direto no Chrome
 
-Nas configurações, o Foldsby analisa seus favoritos offline e sugere nomes de pastas, mudanças de local e palavras-chave. Você escolhe quais alterações aplicar.
+• Digite fb na barra de endereço e pressione Tab. Quando o Foldsby aparecer, experimente buscar “System Design” ou “Design Patterns”. Pressione Enter para abrir o primeiro resultado.
+• Para comparar os resultados sem sair da página, digite “? system design” no modo Foldsby e pressione Enter.
+• Selecione um texto na página, clique com o botão direito e escolha “Pesquisar nos favoritos com o Foldsby”. Os resultados aparecem no painel lateral.
 
-Selecione “Revisar sugestões de limpeza” para identificar pastas semelhantes ou vazias. Em “Pastas do Chrome”, uma prévia mostra passo a passo como reunir em uma nova pasta aquelas que tratam de assuntos relacionados e têm apenas um favorito cada. Compare os locais atuais com os sugeridos antes de confirmar.
+Em “Meus temas”, escolha “Sugerir tópicos” para conferir nomes, termos alternativos e temas mais amplos. Salve o que for útil para você. Adicione notas e etiquetas aos favoritos para lembrar por que salvou cada página.
 
-Com as “Coleções inteligentes”, você encontra essas páginas por uma palavra-chave em comum sem mover as pastas.
+Use Ctrl+D ou ⌘D como de costume. Se uma pasta se destacar, o Foldsby explica a sugestão. Você pode mover o favorito para essa pasta, escolher outra ou deixá-lo onde está. O Foldsby aprende com as suas escolhas neste dispositivo.
 
-Pesquise por título, nota, site, pasta ou URL. Revise possíveis duplicatas e compare os links antes de excluir qualquer favorito.
+Seus dados e permissões
 
-Use o painel lateral ou digite fb na barra de endereços e pressione Tab. Você também pode pesquisar por etiquetas.
+O Foldsby pede sua autorização antes de ler os favoritos. Para organizar e pesquisar, você não precisa de conta nem de conceder acesso aos sites. O Foldsby só usa o texto selecionado quando você escolhe o comando de pesquisa e não salva o histórico de pesquisas.
 
-Para mostrar a sugestão na página certa, o Foldsby compara o endereço da guia ativa com o do novo favorito. Nas configurações, você pode conceder ou revogar o acesso aos sites. Se você permitir o acesso e ativar a opção, o Foldsby salva as descrições e palavras-chave fornecidas pelas páginas para incluir esses dados na pesquisa. A pesquisa na biblioteca funciona mesmo sem acesso aos sites.
+O acesso opcional aos sites permite exibir sugestões na página. Para salvar a descrição e as palavras-chave fornecidas pela página, ative uma opção separada. Você pode revogar o acesso nas configurações.
 
-O Foldsby criptografa suas notas e etiquetas neste dispositivo. Os backups exportados são arquivos JSON sem criptografia e podem incluir URLs e notas particulares. Guarde esses arquivos em um local seguro.
-
-O Foldsby funciona localmente, mesmo offline, sem exigir uma conta. Conforme suas configurações, o Chrome pode sincronizar seus favoritos separadamente.
+O Foldsby criptografa notas, etiquetas, temas, palavras-chave de pastas, descrições salvas e preferências de organização no seu perfil do navegador. Os backups em JSON são exportados sem criptografia. Guarde-os em local seguro. O Chrome pode sincronizar os favoritos e as alterações aprovadas. Ao abrir um resultado, você visita o site salvo.

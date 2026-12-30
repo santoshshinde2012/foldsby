@@ -374,27 +374,27 @@ why Foldsby requests each Chrome permission.
 
 ## Watch the walkthrough
 
-[Download the folder and search walkthrough (MP4, 1 min 21 sec)](https://github.com/santoshshinde2012/foldsby/raw/main/docs/foldsby-tour.mp4) · [Captions](foldsby-tour.srt)
+[Download the Foldsby 1.3.0 demo (MP4, 54 seconds)](https://github.com/santoshshinde2012/foldsby/raw/main/store/demo/foldsby-demo.mp4) · [English captions](../store/demo/foldsby-demo.srt)
 
-The walkthrough uses eight bookmarks in two folders in a disposable profile.
-It shows an earlier layout. The folder names, topic aliases and searches
-work in the current build.
+The recording uses six sample bookmarks in a disposable Chrome profile.
+You can try the address-bar searches without accepting any folder changes.
 
-| Time  | Step                                                     | What happens                                                                                                          |
-| ----- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| 00:07 | **1 · [Organize](folders.md#review-folder-suggestions)** | Review two folder names, expand the affected paths and apply the changes.                                             |
-| 00:27 | Check Chrome                                             | Open the same folders in Chrome’s Bookmark Manager. All eight bookmarks keep their IDs, addresses and parent folders. |
-| 00:34 | **2 · [Search](#discover-topics-from-your-bookmarks)**   | Select **System Design** and **Design Patterns** in **My topics**, review the matching pages and save the topic map.  |
-| 00:51 | Find the guide                                           | Search for `system design`. The guide to load balancing matches through its folder.                                   |
-| 00:59 | Try an alias                                             | `system architecture` finds the same four bookmarks.                                                                  |
-| 01:07 | Switch topics                                            | `design pattern` finds the other four, including Observer and Factory Method.                                         |
+| Time  | What to look for                                                                                                                                |
+| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| 00:03 | [Review folder names](folders.md#review-folder-suggestions) suggests **System Design** for **New folder** and **Design Patterns** for **Misc**. |
+| 00:16 | Compare the paths and choose which names and keywords to apply.                                                                                 |
+| 00:24 | Check the two renamed folders in Chrome’s Bookmark Manager.                                                                                     |
+| 00:28 | Type `fb` and press **Tab** in Chrome’s address bar.                                                                                            |
+| 00:34 | Search for `system design`. The folder helps surface a guide to load balancing.                                                                 |
+| 00:40 | Search for `design patterns` to find Decorator and Observer.                                                                                    |
+| 00:44 | Choose **Review results in the side panel** to compare all three matches beside the page.                                                       |
 
 <details>
-<summary>See the folder preview and the local search results</summary>
+<summary>See the folder preview and the side panel</summary>
 
-![Folder review shows both proposed names and the affected paths before approval](design-paths.png)
+![Review new folder names, keywords and both proposed paths](../store/screenshots/02-folder-names.png)
 
-![Find bookmarks shows the Observer and Factory Method guides for the singular query design pattern](design-pattern-search.png)
+![The side panel shows a result for selected text beside a sample article](../store/screenshots/05-side-panel.png)
 
 </details>
 

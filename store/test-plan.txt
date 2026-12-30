@@ -1,23 +1,63 @@
-Use a disposable Chrome profile. No account, payment, password or API key is needed. Approved edits affect real Chrome bookmarks.
+Foldsby 1.3.0 • Extended reviewer checks
 
-1. Choose Agree and open library. Create Travel and Inbox under Other bookmarks. Search from the library, side panel or by typing fb and pressing Tab in the address bar. These work without site access.
+Use disposable Chrome profiles with bookmark sync off and no personal data. No account, payment, password or API key is needed. Approved edits affect Chrome bookmarks. The first three checks work offline. Create the example links in Chrome’s bookmark manager without opening them.
 
-With site access still off, use Chrome’s bookmark manager to add “System Design Guide” at https://guide.test/systems and “Decorator Design Pattern” at https://guide.test/decorator. Open a page with the words “design pattern”, then go offline. Type fb in the address bar, press Tab and search for “system design”. Check the first bookmark appears. Cancel without opening a result. Highlight “design pattern” on the page and choose Search bookmarks with Foldsby from Chrome’s right-click menu. Check the second bookmark appears in the same window’s side panel. Repeat with the panel already open. A different window’s panel must keep its own query. Verify that no bookmark moved. Reconnect for the save tests.
+1. Preview folder changes
 
-2. In Settings → Preferences, choose Allow site access for in-page suggestions. Save two distinct pages from one public HTTPS site in Travel. Save an unrelated page to Inbox last. Open a third unbookmarked page from the first site and press Ctrl+D or ⌘D. If Chrome saves to Inbox, the card should suggest Travel and leave focus in the native editor. Click Move here, then Undo. A click on the page can close Chrome’s editor. Existing bookmarks and weak matches can stay quiet.
+On the welcome screen choose Not now. Reopen Foldsby from the toolbar and select Agree and open library. Leave site access off. Under Other bookmarks, create Software design with two subfolders. Use the following titles and URLs.
 
-3. To check optional metadata, enable Capture page descriptions when saving. Bookmark an eligible page with a distinctive meta description in the active tab. Search for its words offline. Turn off capture and choose Revoke site access. This stops new captures and cards. Previously stored descriptions remain searchable.
+New folder
+  System Design primer             https://systems.test/guide/0
+  Understanding System Design      https://systems.test/guide/1
+  A guide to load balancing        https://systems.test/guide/2
 
-4. In Settings select Travel, add “summer routes” as search keywords, review, apply and keep changes. Search for those words. Try a folder rename and Undo before closing Settings. Review suggestions previews names, moves and keywords separately.
+Misc
+  Design Patterns primer           https://patterns.test/guide/0
+  Understanding Design Patterns    https://patterns.test/guide/1
+  Observer in practice             https://patterns.test/guide/2
 
-5. Create nine empty siblings named Shelf 1 through Shelf 9. In Settings → Review cleanup → Empty folders, verify nothing is checked and Apply selected is disabled. Check Shelf 1 and filter for Shelf 2. The selection clears. Switching groups clears the selection and filter. Check only Shelf 2, review paths and choose Apply selected. The folder remains until Confirm empty folder removal. Close Settings, reopen Review cleanup in this session and choose Undo. Repeat and choose Keep changes to dismiss recovery.
+Open Review folder names. Check the proposed names System Design and Design Patterns and expand Affected folder paths. Press Esc. Confirm the original names and URLs in Chrome. Reopen the preview, make sure the names are checked, choose Apply selected, then Keep changes. Confirm that the six bookmarks remain in their original folders under the new names.
 
-6. In Chrome’s bookmark manager add “Original garden map” at https://garden.test/map under Other bookmarks and “Filed garden map” at https://garden.test/map?utm_source=share in a Gardening subfolder. In Review duplicates, Keep oldest previews removal of the filed copy. Cancel and try Keep organized copy. Only the original should be checked. Choose Delete for good, then Undo in this session.
+2. Review local topics
 
-7. Add a note or tag. Export backup and check the plain-text warning. The JSON contains private data and excludes the Chrome bookmark tree. Change the note, choose Import backup and cancel. Verify nothing changes. Choose Replace local data on a second import to restore the six collections, including personal topics. Use the same profile and bookmarks. Missing or ambiguous folders can block a restore. Delete the test file.
+Open My topics → Suggest topics. Select System Design and Design Patterns. Choose Review changes and check the matching pages before Save changes. In the library search field, try "system architecture" and then "design pattern", including the straight quotation marks. The first phrase should find the first three pages and the second phrase should find the other three. Saving topics leaves the Chrome folder tree unchanged.
 
-8. Start a separate, clean test profile with Foldsby enabled and consent given. In Chrome’s bookmark manager add North and South under Other bookmarks. In North add https://atlas.test/1 through /3, each titled “Rhubarb”. In South add /4 through /6 on the same host, each titled “Brassware”. Create Links under North and Saved under South. In Links add “Aperture and shutter speed” at https://studio.test/lens/exposure. In Saved add “Flowchart diagram with connectors” at https://chart.test/diagram. No site needs to load.
+3. Search in Chrome
 
-Open Settings → Review cleanup → Chrome folders. Check the counts, elapsed time and local benchmark. With just these two eligible folders, expect 2/2 correct for Site and topic graph and 0/2 for Site alone. The analysis runs in memory without sending data off device. Select Next, choose Visual arts and select Review changes. Check both paths before Move selected. Both folders should appear under Visual arts with bookmarks intact. Undo to restore their paths.
+In Chrome’s address bar type fb and press Tab. Wait for Foldsby to appear before typing system design. Check the matching titles and folders. Select Review results in the side panel. Repeat with ? design patterns and press Enter to view the other group without opening a link. A query with no results should remain editable in the panel. On Linux use F6 then Ctrl+L if the panel retains keyboard focus.
 
-9. Reopen Review cleanup → Smart collections. Preview Visual arts and approve its keywords. The folders stay in place. Search for “collection:Visual arts” in the side panel to find both pages. Return to Settings in the library and choose Undo. Suggested topics also supports reviewing individual keywords.
+On a previously loaded web page, highlight the words “design pattern” and choose Search bookmarks with Foldsby from the right-click menu. Check that the panel in that window receives the selection. Repeat with the panel already open. A different window’s panel must keep its own query. Verify that no bookmark moved. These steps require no site access.
+
+4. Test optional site access
+
+For the following two checks, use a new test profile, agree at setup and load ordinary public pages. Create Travel and Inbox under Other bookmarks. In Settings → Preferences, choose Allow site access for in-page suggestions. Save two distinct pages from one public HTTPS site in Travel. Save an unrelated page to Inbox last. Open a third unbookmarked page from the first site and press Ctrl+D or ⌘D. If Chrome saves to Inbox, the card should suggest Travel and leave focus in the native editor. Click Move here, then Undo. A click on the page can close Chrome’s editor. Existing bookmarks and weak matches can stay quiet.
+
+5. Capture page descriptions
+
+Enable Capture page descriptions when saving. Bookmark an eligible page with a distinctive meta description in the active tab. Search for its words offline. Turn off capture and choose Revoke site access. This stops new captures and cards. Previously stored descriptions remain searchable.
+
+6. Add folder search keywords
+
+In Settings select Travel, add “summer routes” as search keywords, review, apply and keep changes. Search for those words. Try a folder rename and Undo before closing Settings. Review suggestions previews names, moves and keywords separately.
+
+7. Confirm empty folder removal and Undo
+
+Create nine empty siblings named Shelf 1 through Shelf 9. In Settings → Review cleanup → Empty folders, verify nothing is checked and Apply selected is disabled. Check Shelf 1 and filter for Shelf 2. The selection clears. Switching groups clears the selection and filter. Check only Shelf 2, review paths and choose Apply selected. The folder remains until Confirm empty folder removal. Close Settings, reopen Review cleanup in this session and choose Undo. Repeat and choose Keep changes to dismiss recovery.
+
+8. Review duplicate pages
+
+In Chrome’s bookmark manager add “Original garden map” at https://garden.test/map under Other bookmarks and “Filed garden map” at https://garden.test/map?utm_source=share in a Gardening subfolder. In Review duplicates, Keep oldest previews removal of the filed copy. Cancel and try Keep organized copy. Only the original should be checked. Choose Delete for good, then Undo in this session.
+
+9. Export and restore private data
+
+Add a note or tag. Export backup and check the plain-text warning. The JSON contains private data and excludes the Chrome bookmark tree. Change the note, choose Import backup and cancel. Verify nothing changes. Choose Replace local data on a second import to restore the six collections, including personal topics. Use the same profile and bookmarks. Missing or ambiguous folders can block a restore. Delete the test file.
+
+10. Compare local predictions and review folder moves
+
+Start a separate, clean test profile with Foldsby enabled and consent given. In Chrome’s bookmark manager add North and South under Other bookmarks. In North add https://atlas.test/1 through /3, each titled “Rhubarb”. In South add /4 through /6 on the same host, each titled “Brassware”. Create Links under North and Saved under South. In Links add “Aperture and shutter speed” at https://studio.test/lens/exposure. In Saved add “Flowchart diagram with connectors” at https://chart.test/diagram. No site needs to load.
+
+Open Group folders → Chrome folders. Check the counts, elapsed time and local benchmark. With just these two eligible folders, expect 2/2 correct for Site and topic graph and 0/2 for Site alone. The analysis runs in memory without sending data off device. Select Next, choose Visual arts and select Review changes. Check both paths before Move selected. Both folders should appear under Visual arts with bookmarks intact. Undo to restore their paths.
+
+11. Search a collection without moving folders
+
+Reopen Review cleanup → Smart collections. Preview Visual arts and approve its keywords. The folders stay in place. Search for “collection:Visual arts” in the side panel to find both pages. Return to Settings in the library and choose Undo. Suggested topics also supports reviewing individual keywords.

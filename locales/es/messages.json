@@ -158,7 +158,7 @@
     "message": "Foldsby"
   },
   "bookmarks_local_description": {
-    "message": "Busca marcadores y recibe sugerencias de carpetas al guardar. Foldsby aprende de tus elecciones en tu equipo y funciona sin red."
+    "message": "Foldsby sugiere carpetas para tus marcadores. Busca por tema en la barra de direcciones de Chrome. Sin conexión ni cuenta."
   },
   "bookmarks_local_empty": {
     "message": "Pulsa Ctrl/⌘+D en una página para guardar tu primer marcador."
