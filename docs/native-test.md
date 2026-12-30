@@ -38,7 +38,7 @@ native test exercises the browser shortcut and the editor outside the page.
 
 ## Repeat address-bar searches on Linux
 
-Run `pnpm e2e:native` with the [cached browser image](../README.md#development)
+Run `pnpm e2e:native` with the [cached browser image](development.md#browser-tests)
 or use the disposable profile above. Save two System Design pages for this check.
 
 1. Press **Ctrl+L**, type `fb`, press **Tab**, type an unmatched phrase and press
