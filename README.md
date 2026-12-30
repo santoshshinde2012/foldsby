@@ -7,8 +7,8 @@
 
 <p align="center">
   <a href="#install"><strong>Install</strong></a> ·
-  <a href="https://github.com/santoshshinde2012/foldsby/raw/main/docs/foldsby-native-search.mp4">Download demo (31s)</a> ·
-  <a href="docs/user-guide.md">User guide</a> ·
+  <a href="https://github.com/santoshshinde2012/foldsby/raw/main/docs/foldsby-native-search.mp4" title="Download the 31-second Chrome search demo">Demo (MP4)</a> ·
+  <a href="docs/user-guide.md">Guide</a> ·
   <a href="docs/privacy.md">Privacy</a>
 </p>
 
@@ -38,7 +38,7 @@ folders under one parent. [Watch the walkthrough](docs/user-guide.md#watch-the-w
 
 ## Search directly in Chrome
 
-1. Focus the address bar with <kbd>Ctrl</kbd> + <kbd>L</kbd> or <kbd>⌘</kbd> + <kbd>L</kbd> on Mac.
+1. Focus the address bar with <kbd>Ctrl+L</kbd> or <kbd>⌘L</kbd> on Mac.
 2. Type `fb`, press <kbd>Tab</kbd> and wait for **Foldsby** to appear.
 3. Type `system design` or `design patterns`. Press <kbd>Enter</kbd> to open the first match, or choose **Review results in the side panel** to stay on the page.
 
@@ -55,7 +55,7 @@ you haven’t accepted any folder changes.
 
 - **Search by topic.** In [My topics → Suggest topics](docs/user-guide.md#discover-topics-from-your-bookmarks), review **System Design** and its alias `system architecture`. Once saved, either phrase can find a guide to load balancing in that folder.
 - **Search while reading.** Select text on a page, right-click and choose **Search bookmarks with Foldsby**.
-- **Save as usual.** Press <kbd>Ctrl</kbd> + <kbd>D</kbd> or <kbd>⌘</kbd> + <kbd>D</kbd>. Foldsby [suggests a folder](docs/user-guide.md#save-another-page) when it finds a clear match and learns from your choice.
+- **Save as usual.** Press <kbd>Ctrl+D</kbd> or <kbd>⌘D</kbd>. Foldsby [suggests a folder](docs/user-guide.md#save-another-page) when it finds a clear match and learns from your choice.
 
 ## Install
 
@@ -74,9 +74,9 @@ pnpm build
 2. Choose **Load unpacked** and select the generated `foldsby/dist/` folder.
 3. Choose **Agree and open library**. Pin Foldsby for quick access.
 
-[Keyboard shortcuts](docs/user-guide.md#keyboard-shortcuts) ·
-[Linux side-panel focus](docs/user-guide.md#start-another-search-on-linux) ·
-[Light and dark themes](docs/user-guide.md#appearance)
+[Shortcuts](docs/user-guide.md#keyboard-shortcuts) ·
+[Linux keyboard tips](docs/user-guide.md#start-another-search-on-linux) ·
+[Themes](docs/user-guide.md#appearance)
 
 ## What stays local
 
@@ -92,9 +92,9 @@ site. Foldsby stores notes, tags, topics and folder keywords in this profile.
 
 Run `pnpm check` for types, lint, unit tests, formatting and the build.
 The [development guide](docs/development.md) covers offline browser tests,
-disposable profiles and packaging.
+disposable profiles and packaging. See [how the offline engine ranks suggestions](docs/offline-engine.md)
+and [run the benchmarks](docs/development.md#run-the-benchmarks).
 
-[Offline engine and benchmark](docs/offline-engine.md) ·
 [Architecture](docs/architecture.md) ·
 [Permissions](store/permissions.md) ·
-[Report an issue](https://github.com/santoshshinde2012/foldsby/issues)
+[Issues](https://github.com/santoshshinde2012/foldsby/issues)
