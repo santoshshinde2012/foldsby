@@ -457,7 +457,7 @@
       </header>
       <div class="intro">
         <div>
-          <h1>Release review</h1>
+          <h1>Development build review</h1>
           <p id="version"></p>
         </div>
         <a id="zip" class="primary" download
@@ -491,7 +491,7 @@
               <dd id="name"></dd>
             </div>
             <div>
-              <dt>Upload file</dt>
+              <dt>Review package</dt>
               <dd id="filename"></dd>
             </div>
             <div>
@@ -504,7 +504,7 @@
             </div>
             <div>
               <dt>Permissions</dt>
-              <dd>4 APIs · Optional sites</dd>
+              <dd id="permissions"></dd>
             </div>
             <div>
               <dt>Remote code</dt>
@@ -512,13 +512,13 @@
             </div>
           </dl>
           <aside class="notice">
-            <strong>Before submission</strong>Publish the
+            <strong>Before submission</strong>Assign a new release version, update the listing in
+            all languages and rebuild. Publish the
             <a href="docs/privacy.html" target="_blank" rel="noreferrer">approved privacy policy</a>
             and check its public URL. Confirm the account declarations yourself.
           </aside>
           <p class="sub">
-            Only the extension ZIP goes in the package field. Keep this kit for review. Nothing here
-            uploads or submits your work.
+            Keep this development ZIP for testing. Nothing here uploads or submits your work.
           </p>
           <details>
             <summary>SHA-256 checksum</summary>
@@ -582,7 +582,8 @@
           <h2>Permission justifications</h2>
           <p>
             Use the same optional site explanation for HTTP and HTTPS. Select
-            <strong>No</strong> for remote code. No additional API permissions were added.
+            <strong>No</strong> for remote code. The development build adds
+            <code>contextMenus</code> for selected text search. Site access stays optional.
           </p>
         </div>
         <div class="panel">
@@ -597,8 +598,8 @@
               checks. The extension has no history permission.
             </li>
             <li>
-              <strong>Website content</strong> includes page descriptions and keywords when
-              separately enabled.
+              <strong>Website content</strong> includes text users choose to search from the
+              right-click menu, plus page descriptions and keywords when separately enabled.
             </li>
             <li>
               <strong>User activity</strong> includes filing choices and corrections, card
@@ -639,8 +640,9 @@
               open the public link while signed out.</label
             >
             <label
-              ><input type="checkbox" />Verify the optional permissions and actual data use. Confirm
-              restrictions on sale, unrelated uses and credit or lending decisions.</label
+              ><input type="checkbox" />Verify required APIs, optional site access and actual data
+              use. Confirm restrictions on sale, unrelated uses and credit or lending
+              decisions.</label
             >
             <label
               ><input type="checkbox" />Approve the localized descriptions, screenshots, promotional
@@ -676,11 +678,12 @@
         return item;
       }
       el("version").textContent =
-        "Foldsby " + data.version + " · Manifest V3 · Prepared for final review";
+        "Foldsby " + data.version + " · Manifest V3 · For local testing only";
       el("zip").href = data.installer;
       el("name").textContent = data.listing.en.title;
       el("filename").textContent = data.installer;
       el("digest").textContent = data.digest;
+      el("permissions").textContent = data.apiCount + " APIs · Optional sites";
       el("count").textContent = Object.keys(data.listing).length + " localized listings";
       const steps = [...document.querySelectorAll("nav a")];
       function show() {
@@ -767,9 +770,9 @@
       displayField("review", "Optional testing instructions", data.review, 10);
 
       const captions = [
-        "Foldsby suggests Travel while Chrome’s bookmark editor stays open.",
-        "Add search terms to Travel and its subfolders.",
-        "Find six saved pages with the words “weekend routes”.",
+        "Foldsby suggests Design Patterns beside Chrome’s bookmark editor.",
+        "Add context to the System Design folder.",
+        "Find three saved pages with “system design”.",
         "Compare predictions in a sample library of 52 bookmarks.",
         "Check both folder paths before moving anything.",
       ];

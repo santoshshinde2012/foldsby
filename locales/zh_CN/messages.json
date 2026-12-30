@@ -892,7 +892,7 @@
     "message": "保存时采集页面描述"
   },
   "bookmarks_metadata_help": {
-    "message": "启用后，Foldsby 会保存已存标签页的页面描述和关键词。不会读取文章正文。"
+    "message": "此选项仅保存已添加到书签的网页的描述和关键词。"
   },
   "bookmarks_allow_site_access": {
     "message": "允许访问网站"
@@ -1233,6 +1233,30 @@
   "organize_help": {
     "message": "预览文件夹更改，并自定义搜索主题。"
   },
+  "selection_search": {
+    "message": "使用 Foldsby 搜索书签"
+  },
+  "omnibox_hint": {
+    "message": "按标题、文件夹或主题搜索书签"
+  },
+  "omnibox_review": {
+    "message": "在侧边栏中查看结果"
+  },
+  "omnibox_empty": {
+    "message": "没有匹配项。按 Enter 键在侧边栏中修改搜索内容。"
+  },
+  "panel_address_bar": {
+    "message": "Chrome 地址栏"
+  },
+  "panel_resume_editing": {
+    "message": "按 Esc 可继续编辑此搜索。"
+  },
+  "native_search_tip": {
+    "message": "在地址栏中输入 fb，然后按 Tab 键。也可以在网页上选中文字并点击鼠标右键，在书签中搜索所选文字。"
+  },
+  "library_search_help": {
+    "message": "在此设备上搜索标题、文件夹、主题和备注。"
+  },
   "organize_names": {
     "message": "检查文件夹名称"
   },
@@ -1291,5 +1315,32 @@
   },
   "topics_save_help": {
     "message": "仅添加所选主题及其别名。现有主题和 Chrome 书签将保持不变。"
+  },
+  "library_filters": {
+    "message": "筛选"
+  },
+  "library_backups": {
+    "message": "备份"
+  },
+  "library_search_tips": {
+    "message": "搜索技巧"
+  },
+  "library_clear_filters": {
+    "message": "清除筛选条件"
+  },
+  "library_expand_folder": {
+    "message": "展开文件夹"
+  },
+  "library_collapse_folder": {
+    "message": "折叠文件夹"
+  },
+  "library_name_help": {
+    "message": "让名称更清晰"
+  },
+  "library_group_help": {
+    "message": "将相关文件夹归类"
+  },
+  "library_topic_help": {
+    "message": "设置主题和别名"
   }
 }

@@ -1,8 +1,4 @@
-Save a page with Ctrl+D, ⌘D or Chrome’s star. Foldsby suggests a folder based on your existing bookmarks and the choices you’ve made on this device. See why it picked that folder, then move the bookmark, choose another folder or leave it where it is.
-
-Find a page by what you remember
-
-Search your library or side panel by title, website, URL, folder, tag or personal note. Type fb and press Tab in Chrome’s address bar to search there. Add “weekend routes” to your Travel folder to find pages in Travel and its subfolders, even when their titles never mention those words.
+Foldsby suggests clearer folders for your Chrome bookmarks and helps you find a saved page by what you remember. Both work offline.
 
 Organize the bookmarks you already have
 
@@ -13,10 +9,20 @@ Organize the bookmarks you already have
 
 The local benchmark tests whether Foldsby can predict where you filed a sample of existing bookmarks. Running it leaves your folders untouched.
 
+Find a page from Chrome
+
+• In the address bar, type fb, press Tab and search for “system design”. Foldsby searches your bookmarks locally.
+• Highlight “design pattern” on a page, right-click and choose Search bookmarks with Foldsby. See matching bookmarks in the side panel beside the page.
+• Search by title, website, URL, folder, tag, note or personal topic. Add “weekend routes” to your Travel folder to find pages in Travel and its subfolders, even when their titles never mention those words.
+
+Save new pages
+
+Save a page with Ctrl+D, ⌘D or Chrome’s star. Foldsby suggests a folder based on your existing bookmarks and the choices you’ve made on this device. See why it picked that folder, then move the bookmark, choose another folder or leave it where it is.
+
 Choose what Foldsby can access
 
-Foldsby asks before reading your library. It uses bookmark titles, URLs, folders and dates for search and suggestions. You can review suggestions from the toolbar without granting site access.
+Foldsby asks before reading your library. It uses bookmark titles, URLs, folders and dates for search and suggestions. Search and toolbar suggestions work without site access. The right-click command uses only the text you choose to search. Foldsby keeps that query in memory during the search and saves no search history.
 
-With optional site access, Foldsby compares the active tab’s address with your new bookmark to show a card on the matching page. A separate opt-in lets it save the page’s declared description and keywords for search. It does not read article text or website form fields. You can revoke access in Settings.
+With optional site access, Foldsby compares the active tab’s address with your new bookmark to show a card on the matching page. A separate opt-in lets it save the page’s declared description and keywords for search. The scripts for these two features do not read article text or website form fields. You can revoke access in Settings.
 
-Bookmark analysis works offline without an account. Foldsby encrypts notes, tags, saved page descriptions, folder keywords and filing preferences in your browser profile. Exported backups are unencrypted JSON files. Keep them private. Chrome may independently sync bookmarks and approved edits. Opening a link visits the destination.
+Bookmark analysis works offline without an account. Foldsby encrypts notes, tags, saved page descriptions, folder keywords, personal topics and filing preferences in your browser profile. Exported backups are unencrypted JSON files. Keep them private. Chrome may independently sync bookmarks and approved edits. Opening a link visits the destination.

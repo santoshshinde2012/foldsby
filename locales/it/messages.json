@@ -924,7 +924,7 @@
     "message": "Acquisisci le descrizioni di pagina al salvataggio"
   },
   "bookmarks_metadata_help": {
-    "message": "Se attivo, Foldsby memorizza descrizione e parole chiave della scheda salvata. Il testo dell’articolo non viene mai letto."
+    "message": "Questa opzione salva solo la descrizione e le parole chiave della pagina aggiunta ai preferiti."
   },
   "bookmarks_allow_site_access": {
     "message": "Consenti accesso ai siti"
@@ -1273,6 +1273,30 @@
   "organize_help": {
     "message": "Visualizza l’anteprima delle modifiche alle cartelle e definisci i tuoi argomenti di ricerca."
   },
+  "selection_search": {
+    "message": "Cerca nei preferiti con Foldsby"
+  },
+  "omnibox_hint": {
+    "message": "Cerca nei preferiti per titolo, cartella o argomento"
+  },
+  "omnibox_review": {
+    "message": "Vedi i risultati nel pannello laterale"
+  },
+  "omnibox_empty": {
+    "message": "Nessun risultato. Premi Invio per modificare la ricerca nel pannello laterale."
+  },
+  "panel_address_bar": {
+    "message": "Barra degli indirizzi di Chrome"
+  },
+  "panel_resume_editing": {
+    "message": "Premi Esc per tornare a modificare questa ricerca."
+  },
+  "native_search_tip": {
+    "message": "Digita fb nella barra degli indirizzi e premi Tab. Oppure seleziona del testo in una pagina e fai clic con il tasto destro per cercarlo nei preferiti."
+  },
+  "library_search_help": {
+    "message": "Cerca tra titoli, cartelle, argomenti e note su questo dispositivo."
+  },
   "organize_names": {
     "message": "Controlla i nomi delle cartelle"
   },
@@ -1331,5 +1355,32 @@
   },
   "topics_save_help": {
     "message": "Verranno aggiunti solo gli argomenti selezionati e i relativi alias. Gli argomenti esistenti e i preferiti di Chrome resteranno invariati."
+  },
+  "library_filters": {
+    "message": "Filtri"
+  },
+  "library_backups": {
+    "message": "Backup"
+  },
+  "library_search_tips": {
+    "message": "Suggerimenti di ricerca"
+  },
+  "library_clear_filters": {
+    "message": "Cancella filtri"
+  },
+  "library_expand_folder": {
+    "message": "Espandi cartella"
+  },
+  "library_collapse_folder": {
+    "message": "Comprimi cartella"
+  },
+  "library_name_help": {
+    "message": "Scegli nomi più chiari"
+  },
+  "library_group_help": {
+    "message": "Riunisci cartelle affini"
+  },
+  "library_topic_help": {
+    "message": "Definisci argomenti e alias"
   }
 }

@@ -924,7 +924,7 @@
     "message": "Capturer les descriptions de page à l’enregistrement"
   },
   "bookmarks_metadata_help": {
-    "message": "Lorsque cette option est activée, Foldsby enregistre la description et les mots-clés de l’onglet enregistré. Le texte de l’article n’est jamais lu."
+    "message": "Cette option enregistre uniquement la description et les mots-clés de la page ajoutée aux favoris."
   },
   "bookmarks_allow_site_access": {
     "message": "Autoriser l’accès aux sites"
@@ -1273,6 +1273,30 @@
   "organize_help": {
     "message": "Prévisualisez les modifications de dossiers et définissez vos propres thèmes de recherche."
   },
+  "selection_search": {
+    "message": "Rechercher dans les favoris avec Foldsby"
+  },
+  "omnibox_hint": {
+    "message": "Recherchez dans vos favoris par titre, dossier ou sujet"
+  },
+  "omnibox_review": {
+    "message": "Voir les résultats dans le panneau latéral"
+  },
+  "omnibox_empty": {
+    "message": "Aucun résultat. Appuyez sur Entrée pour modifier la recherche dans le panneau latéral."
+  },
+  "panel_address_bar": {
+    "message": "Barre d’adresse de Chrome"
+  },
+  "panel_resume_editing": {
+    "message": "Appuyez sur Échap pour modifier à nouveau cette recherche."
+  },
+  "native_search_tip": {
+    "message": "Dans la barre d’adresse, saisissez fb et appuyez sur Tab. Vous pouvez aussi sélectionner du texte sur une page et faire un clic droit pour le rechercher dans vos favoris."
+  },
+  "library_search_help": {
+    "message": "Recherchez dans les titres, dossiers, sujets et notes sur cet appareil."
+  },
   "organize_names": {
     "message": "Vérifier les noms des dossiers"
   },
@@ -1331,5 +1355,32 @@
   },
   "topics_save_help": {
     "message": "Seuls les thèmes sélectionnés et leurs alias seront ajoutés. Vos thèmes existants et vos favoris Chrome resteront inchangés."
+  },
+  "library_filters": {
+    "message": "Filtres"
+  },
+  "library_backups": {
+    "message": "Sauvegardes"
+  },
+  "library_search_tips": {
+    "message": "Conseils de recherche"
+  },
+  "library_clear_filters": {
+    "message": "Effacer les filtres"
+  },
+  "library_expand_folder": {
+    "message": "Développer le dossier"
+  },
+  "library_collapse_folder": {
+    "message": "Réduire le dossier"
+  },
+  "library_name_help": {
+    "message": "Clarifiez les noms"
+  },
+  "library_group_help": {
+    "message": "Regroupez les dossiers liés"
+  },
+  "library_topic_help": {
+    "message": "Définissez les sujets et alias"
   }
 }

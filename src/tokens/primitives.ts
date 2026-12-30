@@ -42,10 +42,10 @@ export const INK = {
   /** In-between: light `faint` — 5.13:1 on the light raised step, 5.35:1 on the canvas. */
   550: "#6A6A6A",
   /** Light captions and placeholders — ≥4.5:1 on canvas, sidebar, and chips. */
-  575: "#50617B",
+  575: "#62687A",
   600: "#525252",
   /** Light secondary text — ≥7:1 on canvas, sidebar, and chips. */
-  625: "#3E4E66",
+  625: "#464B5D",
   700: "#404040",
 
   750: "#333333",
@@ -57,7 +57,7 @@ export const INK = {
   /** The brand's ink: light-theme text, the logo tile, and the dark canvas. */
   900: "#0A0A0A",
   /** Light primary text — ≥12:1 on canvas, sidebar, and chips. */
-  910: "#162640",
+  910: "#191C28",
 
   925: "#141414",
   /** The deepest step — scrims behind a dialog. */
@@ -68,32 +68,32 @@ export const INK = {
 /** Cool neutral surfaces shared by the library, dialogs and save card. */
 export const STONE = {
   /** The light canvas. */
-  50: "#F6F8FC",
+  50: "#F8F9FC",
   /** The light sidebar and panel. */
-  100: "#F1F4FA",
+  100: "#F3F4F8",
   /** Light chips, secondary buttons, and quiet fills. */
   150: "#ECF0F7",
   /** Light hover and active control fill. */
-  175: "#E8EDF6",
+  175: "#ECEEF4",
   /** Light hairline. */
-  200: "#DDE4EF",
+  200: "#E4E6EE",
   /** Light strong hairline. */
-  300: "#B5C2D6",
+  300: "#C9CDD9",
   /** Dark strong hairline. */
-  650: "#3E4858",
+  650: "#4C4D5C",
   700: "#3F3F3F",
   /** Dark hairline. */
-  750: "#303B52",
+  750: "#343644",
   /** Dark hover, active control, and icon tile. */
-  800: "#242D41",
+  800: "#252735",
   /** Dark sidebar and panel. */
-  850: "#1D2639",
+  850: "#21232E",
   /** Dark card, input, chip, and overlay surface. */
-  875: "#181F30",
+  875: "#1A1B25",
 
   900: "#121212",
   /** The dark canvas. */
-  925: "#101523",
+  925: "#14151D",
   /** Scrims behind a dialog, in both themes. */
   950: "#050505",
   /** Hairlines, washes and drops on LIGHT, always at an alpha — a neutral
@@ -140,13 +140,13 @@ export const CORAL = {
 
 /** Interactive colors. The two-tone mark stays independent of the UI. */
 export const INDIGO = {
-  50: "#EDF0FF",
+  50: "#EEECFF",
   100: "#D8DEFF",
   200: "#C6CCFF",
   300: "#AFB6FF",
-  600: "#424BCC",
-  700: "#343DAF",
-  900: "#2C365B",
+  600: "#5746CC",
+  700: "#4635B1",
+  900: "#322C56",
 } as const;
 
 /** Status ramps — emerald (success), amber (warn), red (danger). */

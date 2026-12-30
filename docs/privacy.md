@@ -2,7 +2,9 @@
 
 **Updated December 30, 2026** · Foldsby for Chrome
 
-The personal topic features described here apply to the development build after 1.2.0.
+Personal topics and search from selected text are features of the development
+build after 1.2.0. The original 1.2.0 package supports address-bar search and
+does not request the `contextMenus` permission.
 
 Foldsby helps you find and organize your Chrome bookmarks. It processes your
 data in your browser. Foldsby does not transmit bookmarks, notes, folder
@@ -71,6 +73,24 @@ the toolbar icon.
   notes, tags, folder keywords and saved page descriptions. Keywords help
   find bookmarks in a folder and its subfolders. Foldsby does not keep a
   search history.
+- **Address bar.** Type `fb` and press **Tab** to activate Foldsby before
+  typing a query. Foldsby matches the query locally. To open a result safely,
+  it temporarily holds the query and displayed destinations in memory for
+  the active search and up to 750 milliseconds after cancellation. If you pause
+  on a review row, Foldsby can keep the window number alone for up to 15
+  seconds after cancellation. Chrome supplies the text again when you press
+  Enter. The panel receives a query for review or correction when you ask to see all
+  matches or press Enter on a failed search. Foldsby stores no search
+  history. Chrome handles ordinary address-bar input and its own history
+  according to your browser settings.
+- **Selected text.** After setup, highlight words on a page and choose
+  **Search bookmarks with Foldsby** from Chrome’s right-click menu.
+  The `contextMenus` permission lets Chrome pass the selection to Foldsby
+  when you choose this command. Selected text can contain private information.
+  Foldsby briefly holds the query in memory to deliver it to the side panel
+  in the same window. It stays in the panel while you search. Foldsby does
+  not put it in a URL, save it to disk or send it to a search service.
+  This action works without site access.
 - **Personal topics.** In **My topics**, you can enter names, aliases and
   broader topics. Foldsby matches these against titles, sites, URL path
   segments, tags, notes, optional saved descriptions, folder names and
@@ -111,8 +131,8 @@ library is closed. Both suggestion switches are on by default. You can grant
 optional HTTP and HTTPS access in **Settings → Preferences** using **Allow
 site access** or when enabling a feature that needs it. The in-page card
 needs site access. Saving page descriptions also needs its own separate
-opt-in. Toolbar, library, side panel and address-bar search work without
-that access.
+opt-in. The toolbar, library, side panel, address-bar search and selected
+text search work without that access.
 
 For an in-page suggestion, Foldsby compares the active tab’s full address
 with the newly saved URL. It checks the tab, frame and document identifiers,
@@ -120,10 +140,10 @@ page visibility and interactions with the card. An isolated script displays
 the card in the matching page’s top frame. The card displays the bookmark
 title, folder paths and a reason, which can include a matching keyword. A
 site may detect the card and observe interactions with it. Foldsby does not
-record your general clicks, keystrokes or scrolling on websites. It does not
-read article text, website form entries or Chrome’s browsing history. It
-does not send your notes, keyword lists, filing rules or Undo records to the
-site.
+record your general clicks, keystrokes or scrolling on websites. Its page
+scripts do not read article text or website form entries. Foldsby does not
+read Chrome’s browsing history or send your notes, keyword lists, filing
+rules or Undo records to the site.
 
 In **Settings → Preferences**, turn off **Show in-page suggestions** to
 keep suggestions in the toolbar and library. Turn off **Suggest folders on

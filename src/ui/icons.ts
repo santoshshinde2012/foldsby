@@ -14,6 +14,13 @@ export const ICON_STROKE = {
   linejoin: "round",
 } as const;
 export const ICON_SHAPES = {
+  filter: [{ p: "M3 5h18M6 12h12M9 19h6" }],
+  sort: [{ p: "M8 20V4M4 8l4-4 4 4M16 4v16m-4-4 4 4 4-4" }],
+  menu: [{ p: "M4 6h16M4 12h16M4 18h16" }],
+  keyboard: [
+    { r: [2, 5, 20, 14], rx: 3 },
+    { p: "M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M9 15h6" },
+  ],
   settings: [{ p: "M4 7h6m4 0h6M4 17h10m4 0h2" }, { c: [12, 7, 2] }, { c: [16, 17, 2] }],
   rewrite: [{ p: "M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" }, { p: "m15 5 4 4" }],
   sparkle: [

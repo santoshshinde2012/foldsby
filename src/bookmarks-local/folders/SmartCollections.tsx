@@ -62,22 +62,30 @@ export function SmartCollections({ collections, folders, busy, previewTopics }: 
 
   return (
     <>
-      <input
-        type="search"
-        aria-label={t("folders_filter")}
-        placeholder={t("folders_filter")}
-        className={
-          "mb-3 h-8 min-w-0 shrink-0 rounded-lg border border-line-strong bg-surface px-3 text-caption sm:self-end " +
-          FOCUS
-        }
-        value={filter}
-        onChange={(event) => {
-          setSelected(new Set());
-          setLimits(new Map());
-          setFilter(event.target.value);
-        }}
-      />
-      <div className="min-h-24 overflow-y-auto pb-4" key={query}>
+      <label className="relative mb-3 min-w-0 max-w-full shrink-0 sm:self-end">
+        <Icon
+          name="search"
+          size={15}
+          className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-faint"
+        />
+        <input
+          type="search"
+          disabled={busy}
+          aria-label={t("folders_filter")}
+          placeholder={t("folders_filter")}
+          className={
+            "h-9 w-full rounded-lg border border-line-strong bg-surface pe-3 ps-9 text-caption sm:w-48 " +
+            FOCUS
+          }
+          value={filter}
+          onChange={(event) => {
+            setSelected(new Set());
+            setLimits(new Map());
+            setFilter(event.target.value);
+          }}
+        />
+      </label>
+      <div className="min-h-24 flex-auto overflow-y-auto pb-4" key={query}>
         {!shown.length && (
           <p role="status" className="py-6 text-center text-muted">
             {t("folders_none")}
@@ -87,10 +95,19 @@ export function SmartCollections({ collections, folders, busy, previewTopics }: 
           <section
             key={group.members[0]!.id}
             aria-label={group.name}
-            className="mb-3 overflow-hidden rounded-xl border border-line bg-surface last:mb-0"
+            className={
+              "mb-3 overflow-hidden rounded-xl border bg-surface last:mb-0 " +
+              (selected.has(group) ? "border-link/60" : "border-line")
+            }
           >
-            <label className="flex cursor-pointer flex-wrap items-center gap-2 bg-raised px-4 py-3">
+            <label
+              className={
+                "flex cursor-pointer flex-wrap items-center gap-2 px-4 py-3 " +
+                (selected.has(group) ? "bg-segment-on" : "bg-canvas hover:bg-control")
+              }
+            >
               <input
+                className="h-4 w-4 shrink-0"
                 type="checkbox"
                 disabled={busy || !complete}
                 aria-label={[
@@ -107,6 +124,7 @@ export function SmartCollections({ collections, folders, busy, previewTopics }: 
                   setSelected(next);
                 }}
               />
+              <Icon name="link" className="shrink-0 text-link" />
               <bdi className="min-w-0 break-words font-semibold">{group.name}</bdi>
               <span className="ms-auto text-caption text-muted">
                 {t("bookmarks_folders_nav_label")} ·{" "}
@@ -115,8 +133,8 @@ export function SmartCollections({ collections, folders, busy, previewTopics }: 
               </span>
             </label>
             <div className="flex items-center gap-2 border-b border-line px-4 py-2 text-caption text-muted">
-              <Icon name="search" />
-              <code className="select-all break-words" dir="ltr">
+              <Icon name="search" className="shrink-0" />
+              <code className="min-w-0 select-all break-words" dir="ltr">
                 {COLLECTION_PREFIX}
                 {group.name}
               </code>
@@ -165,7 +183,7 @@ export function SmartCollections({ collections, folders, busy, previewTopics }: 
           {t("folders_stale")}
         </p>
       )}
-      <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line py-3">
+      <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-line py-3 [&_button]:!h-auto [&_button]:min-h-10 [&_button]:max-w-full [&_button]:!whitespace-normal [&_button]:py-2">
         <p role="status" className="me-auto text-caption text-muted">
           {t("smart_collections_title")} · {formatNumber(picked.length)} /{" "}
           {formatNumber(collections.length)}

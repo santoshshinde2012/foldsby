@@ -238,6 +238,21 @@ it("refuses an Undo if a descendant was renamed after its path was reviewed", as
   expect(update).toHaveBeenCalledOnce();
 });
 
+it.each(["bookmark", "folder", "replacement"] as const)(
+  "refuses Undo if a descendant gained an unreviewed %s",
+  async (change) => {
+    const { folders, child, move } = setup();
+    const receipt = await applyFolders(folders, [edit("a", "Work", "c")]);
+    const added = change === "folder" ? folder("new", "New folder") : link("new");
+    added.parentId = child.id;
+    if (change === "replacement") child.children!.splice(0, 1, added);
+    else child.children!.push(added);
+    await expect(undoFolders(receipt)).rejects.toMatchObject({ code: "stale" });
+    expect(move).toHaveBeenCalledOnce();
+    expect(child.children).toContain(added);
+  },
+);
+
 it("does not use a mutated caller snapshot to authorize a changed destination", async () => {
   const { folders, other, move } = setup();
   const result = applyFolders(folders, [edit("a", "Work", "c")]);

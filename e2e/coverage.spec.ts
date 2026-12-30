@@ -63,6 +63,7 @@ test("search tolerates a one-character typo and sort plus filters change the vis
   await library.getByRole("dialog").getByRole("textbox").fill("garden");
   await button(library, "Save changes").click();
   await expect(row(library, "Tagged orchard")).toContainText("garden");
+  await button(library, "Filters").click();
   await library.getByRole("button", { name: "garden", exact: true }).click();
   await expect(row(library, "Tagged orchard")).toBeVisible();
   await expect(row(library, "JavaScript handbook")).toHaveCount(0);
@@ -212,6 +213,7 @@ test("backup import asks before replacing notes and restores them", async ({ lib
   await library.getByRole("dialog").getByRole("textbox").fill("Keep this handbook");
   await button(library, "Save changes").click();
   const downloadPromise = library.waitForEvent("download");
+  await library.getByText("Backups", { exact: true }).click();
   await button(library, "Export backup").click();
   const download = await downloadPromise;
   const path = await download.path();
@@ -320,6 +322,7 @@ test("invalid or ambiguous backup data never reaches approval or overwrites loca
     .click();
   await library.getByRole("dialog").getByRole("textbox").fill("Leave this intact");
   await button(library, "Save changes").click();
+  await library.getByText("Backups", { exact: true }).click();
   const file = library.locator('input[type="file"]');
   const upload = (url: string) =>
     file.setInputFiles({

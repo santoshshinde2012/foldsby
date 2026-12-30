@@ -17,7 +17,7 @@ import type { ManagerFolder } from "../lib/bookmarks/manager";
 import { unopenableReason, type ManagerBookmark } from "../lib/bookmarks/search";
 import { emptiedByMove } from "./bulk-triage";
 import { MoveImpactWarning } from "./MoveImpactWarning";
-import { fileBookmark, fileReviewSuggestion } from "./moves";
+import { canFileIn, fileBookmark, fileReviewSuggestion } from "./moves";
 import { editBookmark } from "./mutations";
 import { relatedBookmarks } from "./related";
 import { setBookmarkTags } from "../lib/bookmarks/tags";
@@ -26,14 +26,39 @@ export type ReviewTarget = { bookmark: ManagerBookmark } & (
   | { kind: "related" }
   | { kind: "note" }
   | { kind: "tags" }
-  | { kind: "manage"; copies: readonly ManagerBookmark[] }
+  | {
+      kind: "manage";
+      copies: readonly ManagerBookmark[];
+      noteAvailable: boolean;
+      moveAvailable: boolean;
+    }
   | { kind: "move"; folders: readonly ManagerFolder[]; proposed?: ManagerFolder }
 );
 
 const field =
   "w-full rounded-xl border border-line-strong bg-canvas p-3 text-body text-ink " + FOCUS;
 
-export function BookmarkLink({ bookmark }: { bookmark: ManagerBookmark }): JSX.Element {
+export function MatchedText({ value, pattern }: { value: string; pattern: RegExp | null }) {
+  return pattern
+    ? value.split(pattern).map((part, i) =>
+        i % 2 ? (
+          <mark key={i} className="bg-accent-soft text-accent-text">
+            {part}
+          </mark>
+        ) : (
+          part
+        ),
+      )
+    : value;
+}
+
+export function BookmarkLink({
+  bookmark,
+  pattern = null,
+}: {
+  bookmark: ManagerBookmark;
+  pattern?: RegExp | null;
+}): JSX.Element {
   const reason = unopenableReason(bookmark.url);
   if (reason)
     return (
@@ -43,14 +68,15 @@ export function BookmarkLink({ bookmark }: { bookmark: ManagerBookmark }): JSX.E
     );
   return (
     <a
-      className={`block truncate rounded font-medium hover:text-link hover:underline ${FOCUS}`}
+      className={`line-clamp-2 break-words rounded font-semibold hover:text-link md:line-clamp-1 ${FOCUS}`}
       dir="auto"
       title={bookmark.url}
+      aria-label={bookmarkDisplayTitle(bookmark)}
       href={bookmark.url}
       target="_blank"
       rel="noopener noreferrer"
     >
-      {bookmarkDisplayTitle(bookmark)}
+      <MatchedText value={bookmarkDisplayTitle(bookmark)} pattern={pattern} />
     </a>
   );
 }
@@ -59,12 +85,14 @@ export function BookmarkLink({ bookmark }: { bookmark: ManagerBookmark }): JSX.E
 // IDs. Keep it across refreshes so an intervening edit never changes approval.
 export function BookmarkDialog({
   target,
+  onReview,
   data,
   canMove,
   onClose,
   onChange,
 }: {
   target: ReviewTarget;
+  onReview: (target: ReviewTarget) => void;
   data: LibraryData;
   canMove: boolean;
   onClose: () => void;
@@ -139,6 +167,7 @@ export function BookmarkDialog({
         : [],
     [bookmark, target, destination, data.folders],
   );
+  const source = data.folders.find((f) => f.id === bookmark.parentId);
   const heading =
     target.kind === "move"
       ? t("bookmarks_move")
@@ -182,6 +211,43 @@ export function BookmarkDialog({
           {bookmark.folderPath}
         </p>
       </div>
+      {target.kind === "manage" && (
+        <div className="mb-4 flex flex-wrap gap-2 md:hidden">
+          {target.noteAvailable && (
+            <Button
+              size="sm"
+              disabled={busy || text !== bookmark.title || remove.armed}
+              onClick={() => onReview({ kind: "note", bookmark })}
+            >
+              {t("options_bookmarks_restore_note_label")}
+            </Button>
+          )}
+          {source && target.moveAvailable && (
+            <Button
+              size="sm"
+              disabled={!canMove || busy || text !== bookmark.title || remove.armed}
+              onClick={() =>
+                onReview({
+                  kind: "move",
+                  bookmark,
+                  folders: data.folders.filter((f) => canFileIn(source, f)),
+                })
+              }
+            >
+              {t("bookmarks_move")}
+            </Button>
+          )}
+          {!unopenableReason(bookmark.url) && (
+            <Button
+              size="sm"
+              disabled={busy || text !== bookmark.title || remove.armed}
+              onClick={() => onReview({ kind: "related", bookmark })}
+            >
+              {t("bookmarks_local_related")}
+            </Button>
+          )}
+        </div>
+      )}
       {target.kind === "related" &&
         (related.length === 0 ? (
           <p className="text-body text-muted">{t("bookmarks_local_no_related")}</p>

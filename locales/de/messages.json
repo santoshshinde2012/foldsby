@@ -908,7 +908,7 @@
     "message": "Seitenbeschreibungen beim Speichern erfassen"
   },
   "bookmarks_metadata_help": {
-    "message": "Wenn aktiviert, speichert Foldsby die Seitenbeschreibung und Stichwörter des gespeicherten Tabs. Der Artikeltext wird nie gelesen."
+    "message": "Diese Option speichert nur die Beschreibung und die Stichwörter der als Lesezeichen gespeicherten Seite."
   },
   "bookmarks_allow_site_access": {
     "message": "Website-Zugriff erlauben"
@@ -1257,6 +1257,30 @@
   "organize_help": {
     "message": "Prüfen Sie die vorgeschlagenen Ordneränderungen und legen Sie eigene Suchthemen fest."
   },
+  "selection_search": {
+    "message": "Lesezeichen mit Foldsby durchsuchen"
+  },
+  "omnibox_hint": {
+    "message": "Lesezeichen nach Titel, Ordner oder Thema durchsuchen"
+  },
+  "omnibox_review": {
+    "message": "Ergebnisse in der Seitenleiste anzeigen"
+  },
+  "omnibox_empty": {
+    "message": "Keine Treffer. Eingabetaste drücken, um die Suche in der Seitenleiste zu ändern."
+  },
+  "panel_address_bar": {
+    "message": "Chrome-Adressleiste"
+  },
+  "panel_resume_editing": {
+    "message": "Drücke Esc, um die Suche weiter zu bearbeiten."
+  },
+  "native_search_tip": {
+    "message": "Geben Sie fb in die Adressleiste ein und drücken Sie die Tabulatortaste. Oder markieren Sie Text auf einer Seite und klicken Sie mit der rechten Maustaste darauf, um Ihre Lesezeichen zu durchsuchen."
+  },
+  "library_search_help": {
+    "message": "Titel, Ordner, Themen und Notizen auf diesem Gerät durchsuchen."
+  },
   "organize_names": {
     "message": "Ordnernamen prüfen"
   },
@@ -1315,5 +1339,32 @@
   },
   "topics_save_help": {
     "message": "Nur die ausgewählten Themen und ihre Aliasse werden hinzugefügt. Deine bisherigen Themen und Chrome-Lesezeichen bleiben unverändert."
+  },
+  "library_filters": {
+    "message": "Filter"
+  },
+  "library_backups": {
+    "message": "Sicherungen"
+  },
+  "library_search_tips": {
+    "message": "Suchtipps"
+  },
+  "library_clear_filters": {
+    "message": "Filter löschen"
+  },
+  "library_expand_folder": {
+    "message": "Ordner aufklappen"
+  },
+  "library_collapse_folder": {
+    "message": "Ordner zuklappen"
+  },
+  "library_name_help": {
+    "message": "Namen präzisieren"
+  },
+  "library_group_help": {
+    "message": "Ähnliche Ordner gruppieren"
+  },
+  "library_topic_help": {
+    "message": "Themen und Aliase festlegen"
   }
 }

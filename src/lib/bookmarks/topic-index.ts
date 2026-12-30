@@ -1,5 +1,6 @@
 import { hasUnspacedScript, segmentUnspaced } from "@/shared";
 import type { ManagerBookmark } from "./search";
+import { qualifiedDesign, visualDesignTopic } from "./software-design";
 import { topicKey, type Topic } from "./topic-catalog";
 import { opaque, pathParts, webAddress } from "./topic-path";
 
@@ -47,6 +48,9 @@ function compileMatcher(topics: readonly Topic[]) {
       node.topic = topic;
     }
   }
+  const [name, , alias] = visualDesignTopic;
+  const visual = root.next.get(topicKey(name))?.topic;
+  const visualDesign = visual?.name === name && visual.aliases.includes(alias);
   return (matches: Set<Topic>, field?: string) => {
     if (!field) return;
     // Fields, inherited descriptions and aliases must never complete each
@@ -60,6 +64,8 @@ function compileMatcher(topics: readonly Topic[]) {
         let node: PhraseNode | undefined = root;
         for (let j = i; node && j < tokens.length; j++) {
           node = node.next.get(tokens[j]!);
+          if (visualDesign && i === j && node?.topic === visual && qualifiedDesign(tokens, i))
+            continue;
           if (node?.topic) matches.add(node.topic);
         }
       }

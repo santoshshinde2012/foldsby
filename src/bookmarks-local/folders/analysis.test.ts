@@ -1,5 +1,7 @@
 import { expect, it, vi } from "vitest";
 import { projectTree } from "../../lib/bookmarks/manager";
+import { withTopics } from "../../lib/bookmarks/topic-index";
+import { suggestTopics } from "../auto-topics";
 import { planFolders } from "./refactor-plan";
 import { editsFor } from "./drafts";
 import { analyzeLibrary, selectedDrafts } from "./analysis";
@@ -451,4 +453,41 @@ it("keeps a populated path through every level even if another move relies on it
   ]);
   const rows = await analyzeLibrary(data, "en");
   expect(rows.filter((row) => row.parentId).map((row) => row.id)).toEqual(["x"]);
+});
+
+it.each([
+  ["System Design", "System Design · Scaling", "System architecture · Caching"],
+  ["Design Patterns", "Design Patterns · Observer", "Factory Method design pattern"],
+])(
+  "names a generic folder %s using independent titles with different spellings",
+  async (name, a, b) => {
+    const data = seed([
+      folder("d", "Design"),
+      folder("software", "Software design"),
+      folder("x", "Misc", [
+        link("a", a, "https://resources.test/a"),
+        link("b", b, "https://other.test/b"),
+      ]),
+    ]);
+    const [row] = await analyzeLibrary(data, "en");
+    expect(row).toMatchObject({ name, subject: name, support: 2 });
+    expect(row?.parentId).toBeUndefined();
+    const topics = suggestTopics(data.bookmarks, []).map(({ topic }) => topic);
+    const bookmarks = withTopics(data.bookmarks, topics);
+    const [personal] = await analyzeLibrary({ ...data, topics, bookmarks }, "en");
+    expect(personal).toMatchObject({ name, parentId: "software", personal: true, support: 2 });
+  },
+);
+
+it("does not use the word Design to group two different engineering subjects", async () => {
+  const data = seed([
+    folder("d", "Design"),
+    folder("x", "Links", [
+      link("a", "System Design", "https://resources.test/a"),
+      link("b", "Design Patterns", "https://other.test/b"),
+    ]),
+  ]);
+  const [row] = await analyzeLibrary(data, "en");
+  expect(row?.name).toBeUndefined();
+  expect(row?.parentId).toBeUndefined();
 });

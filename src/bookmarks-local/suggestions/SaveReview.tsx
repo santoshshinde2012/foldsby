@@ -1,4 +1,4 @@
-import { useEffect, useState, type JSX } from "react";
+import { useEffect, useRef, useState, type JSX } from "react";
 import { Icon } from "../../components/icons";
 import { Button, IconButton } from "../../components/ui/Button";
 import { ALIGN_WITH_ROW, FOCUS } from "../../bookmarks/components";
@@ -11,14 +11,38 @@ import { matchSave, recentSave, SAVE_KEY, type RecentSave, type Review } from ".
 interface ReviewProps {
   data: ManagerData;
   onChange: (message?: string) => void;
-  popup?: boolean;
 }
 
-function Card({ data, review, onChange, popup }: ReviewProps & { review: Review }): JSX.Element {
+export function SavedPage({ bookmark }: Pick<Review, "bookmark">) {
+  return (
+    <div className="min-w-0">
+      <p
+        className={`line-clamp-2 break-words text-heading font-semibold leading-snug tracking-tight ${ALIGN_WITH_ROW}`}
+        dir="auto"
+        title={bookmark.title}
+      >
+        {bookmark.title || bookmark.host}
+      </p>
+      {bookmark.title && bookmark.title !== bookmark.host && (
+        <p dir="ltr" className={`mt-0.5 truncate text-caption text-muted ${ALIGN_WITH_ROW}`}>
+          {bookmark.host}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export function SaveSuggestion({
+  data,
+  review,
+  onChange,
+  popup = false,
+}: ReviewProps & { review: Review; popup?: boolean }): JSX.Element {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   const [choosing, setChoosing] = useState(false);
   const [folderId, setFolderId] = useState(review.destination.id);
+  const toggle = useRef<HTMLButtonElement>(null);
   const { bookmark, source, destination, proposal } = review;
   const folders = reviewedFolders(data, source);
   const selected = folders.find((folder) => folder.id === folderId);
@@ -36,106 +60,125 @@ function Card({ data, review, onChange, popup }: ReviewProps & { review: Review 
       setBusy(false);
     }
   };
+  const closeChooser = () => {
+    setChoosing(false);
+    setFolderId(destination.id);
+    toggle.current?.focus();
+  };
   return (
     <section
       aria-label={t("bookmarks_save_heading")}
       aria-busy={busy}
       className={
         popup
-          ? "space-y-2 min-[370px]:space-y-3"
-          : "mt-4 space-y-3 rounded-xl border border-line bg-surface p-4 sm:p-5"
+          ? "space-y-3"
+          : "mt-4 space-y-3 rounded-xl border border-accent/20 bg-surface p-3 sm:p-4"
       }
     >
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="flex min-w-0 items-center gap-2 text-body font-semibold text-link">
-          <Icon name="sparkles" className="shrink-0" />
-          {t("bookmarks_save_heading")}
-        </h2>
-        <IconButton
-          size="sm"
-          className="shrink-0"
-          disabled={busy}
-          aria-label={t("bookmarks_save_skip")}
-          title={t("bookmarks_save_skip")}
-          onClick={() => void act("dismiss")}
-        >
-          <Icon name="x" />
-        </IconButton>
-      </div>
-      <div className="grid grid-cols-1 items-center gap-3 lg:grid-cols-2 lg:gap-5">
+      <div
+        className={
+          popup ? "space-y-3" : "relative grid items-center gap-3 lg:grid-cols-2 lg:gap-5 lg:pe-10"
+        }
+      >
         <div className="min-w-0">
-          <p
-            className={`line-clamp-2 break-words text-heading font-semibold leading-snug ${ALIGN_WITH_ROW}`}
-            dir="auto"
-            title={bookmark.title}
-          >
-            {bookmark.title || bookmark.host}
-          </p>
-          {bookmark.title && bookmark.title !== bookmark.host && (
-            <p dir="ltr" className={`mt-0.5 truncate text-caption text-muted ${ALIGN_WITH_ROW}`}>
-              {bookmark.host}
-            </p>
-          )}
-          <p className="mt-1.5 break-words text-caption leading-normal text-muted">
-            {t("bookmarks_save_status", { folder: source.path })}
-          </p>
-        </div>
-        <div className="flex min-w-0 items-start gap-2.5 rounded-xl border border-accent/20 bg-accent-soft p-3">
-          <Icon name="folder" className="mt-0.5 shrink-0 text-accent-text" />
-          <div className="min-w-0 flex-1">
-            <p
-              className={`break-words text-body font-semibold leading-snug text-accent-text ${ALIGN_WITH_ROW}`}
-              dir="auto"
+          <div className="flex items-start justify-between gap-2">
+            <SavedPage bookmark={bookmark} />
+            <IconButton
+              size="sm"
+              className={
+                popup
+                  ? "-me-1 -mt-1 shrink-0"
+                  : "-me-1 -mt-1 shrink-0 lg:absolute lg:end-0 lg:top-0"
+              }
+              disabled={busy}
+              aria-label={t("bookmarks_save_skip")}
+              title={t("bookmarks_save_skip")}
+              onClick={() => void act("dismiss")}
             >
-              {destination.path}
-            </p>
-            <p className="mt-1 break-words text-caption leading-normal text-muted">
-              {reason(proposal)}
+              <Icon name="x" />
+            </IconButton>
+          </div>
+          <div className="mt-2 flex items-start gap-1.5 text-caption leading-normal text-muted">
+            <Icon name="check" className="mt-0.5 shrink-0 text-success" />
+            <p className="min-w-0 break-words">
+              {t("bookmarks_save_status", { folder: source.path })}
             </p>
           </div>
         </div>
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        {folders.length > 1 &&
-          (choosing ? (
-            <label className="block min-w-0 basis-full text-caption font-medium text-muted">
-              {t("bookmarks_save_alternate")}
-              <select
-                autoFocus
-                value={folderId}
-                className={`mt-1.5 min-h-10 w-full rounded-lg border border-line bg-surface px-3 py-2 text-body font-normal text-ink ${FOCUS}`}
-                disabled={busy}
-                onChange={(e) => setFolderId(e.target.value)}
-              >
-                {folders.map((folder) => (
-                  <option key={folder.id} value={folder.id} dir="auto">
-                    {folder.path}
-                  </option>
-                ))}
-              </select>
-              {selected && selected.id !== destination.id && (
-                <span
+        <div className="min-w-0 rounded-xl bg-accent-soft px-3.5 py-3">
+          {choosing ? (
+            <div>
+              <label className="block text-caption font-medium text-accent-text">
+                {t("bookmarks_save_alternate")}
+                <select
+                  autoFocus
+                  value={folderId}
+                  className={`mt-2 min-h-10 w-full min-w-0 truncate rounded-lg border border-line-strong bg-surface px-2 text-body font-normal text-ink ${FOCUS}`}
+                  disabled={busy}
+                  onChange={(e) => setFolderId(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key !== "Escape") return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    closeChooser();
+                  }}
+                >
+                  {folders.map((folder) => (
+                    <option key={folder.id} value={folder.id} dir="auto">
+                      {folder.path}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {selected && (
+                <p
                   dir="auto"
-                  className={`mt-2 block break-words font-medium text-ink ${ALIGN_WITH_ROW}`}
+                  className={`mt-1.5 break-words text-caption text-muted ${ALIGN_WITH_ROW}`}
                 >
                   {selected.path}
-                </span>
+                </p>
               )}
-            </label>
+            </div>
           ) : (
-            <button
-              type="button"
-              className={`min-h-8 rounded-lg text-start text-caption font-medium text-link underline-offset-4 hover:underline disabled:opacity-50 ${FOCUS}`}
-              disabled={busy}
-              onClick={() => setChoosing(true)}
-            >
-              {t("bookmarks_save_alternate")}
-            </button>
-          ))}
+            <>
+              <h2 className="flex items-center gap-1.5 text-label font-medium text-accent-text">
+                <Icon name="sparkles" className="shrink-0" />
+                {t("bookmarks_save_heading")}
+              </h2>
+              <p
+                className={`mt-1 break-words text-lead font-semibold tracking-tight ${ALIGN_WITH_ROW}`}
+                dir="auto"
+              >
+                {destination.path}
+              </p>
+              <p className="mt-0.5 break-words text-caption leading-normal text-muted">
+                {reason(proposal)}
+              </p>
+            </>
+          )}
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
+        {(choosing || folders.length > 1) && (
+          <button
+            ref={toggle}
+            type="button"
+            className={`inline-flex min-h-8 max-w-full items-center gap-1 rounded-lg text-start text-caption font-medium text-link underline-offset-4 hover:underline disabled:opacity-50 ${FOCUS}`}
+            disabled={busy}
+            aria-expanded={choosing}
+            onClick={() => (choosing ? closeChooser() : setChoosing(true))}
+          >
+            {t(choosing ? "native_back" : "bookmarks_save_alternate")}
+            <Icon
+              name="chevron-right"
+              className={choosing ? "shrink-0 -rotate-90" : "shrink-0 rotate-90"}
+            />
+          </button>
+        )}
         <div className="flex w-full flex-wrap gap-2 sm:ms-auto sm:w-auto">
           <Button
             variant="primary"
-            className="!h-auto min-h-10 max-w-full grow !whitespace-normal py-2 sm:grow-0"
+            className="!h-auto min-h-10 min-w-0 max-w-full grow !whitespace-normal py-2 sm:grow-0"
             disabled={busy || !selected}
             onClick={() => selected && void act(selected)}
             leadingIcon={<Icon name="folder-move" className="shrink-0" />}
@@ -143,7 +186,7 @@ function Card({ data, review, onChange, popup }: ReviewProps & { review: Review 
             {t(choosing ? "bookmarks_move" : "bookmarks_save_accept")}
           </Button>
           <Button
-            className="!h-auto min-h-10 max-w-full grow !whitespace-normal py-2 sm:grow-0"
+            className="!h-auto min-h-10 min-w-0 max-w-full grow !whitespace-normal py-2 sm:grow-0"
             disabled={busy}
             onClick={() => void act("keep")}
           >
@@ -160,7 +203,9 @@ function Card({ data, review, onChange, popup }: ReviewProps & { review: Review 
   );
 }
 
-export function SaveReview(props: ReviewProps): JSX.Element | null {
+// Both the proposed move and the note editor must describe the same save.
+// Ignore late reads when Chrome replaces the saved item or the view unmounts.
+export function useRecentSave() {
   const [saved, setSaved] = useState<RecentSave | null>();
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -188,6 +233,11 @@ export function SaveReview(props: ReviewProps): JSX.Element | null {
       chrome.storage.session.onChanged.removeListener(onStorage);
     };
   }, []);
+  return { saved, failed };
+}
+
+export function SaveReview(props: ReviewProps): JSX.Element | null {
+  const { saved, failed } = useRecentSave();
   if (failed)
     return (
       <p role="alert" className="rounded-lg bg-danger-soft p-3 text-body text-danger-ink">
@@ -195,15 +245,5 @@ export function SaveReview(props: ReviewProps): JSX.Element | null {
       </p>
     );
   const review = saved && matchSave(props.data, saved);
-  if (!review)
-    return props.popup ? (
-      <p
-        role="status"
-        className="flex items-center gap-2.5 rounded-xl bg-canvas p-3 text-body text-muted"
-      >
-        <Icon name="bookmark" className="shrink-0" />
-        {t(saved === undefined ? "common_working" : "bookmarks_save_empty")}
-      </p>
-    ) : null;
-  return <Card key={JSON.stringify(saved)} {...props} review={review} />;
+  return review ? <SaveSuggestion key={JSON.stringify(saved)} {...props} review={review} /> : null;
 }

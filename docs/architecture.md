@@ -101,6 +101,13 @@ Notes, page descriptions, inherited keywords and earlier inferred labels
 cannot seed new topics. Saved labels take precedence. Each candidate must
 fit with all its required ancestors inside the catalog limit.
 
+[Software design phrases](../src/lib/bookmarks/software-design.ts) distinguish
+System Design and Design Patterns. Their aliases, System architecture and
+Design pattern, can also supply title evidence. Matching a qualified phrase
+does not cast a second vote for the bundled visual Design topic. A separate
+Design reference can still match. Saved personal names and aliases keep
+priority when the discovery pass runs.
+
 The [review](../src/bookmarks-local/folders/topic-review.ts) recomputes
 coverage from the selected subset against the original snapshot, including
 its private search fields. This avoids double-counting shared ancestors or
@@ -517,10 +524,54 @@ account-backed save is eligible. Eight page creations in a one-second
 window clear the pending suggestion once and suppress further cards
 until the burst ends.
 
+### Native search
+
+Chrome routes queries to the [omnibox adapter](../src/bookmarks-local/omnibox.ts)
+when the user types `fb` and presses **Tab**. Foldsby leaves ordinary
+address-bar input and Chrome’s Bookmark Manager search alone.
 [Address-bar lookups](../src/bookmarks-local/library-query.ts) share one
 snapshot for up to 1.5 seconds. Native edits, changes to private collections
 and consent changes invalidate both the cached snapshot and any in-flight
-read. A stale result cannot overwrite a newer search or open a bookmark.
+read. [Navigation](../src/bookmarks-local/omnibox-navigation.ts) verifies
+the displayed bookmark's native ID and URL before opening it. A changed
+target leads back to review. When Chrome signals cancellation immediately
+before acceptance, Foldsby clears the visible title and keeps the last
+choices in worker memory for up to 750 ms. An intervening lookup, session
+start or consent withdrawal clears them sooner. Chrome can signal cancellation
+when the user moves down to a suggestion. After the 750 ms grace period,
+only the original window number remains, for up to 15 seconds from cancellation.
+A change of focused window, a new query or a reset clears it. When the user
+accepts an explicit review row, Chrome supplies the text again so the worker
+can open the panel in the Enter gesture without another lookup. A review
+request, including `? system design`, and an unmatched search use the
+same transient delivery path as a right-click search. If Chrome declines
+to open the panel, the normal library entry remains available.
+
+In the development build after 1.2.0, the `contextMenus` permission adds
+**Search bookmarks with Foldsby** for selected text. After consent, using
+this command opens the Chrome side panel in the originating window.
+The [selection handler](../src/bookmarks-local/selection-search.ts)
+calls `sidePanel.open` in the click gesture. It keeps at most one pending
+query per window for 15 seconds, capped at 200 characters. Only a readiness
+signal goes to other extension views. The [panel](../src/bookmarks-local/useSelectionSearch.ts)
+requests the query on mount or when it receives the signal. The worker
+checks the sender, the panel context, the window and consent before
+returning the selection once. Chrome can omit a panel sender’s document ID
+and report a window ID of `-1`, so the panel resolves its owner at mount.
+A normal library tab cannot consume the query. The command requires no
+page script or site access. The text stays in the panel’s search field
+until edited or cleared. Foldsby keeps it out of URLs, persistent storage
+and search history.
+
+On Linux, Chrome can consume the **Ctrl+L** key press while delivering its
+release to a focused panel input. The [keyboard handler](../src/bookmarks-local/panel-keyboard.ts)
+observes only the side panel search field. When Chrome consumes the L press
+but the focused field still receives its release, the field becomes read-only.
+Focus loss, a pointer press or **Esc** resumes editing. **F6** followed by
+**Ctrl+L** uses Chrome’s own focus traversal. No key is sent to the page or
+the address bar. The library tab has no such handler, even at panel widths.
+
+### Optional page features
 
 Optional [page-description capture](../src/bookmarks-local/capture-metadata.ts)
 runs independently of save suggestions. It requires agreement, an enabled
@@ -571,6 +622,11 @@ writability and sync scope. [The recovery engine](../src/lib/bookmarks/tidy.ts)
 records original position and learning changes before applying them. Undo
 uses the exact journal reviewed by the user. A later change to a rule or
 bookmark cannot be silently replaced by an earlier snapshot.
+
+The [move journal listener](../src/lib/bookmarks/pending-undo.ts) only
+requests a recovery refresh when its own session record changes. An
+unrelated folder cleanup receipt must not start another read that competes
+with the next approved operation for the bookmark lock.
 
 Chrome offers no transaction spanning native bookmarks and extension
 storage. If a write fails, the journal can remain available for review.

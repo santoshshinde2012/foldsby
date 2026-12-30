@@ -932,7 +932,7 @@
     "message": "Capture page descriptions when saving"
   },
   "bookmarks_metadata_help": {
-    "message": "When enabled, Foldsby stores the page description and keywords from the saved tab. Article text is never read."
+    "message": "This option saves only the page description and keywords from the bookmarked tab."
   },
   "bookmarks_allow_site_access": {
     "message": "Allow site access"
@@ -1257,6 +1257,30 @@
   "organize_help": {
     "message": "Preview folder changes and define your own search topics."
   },
+  "selection_search": {
+    "message": "Search bookmarks with Foldsby"
+  },
+  "omnibox_hint": {
+    "message": "Search your bookmarks by title, folder or topic"
+  },
+  "omnibox_review": {
+    "message": "Review results in the side panel"
+  },
+  "omnibox_empty": {
+    "message": "No matches. Press Enter to edit your search in the side panel"
+  },
+  "panel_address_bar": {
+    "message": "Chrome address bar"
+  },
+  "panel_resume_editing": {
+    "message": "Press Esc to edit this search again."
+  },
+  "native_search_tip": {
+    "message": "In the address bar, type fb and press Tab. Or select text on a page and right-click to search your bookmarks."
+  },
+  "library_search_help": {
+    "message": "Search titles, folders, topics and notes on this device."
+  },
   "organize_names": {
     "message": "Review folder names"
   },
@@ -1315,5 +1339,32 @@
   },
   "topics_save_help": {
     "message": "Only the selected topics and their aliases will be added. Your existing topics and Chrome bookmarks stay unchanged."
+  },
+  "library_filters": {
+    "message": "Filters"
+  },
+  "library_backups": {
+    "message": "Backups"
+  },
+  "library_search_tips": {
+    "message": "Search tips"
+  },
+  "library_clear_filters": {
+    "message": "Clear filters"
+  },
+  "library_expand_folder": {
+    "message": "Expand folder"
+  },
+  "library_collapse_folder": {
+    "message": "Collapse folder"
+  },
+  "library_name_help": {
+    "message": "Make names clearer"
+  },
+  "library_group_help": {
+    "message": "Bring related folders together"
+  },
+  "library_topic_help": {
+    "message": "Set topics and aliases"
   }
 }

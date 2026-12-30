@@ -1,78 +1,91 @@
 1
-00:00:00,380 --> 00:00:01,800
-Meet Foldsby.
+00:00:02,180 --> 00:00:04,270
+Here are two folders in Chrome.
 
 2
-00:00:01,800 --> 00:00:05,250
-Let’s organize the bookmarks already saved in Chrome.
+00:00:04,270 --> 00:00:07,080
+Which one has the guide to load balancing?
 
 3
-00:00:05,600 --> 00:00:07,250
-Open Review folder names.
+00:00:07,320 --> 00:00:10,200
+Step one. Organize your bookmarks.
 
 4
-00:00:07,250 --> 00:00:11,970
-These three pages are about React,
-so Foldsby suggests a clearer name.
+00:00:10,200 --> 00:00:13,900
+Open Foldsby and choose Review folder names.
 
 5
-00:00:12,550 --> 00:00:15,770
-Expand the preview and compare both locations.
+00:00:14,320 --> 00:00:16,950
+Foldsby suggests System Design for one folder,
 
 6
-00:00:15,770 --> 00:00:18,240
-You decide which changes to keep.
+00:00:16,950 --> 00:00:19,390
+and Design Patterns for the other.
 
 7
-00:00:19,170 --> 00:00:22,620
-Group folders analyzes your library on this device.
+00:00:20,130 --> 00:00:23,330
+Check the new names, then apply the changes.
 
 8
-00:00:22,620 --> 00:00:27,930
-You can review the suggestions
-without moving a single bookmark.
+00:00:23,330 --> 00:00:25,960
+You can undo them here.
 
 9
-00:00:28,700 --> 00:00:32,479
-Now open My topics and choose Suggest topics.
+00:00:26,940 --> 00:00:30,840
+Back in Chrome’s Bookmark Manager,
+both folders have new names.
 
 10
-00:00:32,479 --> 00:00:35,820
-Foldsby builds a hierarchy from your saved links.
+00:00:30,840 --> 00:00:33,420
+Every link is still in place.
 
 11
-00:00:36,010 --> 00:00:39,270
-Select Redux, and its parent topics come along.
+00:00:34,020 --> 00:00:36,570
+Step two. Search by topic.
 
 12
-00:00:39,270 --> 00:00:43,330
-Review the matching pages before saving.
+00:00:36,570 --> 00:00:40,380
+Open My topics, then choose Suggest topics.
 
 13
-00:00:44,270 --> 00:00:46,220
-Now search for React.
+00:00:40,850 --> 00:00:44,300
+Select System Design and Design Patterns.
 
 14
-00:00:46,220 --> 00:00:50,550
-Even the Redux guide appears,
-because it belongs under React.
+00:00:44,300 --> 00:00:49,420
+Review the matching pages, then save.
 
 15
-00:00:51,050 --> 00:00:52,800
-Or try “web interface”.
+00:00:50,950 --> 00:00:53,180
+Search for “system design”.
 
 16
-00:00:52,800 --> 00:00:54,850
-Here’s the front end we saved.
+00:00:53,180 --> 00:00:56,090
+The load balancing guide matches because of its folder.
 
 17
-00:00:54,850 --> 00:00:59,320
-Open Bookmark context to see why it matched.
+00:00:56,090 --> 00:00:58,830
+The title alone wouldn’t tell you that.
 
 18
-00:01:00,030 --> 00:01:02,230
-Your bookmarks stay in Chrome.
+00:00:59,410 --> 00:01:01,940
+Try “system architecture”.
 
 19
-00:01:02,230 --> 00:01:05,379
-Foldsby works offline, with no account required.
+00:01:01,940 --> 00:01:06,600
+It’s another name for System Design,
+so you get the same results.
+
+20
+00:01:07,070 --> 00:01:09,590
+Now search for “design pattern”.
+
+21
+00:01:09,590 --> 00:01:14,240
+The Observer guide comes up,
+right alongside Factory Method.
+
+22
+00:01:14,680 --> 00:01:20,470
+With Foldsby, you can organize and search
+your bookmarks offline, right in Chrome.

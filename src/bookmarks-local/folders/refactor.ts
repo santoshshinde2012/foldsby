@@ -83,11 +83,12 @@ async function verify(
     }
   }
   // The preview also showed inherited path changes. At completion and before
-  // Undo, verify descendant identities in the same batched native lookup.
+  // Undo, compare each affected child list. Looking up only the known folder
+  // IDs misses new descendants and bookmarks filed after the review.
   if (checkSubtrees) {
     const branches = new Set(steps.map((step) => step.id));
     for (const id of branches) {
-      paths.add(id);
+      lists.add(id);
       for (const child of tree.get(id)!.children) if (tree.has(child)) branches.add(child);
     }
   }

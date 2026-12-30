@@ -972,7 +972,7 @@
     "message": "التقاط أوصاف الصفحة عند الحفظ"
   },
   "bookmarks_metadata_help": {
-    "message": "عند التفعيل، يخزّن Foldsby وصف الصفحة والكلمات المفتاحية من التبويب المحفوظ. لا يُقرأ نص المقال أبدًا."
+    "message": "يحفظ هذا الخيار وصف الصفحة وكلماتها المفتاحية فقط من علامة التبويب التي أضفتها إلى الإشارات المرجعية."
   },
   "bookmarks_allow_site_access": {
     "message": "السماح بالوصول إلى المواقع"
@@ -1321,6 +1321,30 @@
   "organize_help": {
     "message": "عاين تغييرات المجلدات وحدّد مواضيع البحث الخاصة بك."
   },
+  "selection_search": {
+    "message": "البحث في الإشارات المرجعية باستخدام Foldsby"
+  },
+  "omnibox_hint": {
+    "message": "ابحث في إشاراتك المرجعية حسب العنوان أو المجلد أو الموضوع"
+  },
+  "omnibox_review": {
+    "message": "عرض النتائج في اللوحة الجانبية"
+  },
+  "omnibox_empty": {
+    "message": "لا توجد نتائج. اضغط Enter لتعديل البحث في اللوحة الجانبية."
+  },
+  "panel_address_bar": {
+    "message": "شريط عناوين Chrome"
+  },
+  "panel_resume_editing": {
+    "message": "اضغط على Esc لتعديل هذا البحث مجددًا."
+  },
+  "native_search_tip": {
+    "message": "اكتب fb في شريط العناوين واضغط على Tab. أو حدّد نصًا على صفحة وانقر عليه بزر الماوس الأيمن للبحث في إشاراتك المرجعية."
+  },
+  "library_search_help": {
+    "message": "ابحث في العناوين والمجلدات والمواضيع والملاحظات على هذا الجهاز."
+  },
   "organize_names": {
     "message": "مراجعة أسماء المجلدات"
   },
@@ -1379,5 +1403,32 @@
   },
   "topics_save_help": {
     "message": "ستُضاف المواضيع المحددة وأسماؤها البديلة فقط. ستبقى مواضيعك الحالية وإشارات Chrome المرجعية كما هي."
+  },
+  "library_filters": {
+    "message": "عوامل التصفية"
+  },
+  "library_backups": {
+    "message": "النسخ الاحتياطية"
+  },
+  "library_search_tips": {
+    "message": "نصائح البحث"
+  },
+  "library_clear_filters": {
+    "message": "مسح عوامل التصفية"
+  },
+  "library_expand_folder": {
+    "message": "توسيع المجلد"
+  },
+  "library_collapse_folder": {
+    "message": "طي المجلد"
+  },
+  "library_name_help": {
+    "message": "اجعل الأسماء أوضح"
+  },
+  "library_group_help": {
+    "message": "اجمع المجلدات ذات الصلة"
+  },
+  "library_topic_help": {
+    "message": "حدّد المواضيع والأسماء البديلة"
   }
 }

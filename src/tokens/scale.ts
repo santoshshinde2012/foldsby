@@ -4,7 +4,7 @@
  * `pill` is 9999 rather than 999: both round the same, and 9999 is what the
  * React side emits (`rounded-full`), so a grep for one finds the other.
  */
-export const RADIUS_STEPS = { sm: 8, md: 14, lg: 20 } as const;
+export const RADIUS_STEPS = { sm: 8, md: 12, lg: 18 } as const;
 
 export const RADIUS = {
   /** Hairline rounding — a meter's fill, a 2–3px bar or tick, a caret. Tailwind
@@ -18,11 +18,11 @@ export const RADIUS = {
    *  icon tiles. Tailwind `rounded-lg`. */
   md: 8,
   /** Buttons at the `md` step, cards, menus. Tailwind `rounded-xl`. */
-  lg: 14,
+  lg: 12,
 
-  xl: 20,
+  xl: 18,
   /** Hero tiles and the largest containers. Tailwind `rounded-2.5xl`. */
-  "2xl": 20,
+  "2xl": 18,
   /** Fully round — pills, dots, avatars. */
   pill: 9999,
 } as const;
@@ -128,14 +128,14 @@ export const TEXT = {
   lead: 15,
   heading: 17,
   title: 20,
-  display: 26,
+  display: 27,
 } as const;
 
 export const WEIGHT = {
   normal: 400,
-  medium: 510,
-  semibold: 590,
-  bold: 650,
+  medium: 520,
+  semibold: 610,
+  bold: 675,
 } as const;
 
 // The in-page card uses a private font family and the same local fallback.
@@ -148,7 +148,7 @@ export const FONT = {
 
 export const TRACK = {
   label: 0.06,
-  tight: -0.018,
+  tight: -0.026,
 } as const;
 
 /**

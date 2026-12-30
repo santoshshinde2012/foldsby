@@ -11,6 +11,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 STORE = ROOT / "store"
+REQUIRED_APIS = ("bookmarks", "storage", "scripting", "sidePanel", "contextMenus")
 
 
 def require(ok: bool, message: str) -> None:
@@ -70,18 +71,20 @@ def review_guide(kit: dict[str, bytes], version: str, installer: str,
     """Use the same localized metadata and answers that will be handed to the reviewer."""
     privacy = kit["store/permissions.md"].decode()
     fields = re.findall(r"^## ([^\n]+)\n(?:(?!^## ).)*?^> ([^\n]+)$", privacy, re.M | re.S)
-    labels = ["Single purpose", "bookmarks", "storage", "scripting", "sidePanel",
-              "Optional host permissions", "Remote code"]
+    labels = ["Single purpose", *REQUIRED_APIS, "Optional host permissions", "Remote code"]
     require([label for label, _ in fields] == labels, "Check privacy field names")
     require(all(0 < len(body) <= 1000 for _, body in fields), "Check privacy answer length")
     review = kit["store/reviewer-notes.txt"].decode().strip()
     require(0 < len(review) <= 1000, "Check reviewer instructions")
     for path in ("docs/privacy.md", "store/README.md", "store/permissions.md", "store/whats-new.txt"):
         require(version in kit[path].decode(), f"Update version in {path}")
+    for path in ("docs/privacy.md", "store/whats-new.txt"):
+        require("contextMenus" in kit[path].decode(), f"Disclose contextMenus in {path}")
     require(all(listing["en"][field] in kit["store/README.md"].decode()
                 for field in ("title", "summary")), "Update listing metadata in the store guide")
     data = {"version": version, "installer": installer, "digest": sha256(kit[installer]).hexdigest(),
-            "listing": listing, "fields": fields, "shots": [p.name for p in shots],
+            "apiCount": len(REQUIRED_APIS), "listing": listing, "fields": fields,
+            "shots": [p.name for p in shots],
             "changes": kit["store/whats-new.txt"].decode().strip(), "review": review}
     template = (ROOT / "scripts/store-guide.html").read_text(encoding="utf8")
     require(template.count("FOLDSBY_LISTING_DATA") == 1 and template.count("FOLDSBY_FONT") == 1,
@@ -98,7 +101,7 @@ def package() -> None:
     require(manifest.get("minimum_chrome_version") == "116", "Review Chrome compatibility")
     require(manifest.get("default_locale") == "en", "Review listing language")
     require(not manifest.get("web_accessible_resources"), "Review exposed extension resources")
-    require(set(manifest["permissions"]) == {"bookmarks", "storage", "scripting", "sidePanel"}, "Check disclosures")
+    require(sorted(manifest["permissions"]) == sorted(REQUIRED_APIS), "Check disclosures")
     require(not manifest.get("host_permissions"), "Host access must stay optional")
     require(set(manifest["optional_host_permissions"]) == {"https://*/*", "http://*/*"}, "Check host access")
     require(manifest.get("omnibox") == {"keyword": "fb"}, "Check omnibox")
@@ -164,7 +167,9 @@ def package() -> None:
         png(shot, (1280, 800))
     png(STORE / "promos/small.png", (440, 280))
     png(STORE / "promos/marquee.png", (1400, 560))
-    installer = ROOT / f"foldsby-{version}.zip"
+    # This branch still uses the original 1.2.0 manifest version. Preserve its review archives.
+    archive = f"foldsby-{version}" + ("-dev" if version == "1.2.0" else "")
+    installer = ROOT / f"{archive}.zip"
     zip_bytes(files, installer)
     kit = {installer.name: installer.read_bytes(), "icons/icon-128.png": files["icons/icon-128.png"],
            "fonts/OFL.txt": files["fonts/OFL.txt"], "docs/privacy.md": (ROOT / "docs/privacy.md").read_bytes()}
@@ -181,7 +186,7 @@ def package() -> None:
     kit["SHA256SUMS.txt"] = "".join(
         f"{sha256(content).hexdigest()}  {path}\n" for path, content in sorted(kit.items())
     ).encode()
-    zip_bytes(kit, ROOT / f"foldsby-{version}-store-kit.zip")
+    zip_bytes(kit, ROOT / f"{archive}-store-kit.zip")
 
 
 if __name__ == "__main__":

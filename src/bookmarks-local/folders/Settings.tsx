@@ -40,6 +40,40 @@ function message(code: unknown) {
 
 type Page = "scanning" | "cleanup" | "suggest" | "edit" | "review" | "saved" | "undone" | "discard";
 
+function SettingsSections({
+  preferences,
+  select,
+}: {
+  preferences: boolean;
+  select: (showPreferences: boolean) => void;
+}) {
+  return (
+    <div
+      role="group"
+      aria-label={t("popup_tile_settings_title")}
+      className="order-last flex w-full min-w-0 gap-1 rounded-xl bg-raised p-1 sm:order-none sm:w-auto sm:max-w-[70%]"
+    >
+      {(
+        [
+          ["folders_title", "folder", false],
+          ["folders_preferences", "settings", true],
+        ] as const
+      ).map(([label, icon, showPreferences]) => (
+        <button
+          type="button"
+          key={label}
+          aria-pressed={preferences === showPreferences}
+          onClick={() => select(showPreferences)}
+          className="flex min-h-8 min-w-0 flex-1 items-center justify-center gap-2 rounded-lg px-2 py-1 text-caption font-medium text-muted hover:text-ink aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-sm sm:flex-initial sm:px-3"
+        >
+          <Icon name={icon} className="hidden shrink-0 sm:block" />
+          <span className="min-w-0 break-words">{t(label)}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function Settings({
   data,
   initial,
@@ -194,24 +228,18 @@ export function Settings({
     // the applied paths. Refresh after Undo and while cleanup is open.
     if (page === "undone" || page === "cleanup") setSnapshot(data);
   }, [data, page]);
-  const heading = preferences
-    ? t("folders_preferences")
-    : page === "cleanup"
-      ? t("cleanup_title")
-      : page === "suggest" || page === "scanning"
-        ? t("organize_title")
-        : page === "discard"
-          ? t("folders_leave")
-          : page === "review"
-            ? t("folders_preview")
-            : t("folders_title");
-  const intro =
-    page === "edit" && !preferences
-      ? t("folders_intro")
-      : page === "suggest" && rows.length
-        ? t("organize_intro")
-        : null;
-  const destination = t(preferences ? "folders_title" : "folders_preferences");
+  const heading =
+    page === "edit"
+      ? t("popup_tile_settings_title")
+      : page === "cleanup"
+        ? t("cleanup_title")
+        : page === "suggest" || page === "scanning"
+          ? t("organize_title")
+          : page === "discard"
+            ? t("folders_leave")
+            : page === "review"
+              ? t("folders_preview")
+              : t("folders_title");
   return (
     <dialog
       ref={dialog}
@@ -222,79 +250,71 @@ export function Settings({
         close();
       }}
     >
-      <div className="flex max-h-[90vh] flex-col">
-        <header className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 border-b border-line px-4 py-4 sm:grid-cols-[auto_minmax(0,1fr)_auto] md:px-7 md:py-5">
-          <span
-            className={`hidden h-10 w-10 place-items-center rounded-xl bg-accent-soft text-accent-text sm:grid ${intro ? "sm:row-span-2" : ""}`}
-          >
-            <Icon
-              size={20}
-              name={preferences ? "settings" : page === "suggest" ? "sparkles" : "folder"}
-            />
-          </span>
-          <h2 className="min-w-0 break-words text-heading font-semibold leading-snug tracking-tight sm:text-title">
+      <div className="flex max-h-[90vh] flex-col overflow-y-auto overscroll-contain">
+        <header className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b border-line px-4 py-3 sm:flex-nowrap sm:px-6 sm:py-4">
+          <h2 className="min-w-0 flex-1 break-words text-heading font-semibold leading-snug tracking-tight sm:text-title">
             {heading}
           </h2>
-          <div className={`flex items-center gap-2 ${intro ? "sm:row-span-2" : ""}`}>
-            {page === "edit" && (
-              <Button
-                type="button"
-                size="sm"
-                aria-label={destination}
-                title={destination}
-                leadingIcon={<Icon name={preferences ? "folder" : "settings"} />}
-                onClick={() => setPreferences(!preferences)}
-              >
-                <span className="hidden sm:inline">{destination}</span>
-              </Button>
-            )}
-            {page === "cleanup" && (
-              <Button
-                variant="ghost"
-                size="sm"
-                aria-label={t("folders_back")}
-                title={t("folders_back")}
-                leadingIcon={<Icon name="chevron-right" className="rotate-180" />}
-                onClick={() => {
-                  setError("");
-                  setPage("edit");
-                }}
-              >
-                <span className="hidden sm:inline">{t("folders_back")}</span>
-              </Button>
-            )}
-            <IconButton
-              size="sm"
-              aria-label={t("options_bookmarks_close_button")}
-              disabled={busy}
-              onClick={close}
-            >
-              <Icon name="x" />
-            </IconButton>
-          </div>
-          {intro && (
-            <p className="col-span-full text-caption leading-relaxed text-muted sm:col-span-1">
-              {intro}
-            </p>
+          {page === "edit" && (
+            <SettingsSections preferences={preferences} select={setPreferences} />
           )}
+          {page === "cleanup" && (
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-label={t("folders_back")}
+              title={t("folders_back")}
+              leadingIcon={<Icon name="chevron-right" className="rotate-180" />}
+              onClick={() => {
+                setError("");
+                setPage("edit");
+              }}
+            >
+              <span className="hidden sm:inline">{t("folders_back")}</span>
+            </Button>
+          )}
+          <IconButton
+            size="sm"
+            aria-label={t("options_bookmarks_close_button")}
+            title={t("options_bookmarks_close_button")}
+            disabled={busy}
+            onClick={close}
+          >
+            <Icon name="x" />
+          </IconButton>
         </header>
-        {preferences ? (
-          <div className="min-h-0 overflow-y-auto bg-canvas px-4 py-5 sm:px-7 sm:py-6">
-            <div className="mx-auto max-w-2xl">
-              <Preferences />
-            </div>
-          </div>
-        ) : page === "scanning" ? (
-          <p role="status" className="p-6 text-body text-muted">
+        {page === "suggest" && !!rows.length && (
+          <p className="max-h-[18vh] shrink-0 overflow-y-auto px-4 pt-3 text-caption leading-relaxed text-muted sm:px-6">
+            {t("organize_intro")}
+          </p>
+        )}
+        {page === "scanning" ? (
+          <p
+            role="status"
+            className="flex items-center justify-center gap-2 px-6 py-12 text-body text-muted"
+          >
+            <Icon name="sparkles" className="shrink-0 text-accent-text motion-safe:animate-pulse" />
             {t("organize_scanning")}
           </p>
         ) : page === "edit" ? (
-          <FolderEditor
-            data={snapshot}
-            drafts={drafts}
-            update={update}
-            initial={assisted ? (drafts.keys().next().value ?? initial) : initial}
-          />
+          <>
+            {/* Preserve the current folder, filter and scroll position during a preferences visit. */}
+            <div className={preferences ? "hidden" : "flex min-h-0 flex-col"}>
+              <FolderEditor
+                data={snapshot}
+                drafts={drafts}
+                update={update}
+                initial={assisted ? (drafts.keys().next().value ?? initial) : initial}
+              />
+            </div>
+            {preferences && (
+              <div className="min-h-0 overflow-y-auto px-4 pb-5 sm:px-6 sm:pb-6">
+                <div className="mx-auto max-w-2xl">
+                  <Preferences />
+                </div>
+              </div>
+            )}
+          </>
         ) : page === "cleanup" ? (
           <Suspense fallback={<p className="p-6 text-body text-muted">{t("common_working")}</p>}>
             <CleanupReview
@@ -313,12 +333,15 @@ export function Settings({
             />
           </Suspense>
         ) : page === "discard" ? null : (
-          <div className="min-h-0 space-y-4 overflow-y-auto px-4 py-5 text-body sm:px-7">
+          <div className="min-h-0 overflow-y-auto px-4 py-4 text-body sm:px-6">
             <p
               role="status"
-              className="flex items-start gap-2.5 rounded-xl bg-accent-soft p-4 text-body leading-relaxed text-accent-text"
+              className="flex items-start gap-2.5 rounded-lg bg-canvas p-3 text-caption leading-relaxed text-muted"
             >
-              <Icon name={final ? "check" : "info"} className="mt-0.5 shrink-0" />
+              <Icon
+                name={final ? "check" : "info"}
+                className={`mt-0.5 shrink-0 ${final ? "text-success" : "text-accent-text"}`}
+              />
               {t(
                 page === "saved"
                   ? "folders_done"
@@ -330,31 +353,40 @@ export function Settings({
               )}
             </p>
             {page !== "undone" && (
-              <ul className="divide-y divide-line rounded-xl border border-line px-4">
+              <ul className="divide-y divide-line">
                 {preview.map(({ folder, change }) => (
-                  <li key={folder.id} className="space-y-1.5 break-words py-4">
-                    {change && (
-                      <div dir="auto" className="text-caption text-muted">
-                        {change.before}
+                  <li key={folder.id} className="space-y-2 break-words py-4 last:pb-1">
+                    {change ? (
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-4">
+                        <div className="space-y-1 text-muted">
+                          <p className="text-micro font-medium">{t("organize_before")}</p>
+                          <bdi className="block">{change.before}</bdi>
+                        </div>
+                        <Icon name="chevron-right" className="mt-6 hidden text-faint sm:block" />
+                        <div className="space-y-1">
+                          <p className="text-micro font-medium text-accent-text">
+                            {t("organize_after")}
+                          </p>
+                          <bdi className="block font-semibold">{change.after}</bdi>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-2 font-medium">
+                        <Icon name="folder" className="shrink-0 text-accent-text" />
+                        <bdi className="min-w-0">{folder.path}</bdi>
                       </div>
                     )}
-                    <div className="flex items-center gap-2 font-medium">
-                      <Icon name="folder" className="shrink-0 text-link" />
-                      <span dir="auto" className="min-w-0">
-                        {change?.after ?? folder.path}
-                      </span>
-                    </div>
                     {keywords.has(folder.id) && (
-                      <div className="text-caption leading-relaxed text-muted">
+                      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-caption leading-relaxed text-muted">
                         <span className="font-medium">{t("folders_context")}</span>
                         {snapshot.contexts.has(folder.id) && (
-                          <del className="ms-2" dir="auto">
+                          <del className="min-w-0" dir="auto">
                             {snapshot.contexts.get(folder.id)}
                           </del>
                         )}
-                        <span dir="auto" className="ms-2 text-ink">
+                        <bdi className="min-w-0 font-medium text-accent-text">
                           {keywords.get(folder.id) || t("folders_remove_context")}
-                        </span>
+                        </bdi>
                       </div>
                     )}
                   </li>
@@ -364,21 +396,31 @@ export function Settings({
           </div>
         )}
         {(error || (!preferences && (page === "edit" || page === "suggest") && plan.error)) && (
-          <p role="alert" className="mx-5 mb-3 rounded-xl bg-warn-soft p-3 text-body text-warn-ink">
+          <p
+            role="alert"
+            className="mx-4 my-2 max-h-[20vh] shrink-0 overflow-y-auto rounded-lg bg-warn-soft p-3 text-caption text-warn-ink sm:mx-6"
+          >
             {error || message(plan.error)}
           </p>
         )}
         {page === "suggest" && !!rows.length && (
-          <p className="border-t border-line px-4 py-3 text-caption leading-relaxed text-muted md:px-7">
+          <p className="flex max-h-[18vh] shrink-0 items-start gap-2 overflow-y-auto border-t border-line px-4 py-3 text-caption leading-relaxed text-muted sm:px-6">
+            <Icon name="info" className="mt-0.5 shrink-0" />
             {t("folders_warning")}
           </p>
         )}
         {page !== "scanning" && page !== "cleanup" && (
           <footer
-            className={`flex shrink-0 flex-wrap items-center justify-end gap-2 border-line px-4 pb-3 sm:pb-4 md:px-7 [&_button]:max-w-full [&_button]:!h-auto [&_button]:min-h-10 [&_button]:!whitespace-normal [&_button]:py-2 ${page === "suggest" && rows.length ? "pt-0" : "border-t pt-3 sm:pt-4"}`}
+            className={`flex shrink-0 flex-wrap items-center justify-end gap-2 border-line px-4 pb-3 sm:px-6 sm:pb-4 [&_button]:max-w-full [&_button]:!h-auto [&_button]:min-h-10 [&_button]:!whitespace-normal [&_button]:py-2 ${page === "suggest" && rows.length ? "pt-0" : "border-t pt-3 sm:pt-4"}`}
           >
             {preferences ? (
-              <Button onClick={() => setPreferences(false)}>{t("folders_back")}</Button>
+              <Button
+                variant="ghost"
+                leadingIcon={<Icon name="chevron-right" className="rotate-180" />}
+                onClick={() => setPreferences(false)}
+              >
+                {t("folders_back")}
+              </Button>
             ) : page === "edit" ? (
               <>
                 {!dirty && (
@@ -411,6 +453,7 @@ export function Settings({
                   <Button
                     variant="primary"
                     disabled={!dirty || !!plan.error}
+                    trailingIcon={<Icon name="chevron-right" className="shrink-0" />}
                     onClick={() => setPage("review")}
                   >
                     {t("folders_preview")}
@@ -473,7 +516,11 @@ export function Settings({
             ) : (
               <>
                 {page === "saved" && (
-                  <Button disabled={busy} onClick={() => void perform()}>
+                  <Button
+                    disabled={busy}
+                    leadingIcon={<Icon name="rotate-ccw" />}
+                    onClick={() => void perform()}
+                  >
                     {t("bookmarks_toast_undo")}
                   </Button>
                 )}

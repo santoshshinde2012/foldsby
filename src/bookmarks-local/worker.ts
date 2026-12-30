@@ -16,6 +16,7 @@ import { showLibrary, updateToolbar } from "./suggestions/toolbar";
 import { closePageReview, connectPageReview, showPageReview } from "./suggestions/page-review";
 import { captureSavedPageMetadata } from "./capture-metadata";
 import { registerOmnibox } from "./omnibox";
+import { registerSelectionSearch } from "./selection-search";
 import { registerCommands } from "./commands";
 import { libraryChanged, loadLibrary } from "./library-data";
 import { invalidateLibraryQuery } from "./library-query";
@@ -27,15 +28,18 @@ const open = () => {
 };
 chrome.action.onClicked.addListener(open);
 chrome.runtime.onConnect.addListener(connectPageReview);
-registerOmnibox();
+const { refresh: refreshSelectionMenu, openSearch } = registerSelectionSearch();
+const clearOmnibox = registerOmnibox(openSearch);
 registerCommands();
 void chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: false }).catch(() => undefined);
 chrome.runtime.onStartup.addListener(() => {
+  refreshSelectionMenu();
   void chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: false }).catch(() => undefined);
 });
 // The first-run page is also the normal library entry point. Closing it
 // leaves Foldsby dormant until the user opens it again from the toolbar.
 chrome.runtime.onInstalled.addListener(({ reason }) => {
+  refreshSelectionMenu();
   if (reason === "install") open();
   if (reason === "update") handleWelcome();
 });
@@ -155,8 +159,10 @@ chrome.bookmarks.onRemoved.addListener((id) => {
 const CARD_DELAY_MS = 600;
 let cardTimer: ReturnType<typeof setTimeout> | undefined;
 chrome.storage.local.onChanged.addListener((changes) => {
+  if (changes[CONSENT_KEY]) refreshSelectionMenu();
   if (changes[CONSENT_KEY] || libraryChanged(changes)) invalidateLibraryQuery();
   if (changes[CONSENT_KEY] && changes[CONSENT_KEY].newValue !== true) {
+    clearOmnibox();
     revision++;
     clearTimeout(cardTimer);
     closePageReview();

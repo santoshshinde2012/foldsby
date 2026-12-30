@@ -15,7 +15,8 @@ import { bookmarkDisplayTitle, isWebUrl as supportsNote } from "../lib/bookmarks
 import type { ManagerBookmark } from "../lib/bookmarks/search";
 import { unopenableReason, QUERY_LIMITS } from "../lib/bookmarks/search";
 import type { FilingRecommendation } from "./assistant";
-import { BookmarkLink, type ReviewTarget } from "./BookmarkDialog";
+import { matchPattern } from "./search-highlight";
+import { BookmarkLink, MatchedText, type ReviewTarget } from "./BookmarkDialog";
 import type { LibraryData } from "./library-data";
 import { topicKey } from "../lib/bookmarks/topic-catalog";
 import { canFileIn } from "./moves";
@@ -26,7 +27,39 @@ export interface ResultGroup {
   proposal?: FilingRecommendation;
 }
 
-const DEFAULT_ROW = 92;
+// Stable, on-device monograms keep sites distinguishable without asking a
+// favicon service which pages the user has bookmarked.
+const tones = [
+  "bg-chart-violet/10 text-accent-text",
+  "bg-chart-teal/10 text-success-ink",
+  "bg-chart-coral/10 text-warn-ink",
+  "bg-chart-sky/10 text-ink",
+  "bg-raised text-muted",
+] as const;
+function siteTone(host: string) {
+  let seed = 0;
+  for (const letter of host) seed = (seed * 31 + letter.charCodeAt(0)) >>> 0;
+  return tones[seed % tones.length];
+}
+// Collapse repeated display hints only. The complete keywords remain in
+// the local index and in Bookmark context, including singular aliases.
+function visibleTopics(bookmark: ManagerBookmark) {
+  const labels = new Set(bookmark.tags?.map(topicKey));
+  if (bookmark.topicNames) return bookmark.topicNames.filter((name) => !labels.has(topicKey(name)));
+  const hints = bookmark.suggestedKeywords ?? [];
+  labels.add(topicKey(bookmark.folderName));
+  const known = new Set([...labels, ...hints.map(topicKey)]);
+  return hints.filter((name) => {
+    const key = topicKey(name);
+    return (
+      !labels.has(key) &&
+      !known.has(key + "s") &&
+      !(key.endsWith("s") && labels.has(key.slice(0, -1)))
+    );
+  });
+}
+
+const DEFAULT_ROW = 82;
 const WINDOW_THRESHOLD = 80;
 
 export function Results({
@@ -40,6 +73,7 @@ export function Results({
   onToggle,
   focusedId,
   resetKey,
+  query,
 }: {
   data: LibraryData;
   groups: ResultGroup[];
@@ -51,7 +85,9 @@ export function Results({
   onToggle?: (id: string) => void;
   focusedId?: string | null;
   resetKey?: string;
+  query: string;
 }): JSX.Element {
+  const pattern = useMemo(() => matchPattern(query), [query]);
   const folders = useMemo(() => new Map(data.folders.map((f) => [f.id, f])), [data.folders]);
   const paused = useMemo(() => new Set(data.paused.map((n) => n.bookmarkId)), [data.paused]);
   const windowed = groups.length > WINDOW_THRESHOLD;
@@ -79,9 +115,8 @@ export function Results({
   }, [resetKey, groups.length, windowed]);
   useEffect(() => {
     if (!focusedId) return;
-    document
-      .querySelector(`[data-bookmark-id="${CSS.escape(focusedId)}"]`)
-      ?.scrollIntoView({ block: "nearest" });
+    const row = scroller.current?.querySelector(`[data-bookmark-id="${CSS.escape(focusedId)}"]`);
+    if (row && !row.contains(document.activeElement)) row.scrollIntoView({ block: "nearest" });
   }, [focusedId]);
 
   useEffect(() => {
@@ -121,6 +156,26 @@ export function Results({
     };
   }, [groups, windowed]);
 
+  // One observer per rendered window. React 18 does not call cleanup
+  // functions returned from ref callbacks, so release observations here.
+  useEffect(() => {
+    const viewport = scroller.current;
+    if (!windowed || !viewport) return;
+    const observer = new ResizeObserver((entries) => {
+      let changed = false;
+      for (const entry of entries) {
+        const key = entry.target.getAttribute("data-measure-key");
+        const next = entry.target.getBoundingClientRect().height;
+        if (key !== null && next > 0 && heights.current.get(key) !== next) {
+          heights.current.set(key, next);
+          changed = true;
+        }
+      }
+      if (changed) bump((n) => n + 1);
+    });
+    for (const node of viewport.querySelectorAll("[data-measure-key]")) observer.observe(node);
+    return () => observer.disconnect();
+  }, [groups, range.start, range.end, windowed]);
   const visible = windowed ? groups.slice(range.start, range.end) : groups;
   const topPad = windowed ? offsetOf(range.start) : 0;
   const bottomPad = windowed ? Math.max(0, totalHeight() - offsetOf(range.end)) : 0;
@@ -130,23 +185,7 @@ export function Results({
       <ul className="divide-y divide-line">
         {windowed && range.start > 0 && <li aria-hidden="true" style={{ height: topPad }} />}
         {visible.map(({ key, members, proposal }) => (
-          <li
-            key={key}
-            className="py-1"
-            ref={(node) => {
-              if (!node) return;
-              const observer = new ResizeObserver(() => {
-                const next = node.getBoundingClientRect().height;
-                if (next > 0 && heights.current.get(key) !== next) {
-                  heights.current.set(key, next);
-                  bump((value) => value + 1);
-                }
-              });
-              observer.observe(node);
-              heights.current.set(key, node.getBoundingClientRect().height || DEFAULT_ROW);
-              return () => observer.disconnect();
-            }}
-          >
+          <li key={key} className="py-0.5" data-measure-key={windowed ? key : undefined}>
             {members.length > 1 && (
               <p className="px-2 pt-3 text-caption font-semibold text-muted">
                 {t("bookmarks_assistant_copies", { count: members.length })}
@@ -164,63 +203,79 @@ export function Results({
                   ...(proposal ? { proposed: proposal.destination } : {}),
                 });
               const focused = focusedId === bookmark.id;
-              const tags = new Set(bookmark.tags?.map(topicKey));
-              const topics = (bookmark.topicNames ?? bookmark.suggestedKeywords ?? []).filter(
-                (name) => !tags.has(topicKey(name)),
-              );
+              const topics = visibleTopics(bookmark);
               return (
                 <article
                   key={bookmark.id}
                   aria-label={bookmarkDisplayTitle(bookmark)}
                   data-bookmark-id={bookmark.id}
                   tabIndex={focused ? 0 : -1}
-                  className={`group rounded-lg px-1.5 py-2.5 transition-colors hover:bg-raised focus-within:bg-raised sm:px-3 sm:py-3 ${
-                    focused ? "bg-control ring-2 ring-accent" : ""
+                  className={`group rounded-xl px-1 py-3 transition-colors hover:bg-canvas focus-within:bg-canvas sm:px-3 sm:py-3.5 ${
+                    selected?.has(bookmark.id) ? "bg-accent-soft" : focused ? "bg-raised" : ""
                   }`}
                 >
-                  <div className="flex items-start gap-x-2 gap-y-1 max-md:flex-wrap md:items-center lg:gap-x-3">
-                    {onToggle && (
-                      <input
-                        type="checkbox"
-                        className={`h-4 w-4 shrink-0 accent-link max-md:mt-2 ${FOCUS}`}
-                        disabled={!editable || selectionLocked}
-                        checked={!!editable && !!selected?.has(bookmark.id)}
-                        aria-label={t("bookmarks_select_row", {
-                          title: bookmarkDisplayTitle(bookmark),
-                        })}
-                        onChange={() => onToggle(bookmark.id)}
-                      />
-                    )}
-                    <span
-                      aria-hidden="true"
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-tint text-body font-semibold text-tint-ink"
-                    >
-                      {Array.from(bookmark.host || bookmark.title)[0]?.toUpperCase() || (
-                        <Icon name="bookmark" />
+                  <div className="flex items-start flex-wrap gap-x-2.5 gap-y-1 md:items-center lg:gap-x-4">
+                    <div className="relative grid size-8 shrink-0 place-items-center md:size-10">
+                      <span
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-0 grid place-items-center rounded-xl text-lead font-semibold ${siteTone(bookmark.host)} ${editable && onToggle ? (selected?.size ? "opacity-0" : "group-hover:opacity-0 group-focus-within:opacity-0") : ""}`}
+                      >
+                        {Array.from(bookmark.host || bookmark.title)[0]?.toUpperCase() || (
+                          <Icon name="bookmark" />
+                        )}
+                      </span>
+                      {onToggle && (
+                        <input
+                          type="checkbox"
+                          className={`site-select relative size-5 shrink-0 cursor-pointer rounded-md accent-link disabled:cursor-default ${FOCUS} ${!editable ? "opacity-0" : selected?.size ? "" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus:opacity-100"}`}
+                          disabled={!editable || selectionLocked}
+                          checked={!!editable && !!selected?.has(bookmark.id)}
+                          title={t("bookmarks_select_row", {
+                            title: bookmarkDisplayTitle(bookmark),
+                          })}
+                          aria-label={t("bookmarks_select_row", {
+                            title: bookmarkDisplayTitle(bookmark),
+                          })}
+                          onChange={() => onToggle(bookmark.id)}
+                        />
                       )}
-                    </span>
-                    <div className="min-w-0 flex-1 text-lead">
-                      <BookmarkLink bookmark={bookmark} />
+                    </div>
+                    <div className="min-w-0 flex-1 text-body sm:text-lead">
+                      <BookmarkLink bookmark={bookmark} pattern={pattern} />
                       {reason && <p className="mt-1 text-caption text-warn-ink">{reason}</p>}
-                      <div className="mt-1 flex min-w-0 items-center gap-1.5 text-caption text-faint sm:gap-2">
+                      <div className="mt-1 flex min-w-0 flex-col gap-0.5 text-caption text-faint md:flex-row md:items-center md:gap-2">
                         {bookmark.host && (
                           <span
                             dir="ltr"
-                            className="min-w-0 max-w-[45%] truncate"
+                            className="min-w-0 truncate md:max-w-[45%]"
                             title={bookmark.host}
                           >
                             {bookmark.host}
                           </span>
                         )}
                         {bookmark.host && (
-                          <span aria-hidden="true" className="shrink-0">
+                          <span aria-hidden="true" className="hidden shrink-0 md:inline">
                             ·
                           </span>
                         )}
                         <span className="flex min-w-0 items-center gap-1">
                           <Icon name="folder" className="h-3.5 w-3.5 shrink-0" />
-                          <span className="truncate" dir="auto" title={bookmark.folderPath}>
-                            {bookmark.folderPath}
+                          <span
+                            className="truncate md:hidden"
+                            dir="auto"
+                            title={bookmark.folderPath}
+                          >
+                            <MatchedText
+                              value={bookmark.folderName || bookmark.folderPath}
+                              pattern={pattern}
+                            />
+                          </span>
+                          <span
+                            className="hidden truncate md:inline"
+                            dir="auto"
+                            title={bookmark.folderPath}
+                          >
+                            <MatchedText value={bookmark.folderPath} pattern={pattern} />
                           </span>
                         </span>
                       </div>
@@ -229,58 +284,75 @@ export function Results({
                           {bookmark.note}
                         </p>
                       )}
-                      {(!!bookmark.tags?.length || topics.length > 0) && (
-                        <p className="mt-1 flex flex-wrap gap-1 text-caption text-muted">
-                          {topics.slice(0, 3).map((name) => (
-                            <span
-                              dir="auto"
-                              key={"topic-" + name}
-                              title={t(bookmark.topicNames ? "topics_matched" : "topics_inferred")}
-                              className={`min-w-0 max-w-full truncate rounded-md px-1.5 py-0.5 ${bookmark.topicNames ? "bg-accent-soft text-accent-text" : "bg-raised text-muted"}`}
-                            >
-                              {name}
-                            </span>
-                          ))}
-                          {bookmark.tags?.map((item) => (
-                            <span
-                              dir="auto"
-                              key={"tag-" + item}
-                              className="max-w-full truncate rounded-md bg-chip px-1.5 py-0.5 text-ink"
-                            >
-                              {item}
-                            </span>
-                          ))}
-                        </p>
-                      )}
                     </div>
-                    {bookmark.dateAdded > 0 && (
-                      <span className="hidden shrink-0 text-caption tabular-nums text-faint lg:block">
-                        {formatDateTime(bookmark.dateAdded, "date")}
-                      </span>
-                    )}
-                    <div className="flex shrink-0 gap-0.5 max-md:basis-full max-md:justify-end">
-                      {!reason && (
-                        <span className="hidden sm:inline-flex">
-                          <IconButton
-                            size="sm"
-                            aria-label={t("bookmarks_local_related")}
-                            title={t("bookmarks_local_related")}
-                            onClick={() => onReview({ bookmark, kind: "related" })}
+                    {(!!bookmark.tags?.length || topics.length > 0) && (
+                      <p className="order-last ms-10 flex w-full min-w-0 flex-wrap gap-1.5 text-label text-muted md:ms-[3.125rem] lg:ms-14 xl:order-none xl:ms-0 xl:w-auto xl:max-w-[27%] xl:justify-end">
+                        {topics.slice(0, 3).map((name) => (
+                          <span
+                            dir="auto"
+                            key={"topic-" + name}
+                            title={t(bookmark.topicNames ? "topics_matched" : "topics_inferred")}
+                            className={`min-w-0 max-w-full truncate rounded-md px-2 py-0.5 ${bookmark.topicNames ? "bg-accent-soft text-accent-text" : "bg-raised text-muted"}`}
                           >
-                            <Icon name="link" />
-                          </IconButton>
-                        </span>
-                      )}
-                      {supportsNote(bookmark.url) && !paused.has(bookmark.id) && (
-                        <IconButton
-                          size="sm"
-                          aria-label={t("options_bookmarks_restore_note_label")}
-                          title={t("options_bookmarks_restore_note_label")}
-                          onClick={() => onReview({ bookmark, kind: "note" })}
-                        >
-                          <Icon name="file-text" className={bookmark.note ? "text-link" : ""} />
-                        </IconButton>
-                      )}
+                            {name}
+                          </span>
+                        ))}
+                        {bookmark.tags?.map((item) => (
+                          <span
+                            dir="auto"
+                            key={"tag-" + item}
+                            className="max-w-full truncate rounded-md bg-accent-soft px-2 py-0.5 text-accent-text"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </p>
+                    )}
+                    <div
+                      className={`flex shrink-0 items-center gap-0.5 ${editable ? "max-md:flex-col" : "max-md:max-w-16 max-md:flex-wrap"}`}
+                    >
+                      <div
+                        className={`relative items-center justify-end md:flex md:min-w-24 ${editable ? "hidden" : "flex flex-wrap"}`}
+                      >
+                        {bookmark.dateAdded > 0 && (
+                          <span className="pointer-events-none absolute inset-0 hidden items-center justify-end truncate pe-2 text-caption tabular-nums text-faint lg:flex [@media(hover:none)]:!hidden lg:group-hover:invisible lg:group-focus-within:invisible">
+                            {formatDateTime(bookmark.dateAdded, "date")}
+                          </span>
+                        )}
+                        <div className="flex flex-wrap gap-0.5 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100 [@media(hover:none)]:!opacity-100">
+                          {!reason && (
+                            <IconButton
+                              size="sm"
+                              aria-label={t("bookmarks_local_related")}
+                              title={t("bookmarks_local_related")}
+                              onClick={() => onReview({ bookmark, kind: "related" })}
+                            >
+                              <Icon name="link" />
+                            </IconButton>
+                          )}
+                          {supportsNote(bookmark.url) && !paused.has(bookmark.id) && (
+                            <IconButton
+                              size="sm"
+                              aria-label={t("options_bookmarks_restore_note_label")}
+                              title={t("options_bookmarks_restore_note_label")}
+                              onClick={() => onReview({ bookmark, kind: "note" })}
+                            >
+                              <Icon name="file-text" className={bookmark.note ? "text-link" : ""} />
+                            </IconButton>
+                          )}
+                          {editable && !proposal && (
+                            <IconButton
+                              size="sm"
+                              disabled={!canMove}
+                              aria-label={t("bookmarks_move")}
+                              title={t("bookmarks_move")}
+                              onClick={reviewMove}
+                            >
+                              <Icon name="folder-move" />
+                            </IconButton>
+                          )}
+                        </div>
+                      </div>
                       {supportsNote(bookmark.url) && (
                         <Button
                           size="sm"
@@ -300,22 +372,7 @@ export function Results({
                             />
                           }
                           onClick={() => onReview({ bookmark, kind: "tags" })}
-                        >
-                          <span className="hidden max-w-40 truncate xl:inline">
-                            {t("topics_link")}
-                          </span>
-                        </Button>
-                      )}
-                      {editable && !proposal && (
-                        <IconButton
-                          size="sm"
-                          disabled={!canMove}
-                          aria-label={t("bookmarks_move")}
-                          title={t("bookmarks_move")}
-                          onClick={reviewMove}
-                        >
-                          <Icon name="folder-move" />
-                        </IconButton>
+                        ></Button>
                       )}
                       {editable && (
                         <IconButton
@@ -327,6 +384,8 @@ export function Results({
                               bookmark,
                               kind: "manage",
                               copies: members.length > 1 ? members : [],
+                              noteAvailable: supportsNote(bookmark.url) && !paused.has(bookmark.id),
+                              moveAvailable: !proposal,
                             })
                           }
                         >
@@ -376,23 +435,30 @@ export function Results({
 
 export function Search({
   inputRef,
+  guarded,
+  describedBy,
   query,
   onQuery,
   onBrowse,
 }: {
   inputRef: RefObject<HTMLInputElement>;
+  guarded: boolean;
+  describedBy: string | undefined;
   query: string;
   onQuery: (value: string) => void;
   onBrowse: (open: boolean) => void;
 }): JSX.Element {
   return (
     <div className="relative flex min-w-0 flex-1 items-center">
-      <span className="pointer-events-none absolute start-4 text-muted">
+      <span className="pointer-events-none absolute start-4 text-faint">
         <Icon name="search" size={18} />
       </span>
       <input
         ref={inputRef}
+        aria-describedby={describedBy}
+        readOnly={guarded}
         autoFocus
+        aria-keyshortcuts="/ Control+k Meta+k"
         type="search"
         aria-label={t("bookmarks_search_label")}
         maxLength={QUERY_LIMITS.MAX_QUERY_CHARS}
@@ -400,18 +466,21 @@ export function Search({
         value={query}
         onChange={(event) => onQuery(event.target.value)}
         onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => {
-          if (event.nativeEvent.isComposing) return;
+          if (event.defaultPrevented || guarded || event.nativeEvent.isComposing) return;
           if (event.key === "ArrowDown" || event.key === "Enter") {
             event.preventDefault();
             onBrowse(event.key === "Enter");
           } else if (event.key === "Escape") onQuery("");
         }}
-        className={`h-12 w-full rounded-xl border border-line-strong bg-surface pe-4 ps-11 text-lead text-ink placeholder:text-faint focus:border-accent focus-visible:!outline-offset-0 focus-visible:!outline-accent/25 ${FOCUS}`}
+        className={`h-11 w-full min-w-0 rounded-xl border border-line-strong bg-surface pe-4 ps-11 text-body text-ink shadow-sm placeholder:text-faint focus:border-accent/70 focus-visible:!outline-offset-0 focus-visible:!outline-accent/15 md:h-12 md:text-lead ${FOCUS}`}
       />
       {!query && (
-        <span className="pointer-events-none absolute end-4 hidden max-w-[44%] truncate text-caption text-faint lg:block">
-          {t("bookmarks_search_hint")}
-        </span>
+        <kbd
+          aria-hidden="true"
+          className="pointer-events-none absolute end-3 hidden min-w-6 rounded-md border border-line bg-canvas px-1.5 py-0.5 text-center font-sans text-caption text-faint md:block"
+        >
+          /
+        </kbd>
       )}
     </div>
   );

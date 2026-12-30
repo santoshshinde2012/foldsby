@@ -16,16 +16,17 @@ export const BUTTON_BASE =
 /** The two size steps. `md` is the default; `sm` is for dense rows and toolbars. */
 export const BUTTON_SIZES: Record<ButtonSize, string> = {
   sm: "h-8 gap-1.5 rounded-lg px-3 text-caption",
-  md: "h-10 gap-2 rounded-xl px-4 text-body",
+  md: "h-10 gap-2 rounded-lg px-4 text-body",
 };
 
 export const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
-  primary: "bg-brand-cta text-cta-ink enabled:hover:bg-cta-hover enabled:active:brightness-95",
+  primary:
+    "shadow-sm bg-brand-cta text-cta-ink enabled:hover:bg-cta-hover enabled:active:brightness-95",
   // Resting label is full `text-ink`. The Options copy rested at `text-muted`
   // and only reached ink on hover, which reads as a disabled button until you
   // point at it.
   secondary:
-    "border border-line bg-chip text-ink enabled:hover:bg-control enabled:hover:border-line-strong",
+    "border border-line bg-chip shadow-sm text-ink enabled:hover:bg-control enabled:hover:border-line-strong",
   ghost: "text-faint enabled:hover:bg-control enabled:hover:text-ink",
   // The shipping destructive treatment, taken from `.iw-btn-danger`: red at
   // rest. This variant had no call sites at all and carried a neutral-at-rest
@@ -74,7 +75,7 @@ export function Button({
 // padding, so an icon button lines up with a labelled one in the same row.
 const ICON_SIZES: Record<ButtonSize, string> = {
   sm: "h-8 w-8 rounded-lg",
-  md: "h-10 w-10 rounded-xl",
+  md: "h-10 w-10 rounded-lg",
 };
 
 interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

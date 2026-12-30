@@ -924,7 +924,7 @@
     "message": "Capturar descrições da página ao salvar"
   },
   "bookmarks_metadata_help": {
-    "message": "Quando ativado, o Foldsby armazena a descrição e as palavras-chave da aba salva. O texto do artigo nunca é lido."
+    "message": "Essa opção salva apenas a descrição e as palavras-chave da página adicionada aos favoritos."
   },
   "bookmarks_allow_site_access": {
     "message": "Permitir acesso aos sites"
@@ -1273,6 +1273,30 @@
   "organize_help": {
     "message": "Veja uma prévia das alterações nas pastas e defina seus próprios temas de pesquisa."
   },
+  "selection_search": {
+    "message": "Pesquisar nos favoritos com o Foldsby"
+  },
+  "omnibox_hint": {
+    "message": "Pesquise nos seus favoritos por título, pasta ou tópico"
+  },
+  "omnibox_review": {
+    "message": "Ver resultados no painel lateral"
+  },
+  "omnibox_empty": {
+    "message": "Nenhum resultado. Pressione Enter para editar a pesquisa no painel lateral."
+  },
+  "panel_address_bar": {
+    "message": "Barra de endereço do Chrome"
+  },
+  "panel_resume_editing": {
+    "message": "Pressione Esc para voltar a editar esta pesquisa."
+  },
+  "native_search_tip": {
+    "message": "Digite fb na barra de endereço e pressione Tab. Ou selecione um texto em uma página e clique com o botão direito para pesquisar nos seus favoritos."
+  },
+  "library_search_help": {
+    "message": "Pesquise títulos, pastas, tópicos e notas neste dispositivo."
+  },
   "organize_names": {
     "message": "Revisar nomes das pastas"
   },
@@ -1331,5 +1355,32 @@
   },
   "topics_save_help": {
     "message": "Só serão adicionados os tópicos selecionados e seus nomes alternativos. Seus tópicos atuais e favoritos do Chrome permanecerão iguais."
+  },
+  "library_filters": {
+    "message": "Filtros"
+  },
+  "library_backups": {
+    "message": "Backups"
+  },
+  "library_search_tips": {
+    "message": "Dicas de pesquisa"
+  },
+  "library_clear_filters": {
+    "message": "Limpar filtros"
+  },
+  "library_expand_folder": {
+    "message": "Expandir pasta"
+  },
+  "library_collapse_folder": {
+    "message": "Recolher pasta"
+  },
+  "library_name_help": {
+    "message": "Use nomes mais claros"
+  },
+  "library_group_help": {
+    "message": "Agrupe pastas relacionadas"
+  },
+  "library_topic_help": {
+    "message": "Defina tópicos e aliases"
   }
 }

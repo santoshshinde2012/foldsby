@@ -940,7 +940,7 @@
     "message": "Zapisuj opisy stron przy zapisie"
   },
   "bookmarks_metadata_help": {
-    "message": "Po włączeniu Foldsby zapisuje opis strony i słowa kluczowe z zapisanej karty. Tekst artykułu nigdy nie jest odczytywany."
+    "message": "Ta opcja zapisuje tylko opis i słowa kluczowe strony dodanej do zakładek."
   },
   "bookmarks_allow_site_access": {
     "message": "Zezwól na dostęp do witryn"
@@ -1289,6 +1289,30 @@
   "organize_help": {
     "message": "Przejrzyj proponowane zmiany w folderach i określ własne tematy wyszukiwania."
   },
+  "selection_search": {
+    "message": "Szukaj w zakładkach za pomocą Foldsby"
+  },
+  "omnibox_hint": {
+    "message": "Szukaj w zakładkach według tytułu, folderu lub tematu"
+  },
+  "omnibox_review": {
+    "message": "Przejrzyj wyniki w panelu bocznym"
+  },
+  "omnibox_empty": {
+    "message": "Brak wyników. Naciśnij Enter, aby zmienić wyszukiwanie w panelu bocznym."
+  },
+  "panel_address_bar": {
+    "message": "Pasek adresu Chrome"
+  },
+  "panel_resume_editing": {
+    "message": "Naciśnij Esc, aby wrócić do edycji wyszukiwania."
+  },
+  "native_search_tip": {
+    "message": "Wpisz fb na pasku adresu i naciśnij Tab. Możesz też zaznaczyć tekst na stronie i kliknąć go prawym przyciskiem myszy, aby wyszukać go w zakładkach."
+  },
+  "library_search_help": {
+    "message": "Przeszukuj tytuły, foldery, tematy i notatki na tym urządzeniu."
+  },
   "organize_names": {
     "message": "Sprawdź nazwy folderów"
   },
@@ -1347,5 +1371,32 @@
   },
   "topics_save_help": {
     "message": "Zostaną dodane tylko wybrane tematy i ich aliasy. Istniejące tematy i zakładki Chrome pozostaną bez zmian."
+  },
+  "library_filters": {
+    "message": "Filtry"
+  },
+  "library_backups": {
+    "message": "Kopie zapasowe"
+  },
+  "library_search_tips": {
+    "message": "Wskazówki wyszukiwania"
+  },
+  "library_clear_filters": {
+    "message": "Wyczyść filtry"
+  },
+  "library_expand_folder": {
+    "message": "Rozwiń folder"
+  },
+  "library_collapse_folder": {
+    "message": "Zwiń folder"
+  },
+  "library_name_help": {
+    "message": "Doprecyzuj nazwy"
+  },
+  "library_group_help": {
+    "message": "Połącz powiązane foldery"
+  },
+  "library_topic_help": {
+    "message": "Ustaw tematy i aliasy"
   }
 }

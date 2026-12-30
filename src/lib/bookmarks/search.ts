@@ -1,10 +1,11 @@
 import { bookmarkSearchCache, type CachedBookmark } from "./search-cache";
 import { QUERY_LIMITS } from "./search-limits";
-import { extractPhrases } from "./search-phrases";
+import { containsPhrase, extractPhrases } from "./search-phrases";
 import { tokenizeQuery } from "./search-query";
 import { phraseScore, recencyBoost, scoreBookmark } from "./search-score";
 import { activeQueryLanguage, parseTemporalQuery } from "./search-temporal";
 import { typoCandidates } from "./search-typo";
+import { hasAddressScheme, searchedHost, webAddressPrefix } from "./search-url";
 
 //
 // This is the brain behind "single click on the right bookmark": given the
@@ -117,13 +118,18 @@ export function typoCandidatesForQuery(
 // An exact collection can be a native ancestor or a whole context phrase.
 // Standard queries can still match titles, synonyms and typos.
 export const COLLECTION_PREFIX = "collection:";
-function collectionTerm(value: string) {
+export function isAddressQuery(query: string): boolean {
+  const trimmed = query.trim();
+  return !trimmed.toLowerCase().startsWith(COLLECTION_PREFIX) && hasAddressScheme(trimmed);
+}
+
+function normalizedLabel(value: string) {
   return value.normalize("NFC").trim().toLowerCase().replace(/\s+/gu, " ");
 }
 
 export function hasCollectionFolder(bm: ManagerBookmark, label: string): boolean {
-  const term = collectionTerm(label);
-  return (bm.folderNames ?? [bm.folderName]).some((name) => collectionTerm(name) === term);
+  const term = normalizedLabel(label);
+  return (bm.folderNames ?? [bm.folderName]).some((name) => normalizedLabel(name) === term);
 }
 
 /**
@@ -137,17 +143,17 @@ export function searchBookmarks(
   opts: SearchOptions = {},
 ): ScoredBookmark[] {
   const now = opts.now ?? Date.now();
-  const trimmed = query.trim();
+  const trimmed = query.trim().slice(0, QUERY_LIMITS.MAX_QUERY_CHARS);
 
   const exact = trimmed.slice(0, COLLECTION_PREFIX.length).toLowerCase() === COLLECTION_PREFIX;
   if (!trimmed || exact) {
-    const term = collectionTerm(trimmed.slice(COLLECTION_PREFIX.length));
+    const term = normalizedLabel(trimmed.slice(COLLECTION_PREFIX.length));
     if (exact && !term) return [];
     const matches = exact
       ? items.filter(
           (bm) =>
             hasCollectionFolder(bm, term) ||
-            bm.folderContext?.split(/[,，،、;\n]/u).some((part) => collectionTerm(part) === term),
+            bm.folderContext?.split(/[,，،、;\n]/u).some((part) => normalizedLabel(part) === term),
         )
       : [...items];
     const ranked = matches
@@ -156,10 +162,27 @@ export function searchBookmarks(
     return opts.limit ? ranked.slice(0, opts.limit) : ranked;
   }
 
+  const address = webAddressPrefix(trimmed);
+  if (address) {
+    // Explicit URLs use case-sensitive paths. Never split one address into
+    // words that an unrelated title, query string or site could satisfy.
+    const ranked: ScoredBookmark[] = [];
+    for (const bm of items) {
+      const sameAddress = bm.url === trimmed || bm.url === address;
+      if (!sameAddress && !bm.url.startsWith(address)) continue;
+      ranked.push({ bm, score: (sameAddress ? 2 : 0) + recencyBoost(bm.dateAdded, now) });
+    }
+    ranked.sort((a, b) => b.score - a.score || b.bm.dateAdded - a.bm.dateAdded);
+    return opts.limit ? ranked.slice(0, opts.limit) : ranked;
+  }
+
   // One reading of the interface language for both stages, so a date phrase
   // and the filler around it are judged by the same table.
   const language = activeQueryLanguage();
-  const { text, phrases } = extractPhrases(trimmed);
+  const host = searchedHost(trimmed);
+  // Keep the original text searchable, including non-ASCII names whose
+  // DNS representation differs from the title or tag a user remembers.
+  const { text, phrases } = extractPhrases(trimmed.normalize("NFC"));
   const temporal = parseTemporalQuery(text, now, language);
   const { required, soft } = tokenizeQuery(temporal.text, language);
 
@@ -205,11 +228,35 @@ export function searchBookmarks(
       typos,
     );
     if (score > 0) scored.push({ bm: row.bookmark, score: score + quoted });
+    else if (host && row.host === host)
+      scored.push({ bm: row.bookmark, score: recencyBoost(row.bookmark.dateAdded, now) });
   }
   if (scored.length > 1 && tokens.length)
     rerankWithContext(scored, cached, tokens, bookmarkSearchCache.libraryStats(cached));
+  if (scored.length > 1 && (host || (tokens.length && !temporal.range)))
+    promoteDirectMatches(scored, normalizedLabel(trimmed), host);
   scored.sort((a, b) => b.score - a.score || b.bm.dateAdded - a.bm.dateAdded);
   return opts.limit ? scored.slice(0, opts.limit) : scored;
+}
+
+/** Keep BM25 within each tier. A repeated term in a path or note should
+ * never outrank the actual host or a selected heading. A dotted identifier
+ * in one field (Node.js) also beats its fragments scattered across fields. */
+function promoteDirectMatches(rows: ScoredBookmark[], text: string, host: string): void {
+  const ceiling = 1 + rows.reduce((max, row) => Math.max(max, row.score), 0);
+  for (const row of rows) {
+    const { bm } = row;
+    const title = normalizedLabel(bm.title);
+    if (host && bm.host === host) row.score += 3 * ceiling;
+    else if (title === text) row.score += 2 * ceiling;
+    else if (
+      host &&
+      (containsPhrase(title, text) ||
+        containsPhrase(normalizedLabel(bm.folderPath), text) ||
+        bm.tags?.some((tag) => containsPhrase(normalizedLabel(tag), text)))
+    )
+      row.score += ceiling;
+  }
 }
 
 const BM25_WEIGHT = 5.5;

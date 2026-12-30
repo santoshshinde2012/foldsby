@@ -187,3 +187,38 @@
     outline-color: Highlight;
   }
 }
+
+/* Each illustration carries its own ink. Derive the quiet surface from it
+   so contrast remains stable when the theme changes in another window. */
+.organize-action {
+  border-color: color-mix(in srgb, currentColor 15%, rgb(var(--surface)));
+  background: color-mix(in srgb, currentColor 5%, rgb(var(--surface)));
+}
+.organize-action:hover {
+  border-color: color-mix(in srgb, currentColor 42%, rgb(var(--surface)));
+  background: color-mix(in srgb, currentColor 8%, rgb(var(--surface)));
+}
+dialog::backdrop {
+  backdrop-filter: blur(theme("spacing.1"));
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    @apply animate-rise;
+  }
+}
+
+/* Touch and forced-color users need a visible selection affordance before
+   any row receives focus. The real checkbox retains its native semantics. */
+@media (hover: none), (forced-colors: active) {
+  .site-select:enabled:not(:checked) {
+    @apply absolute -bottom-1 -end-1 size-4 opacity-100;
+  }
+}
+@media (forced-colors: active) {
+  .organize-action {
+    border-color: ButtonText;
+  }
+  mark {
+    text-decoration: underline;
+  }
+}

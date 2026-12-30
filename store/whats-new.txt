@@ -1,8 +1,7 @@
-Foldsby 1.2.0
+Development changes since Foldsby 1.2.0
 
-• Compare folder paths before and after a move. A guided review shows which folders would change and lets you undo an approved batch.
-• Bring related bookmarks together with shared search keywords while keeping the original folders.
-• See how well a local model predicts your existing folder choices. Your bookmarks stay on this device during analysis.
-• Use the refreshed library, side panel and save popup in light or dark mode. Geist fonts are bundled for offline use.
+• Organize existing bookmarks with suggested folder names, related groups and personal topics. Preview changes before applying them.
+• Search your saved pages by topic or alias from the library, side panel or Chrome’s address bar. Type fb, press Tab and enter your query.
+• Highlight words on a page, right-click and choose Search bookmarks with Foldsby. Matching bookmarks appear in the same window’s side panel.
 
-No new permissions are required.
+The new contextMenus permission enables selected text search. The search runs locally, works without site access and saves no search history.

@@ -1,4 +1,4 @@
-import { type JSX, type ReactNode } from "react";
+import { type JSX, useState, useMemo } from "react";
 import { formatNumber, t } from "@/i18n";
 import type { ManagerFolder } from "../lib/bookmarks/manager";
 import { Button } from "../components/ui/Button";
@@ -66,73 +66,152 @@ export function FolderRail({
   selectedId: string | null;
   onSelect: (id: string | null) => void;
 }): JSX.Element {
+  const [closed, setClosed] = useState<ReadonlySet<string>>(() => new Set());
+  const [query, setQuery] = useState("");
+  const filter = query.trim().toLocaleLowerCase();
+  const branches = useMemo(() => new Set(folders.map((f) => f.parentId)), [folders]);
+  // Chrome's tree projection is in pre-order. Skip descendants until the
+  // next sibling, and search the full paths even inside closed branches.
+  const visible = useMemo(() => {
+    let hiddenAt = Infinity;
+    return folders.filter((f) => {
+      if (filter) return f.path.toLocaleLowerCase().includes(filter);
+      if (f.depth > hiddenAt) return false;
+      hiddenAt = closed.has(f.id) ? f.depth : Infinity;
+      return true;
+    });
+  }, [folders, closed, filter]);
+  const pick = (id: string | null) => {
+    setQuery("");
+    if (id && filter) {
+      const next = new Set(closed);
+      const parents = new Map(folders.map((f) => [f.id, f.parentId]));
+      let parent = parents.get(id);
+      while (parent) {
+        next.delete(parent);
+        parent = parents.get(parent);
+      }
+      setClosed(next);
+    }
+    onSelect(id);
+  };
   return (
-    <nav aria-label={t("bookmarks_folders_nav_label")} className="space-y-0.5">
-      <RailItem
-        icon={<Icons.stack />}
-        label={t("bookmarks_all_bookmarks")}
-        count={total}
-        depth={0}
-        active={selectedId === null}
-        onClick={() => onSelect(null)}
-      />
-      {folders.map((f) => (
+    <nav
+      aria-label={t("bookmarks_folders_nav_label")}
+      className="flex min-h-0 flex-1 flex-col gap-1.5"
+    >
+      {(folders.length > 12 || query) && (
+        <label className="relative mx-1 mb-1 flex items-center text-faint">
+          <Icon name="search" size={15} className="absolute start-2.5" />
+          <input
+            type="text"
+            aria-label={t("folders_filter")}
+            placeholder={t("folders_filter")}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            className="h-9 w-full rounded-lg border border-line ps-8 pe-2 text-caption"
+          />
+        </label>
+      )}
+      <div className="min-h-0 space-y-0.5 overflow-y-auto px-1 py-1">
         <RailItem
-          key={f.id}
-          icon={<Icons.folder />}
-          label={f.name}
-          count={f.totalCount}
-          depth={f.depth}
-          active={selectedId === f.id}
-          onClick={() => onSelect(f.id)}
+          label={t("bookmarks_all_bookmarks")}
+          count={total}
+          active={selectedId === null}
+          onClick={() => pick(null)}
         />
-      ))}
+        {visible.map((f) => (
+          <RailItem
+            key={f.id}
+            label={f.name}
+            path={f.path}
+            count={f.totalCount}
+            active={selectedId === f.id}
+            depth={filter ? 0 : f.depth}
+            onClick={() => pick(f.id)}
+            expanded={!filter && branches.has(f.id) ? !closed.has(f.id) : undefined}
+            onExpand={() =>
+              setClosed((current) => {
+                const next = new Set(current);
+                if (next.has(f.id)) next.delete(f.id);
+                else next.add(f.id);
+                return next;
+              })
+            }
+          />
+        ))}
+        {filter && !visible.length && (
+          <p className="break-words p-2 text-caption text-faint">
+            {t("bookmarks_empty_no_match_title", { query })}
+          </p>
+        )}
+      </div>
     </nav>
   );
 }
 
 function RailItem({
-  icon,
   label,
+  path,
   count,
-  depth,
+  depth = 0,
   active,
   onClick,
+  expanded,
+  onExpand,
 }: {
-  icon: ReactNode;
   label: string;
+  path?: string;
   count: number;
-  depth: number;
+  depth?: number;
   active: boolean;
   onClick: () => void;
-}): JSX.Element {
+  expanded?: boolean | undefined;
+  onExpand?: () => void;
+}) {
+  const expandLabel = t(expanded ? "library_collapse_folder" : "library_expand_folder");
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-current={active ? "true" : undefined}
-      // The tree indents from the START edge — the right one in Arabic.
-      style={{ paddingInlineStart: `${SPACE["2.5"] + depth * SPACE["3.5"]}px` }}
-      // The selected row is the accent's wash with its text step on it — the
-      // same "where you are" the settings rail draws. It was an indigo `/12`
-      // tint, an opacity step Tailwind never generates, so the active folder
-      // painted no background at all.
-      className={
-        `group flex w-full items-center gap-2 rounded-lg py-1.5 pe-2 text-start text-body transition-colors ${FOCUS} ` +
-        (active
-          ? "bg-accent-soft font-medium text-accent-text"
-          : "text-muted hover:bg-control hover:text-ink")
-      }
+    <div
+      className={`group flex items-center rounded-lg ${active ? "bg-control font-medium text-ink" : "text-muted hover:bg-control/70 hover:text-ink"}`}
+      style={{ paddingInlineStart: Math.min(depth, 5) * SPACE["3.5"] }}
     >
-      <span className={active ? "text-accent-text" : "text-muted group-hover:text-ink"}>
-        {icon}
-      </span>
-      {/* A folder's name is the user's, in whatever language they wrote it. */}
-      <span dir="auto" className={`min-w-0 flex-1 truncate ${ALIGN_WITH_ROW}`}>
-        {label}
-      </span>
-      <span className="text-micro tabular-nums text-muted">{formatNumber(count)}</span>
-    </button>
+      {expanded !== undefined ? (
+        <button
+          type="button"
+          className="flex size-6 shrink-0 items-center justify-center rounded-md text-faint hover:bg-line"
+          title={expandLabel}
+          aria-label={expandLabel}
+          aria-description={path}
+          aria-expanded={expanded}
+          onClick={onExpand}
+        >
+          <Icon
+            name="chevron-right"
+            size={14}
+            className={expanded ? "rotate-90 rtl:-rotate-90" : ""}
+          />
+        </button>
+      ) : path ? (
+        <span className="w-6 shrink-0" />
+      ) : null}
+      <button
+        type="button"
+        onClick={onClick}
+        title={path}
+        aria-current={active ? "true" : undefined}
+        className={`flex min-h-9 min-w-0 flex-1 items-center gap-2 rounded-lg pe-2.5 text-start text-body ${path ? "" : "ps-3"}`}
+      >
+        <Icon
+          name={path ? "folder" : "bookmark"}
+          size={17}
+          className={path ? "shrink-0 fill-chart-amber/15 text-chart-amber" : "shrink-0 text-faint"}
+        />
+        <span dir="auto" className={`min-w-0 flex-1 truncate ${ALIGN_WITH_ROW}`}>
+          {label}
+        </span>
+        <span className="text-micro tabular-nums text-faint">{formatNumber(count)}</span>
+      </button>
+    </div>
   );
 }
 

@@ -63,15 +63,20 @@ function tokenizeFields(
   return { tokens: [...tokens], tf, length: raw.length };
 }
 
+// Match the query's NFC representation without removing accents.
+function searchableText(value = ""): string {
+  return value.toLowerCase().normalize("NFC");
+}
+
 export function cacheBookmark(bookmark: ManagerBookmark): CachedBookmark {
-  const title = bookmark.title.toLowerCase();
+  const title = searchableText(bookmark.title);
   const host = bookmark.host;
-  const folder = bookmark.folderPath.toLowerCase();
-  const url = bookmark.url.toLowerCase();
-  const note = bookmark.note?.toLowerCase() ?? "";
-  const context = bookmark.folderContext?.toLowerCase().normalize("NFC") ?? "";
-  const tags = bookmark.tags?.join(" ").toLowerCase() ?? "";
-  const pageMeta = bookmark.pageMeta?.toLowerCase() ?? "";
+  const folder = searchableText(bookmark.folderPath);
+  const url = searchableText(bookmark.url);
+  const note = searchableText(bookmark.note);
+  const context = searchableText(bookmark.folderContext);
+  const tags = searchableText(bookmark.tags?.join(" "));
+  const pageMeta = searchableText(bookmark.pageMeta);
   const indexed = tokenizeFields([title, host, folder, url, note, tags], [context, pageMeta]);
   return {
     bookmark,

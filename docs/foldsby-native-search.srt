@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:03,530
+Type fb in the address bar and press Tab to activate Foldsby.
+
+2
+00:00:03,550 --> 00:00:07,620
+Search for system design. Matching words appear in bold.
+
+3
+00:00:07,640 --> 00:00:13,160
+Try decorator. Use the arrow keys to choose a saved page and Enter to open it.
+
+4
+00:00:13,180 --> 00:00:17,920
+Select Decorator Design Pattern. Right-click and choose Search bookmarks with Foldsby.
+
+5
+00:00:17,940 --> 00:00:23,080
+Read the matches and their folders beside the article.
+
+6
+00:00:23,100 --> 00:00:26,780
+Select System Design and use the same command to update the panel.
+
+7
+00:00:26,800 --> 00:00:31,100
+Your article stays open. Your saved bookmarks stay in place.

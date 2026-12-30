@@ -908,7 +908,7 @@
     "message": "सहेजते समय पृष्ठ विवरण कैप्चर करें"
   },
   "bookmarks_metadata_help": {
-    "message": "चालू होने पर Foldsby सहेजे गए टैब का पृष्ठ विवरण और कीवर्ड संग्रहीत करता है। लेख का पाठ कभी नहीं पढ़ा जाता।"
+    "message": "इस विकल्प से बुकमार्क किए गए पेज का सिर्फ़ विवरण और उसके कीवर्ड सहेजे जाते हैं।"
   },
   "bookmarks_allow_site_access": {
     "message": "साइट पहुँच अनुमति दें"
@@ -1257,6 +1257,30 @@
   "organize_help": {
     "message": "फ़ोल्डर में होने वाले बदलावों का पूर्वावलोकन करें और खोज के लिए अपने विषय तय करें।"
   },
+  "selection_search": {
+    "message": "Foldsby से बुकमार्क खोजें"
+  },
+  "omnibox_hint": {
+    "message": "शीर्षक, फ़ोल्डर या विषय के आधार पर अपने बुकमार्क खोजें"
+  },
+  "omnibox_review": {
+    "message": "साइड पैनल में नतीजे देखें"
+  },
+  "omnibox_empty": {
+    "message": "कोई नतीजा नहीं। साइड पैनल में खोज बदलने के लिए Enter दबाएँ।"
+  },
+  "panel_address_bar": {
+    "message": "Chrome का पता बार"
+  },
+  "panel_resume_editing": {
+    "message": "इस खोज को फिर से बदलने के लिए Esc दबाएँ।"
+  },
+  "native_search_tip": {
+    "message": "पता बार में fb लिखें और Tab दबाएँ। या किसी पेज पर टेक्स्ट चुनें और अपने बुकमार्क में उसे खोजने के लिए राइट-क्लिक करें।"
+  },
+  "library_search_help": {
+    "message": "इस डिवाइस पर शीर्षक, फ़ोल्डर, विषय और नोट खोजें।"
+  },
   "organize_names": {
     "message": "फ़ोल्डर के नाम जाँचें"
   },
@@ -1315,5 +1339,32 @@
   },
   "topics_save_help": {
     "message": "केवल चुने गए विषय और उनके वैकल्पिक नाम जोड़े जाएँगे। आपके मौजूदा विषय और Chrome बुकमार्क वैसे ही रहेंगे।"
+  },
+  "library_filters": {
+    "message": "फ़िल्टर"
+  },
+  "library_backups": {
+    "message": "बैकअप"
+  },
+  "library_search_tips": {
+    "message": "खोज के सुझाव"
+  },
+  "library_clear_filters": {
+    "message": "फ़िल्टर हटाएँ"
+  },
+  "library_expand_folder": {
+    "message": "फ़ोल्डर फैलाएँ"
+  },
+  "library_collapse_folder": {
+    "message": "फ़ोल्डर समेटें"
+  },
+  "library_name_help": {
+    "message": "नाम ज़्यादा स्पष्ट बनाएँ"
+  },
+  "library_group_help": {
+    "message": "संबंधित फ़ोल्डर साथ रखें"
+  },
+  "library_topic_help": {
+    "message": "विषय और वैकल्पिक नाम तय करें"
   }
 }

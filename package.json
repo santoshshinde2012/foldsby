@@ -18,6 +18,7 @@
     "format": "prettier --write .",
     "check": "pnpm typecheck && pnpm lint && pnpm test && prettier --check . && pnpm build",
     "e2e": "pnpm build && node scripts/browser-tests.mjs",
+    "e2e:native": "pnpm build && node scripts/browser-tests.mjs --native",
     "e2e:portable": "pnpm build && node scripts/browser-tests.mjs --portable"
   },
   "dependencies": {

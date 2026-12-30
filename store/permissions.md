@@ -1,8 +1,9 @@
 # Foldsby privacy and permission answers
 
-These fields describe the 1.2.0 Manifest V3 package. Each block quote is a
-separate answer for the Chrome Web Store dashboard. The data use section is
-a review aid for the publisher. No account declarations have been made.
+These answers cover the Manifest V3 development build after 1.2.0.
+The original 1.2.0 package uses four required APIs. This build adds
+`contextMenus` as a fifth. Use the answers that match the uploaded manifest.
+Each block quote is a separate answer. No account declarations have been made.
 
 ## Single purpose
 
@@ -14,7 +15,7 @@ a review aid for the publisher. No account declarations have been made.
 
 ## storage
 
-> Foldsby uses chrome.storage.local to remember consent, settings, encrypted folder keywords and filing rules between sessions. chrome.storage.session holds the library tab ID, recent saves and temporary recovery records, which can include bookmark URLs, titles and annotations needed for Undo. Encrypted notes, tags and optional page descriptions live in the extension’s IndexedDB. No chrome.storage.sync or external storage service is used. The user can export an unencrypted local JSON backup.
+> Foldsby uses chrome.storage.local to remember consent, settings, encrypted personal topics, folder keywords and filing rules between sessions. chrome.storage.session holds the library tab ID, recent saves and temporary recovery records, which can include bookmark URLs, titles and annotations needed for Undo. Encrypted notes, tags and optional page descriptions live in the extension’s IndexedDB. No chrome.storage.sync or external storage service is used. The user can export an unencrypted local JSON backup.
 
 ## scripting
 
@@ -24,12 +25,16 @@ a review aid for the publisher. No account declarations have been made.
 
 > Foldsby opens its packaged bookmark library in Chrome’s side panel so users can search, annotate and organize bookmarks beside their current page. The panel works without site access and needs no remote content.
 
+## contextMenus
+
+> After setup consent, users can highlight words on a page and choose “Search bookmarks with Foldsby” in Chrome’s right-click menu. Chrome provides the selected text when the user invokes this command. Foldsby briefly holds the query in memory to deliver it to the side panel in that window, where it stays while the user searches bookmarks locally. The command needs no host access, injected scripts or clipboard permission. Foldsby does not save the selection to disk, include it in a URL or send it to a server.
+
 ## Optional host permissions
 
 The same answer covers `http://*/*` and `https://*/*`. Neither is a required
 host permission. Use this explanation for each origin if shown separately.
 
-> Users can save pages on different HTTP and HTTPS sites. Chrome’s bookmark star and Ctrl+D or Command+D do not grant an extension activeTab access. Foldsby requests optional access in Settings so it can compare the active tab’s URL with a new save and show a temporary suggestion on the matching eligible page. Saving that page’s declared description and keywords requires a separate opt-in. Users can revoke site access. The toolbar, library, side panel and address-bar search work without it. Foldsby never fetches saved pages for analysis.
+> Users can save pages on different HTTP and HTTPS sites. Chrome’s bookmark star and Ctrl+D or Command+D do not grant an extension activeTab access. Foldsby requests optional access in Settings so it can compare the active tab’s URL with a new save and show a temporary suggestion on the matching eligible page. Saving that page’s declared description and keywords requires a separate opt-in. Users can revoke site access. The toolbar, library, side panel, address-bar search and selected text search work without it. Foldsby never fetches saved pages for analysis.
 
 ## Remote code
 
@@ -46,10 +51,10 @@ processing still needs to be disclosed. For fields asking about data
 | Category        | What Foldsby uses on the device                                                                                                                                                         |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Web history     | Bookmark URLs, titles, folder paths and dates, plus the active URL comparison for eligible saves. Foldsby has no history permission and does not read Chrome’s browsing history.        |
-| Website content | Saved titles and, only with optional site access and separate capture consent, declared page descriptions and keywords. It does not read full articles or website form fields.          |
+| Website content | Saved titles and text users explicitly choose to search from the right-click menu. Capturing page descriptions and keywords requires site access and separate consent.                  |
 | User activity   | Deliberate filing decisions and corrections, card actions and search input used to provide bookmark features. No general website click, scroll or keystroke logging. No search history. |
 
-Foldsby also processes user-written notes, tags and folder keywords locally.
+Foldsby also processes notes, tags, personal topics and folder keywords locally.
 Free-form text can contain personal details. The extension does not request
 identity, payment, health, authentication, location or communication data.
 If a specific question asks about information **transmitted off the device

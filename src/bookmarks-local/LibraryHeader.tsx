@@ -19,7 +19,7 @@ export function LibraryHeader({
   children?: ReactNode;
 }): JSX.Element {
   return (
-    <header className="flex min-w-0 items-center gap-2.5 px-1">
+    <header className="flex min-w-0 items-center gap-2 px-0 md:gap-3 md:px-2">
       {compact && (
         <IconButton
           size="sm"
@@ -27,15 +27,15 @@ export function LibraryHeader({
           aria-expanded={drawerOpen}
           onClick={onToggleDrawer}
         >
-          <Icon name="list" />
+          <Icon name="menu" size={18} />
         </IconButton>
       )}
-      <BrandMark size={BRAND_TILE.lg.mark} />
+      <BrandMark size={compact ? BRAND_TILE.md.mark : BRAND_TILE.lg.mark} />
       <div className="min-w-0 flex-1">
-        <h1 className="truncate text-title font-semibold leading-tight tracking-tight">
+        <h1 className="truncate text-title font-bold leading-tight tracking-tight">
           {t("bookmarks_local_brand")}
         </h1>
-        <p className="mt-0.5 truncate text-caption text-muted">
+        <p className="mt-0.5 truncate text-label text-faint md:text-caption">
           {tp("bookmarks_header_status", count)}
         </p>
       </div>

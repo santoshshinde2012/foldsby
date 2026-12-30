@@ -892,7 +892,7 @@
     "message": "保存時にページの説明を取得する"
   },
   "bookmarks_metadata_help": {
-    "message": "有効にすると、保存したタブのページ説明とキーワードを Foldsby が保存します。記事本文は読み取りません。"
+    "message": "この設定で保存されるのは、ブックマークに追加したページの説明とキーワードだけです。"
   },
   "bookmarks_allow_site_access": {
     "message": "サイトへのアクセスを許可"
@@ -1233,6 +1233,30 @@
   "organize_help": {
     "message": "フォルダの変更をプレビューし、独自の検索トピックを設定できます。"
   },
+  "selection_search": {
+    "message": "Foldsby でブックマークを検索"
+  },
+  "omnibox_hint": {
+    "message": "タイトル、フォルダ、トピックでブックマークを検索"
+  },
+  "omnibox_review": {
+    "message": "サイドパネルで検索結果を確認"
+  },
+  "omnibox_empty": {
+    "message": "一致する項目がありません。Enter キーでサイドパネルを開いて検索語を編集できます。"
+  },
+  "panel_address_bar": {
+    "message": "Chrome のアドレスバー"
+  },
+  "panel_resume_editing": {
+    "message": "Esc キーを押すと、検索語を再び編集できます。"
+  },
+  "native_search_tip": {
+    "message": "アドレスバーに fb と入力し、Tab キーを押します。ページ上のテキストを選択して右クリックしても、ブックマークを検索できます。"
+  },
+  "library_search_help": {
+    "message": "このデバイス上のタイトル、フォルダ、トピック、メモを検索します。"
+  },
   "organize_names": {
     "message": "フォルダ名を確認"
   },
@@ -1291,5 +1315,32 @@
   },
   "topics_save_help": {
     "message": "選択したトピックと別名のみを追加します。既存のトピックと Chrome のブックマークは変更されません。"
+  },
+  "library_filters": {
+    "message": "絞り込み"
+  },
+  "library_backups": {
+    "message": "バックアップ"
+  },
+  "library_search_tips": {
+    "message": "検索のヒント"
+  },
+  "library_clear_filters": {
+    "message": "フィルタを解除"
+  },
+  "library_expand_folder": {
+    "message": "フォルダを展開"
+  },
+  "library_collapse_folder": {
+    "message": "フォルダを折りたたむ"
+  },
+  "library_name_help": {
+    "message": "わかりやすい名前に変更"
+  },
+  "library_group_help": {
+    "message": "関連するフォルダをまとめる"
+  },
+  "library_topic_help": {
+    "message": "トピックと別名を設定"
   }
 }

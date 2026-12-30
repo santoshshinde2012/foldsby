@@ -1,3 +1,4 @@
+import { softwareDesignTopics, visualDesignTopic } from "../lib/bookmarks/software-design";
 import { TOPIC_LEXICON } from "../shared/bookmarks";
 import { topicKey, TopicTextSchema, type Topic } from "../lib/bookmarks/topic-catalog";
 
@@ -37,7 +38,8 @@ const entries: readonly Entry[] = [
   ["JSON tools", "Developer tools", "JSON", "JSONLint", "JSONFormatter"],
   ["Mobile", "Software engineering", "Mobile apps"],
   ["Android", "Mobile", "Android SDK"],
-  ["Software design", "Software engineering", "Refactoring", "Design patterns"],
+  ["Software design", "Software engineering", "Refactoring"],
+  ...softwareDesignTopics,
   ["Testing", "Software engineering", "Unit tests", "End to end testing", "Playwright", "Vitest"],
   ["Security", "Software engineering", "Cybersecurity", "OWASP", "Web security", "OpenSSH", "SSH"],
   ["SSL", "Security", "TLS", "HTTPS certificates"],
@@ -89,7 +91,7 @@ const entries: readonly Entry[] = [
   ],
   ["Machine Learning", "Data and search", "scikit-learn", "XGBoost"],
   ["LLMs", "Machine Learning", "LLM", "Large language models", "Large language model"],
-  ["Design", undefined, "Design resources"],
+  visualDesignTopic,
   ["Interface design", "Design", "UI design", "UX", "User interface", "User experience"],
   ["Figma", "Interface design", "Figma.com"],
   ["Adobe XD", "Interface design", "xd.adobe.com"],

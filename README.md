@@ -21,10 +21,10 @@
   <a href="#development">Development</a>
 </p>
 
-A folder called **New folder** holds three React guides. Foldsby can suggest
-**Development / React**, show how many pages support that choice and preview
-the new path. You can keep the current folder and accept just the search
-keywords. Foldsby runs the review locally without opening the saved pages.
+Where did you save that guide to load balancing? **New folder** and
+**Misc** offer few clues. Foldsby can suggest **System Design** and
+**Design Patterns**, show the evidence and preview the paths. You decide
+which names and keywords to keep. Search also works before you change anything.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/organize-dark.png">
@@ -33,22 +33,99 @@ keywords. Foldsby runs the review locally without opening the saved pages.
 
 ## Watch the demo
 
-**[Watch the captioned walkthrough (MP4, 1 min 6 sec)](https://raw.githubusercontent.com/santoshshinde2012/foldsby/main/docs/foldsby-tour.mp4)** · [Read the captions](docs/foldsby-tour.srt)
+**[Watch the captioned walkthrough (MP4, 1 min 21 sec)](docs/foldsby-tour.mp4)** · [Read the captions](docs/foldsby-tour.srt)
 
-This light-theme recording uses the extension from `main` with sample bookmarks
-in an offline Chromium profile. The folder shortcuts, topic editor and automatic
-search context are in the **development build**, ahead of the 1.2.0 package.
+The recording uses the [development build](#install) in a disposable
+Chrome for Testing profile with networking disabled. It shows features
+added after the 1.2.0 package. The recordings and their companion examples
+show an earlier layout. See [Screenshots](#screenshots) and
+[Search directly in Chrome](#search-directly-in-chrome) for the current interface.
 
-| Time  | Try it in the library                                              | What to look for                                                                                |
-| ----- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| 00:06 | [Review folder names](#review-folder-suggestions)                  | Compare **New folder** with **Development / React** and choose edits separately.                |
-| 00:19 | [Group folders](#group-folders-in-chrome)                          | Inspect the local benchmark and preview **Photography** and **Diagrams** under **Visual arts**. |
-| 00:29 | [My topics → Suggest topics](#discover-topics-from-your-bookmarks) | Select **Redux**, see its parents and inspect the matching bookmark before saving.              |
-| 00:44 | [Search by topic](#define-your-own-topics)                         | Find the Redux tutorial under **React** even though the title never says React.                 |
-| 00:51 | [Bookmark context](#automatic-search-context)                      | Search for `"web interface"` and see why **Orchard - Front End** matched.                       |
+| Time  | Step                                                   | What happens                                                                                                          |
+| ----- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| 00:07 | **1 · [Organize](#review-folder-suggestions)**         | Review two folder names, expand the affected paths and apply the changes.                                             |
+| 00:27 | Check Chrome                                           | Open the same folders in Chrome’s Bookmark Manager. All eight bookmarks keep their IDs, addresses and parent folders. |
+| 00:34 | **2 · [Search](#discover-topics-from-your-bookmarks)** | Select **System Design** and **Design Patterns** in **My topics**, review the matching pages and save the topic map.  |
+| 00:51 | Find the guide                                         | Search for `system design`. The guide to load balancing matches through its folder.                                   |
+| 00:59 | Try an alias                                           | `system architecture` finds the same four bookmarks.                                                                  |
+| 01:07 | Switch topics                                          | `design pattern` finds the other four, including Observer and Factory Method.                                         |
 
-[Build the current version](#install) to try the workflow. The demo saves the
-selected topics locally and leaves the Chrome bookmark tree intact.
+<details>
+<summary>See the folder preview and the local search results</summary>
+
+![Folder review shows both proposed names and the affected paths before approval](docs/design-paths.png)
+
+![Find bookmarks shows the Observer and Factory Method guides for the singular query design pattern](docs/design-pattern-search.png)
+
+</details>
+
+### What Chrome handles
+
+Chrome stores the bookmarks. Foldsby [reads the native tree](src/lib/bookmarks/manager.ts)
+and uses [Chrome’s bookmark APIs](src/bookmarks-local/folders/refactor.ts)
+for approved renames and moves. Chrome can sync those changes according to
+your browser settings.
+
+### Search directly in Chrome
+
+**[Watch native Chrome search (31 seconds)](docs/foldsby-native-search.mp4)** · [Read the captions](docs/foldsby-native-search.srt)
+
+After setup, you can search your existing bookmarks without opening the library.
+These shortcuts use Foldsby’s local index, including folder context and personal topics.
+
+| Where you are        | How to search                                                                                                                                                                                                                 |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chrome’s address bar | Press **⌘L** on Mac or **Ctrl+L** on Windows and Linux. Type `fb` and press **Tab**. Once **Foldsby** appears, try `system design` or `decorator`. Press **Enter** for the first match or use the arrow keys to pick another. |
+| Reading a page       | Select **Decorator Design Pattern**, right-click and choose **Search bookmarks with Foldsby**. Matching bookmarks open in Chrome’s side panel beside the page. Change or clear the query there.                               |
+
+When several bookmarks match, choose **Review results in the side panel** to
+compare them without leaving the page. In Foldsby keyword mode, start with
+`? ` to go straight to the panel. For example, enter `? system design`.
+If nothing matches, **Enter** carries your query into the side panel.
+Use **Ctrl+A** or **⌘A** in its search field to replace the query.
+**Show all bookmarks** clears the search, folder scope and tag or date filters.
+
+**Start another search from the Linux side panel**
+
+1. Press **F6** to move focus out of the panel, then **Ctrl+L** to select the address bar.
+2. Type `fb`, press **Tab** and wait for **Foldsby** to appear.
+3. Type `system design`. Choose **Review results in the side panel** to compare
+   the matches or press **Enter** to open the first saved page.
+
+Some Linux builds of Chrome select the address bar on **Ctrl+L** while the
+panel still receives typing. If this happens, Foldsby protects your existing
+query and highlights the shortcut. Use **F6**, then **Ctrl+L** to continue in
+Chrome, or **Esc** to edit the original search. Chrome controls keyboard focus.
+
+![A System Design search in Chrome’s side panel with the F6 and Ctrl+L keyboard hint](docs/native-panel-keys.png)
+
+<details>
+<summary>See the address bar and side panel in Chrome for Testing</summary>
+
+These captures use five sample bookmarks and a local reading page with networking disabled.
+
+![The Chrome address bar shows two System Design bookmarks with their saved folders and sites](docs/native-address-bar.png)
+
+![Selecting Decorator Design Pattern leaves the article visible alongside matching bookmarks](docs/native-selection.png)
+
+</details>
+
+[Chrome’s keyword mode](https://developer.chrome.com/docs/extensions/reference/api/omnibox)
+lets Foldsby highlight matches and show their folders and sites. Chrome handles ordinary
+address-bar input as usual. Its built-in [`@bookmarks` shortcut](https://support.google.com/chrome/answer/188842)
+and Bookmark Manager keep their standard search. Foldsby search works
+offline. Opening a saved website can use the network.
+
+Exact titles and matching domains take priority over incidental mentions.
+In the library, paste a web address to search the saved site and path. The
+address bar opens an explicit URL only if it is saved. Foldsby checks the
+native bookmark ID and URL again when you press Enter.
+
+The development build adds the `contextMenus` permission for
+[selected-text search](src/bookmarks-local/selection-search.ts). Only choosing
+the command passes your selection to Foldsby. It uses up to 200 characters
+without writing the query to storage or adding it to a URL. No site access
+is needed. This search leaves the page and your bookmarks unchanged.
 
 ## What’s new in Foldsby 1.2.0
 
@@ -101,10 +178,14 @@ choose a free combination in `chrome://extensions/shortcuts`.
 
 For on-page suggestions, choose **Settings → Preferences → Allow site access**.
 Saving a page’s description and keywords requires a separate opt-in.
-Toolbar, library, side panel and address-bar search work without site access.
+Toolbar, library, side panel, right-click and address-bar search work without site access.
 After rebuilding, select **Reload** on Foldsby’s card in `chrome://extensions`.
 
 ## Screenshots
+
+Search stays in the same place as you move between browsing and searching.
+Open **Filters** to show tags and date options. The keyboard icon beside
+search opens a guide to shortcuts and Chrome’s address bar.
 
 The **save popup** explains a suggestion and lets you add a note or tags.
 The **side panel** keeps search, folders and filters beside the current page.
@@ -121,13 +202,13 @@ The **side panel** keeps search, folders and filters beside the current page.
       <td>
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="docs/save-popup-dark.png">
-          <img src="docs/save-popup.png" alt="Foldsby suggests Travel for Walking the Dolomites, with a note and two tags ready to save">
+          <img src="docs/save-popup.png" alt="Foldsby suggests Design Patterns for the new Decorator bookmark, with a note and two tags ready to save">
         </picture>
       </td>
       <td>
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="docs/side-panel-dark.png">
-          <img src="docs/side-panel.png" alt="Searching for walking in the side panel finds three bookmarks in Reading and Travel">
+          <img src="docs/side-panel.png" alt="Searching for design pattern in the side panel highlights matching words and folder names">
         </picture>
       </td>
     </tr>
@@ -155,7 +236,19 @@ and [before-and-after review](#group-folders-in-chrome).
 3. Open **My topics → Suggest topics**. Choose relevant topics, inspect the matching bookmarks and review the hierarchy. You can also define a topic, alias or broader subject yourself.
 4. Open **Bookmark context** on a saved page. Review its keywords and add a topic or tag. Try a search for an alias or a broader subject.
 
-In a narrow side panel, expand **Organize your library** to reach these tools.
+Start typing in **All bookmarks** to focus on search. Open **Organize your
+library** to reach the folder and topic tools without losing your query.
+Clear the search to return to the three organization tools. The narrow side panel
+keeps these tools under **Organize your library**.
+
+In the folder list, use the arrows to collapse or expand branches. With
+more than 12 folders, **Filter folders** searches complete paths and finds
+folders inside collapsed branches. Selecting a match reveals its branch.
+
+Hover over a bookmark or focus it with the keyboard to reveal additional
+actions. Click the site initial to select pages for a bulk action. Use the
+sparkles button to edit **Bookmark context**. In a narrow panel, open
+**More actions** for notes, related bookmarks and moving a page.
 
 ### Save another page
 
@@ -163,7 +256,7 @@ Press <kbd>Ctrl</kbd> + <kbd>D</kbd> or <kbd>⌘</kbd> + <kbd>D</kbd> as usual.
 Foldsby checks where you’ve saved similar pages. When one folder stands out,
 it suggests that folder and explains why. **You decide whether to move the bookmark.**
 
-![Chrome’s bookmark editor stays open while Foldsby suggests moving Walking the Dolomites from Inbox to Travel](docs/native-save.png)
+![Chrome’s bookmark editor keeps focus while Foldsby suggests moving Decorator Design Pattern from Inbox to Design Patterns](docs/native-save.png)
 
 With optional site access, the card appears on supported pages without
 taking focus. Clicking it can close Chrome’s editor, just like clicking
@@ -221,6 +314,13 @@ For example, selecting **Redux** can include this entire path. Searching
 for `ReactJS`, an alias of **React**, then finds the Redux guide.
 
 **Software engineering → Web development → Frontend → React → Redux**
+
+**System Design** and **Design Patterns** are separate topics under
+**Software design**. `System architecture` is an alias for the first,
+and `Design pattern` for the second. A broader search for `software design`
+can find both. Existing personal aliases keep their meaning. If you already
+assigned one of those names to a different topic, edit it in **My topics**
+before requesting new suggestions.
 
 ![The Suggested topics preview includes Redux and its parents, matching page counts and aliases](docs/organize-auto-topics.png)
 
@@ -419,6 +519,9 @@ the eligible rows currently shown.
 After a Chrome cleanup batch, return to **Review cleanup** in the same
 browser session to **Undo** or **Keep changes**. If a reviewed item has
 since moved, Foldsby can refuse Undo to preserve the newer location.
+A combined merge and grouping restores the original sibling order. If a
+reviewed folder gained a page or its contents changed, Foldsby checks for
+the newer work before moving it back. Reopen the review to see current data.
 
 Foldsby keeps folders with their own search keywords in place. They can
 still be suggested as destinations. Learned destinations and managed folders
@@ -567,10 +670,10 @@ so overlapping clues do not accumulate extra votes.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/folder-analysis-dark.png">
-  <img src="docs/folder-analysis.png" alt="A synthetic library of 52 bookmarks with 7 of 8 correct graph predictions and 3 of 8 site-only predictions">
+  <img src="docs/folder-analysis.png" alt="Local folder analysis comparing predictions for the same held-out bookmarks in a sample library">
 </picture>
 
-In this [reproducible synthetic example](src/bookmarks-local/folders/collection-analysis.test.ts)
+In a separate [reproducible synthetic example](src/bookmarks-local/folders/collection-analysis.test.ts)
 several subjects share one site. The graph recovered **7 of 8** placements
 (87.5%) and site matching recovered **3 of 8** (37.5%). Actual scores depend on how you
 file pages. The result measures prediction of existing placements. It
@@ -611,7 +714,7 @@ index, external service or access to any bookmarked page.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/settings-dark.png">
-  <img src="docs/settings.png" alt="Travel selected in folder settings with weekend routes, alpine hikes and walking guides entered as local search context">
+  <img src="docs/settings.png" alt="Folder settings showing the name, parent and search context for Engineering">
 </picture>
 
 Open **Settings → Folders & search**. Select any editable folder, change its
@@ -635,8 +738,7 @@ decline to undo it. Only **Review cleanup** offers folder removals and merges.
 ## Rediscover your bookmarks
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/library-dark.png">
-  <img src="docs/library.png" alt="Foldsby library with recent bookmarks, suggested searches, folder counts, filters and a theme selector">
+  <img src="docs/library-search.png" alt="Search results for system design with matching title and folder terms highlighted">
 </picture>
 
 - **Search by what you remember.** Search titles, notes, tags, sites, folders
@@ -705,7 +807,7 @@ bookmark sync in Chrome.
 
 ### Back up private data
 
-**Export backup** saves notes, tags, topics, page descriptions, folder keywords and
+Open **Backups** in the library sidebar. **Export backup** saves notes, tags, topics, page descriptions, folder keywords and
 filing preferences as **unencrypted JSON**. Store the file securely. Use
 Chrome’s own bookmark export to save your bookmark tree separately.
 
@@ -763,6 +865,11 @@ docker pull mcr.microsoft.com/playwright:v1.63.0-noble
 
 Use `FOLDSBY_TEST_IMAGE` to select another cached Playwright image.
 `pnpm e2e:portable` runs only the tests that work without a Linux profile.
+Run `pnpm e2e:native` with the cached Docker image to test Chrome's real
+address bar and context menu. The runner uses a disposable display with no
+network access. It checks an editable miss, retained keyboard focus, consecutive
+address-bar searches without a mouse click, pausing on the review row,
+selected-text searches and the URL opened by **Enter**. It compares the native bookmark tree before and after.
 The [native shortcut test](docs/native-test.md) also checks the browser’s own
 dialog, focus and filing behavior in a temporary profile.
 
@@ -776,19 +883,20 @@ dialog, focus and filing behavior in a temporary profile.
 
 ## Package Foldsby for the Chrome Web Store
 
-The current store materials describe 1.2.0. To reproduce those archives, use
+To reproduce the original 1.2.0 archives, use
 the [1.2.0 source](https://github.com/santoshshinde2012/foldsby/tree/0cd6cd02300cf0710d7d7e058f7ef3e86a49fac1).
-The demo above shows newer work on `main`. Packaging `main` with the existing
-version number would replace the local 1.2.0 archives.
+Development packages use a separate `-dev` suffix while the source version
+remains 1.2.0. Review the new permission and update the translated listings before
+choosing a new release version.
 
 After `pnpm check`, run `python3 scripts/package-store.py` with Python 3.10
 or later. The script checks the manifest, bundled assets and listing files
-and creates two archives for 1.2.0.
+and creates two development archives.
 
-| Archive                       | Purpose                                                                                                                             |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `foldsby-1.2.0.zip`           | The only file to upload to the Chrome Web Store.                                                                                    |
-| `foldsby-1.2.0-store-kit.zip` | Extract and open `start.html` offline to review the 16 localized listings, five screenshots, privacy policy and permission answers. |
+| Archive                           | Purpose                                                                                                                             |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `foldsby-1.2.0-dev.zip`           | Unzip and load in Chrome for testing. This build is for local review.                                                               |
+| `foldsby-1.2.0-dev-store-kit.zip` | Extract and open `start.html` offline to review the 16 localized listings, five screenshots, privacy policy and permission answers. |
 
 From the extracted kit, run `shasum -a 256 -c SHA256SUMS.txt` to verify
 the files. Before submission, check that the [public privacy policy](https://github.com/santoshshinde2012/foldsby/blob/main/docs/privacy.md)

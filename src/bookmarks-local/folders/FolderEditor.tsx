@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
-import { FOCUS } from "../../bookmarks/components";
+import { ALIGN_WITH_ROW, FOCUS } from "../../bookmarks/components";
 import { Icon } from "../../components/icons";
-import { t, uiLanguage } from "../../i18n";
+import { formatNumber, t, uiLanguage } from "../../i18n";
 import { MAX_CONTEXT_CHARS } from "../../lib/bookmarks/folder-limits";
 import { bookmarksInScope } from "../../lib/bookmarks/scope";
 import { BOOKMARK_LIMITS } from "../../shared";
@@ -12,7 +12,7 @@ import { type Draft, original, normalizeName } from "./drafts";
 import { editable } from "./refactor";
 
 const field =
-  "w-full rounded-xl border border-line-strong bg-canvas px-3 py-2.5 text-body font-normal text-ink " +
+  "block w-full min-w-0 rounded-lg border border-line-strong bg-surface px-3 py-2 text-body font-normal text-ink placeholder:text-faint focus:border-accent " +
   FOCUS;
 
 export function FolderEditor({
@@ -49,19 +49,29 @@ export function FolderEditor({
     for (const folder of data.folders) if (excluded.has(folder.parentId)) excluded.add(folder.id);
     return excluded;
   }, [data, id]);
-  if (!available.length) return <p className="p-6 text-lead text-muted">{t("folders_empty")}</p>;
+  if (!available.length)
+    return (
+      <div className="flex flex-col items-center gap-3 px-6 py-12 text-center">
+        <Icon name="folder" size={28} className="text-accent-text" />
+        <p className="max-w-sm text-body leading-relaxed text-muted">{t("folders_empty")}</p>
+      </div>
+    );
   const current = (folder: (typeof available)[number]) =>
     drafts.get(folder.id) ?? original(folder, data.contexts);
   const draft = selectedFolder ? current(selectedFolder) : undefined;
   return (
-    <div className="grid min-h-0 gap-6 overflow-y-auto px-5 py-5 md:grid-cols-3 md:px-7">
-      <section className="min-w-0 space-y-3">
+    <div className="grid min-h-0 grid-cols-1 overflow-y-auto overscroll-contain md:grid-cols-[32%_minmax(0,1fr)]">
+      <section className="flex min-w-0 flex-col gap-2 border-b border-line bg-canvas/70 p-4 md:border-b-0 md:border-e md:py-5">
         <label className="relative block">
           <span className="sr-only">{t("folders_filter")}</span>
+          <Icon
+            name="search"
+            className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-muted"
+          />
           <input
             type="search"
             placeholder={t("folders_filter")}
-            className={field}
+            className={field + " !ps-9 !text-caption"}
             value={filter}
             onChange={(e) => {
               setFilter(e.target.value);
@@ -69,7 +79,7 @@ export function FolderEditor({
             }}
           />
         </label>
-        <div className="max-h-40 space-y-1 overflow-y-auto p-1 md:max-h-72">
+        <div className="-mx-1 max-h-32 grow space-y-0.5 overflow-y-auto p-1 md:h-72 md:max-h-72">
           {matches.slice(0, limit).map((f) => {
             const value = current(f);
             const parent = f.path.slice(0, -f.name.length).replace(/ \/ $/, "");
@@ -82,22 +92,27 @@ export function FolderEditor({
                 key={f.id}
                 aria-pressed={f.id === id}
                 title={f.path}
-                className={`flex w-full items-center gap-2 rounded-xl px-3 py-2 text-start text-body ${FOCUS} ${f.id === id ? "bg-segment-on text-segment-on-ink" : "hover:bg-control"}`}
+                className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-body ${FOCUS} ${f.id === id ? "bg-segment-on text-segment-on-ink" : "hover:bg-control"}`}
                 onClick={() => setSelected(f.id)}
               >
-                <Icon name="folder" className="shrink-0" />
+                <Icon name="folder" className={f.id === id ? "shrink-0" : "shrink-0 text-muted"} />
                 <span className="min-w-0 flex-1">
-                  <span dir="auto" className="block truncate font-medium">
+                  <span dir="auto" className={`block truncate font-medium ${ALIGN_WITH_ROW}`}>
                     {f.name}
                   </span>
-                  <span dir="auto" className="block truncate text-micro opacity-80">
+                  <span
+                    dir="auto"
+                    className={`block truncate text-micro ${ALIGN_WITH_ROW} ${f.id === id ? "text-segment-on-ink" : "text-muted"}`}
+                  >
                     {parent}
                   </span>
                 </span>
                 {dirty ? (
                   <Icon name="rewrite" className="shrink-0 text-link" />
                 ) : (
-                  <span className="text-caption">{f.totalCount}</span>
+                  <span className={`text-micro tabular-nums ${f.id === id ? "" : "text-muted"}`}>
+                    {formatNumber(f.totalCount)}
+                  </span>
                 )}
               </button>
             );
@@ -110,17 +125,13 @@ export function FolderEditor({
               {t("bookmarks_local_more")}
             </button>
           )}
-          {!matches.length && (
-            <p role="status" className="p-3 text-body text-muted">
-              {t("folders_none")}
-            </p>
-          )}
         </div>
-        <div className="space-y-2 border-t border-line pt-3">
+        <div className="space-y-1.5 border-t border-line pt-3">
           <select
             aria-label={t("folders_style")}
             disabled={!matches.length}
-            className={field}
+            aria-describedby="bulk-rename-help"
+            className={field + " !text-caption !font-medium"}
             value=""
             onChange={(event) => {
               const style = event.target.value;
@@ -134,18 +145,32 @@ export function FolderEditor({
             }}
           >
             <option value="" disabled>
-              {t("folders_style")} · {matches.length}
+              {t("folders_style")} · {formatNumber(matches.length)}
             </option>
             <option value="spaces">{t("folders_spaces")}</option>
             <option value="case">{t("folders_case")}</option>
             <option value="lower">{t("folders_lower")}</option>
           </select>
-          <p className="text-caption text-muted">{t("folders_bulk_help")}</p>
+          <p id="bulk-rename-help" className="text-micro leading-normal text-muted">
+            {t("folders_bulk_help")}
+          </p>
         </div>
       </section>
+      {!matches.length && (
+        <p
+          role="status"
+          className="flex flex-col items-center justify-center gap-3 px-4 py-8 text-center text-body text-muted"
+        >
+          <Icon name="search" size={24} className="text-faint" />
+          {t("folders_none")}
+        </p>
+      )}
       {draft && selectedFolder && (
-        <section className="min-w-0 space-y-5 text-body font-medium md:col-span-2 md:border-s md:border-line md:ps-6">
-          <label className="block space-y-2">
+        <section className="min-w-0 space-y-4 p-4 text-body font-medium sm:p-6">
+          <p className="text-caption font-normal leading-relaxed text-muted">
+            {t("folders_intro")}
+          </p>
+          <label className="block space-y-1.5">
             <span>{t("folders_name")}</span>
             <input
               className={field}
@@ -155,7 +180,7 @@ export function FolderEditor({
               onChange={(e) => update([{ ...draft, name: e.target.value }])}
             />
           </label>
-          <label className="block space-y-2">
+          <label className="block space-y-1.5">
             <span>{t("folders_parent")}</span>
             <select
               value={draft.parentId}
@@ -175,10 +200,10 @@ export function FolderEditor({
             </select>
           </label>
           <div className="space-y-2">
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
               <label htmlFor="context">{t("folders_context")}</label>
-              <span className="text-caption font-normal text-muted">
-                {draft.context.length} / {MAX_CONTEXT_CHARS}
+              <span className="shrink-0 text-micro font-normal tabular-nums text-muted">
+                {formatNumber(draft.context.length)} / {formatNumber(MAX_CONTEXT_CHARS)}
               </span>
             </div>
             <textarea
@@ -201,7 +226,7 @@ export function FolderEditor({
               folder
               onChange={(context) => update([{ ...draft, context }])}
             />
-            <div className="flex flex-wrap gap-2 pt-1">
+            <div className="flex flex-wrap gap-2 pt-1 empty:hidden">
               {picks.map((word) => {
                 const next = [draft.context.trim(), word].filter(Boolean).join(", ");
                 return (
@@ -211,12 +236,12 @@ export function FolderEditor({
                       key={word}
                       onClick={() => update([{ ...draft, context: next }])}
                       className={
-                        "inline-flex items-center gap-1 rounded-full border border-line bg-surface px-3 py-1.5 text-caption font-medium hover:text-link " +
+                        "inline-flex min-h-8 max-w-full items-center gap-1.5 rounded-lg bg-accent-soft px-2.5 py-1 text-caption font-medium text-accent-text hover:underline " +
                         FOCUS
                       }
                     >
-                      <Icon name="plus" />
-                      {word}
+                      <Icon name="plus" size={14} className="shrink-0" />
+                      <bdi className="min-w-0 break-words">{word}</bdi>
                     </button>
                   )
                 );

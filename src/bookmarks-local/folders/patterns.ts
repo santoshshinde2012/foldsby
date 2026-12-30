@@ -1,5 +1,6 @@
 import { canonicalBookmarkUrl } from "../../lib/bookmarks/dupes";
 import type { ManagerBookmark } from "../../lib/bookmarks/search";
+import { softwareDesignEvidence } from "../../lib/bookmarks/software-design";
 import {
   hasUnspacedScript,
   segmentUnspaced,
@@ -136,6 +137,13 @@ export function pageSignals(bm: Pick<ManagerBookmark, "title" | "url">) {
   const titleKeys = new Set(tokenize(title));
   // A page title can repeat the platform brand as a suffix or prefix.
   if (/(?:^|\.)(?:github|gitlab)\.com$/u.test(host)) titleKeys.delete(host.split(".").at(-2)!);
+  const design = softwareDesignEvidence(bm.title);
+  if (design.topics.size) {
+    // An engineering phrase alone cannot justify a move to visual Design.
+    // Remove its constituent words before counting generic title hints.
+    const topic = design.topics.size === 1 ? [...design.topics][0] : undefined;
+    return { host, topic, category: undefined, ...titleWords(design.remaining) };
+  }
   const topic = classify(topics, titleKeys, hostKeys);
   const category = classify(categories, titleKeys, hostKeys);
   return { host, topic, category, ...titleWords(title) };

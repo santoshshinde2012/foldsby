@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { readPendingMove } from "./moves";
+import { onTidyUndoChanged } from "../lib/bookmarks/pending-undo";
 import type { TidyUndo } from "../lib/bookmarks/tidy";
 import { onBookmarkTreeChanged } from "../lib/bookmarks/manager";
 import { libraryChanged, loadLibrary, type LibraryData } from "./library-data";
@@ -71,11 +72,10 @@ export function useRecovery() {
   }, []);
   useEffect(() => {
     let timer: number | undefined;
-    const changed = () => {
+    const unsubscribe = onTidyUndoChanged(() => {
       window.clearTimeout(timer);
       timer = window.setTimeout(refresh, 250);
-    };
-    chrome.storage.session.onChanged.addListener(changed);
+    });
     refresh();
     // Invalidate outstanding reads, including requests started after mount.
     const invalidate = () => {
@@ -83,7 +83,7 @@ export function useRecovery() {
     };
     return () => {
       invalidate();
-      chrome.storage.session.onChanged.removeListener(changed);
+      unsubscribe();
       window.clearTimeout(timer);
     };
   }, [refresh]);

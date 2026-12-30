@@ -892,7 +892,7 @@
     "message": "저장할 때 페이지 설명 수집"
   },
   "bookmarks_metadata_help": {
-    "message": "사용하면 Foldsby가 저장한 탭의 페이지 설명과 키워드를 보관합니다. 기사 본문은 읽지 않습니다."
+    "message": "이 옵션은 북마크에 추가한 페이지의 설명과 키워드만 저장합니다."
   },
   "bookmarks_allow_site_access": {
     "message": "사이트 접근 허용"
@@ -1233,6 +1233,30 @@
   "organize_help": {
     "message": "폴더 변경 사항을 미리 보고 나만의 검색 주제를 설정하세요."
   },
+  "selection_search": {
+    "message": "Foldsby로 북마크 검색"
+  },
+  "omnibox_hint": {
+    "message": "제목, 폴더 또는 주제로 북마크 검색"
+  },
+  "omnibox_review": {
+    "message": "측면 패널에서 결과 보기"
+  },
+  "omnibox_empty": {
+    "message": "검색 결과가 없습니다. Enter 키를 눌러 측면 패널에서 검색어를 수정하세요."
+  },
+  "panel_address_bar": {
+    "message": "Chrome 주소 표시줄"
+  },
+  "panel_resume_editing": {
+    "message": "이 검색어를 다시 수정하려면 Esc를 누르세요."
+  },
+  "native_search_tip": {
+    "message": "주소창에 fb를 입력하고 Tab 키를 누르세요. 또는 페이지에서 텍스트를 선택하고 마우스 오른쪽 버튼을 클릭해 북마크를 검색하세요."
+  },
+  "library_search_help": {
+    "message": "이 기기에서 제목, 폴더, 주제, 메모를 검색하세요."
+  },
   "organize_names": {
     "message": "폴더 이름 검토"
   },
@@ -1291,5 +1315,32 @@
   },
   "topics_save_help": {
     "message": "선택한 주제와 별칭만 추가됩니다. 기존 주제와 Chrome 북마크는 그대로 유지됩니다."
+  },
+  "library_filters": {
+    "message": "필터"
+  },
+  "library_backups": {
+    "message": "백업"
+  },
+  "library_search_tips": {
+    "message": "검색 도움말"
+  },
+  "library_clear_filters": {
+    "message": "필터 지우기"
+  },
+  "library_expand_folder": {
+    "message": "폴더 펼치기"
+  },
+  "library_collapse_folder": {
+    "message": "폴더 접기"
+  },
+  "library_name_help": {
+    "message": "더 명확한 이름으로 변경"
+  },
+  "library_group_help": {
+    "message": "관련 폴더 모으기"
+  },
+  "library_topic_help": {
+    "message": "주제 및 별칭 설정"
   }
 }

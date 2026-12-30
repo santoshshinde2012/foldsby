@@ -24,6 +24,7 @@ test("the standalone MV3 library searches native bookmarks offline without autom
   expect(manifest.background).toEqual({ service_worker: "worker.js", type: "module" });
   expect(manifest.permissions?.slice().sort()).toEqual([
     "bookmarks",
+    "contextMenus",
     "scripting",
     "sidePanel",
     "storage",

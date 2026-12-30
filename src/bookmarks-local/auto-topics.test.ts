@@ -123,3 +123,64 @@ it("does not let aliases or private fields bootstrap additional automatic sugges
   ];
   expect(suggestTopics(bookmarks, [])).toEqual([]);
 });
+
+it("keeps software design subjects separate from visual Design while preserving independent matches", () => {
+  const pages = [
+    page("System Design · Scaling"),
+    page("System architecture · Caching"),
+    page("Design patterns · Observer"),
+    page("Factory Method design pattern"),
+  ];
+  const suggestions = suggestTopics(pages, []);
+  const topics = suggestions.map(({ topic }) => topic);
+  expect(suggestions).toEqual(
+    expect.arrayContaining([
+      {
+        topic: {
+          name: "System Design",
+          parent: "Software design",
+          aliases: expect.arrayContaining(["System architecture"]),
+        },
+        count: 2,
+      },
+      {
+        topic: {
+          name: "Design Patterns",
+          parent: "Software design",
+          aliases: expect.arrayContaining(["Design pattern"]),
+        },
+        count: 2,
+      },
+      {
+        topic: expect.objectContaining({ name: "Software design", parent: "Software engineering" }),
+        count: 4,
+      },
+    ]),
+  );
+  expect(topics.some((topic) => topic.name === "Design")).toBe(false);
+  const both = suggestTopics([...pages, page("Design resources")], []);
+  expect(both.find(({ topic }) => topic.name === "Design")?.count).toBe(1);
+  const catalog = both.map(({ topic }) => topic);
+  const [system, patterns] = withTopics(
+    [page("System Design and Design resources"), page("A design pattern")],
+    catalog,
+  );
+  expect(system?.namingTopicNames).toEqual(["System Design", "Design"]);
+  expect(patterns?.namingTopicNames).toEqual(["Design Patterns"]);
+  expect(patterns?.topicTerms).toContain("software engineering");
+  expect(patterns?.topicTerms).not.toContain("system architecture");
+});
+
+it("keeps existing design labels and excludes unrelated words from software topics", () => {
+  const old = [{ name: "Software design", aliases: ["Design patterns", "Refactoring"] }];
+  const personal = [{ name: "Design", aliases: ["Creative arts"] }];
+  expect(withTopics([page("System design")], personal)[0]?.namingTopicNames).toEqual(["Design"]);
+  const pages = [page("Design Patterns"), page("New system"), page("Patterned designs")];
+  const generated = suggestTopics(pages, old).map(({ topic }) => topic);
+  expect(generated.some((topic) => ["System Design", "Design Patterns"].includes(topic.name))).toBe(
+    false,
+  );
+  expect(withTopics(pages, [...old, ...generated])[0]?.namingTopicNames).toEqual([
+    "Software design",
+  ]);
+});

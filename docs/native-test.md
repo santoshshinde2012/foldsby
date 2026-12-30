@@ -36,6 +36,21 @@ native test exercises the browser shortcut and the editor outside the page.
 3. Type `fb` in the address bar, press **Tab** and enter a saved title.
    Verify the bookmark and its folder appear. Press **Escape** to cancel.
 
+## Repeat address-bar searches on Linux
+
+Run `pnpm e2e:native` with the [cached browser image](../README.md#development)
+or use the disposable profile above. Save two System Design pages for this check.
+
+1. Press **Ctrl+L**, type `fb`, press **Tab**, type an unmatched phrase and press
+   **Enter**. Replace the miss in the focused panel field with **Ctrl+A** and `system`.
+2. Try **Ctrl+L** directly. If Chrome keeps focus in the panel, check for the
+   keyboard hint and verify typing `fb` leaves `system` unchanged. Press **Esc**
+   to resume editing.
+3. From the focused panel press **F6**, then **Ctrl+L**. Use `fb` and **Tab**
+   to search for `system design`. Use the arrow keys to highlight **Review results
+   in the side panel**. Pause for two seconds before pressing **Enter**. Verify
+   that both matches appear. Repeat without clicking the page. The article and bookmark tree should remain unchanged.
+
 To inspect network activity, use the extension service worker’s DevTools
 from `chrome://extensions` and the test page’s Network panel. Start recording
 after loading the page. Opening a bookmarked URL deliberately navigates

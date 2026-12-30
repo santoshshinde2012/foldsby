@@ -924,7 +924,7 @@
     "message": "Capturar descripciones de página al guardar"
   },
   "bookmarks_metadata_help": {
-    "message": "Si está activado, Foldsby guarda la descripción y las palabras clave de la pestaña guardada. Nunca se lee el texto del artículo."
+    "message": "Esta opción solo guarda la descripción y las palabras clave de la página que añades a tus marcadores."
   },
   "bookmarks_allow_site_access": {
     "message": "Permitir acceso a sitios"
@@ -1273,6 +1273,30 @@
   "organize_help": {
     "message": "Revisa los cambios en las carpetas y define tus propios temas de búsqueda."
   },
+  "selection_search": {
+    "message": "Buscar en los marcadores con Foldsby"
+  },
+  "omnibox_hint": {
+    "message": "Busca en tus marcadores por título, carpeta o tema"
+  },
+  "omnibox_review": {
+    "message": "Ver resultados en el panel lateral"
+  },
+  "omnibox_empty": {
+    "message": "Sin resultados. Pulsa Intro para editar la búsqueda en el panel lateral."
+  },
+  "panel_address_bar": {
+    "message": "Barra de direcciones de Chrome"
+  },
+  "panel_resume_editing": {
+    "message": "Pulsa Esc para volver a editar esta búsqueda."
+  },
+  "native_search_tip": {
+    "message": "Escribe fb en la barra de direcciones y pulsa Tab. También puedes seleccionar texto en una página y hacer clic con el botón derecho para buscarlo en tus marcadores."
+  },
+  "library_search_help": {
+    "message": "Busca en títulos, carpetas, temas y notas en este dispositivo."
+  },
   "organize_names": {
     "message": "Revisar nombres de carpetas"
   },
@@ -1331,5 +1355,32 @@
   },
   "topics_save_help": {
     "message": "Solo se añadirán los temas seleccionados y sus alias. Tus temas actuales y marcadores de Chrome no cambiarán."
+  },
+  "library_filters": {
+    "message": "Filtros"
+  },
+  "library_backups": {
+    "message": "Copias de seguridad"
+  },
+  "library_search_tips": {
+    "message": "Consejos de búsqueda"
+  },
+  "library_clear_filters": {
+    "message": "Borrar filtros"
+  },
+  "library_expand_folder": {
+    "message": "Expandir carpeta"
+  },
+  "library_collapse_folder": {
+    "message": "Contraer carpeta"
+  },
+  "library_name_help": {
+    "message": "Usa nombres más claros"
+  },
+  "library_group_help": {
+    "message": "Agrupa carpetas relacionadas"
+  },
+  "library_topic_help": {
+    "message": "Define temas y alias"
   }
 }

@@ -104,3 +104,15 @@ it("refreshes suggestions without repeating or removing a user's broader topic",
   expect(second?.suggestedKeywords).toEqual(["PyTorch", "Machine Learning"]);
   expect(second?.topicTerms).toBe("devops\noperations\npytorch\nmachine learning");
 });
+
+it("finds software design titles using their aliases before a catalog has been saved", () => {
+  const pages = withLinkContext([
+    { ...page, title: "System Design · Scaling" },
+    { ...page, id: "2", title: "Factory Method design pattern" },
+    { ...page, id: "3", title: "System https://other.test/ Design" },
+    { ...page, id: "4", title: "Ecosystem design" },
+  ]);
+  const matches = (query: string) => searchBookmarks(pages, query).map((r) => r.bm.id);
+  expect(matches('"system architecture"')).toEqual(["1"]);
+  expect(matches('"design patterns"')).toEqual(["2"]);
+});

@@ -30,6 +30,7 @@ test("bulk triage selects rows and backup import asks before replacing data", as
   await expect(library.getByRole("article", { name: "Bulk page" })).toBeVisible();
   await library.getByRole("checkbox", { name: "Select Bulk page" }).check();
   await expect(library.getByText("1 selected")).toBeVisible();
+  await library.getByText("Backups", { exact: true }).click();
   await library.getByRole("button", { name: "Export backup" }).click();
   await expect(library.getByText("Backup downloaded.")).toBeVisible();
   await expect(library.getByText(/Last backup:/)).toBeVisible();

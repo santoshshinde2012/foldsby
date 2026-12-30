@@ -1,4 +1,5 @@
 import type { ManagerBookmark } from "../lib/bookmarks/search";
+import { softwareDesignEvidence, softwareDesignTopics } from "../lib/bookmarks/software-design";
 import { topicKey } from "../lib/bookmarks/topic-catalog";
 import { nodeChain, TOPIC_LEXICON } from "../shared/bookmarks";
 import { searchHints } from "./search-hints";
@@ -24,6 +25,7 @@ const versioned = /^(?:react|python|vue|angular|svelte|swift|java)\s+v?\d+\b/u;
 const subjects = new Map<string, string>();
 const chains = new Map<string, string[]>();
 const phrases = new Map<string, string>();
+for (const [name, parent, alias] of softwareDesignTopics) chains.set(name, [name, alias, parent]);
 for (const { topic, keywords } of TOPIC_LEXICON) {
   chains.set(topic, nodeChain(topic).slice(0, 4));
   for (const key of [topic.toLowerCase(), ...keywords]) {
@@ -61,7 +63,7 @@ function subject(bookmark: ManagerBookmark): string[] | undefined {
     .replace(/\S*[@?=#%/\\]\S*/gu, " ")
     .toLowerCase();
   const words = title.match(/[\p{L}\p{M}\p{N}]+(?:\.[\p{L}\p{M}\p{N}]+)*/gu) ?? [];
-  const matches = new Set<string>();
+  const { topics: matches } = softwareDesignEvidence(bookmark.title);
   const text = " " + words.join(" ") + " ";
   for (const [phrase, topic] of phrases) if (text.includes(phrase)) matches.add(topic);
   for (const word of words) {

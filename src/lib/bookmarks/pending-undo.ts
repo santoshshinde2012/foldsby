@@ -34,6 +34,18 @@ async function putTimed<T>(key: string, value: T, ttlMs: number): Promise<boolea
 
 const TIDY_UNDO_KEY = "bm-tidy-undo";
 
+export function onTidyUndoChanged(refresh: () => void): () => void {
+  const area = sessionArea();
+  if (!area) throw new Error("Bookmark recovery storage is unavailable");
+  // A journal read takes the bookmark operation lock. Unrelated session
+  // writes, including folder cleanup receipts, must not schedule that read.
+  const changed = (changes: Record<string, chrome.storage.StorageChange>) => {
+    if (Object.hasOwn(changes, TIDY_UNDO_KEY)) refresh();
+  };
+  area.onChanged.addListener(changed);
+  return () => area.onChanged.removeListener(changed);
+}
+
 const FilingLearningChangeSchema = z
   .object({
     scope: FilingRuleSchema.shape.scope,

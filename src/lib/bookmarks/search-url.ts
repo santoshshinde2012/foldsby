@@ -54,3 +54,38 @@ export function hostOf(url: string): string {
     return "";
   }
 }
+
+/** Enter in Chrome's keyword mode can supply either a suggestion URL or
+ * ordinary text. Keep unsafe and incomplete URLs on the address path too.
+ * A heading like "Node.js: modules" is prose despite parsing as a custom URL. */
+export function hasAddressScheme(text: string): boolean {
+  if (!text.includes(":")) return false;
+  const clean = text.replace(/[\t\n\r]/gu, "");
+  const prefix = /^([a-z][a-z0-9+.-]*):(\s?)/iu.exec(clean);
+  if (!prefix) return bookmarkScheme(clean) !== null;
+  if (!prefix[2]) return true;
+  const scheme = prefix[1]!.toLowerCase();
+  return (
+    UNSAFE_OPEN_SCHEMES.has(scheme) ||
+    /^(?:https?|ftp|file|chrome(?:-extension)?|about|mailto|tel)$/u.test(scheme)
+  );
+}
+
+/** Native web bookmarks have canonical URLs. The trailing slash provided
+ * by URL separates the site from unrelated domains sharing its prefix. */
+export function webAddressPrefix(query: string): string | null {
+  if (!/^https?:\/\/\S+$/iu.test(query)) return null;
+  try {
+    return new URL(query).href;
+  } catch {
+    return null;
+  }
+}
+
+/** Bare sites are still text queries. Recognize a real host for ranking
+ * without hiding matching technical labels, e.g. "Node.js". */
+export function searchedHost(query: string): string {
+  return /^[\p{L}\p{M}\p{N}_.-]+\.[\p{L}\p{M}\p{N}-]+\/?$/u.test(query)
+    ? hostOf("https://" + query)
+    : "";
+}

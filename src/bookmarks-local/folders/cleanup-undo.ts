@@ -8,7 +8,10 @@ export async function currentNode(id: string) {
 
 async function verifyMove(step: CleanupReceipt["moved"][number]) {
   const live = await currentNode(step.id);
-  if (live.parentId !== step.destination || (await identity(live)) !== step.identity)
+  const children = step.identity.startsWith("leaf:")
+    ? await chrome.bookmarks.getChildren(step.id)
+    : undefined;
+  if (live.parentId !== step.destination || (await identity(live, children)) !== step.identity)
     throw new Error("stale");
 }
 
@@ -64,8 +67,21 @@ export async function checkUndo(receipt: CleanupReceipt) {
 // Consume only completed inverses. When Chrome assigns a replacement ID,
 // update all outstanding references so a failed Undo can be retried.
 export async function invertCleanup(receipt: CleanupReceipt): Promise<void> {
-  while (receipt.removed.length) {
-    const folder = receipt.removed.at(-1)!;
+  // A sibling's recorded index includes exactly the operations that
+  // preceded its move. Replay both kinds in reverse chronological order.
+  while (receipt.removed.length || receipt.moved.length) {
+    const folder = receipt.removed.at(-1);
+    if (!folder || receipt.moved.length > (folder.afterMoves ?? receipt.moved.length)) {
+      const step = receipt.moved.at(-1)!;
+      const siblings = await chrome.bookmarks.getChildren(step.parentId);
+      await verifyMove(step);
+      await chrome.bookmarks.move(step.id, {
+        parentId: step.parentId,
+        index: Math.min(step.index, siblings.length),
+      });
+      receipt.moved.pop();
+      continue;
+    }
     const siblings = await chrome.bookmarks.getChildren(folder.parentId);
     checkSiblings(folder, siblings);
     const created = await chrome.bookmarks.create({
@@ -80,16 +96,6 @@ export async function invertCleanup(receipt: CleanupReceipt): Promise<void> {
     }
     for (const step of [...receipt.removed, ...receipt.moved])
       if (step.parentId === folder.id) step.parentId = created.id;
-  }
-  while (receipt.moved.length) {
-    const step = receipt.moved.at(-1)!;
-    const siblings = await chrome.bookmarks.getChildren(step.parentId);
-    await verifyMove(step);
-    await chrome.bookmarks.move(step.id, {
-      parentId: step.parentId,
-      index: Math.min(step.index, siblings.length),
-    });
-    receipt.moved.pop();
   }
   while (receipt.created.length) {
     const folder = receipt.created.at(-1)!;

@@ -4,6 +4,14 @@
 
 ### Added
 
+- The library keeps the search field in place, highlights matches in titles and folder paths, and puts secondary filters and backup actions behind separate controls.
+- Folder branches can collapse. In larger libraries, search by path to find a folder inside a closed branch.
+- A redesigned welcome screen, settings editor, save popup and compact side panel accompany the new folder review layout.
+- Review all matches beside the current page from the address bar. Use `? system design` in Foldsby mode to go directly to the panel. A missed search stays editable.
+- Search from Chrome’s address bar with `fb` and **Tab**. See highlighted matches with folders and sites, with one result per saved URL.
+- Select text on a page and choose **Search bookmarks with Foldsby** to see matches in Chrome’s side panel. This adds the `contextMenus` permission and needs no site access.
+- Review System Design and Design Patterns as separate topics under Software design. Search by alias, including system architecture and the singular design pattern.
+- Focus on search while typing in All bookmarks. Open the organization tools without clearing the query and return to the full toolbar by clearing it.
 - Find supported Chrome tools, IPv4 application links and shop homepages through additional offline search terms. These hints leave Chrome bookmarks and personal tags untouched.
 - Preview suggested topic hierarchies and aliases from existing bookmarks. Inspect matching titles by topic before saving selected additions.
 - Find more bookmarks using local search hints for page roles, development environments and resource types. Filter filename extensions, sensitive paths and generic subdomains out of topic evidence.
@@ -14,6 +22,15 @@
 
 ### Fixed
 
+- You can pause on the address-bar review row before pressing Enter. Foldsby keeps only the window number after the usual 750 ms grace period, for up to 15 seconds after cancellation.
+- The Linux side panel shows **F6** then **Ctrl+L** for keyboard-only searches. If Chrome consumes **Ctrl+L** but leaves the search field focused, typing no longer changes the previous query. Press **Esc** to edit it again.
+- The save popup keeps unsaved text tied to the current bookmark, and switching settings tabs retains the folder draft and filter.
+- The default order reads “Newest” while browsing and “Relevance” while searching. The compact library menu closes on selection and keeps keyboard focus inside while open.
+- Restore sibling order when undoing combined cleanup actions. Check for changed descendants before moving reviewed folders. Reject incomplete groups before creating folders.
+- Keep native searches tied to the selected bookmark, even if another tab edits or removes it. Preserve whole Unicode characters when clipping selected text.
+- Prefer exact titles and sites, recognize dotted names like Node.js, and keep pasted web addresses scoped to the matching site and path.
+- Clear all filters from the empty state and respect keyboard focus on links, action buttons and editors.
+- Refresh single-bookmark Undo only when its own recovery record changes. Folder cleanup receipts no longer trigger competing recovery reads.
 - Recheck personal tags and topics before writing a reviewed folder change. If another tab changes the evidence, Foldsby stops and rolls back earlier edits in that batch.
 - Count each distinct page once per personal topic, including when different topic names have similar Unicode spellings.
 

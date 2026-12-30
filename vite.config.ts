@@ -23,7 +23,7 @@ const manifest = {
   icons,
   action: { default_title: "__MSG_bookmarks_local_title__", default_icon: icons },
   background: { service_worker: "worker.js", type: "module" },
-  permissions: ["bookmarks", "storage", "scripting", "sidePanel"],
+  permissions: ["bookmarks", "storage", "scripting", "sidePanel", "contextMenus"],
   optional_host_permissions: ["https://*/*", "http://*/*"],
   omnibox: { keyword: "fb" },
   side_panel: { default_path: "src/bookmarks-local/index.html" },

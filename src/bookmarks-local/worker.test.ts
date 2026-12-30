@@ -151,12 +151,28 @@ async function start(consented = true) {
       id: sender.id,
       getURL: (path: string) => base + path,
       onConnect,
+      onMessage: event(),
       onInstalled,
       onStartup: event(),
     },
     tabs: { create, query, get: tabsGet, update: tabsUpdate },
-    windows: { update: windowsUpdate, getLastFocused: vi.fn(async () => ({ id: 1 })) },
-    omnibox: { onInputChanged: event(), onInputEntered: event() },
+    windows: {
+      onFocusChanged: event<[number]>(),
+      update: windowsUpdate,
+      getLastFocused: vi.fn(async () => ({ id: 1 })),
+    },
+    omnibox: {
+      onInputStarted: event(),
+      onInputCancelled: event(),
+      setDefaultSuggestion: vi.fn(),
+      onInputChanged: event(),
+      onInputEntered: event(),
+    },
+    contextMenus: {
+      onClicked: event(),
+      removeAll: vi.fn((done: () => void) => done()),
+      create: vi.fn((_options: chrome.contextMenus.CreateProperties, done: () => void) => done()),
+    },
     commands: { onCommand: event() },
     sidePanel: { setPanelBehavior: vi.fn().mockResolvedValue(undefined), open: vi.fn() },
     permissions: { onRemoved, contains: vi.fn().mockResolvedValue(true) },
@@ -208,6 +224,7 @@ async function start(consented = true) {
     onInstalled,
     onConnect,
     onRemoved,
+    menu: browser.contextMenus,
     executeScript,
     options,
     connect,
@@ -808,4 +825,22 @@ it("clears a burst once and resumes normal saves after the burst window", async 
   const next = save();
   await settle();
   expect(session.data.get(SAVE_KEY)).toMatchObject({ id: next.id });
+});
+
+it("refreshes Chrome's selection command on install, consent, withdrawal and re-grant", async () => {
+  const { menu, local, onInstalled, settle } = await start(false);
+  onInstalled.fire({ reason: "update" });
+  await settle();
+  expect(menu.create).not.toHaveBeenCalled();
+  await local.set({ "foldsby.consent.v1": true });
+  await settle();
+  expect(menu.create).toHaveBeenCalledOnce();
+  await local.remove("foldsby.consent.v1");
+  await settle();
+  expect(menu.removeAll).toHaveBeenCalledTimes(3);
+  expect(menu.create).toHaveBeenCalledOnce();
+  await local.set({ "foldsby.consent.v1": true });
+  await settle();
+  expect(menu.create).toHaveBeenCalledTimes(2);
+  expect(menu.onClicked.addListener).toHaveBeenCalledOnce();
 });

@@ -892,7 +892,7 @@
     "message": "儲存時擷取頁面描述"
   },
   "bookmarks_metadata_help": {
-    "message": "啟用後，Foldsby 會保存已存分頁的頁面描述和關鍵字。不會讀取文章正文。"
+    "message": "這個選項只會儲存已加入書籤的網頁說明和關鍵字。"
   },
   "bookmarks_allow_site_access": {
     "message": "允許存取網站"
@@ -1233,6 +1233,30 @@
   "organize_help": {
     "message": "預覽資料夾變更，並自訂搜尋主題。"
   },
+  "selection_search": {
+    "message": "使用 Foldsby 搜尋書籤"
+  },
+  "omnibox_hint": {
+    "message": "依標題、資料夾或主題搜尋書籤"
+  },
+  "omnibox_review": {
+    "message": "在側邊面板中查看結果"
+  },
+  "omnibox_empty": {
+    "message": "找不到相符項目。按 Enter 鍵即可在側邊面板中修改搜尋內容。"
+  },
+  "panel_address_bar": {
+    "message": "Chrome 網址列"
+  },
+  "panel_resume_editing": {
+    "message": "按 Esc 即可繼續編輯這項搜尋。"
+  },
+  "native_search_tip": {
+    "message": "在網址列輸入 fb，然後按 Tab 鍵。也可以在網頁上選取文字並按滑鼠右鍵，在書籤中搜尋所選文字。"
+  },
+  "library_search_help": {
+    "message": "在這部裝置上搜尋標題、資料夾、主題和備註。"
+  },
   "organize_names": {
     "message": "檢查資料夾名稱"
   },
@@ -1291,5 +1315,32 @@
   },
   "topics_save_help": {
     "message": "只會新增所選主題及其別名。現有主題和 Chrome 書籤會維持不變。"
+  },
+  "library_filters": {
+    "message": "篩選"
+  },
+  "library_backups": {
+    "message": "備份"
+  },
+  "library_search_tips": {
+    "message": "搜尋技巧"
+  },
+  "library_clear_filters": {
+    "message": "清除篩選條件"
+  },
+  "library_expand_folder": {
+    "message": "展開資料夾"
+  },
+  "library_collapse_folder": {
+    "message": "收合資料夾"
+  },
+  "library_name_help": {
+    "message": "讓名稱更清楚"
+  },
+  "library_group_help": {
+    "message": "將相關資料夾分組"
+  },
+  "library_topic_help": {
+    "message": "設定主題與別名"
   }
 }

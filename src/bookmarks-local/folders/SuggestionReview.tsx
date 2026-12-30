@@ -33,24 +33,26 @@ export function SuggestionReview({ snapshot, rows, keys, skipped, change, paths,
     change(next);
   }
   return (
-    <div className="min-h-0 overflow-y-auto px-5 pb-5 text-body md:px-7">
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-1 py-3 text-caption text-muted">
-        <span>
-          {t("organize_analyzed")}{" "}
-          <strong className="ms-1 text-ink">{formatNumber(snapshot.bookmarks.length)}</strong>
+    <div className="min-h-0 overflow-y-auto px-4 pb-4 text-body sm:scroll-pt-24 sm:px-6 sm:pb-5">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1 bg-surface py-3 text-caption text-muted sm:sticky sm:top-0 sm:z-10">
+        <span className="flex items-center gap-1.5">
+          <Icon name="bookmark" size={14} />
+          {t("organize_analyzed")}
+          <strong className="font-semibold tabular-nums text-ink">
+            {formatNumber(snapshot.bookmarks.length)}
+          </strong>
         </span>
         {!!keys.length && (
           <>
-            <span role="status">
-              {t("organize_selected")}{" "}
-              <strong className="ms-1 text-link">
+            <span role="status" className="flex flex-wrap items-center gap-1.5">
+              {t("organize_selected")}
+              <strong className="rounded-md bg-segment-on px-2 py-0.5 font-semibold tabular-nums text-segment-on-ink">
                 {formatNumber(selected)} / {formatNumber(keys.length)}
               </strong>
             </span>
             <Button
               size="sm"
-              variant="ghost"
-              className="ms-auto"
+              className="ms-auto !h-auto min-h-8 max-w-full !whitespace-normal py-1.5"
               disabled={busy}
               onClick={() => change(new Set(selected ? keys : []))}
             >
@@ -60,7 +62,8 @@ export function SuggestionReview({ snapshot, rows, keys, skipped, change, paths,
         )}
       </div>
       {!rows.length ? (
-        <div className="rounded-xl border border-line bg-surface px-6 py-8 text-center">
+        <div className="rounded-xl bg-canvas px-6 py-8 text-center">
+          <Icon name="folder" size={24} className="mx-auto mb-2 text-link" />
           <h3 className="mb-1 text-lead font-semibold">{t("organize_none")}</h3>
           <p className="text-muted">{t("organize_empty")}</p>
         </div>
@@ -71,10 +74,10 @@ export function SuggestionReview({ snapshot, rows, keys, skipped, change, paths,
             const existing = snapshot.contexts.get(row.id);
             return (
               <li key={row.id} className="overflow-hidden rounded-xl border border-line bg-surface">
-                <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 border-b border-line px-4 py-3">
+                <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 border-b border-line bg-canvas px-3 py-3 sm:px-4">
                   <h3 className="flex min-w-0 items-center gap-2 font-semibold">
                     <Icon name="folder" className="shrink-0 text-link" />
-                    <bdi className="break-words">{folder.path}</bdi>
+                    <bdi className="min-w-0 break-words">{folder.path}</bdi>
                   </h3>
                   <span
                     title={
@@ -98,7 +101,7 @@ export function SuggestionReview({ snapshot, rows, keys, skipped, change, paths,
                     )}
                   </span>
                 </div>
-                <div className="py-1.5" role="group" aria-label={folder.path}>
+                <div className="divide-y divide-line" role="group" aria-label={folder.path}>
                   {fields.map((field) => {
                     const value = row[field];
                     if (value === undefined) return null;
@@ -117,7 +120,10 @@ export function SuggestionReview({ snapshot, rows, keys, skipped, change, paths,
                     return (
                       <label
                         key={key}
-                        className="flex cursor-pointer items-start gap-3 px-4 py-2 hover:bg-control focus-within:bg-control"
+                        className={
+                          "flex items-start gap-2.5 px-3 py-3 focus-within:bg-control sm:gap-3 sm:px-4 " +
+                          (locked || busy ? "cursor-not-allowed" : "cursor-pointer hover:bg-canvas")
+                        }
                       >
                         <input
                           type="checkbox"
@@ -126,20 +132,27 @@ export function SuggestionReview({ snapshot, rows, keys, skipped, change, paths,
                           disabled={busy || !!locked}
                           onChange={() => toggle(row, key)}
                         />
-                        <span className="grid min-w-0 flex-1 items-baseline gap-x-3 gap-y-0.5 sm:grid-cols-[minmax(7rem,24%)_1fr]">
-                          <span className="break-words text-muted">
+                        <span className="grid min-w-0 flex-1 items-baseline gap-x-3 gap-y-1 sm:grid-cols-[minmax(7rem,23%)_minmax(0,1fr)]">
+                          <span className="break-words font-medium">
                             {labels[field]}
                             {locked && (
-                              <span className="block text-caption">
+                              <span className="mt-1 block text-caption font-normal text-muted">
                                 {t("organize_requires_move")}
                               </span>
                             )}
                           </span>
-                          <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
+                          <span
+                            className={
+                              "grid min-w-0 items-center gap-x-2 gap-y-1 " +
+                              (before
+                                ? "grid-cols-[minmax(0,1fr)_auto_minmax(0,1.25fr)] sm:gap-x-4"
+                                : "")
+                            }
+                          >
                             {before && (
                               <>
                                 <span className="sr-only">{t("organize_before")}</span>
-                                <bdi className="break-words text-muted">{before}</bdi>
+                                <bdi className="min-w-0 break-words text-muted">{before}</bdi>
                                 <Icon
                                   name="chevron-right"
                                   size={14}
@@ -150,9 +163,9 @@ export function SuggestionReview({ snapshot, rows, keys, skipped, change, paths,
                             <span className="sr-only">{t("organize_after")}</span>
                             <bdi
                               className={
-                                skipped.has(key) && row.pages !== 1 && !row.personal
-                                  ? "break-words text-muted line-through"
-                                  : "break-words font-medium text-ink"
+                                skipped.has(key)
+                                  ? "min-w-0 break-words text-muted"
+                                  : "min-w-0 break-words font-medium text-segment-on-ink"
                               }
                             >
                               {after}
@@ -174,16 +187,24 @@ export function SuggestionReview({ snapshot, rows, keys, skipped, change, paths,
         </Button>
       )}
       {!!paths.length && (
-        <details className="mt-4 text-caption text-muted">
-          <summary className="cursor-pointer font-medium text-link">
+        <details className="group mt-3 text-caption text-muted">
+          <summary className="flex min-h-8 w-fit cursor-pointer list-none items-center gap-1.5 rounded-md font-medium text-link hover:underline">
+            <Icon
+              name="chevron-right"
+              size={14}
+              className="group-open:rotate-90 rtl:group-open:-rotate-90"
+            />
             {t("organize_paths")} · {formatNumber(paths.length)}
           </summary>
-          <ul className="mt-2 divide-y divide-line">
+          <ul className="mt-2 divide-y divide-line rounded-lg bg-canvas px-3 sm:px-4">
             {paths.map(({ id, before, after }) => (
-              <li key={id} className="flex flex-wrap items-center gap-2 break-words py-1.5">
-                <bdi>{before}</bdi>
+              <li
+                key={id}
+                className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 break-words py-3 sm:gap-4"
+              >
+                <bdi className="min-w-0">{before}</bdi>
                 <Icon name="chevron-right" size={14} />
-                <bdi className="font-medium text-ink">{after}</bdi>
+                <bdi className="min-w-0 font-medium text-ink">{after}</bdi>
               </li>
             ))}
           </ul>

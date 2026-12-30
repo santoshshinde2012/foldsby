@@ -1,7 +1,7 @@
-Use a disposable Chrome profile. No account, payment or API key is needed. Choose Agree and open library. Approved edits change Chrome bookmarks.
+Use a disposable Chrome profile. No login or payment is needed. Choose Agree and open library. Approved edits change Chrome bookmarks.
 
-Create Travel and Inbox under Other bookmarks. Save two pages from one site in Travel. In Settings, give Travel the search context “weekend routes”, review and apply. Search for those words in the library or side panel without site access.
+Without site access, save a page titled “Decorator Design Pattern”. In Chrome’s address bar type fb, press Tab and type “design pattern”. On a page, select “design pattern”, right-click and choose Search bookmarks with Foldsby. Check the same bookmark appears in that window’s side panel.
 
-For the in-page card, choose Settings → Preferences → Allow site access. Save an unrelated page in Inbox, then a third page from the first site with Ctrl+D or ⌘D. If saved to Inbox, expect Travel. Try Move here and Undo. Page descriptions have a separate opt-in. Revoke site access to stop both page features.
+Create Travel and Inbox. Save two pages from one site in Travel. In Settings → Preferences, allow site access. Save an unrelated page in Inbox, then a third page from the first site with Ctrl+D or ⌘D. If saved to Inbox, expect Travel. Try Move here and Undo. Page descriptions require separate consent. Revoke site access.
 
-In Settings → Review cleanup → Chrome folders, check the local analysis. If a group qualifies, select Next and review the proposed paths. Only Move selected applies changes. Small libraries may have no groups or benchmark.
+In Settings → Review cleanup → Chrome folders, review proposed paths if groups qualify. Only Move selected applies these changes.

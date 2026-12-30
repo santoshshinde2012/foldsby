@@ -150,17 +150,30 @@ function collection(family: boolean) {
     ],
     new Set([left.id]),
   );
-  const create = vi.fn(async () => ({ id: "wrapper" }));
-  const move = vi.fn();
+  const nodes = [bar, ancestor, parent, left, right];
+  const create = vi.fn(async ({ title }: chrome.bookmarks.CreateDetails) => {
+    const wrapper = folder("wrapper", title!, []);
+    wrapper.parentId = parent.id;
+    parent.children!.push(wrapper);
+    nodes.push(wrapper);
+    return wrapper;
+  });
+  const move = vi.fn(async (id: string, { parentId }: chrome.bookmarks.MoveDestination) => {
+    const node = nodes.find((item) => item.id === id)!;
+    parent.children!.splice(parent.children!.indexOf(node), 1);
+    node.parentId = parentId!;
+    nodes.find((item) => item.id === parentId)!.children!.push(node);
+    return node;
+  });
   const set = vi.fn();
   const local: Record<string, unknown> = { [CONSENT_KEY]: true };
   stubLocks();
   vi.stubGlobal("chrome", {
     bookmarks: {
       getTree: async () => [bar],
-      get: async (id: string) =>
-        [bar, ancestor, parent, left, right].filter((node) => node.id === id),
-      getChildren: async () => parent.children,
+      get: async (id: string) => structuredClone(nodes.filter((node) => node.id === id)),
+      getChildren: async (id: string) =>
+        structuredClone(nodes.find((node) => node.id === id)!.children),
       create,
       move,
     },
@@ -221,7 +234,7 @@ it.each([true, false])(
   },
 );
 
-function nativeCollection({ nested = false, crossRoot = false } = {}) {
+function nativeCollection({ nested = false, crossRoot = false, mixed = false } = {}) {
   type Node = chrome.bookmarks.BookmarkTreeNode;
   const nodes = new Map<string, Node>();
   const children = (id: string) => nodes.get(id)!.children!;
@@ -248,7 +261,17 @@ function nativeCollection({ nested = false, crossRoot = false } = {}) {
   const north = add("north", "North", [add("journal", "Journal", "https://journal.test/"), a]);
   const papers = add("papers", "Papers", "https://papers.test/");
   const south = add("south", "South", [b, nested ? add("branch", "Branch", [papers]) : papers]);
-  const other = add("other", "Other bookmarks", crossRoot ? [south] : [north, south]);
+  const items = mixed
+    ? [
+        add("docs", "Docs", [add("api", "API", "https://docs.test/api")]),
+        a,
+        add("reference", "Documentation", [add("help", "Help", "https://docs.test/help")]),
+        b,
+      ]
+    : crossRoot
+      ? [south]
+      : [north, south];
+  const other = add("other", "Other bookmarks", items);
   other.folderType = "other";
   const roots = [other];
   if (crossRoot) {
@@ -258,11 +281,20 @@ function nativeCollection({ nested = false, crossRoot = false } = {}) {
   }
   const tree = [add("0", "", roots)];
   const review = { ...projectTree(tree), contexts: new Map<string, string>() };
-  const operations: CleanupOperation[] = [
-    { type: "create", key: "native:a", title: "Visual arts", parentId: "other", native: true },
-    { type: "move", id: "a", parentId: "native:a" },
-    { type: "move", id: "b", parentId: "native:a" },
-  ];
+  const operations: CleanupOperation[] = mixed
+    ? planCleanup(
+        review,
+        [
+          { kind: "merge", source: "docs", target: "reference", reason: "names" },
+          { kind: "single", source: "a", companions: ["b"], name: "Visual arts", reason: "family" },
+        ],
+        new Set(["docs", "a"]),
+      ).operations
+    : [
+        { type: "create", key: "native:a", title: "Visual arts", parentId: "other", native: true },
+        { type: "move", id: "a", parentId: "native:a" },
+        { type: "move", id: "b", parentId: "native:a" },
+      ];
   const ids = (parentId: string) => children(parentId).map((child) => child.id);
   const detach = (id: string) => {
     const node = nodes.get(id)!;
@@ -270,9 +302,9 @@ function nativeCollection({ nested = false, crossRoot = false } = {}) {
     positions(node.parentId!);
     return node;
   };
-  const create = vi.fn(async ({ title, parentId }: chrome.bookmarks.CreateDetails) => {
-    const created = add("wrapper", title!, []);
-    children(parentId!).push(created);
+  const create = vi.fn(async ({ title, parentId, index }: chrome.bookmarks.CreateDetails) => {
+    const created = add(title === "Docs" ? "restored" : "wrapper", title!, []);
+    children(parentId!).splice(index ?? children(parentId!).length, 0, created);
     positions(parentId!);
     return structuredClone(created);
   });
@@ -321,6 +353,65 @@ function nativeCollection({ nested = false, crossRoot = false } = {}) {
     nodes,
   };
 }
+
+it("restores sibling order when a merge removed an earlier folder before a group move", async () => {
+  const { run, ids } = nativeCollection({ mixed: true });
+  const receipt = await run();
+  expect(ids("other")).toEqual(["reference", "wrapper"]);
+  await finishCleanup(receipt, true);
+  expect(ids("other")).toEqual(["restored", "a", "reference", "b"]);
+  expect(ids("restored")).toEqual(["api"]);
+  expect(ids("reference")).toEqual(["help"]);
+});
+
+it.each([0, 1])(
+  "rejects a partial group with %d members before creating an empty folder or applying a merge",
+  async (count) => {
+    const { run, operations, create, move } = nativeCollection({ mixed: true });
+    operations.splice(3 + count);
+    await expect(run()).rejects.toThrow("stale");
+    expect(create).not.toHaveBeenCalled();
+    expect(move).not.toHaveBeenCalled();
+  },
+);
+
+it("rolls back a merge before moving a sibling group if its contents changed", async () => {
+  const { run, create, move, nodes, ids } = nativeCollection({ mixed: true });
+  const original = create.getMockImplementation()!;
+  create.mockImplementationOnce(async (details) => {
+    const wrapper = await original(details);
+    nodes.get("camera")!.url = "https://example.test/changed";
+    return wrapper;
+  });
+  await expect(run()).rejects.toThrow("stale");
+  expect(move.mock.calls.map(([id]) => id)).toEqual(["api", "api"]);
+  expect(ids("other")).toEqual(["restored", "a", "reference", "b"]);
+  expect(ids("restored")).toEqual(["api"]);
+});
+
+it.each(["added page", "renamed page", "removed page", "new folder"] as const)(
+  "leaves an edited group in place when Undo finds this change: %s",
+  async (change) => {
+    const { run, nodes, detach, ids, move, create, remove, storage } = nativeCollection();
+    const receipt = await run();
+    if (change === "added page" || change === "new folder") {
+      nodes.get("a")!.children!.push({
+        id: "new",
+        title: "Manual",
+        parentId: "a",
+        syncing: false,
+        ...(change === "added page" ? { url: "https://example.test/" } : {}),
+      });
+    } else if (change === "renamed page") nodes.get("camera")!.title = "New title";
+    else detach("camera");
+    await expect(finishCleanup(receipt, true)).rejects.toThrow("stale");
+    expect(ids("wrapper")).toEqual(["a", "b"]);
+    expect(move).toHaveBeenCalledTimes(2);
+    expect(create).toHaveBeenCalledOnce();
+    expect(remove).not.toHaveBeenCalled();
+    expect(Object.keys(storage)).toHaveLength(1);
+  },
+);
 
 it("groups cross-branch singleton folders intact and undoes them at their original sibling indexes", async () => {
   const { run, ids, storage } = nativeCollection();

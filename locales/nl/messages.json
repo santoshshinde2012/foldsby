@@ -908,7 +908,7 @@
     "message": "Paginabeschrijvingen vastleggen bij opslaan"
   },
   "bookmarks_metadata_help": {
-    "message": "Indien ingeschakeld bewaart Foldsby de paginabeschrijving en trefwoorden van het opgeslagen tabblad. Artikeltekst wordt nooit gelezen."
+    "message": "Deze optie slaat alleen de beschrijving en trefwoorden op van de pagina die je als bladwijzer toevoegt."
   },
   "bookmarks_allow_site_access": {
     "message": "Sitetoegang toestaan"
@@ -1257,6 +1257,30 @@
   "organize_help": {
     "message": "Bekijk de voorgestelde mapwijzigingen en bepaal je eigen zoekonderwerpen."
   },
+  "selection_search": {
+    "message": "Bladwijzers doorzoeken met Foldsby"
+  },
+  "omnibox_hint": {
+    "message": "Doorzoek je bladwijzers op titel, map of onderwerp"
+  },
+  "omnibox_review": {
+    "message": "Resultaten in het zijpaneel bekijken"
+  },
+  "omnibox_empty": {
+    "message": "Geen resultaten. Druk op Enter om je zoekopdracht in het zijpaneel aan te passen."
+  },
+  "panel_address_bar": {
+    "message": "Adresbalk van Chrome"
+  },
+  "panel_resume_editing": {
+    "message": "Druk op Esc om deze zoekopdracht verder te bewerken."
+  },
+  "native_search_tip": {
+    "message": "Typ fb in de adresbalk en druk op Tab. Of selecteer tekst op een pagina en klik er met de rechtermuisknop op om je bladwijzers te doorzoeken."
+  },
+  "library_search_help": {
+    "message": "Doorzoek titels, mappen, onderwerpen en notities op dit apparaat."
+  },
   "organize_names": {
     "message": "Mapnamen controleren"
   },
@@ -1315,5 +1339,32 @@
   },
   "topics_save_help": {
     "message": "Alleen de geselecteerde onderwerpen en hun aliassen worden toegevoegd. Je bestaande onderwerpen en Chrome-bladwijzers blijven ongewijzigd."
+  },
+  "library_filters": {
+    "message": "Filters"
+  },
+  "library_backups": {
+    "message": "Back-ups"
+  },
+  "library_search_tips": {
+    "message": "Zoektips"
+  },
+  "library_clear_filters": {
+    "message": "Filters wissen"
+  },
+  "library_expand_folder": {
+    "message": "Map uitvouwen"
+  },
+  "library_collapse_folder": {
+    "message": "Map samenvouwen"
+  },
+  "library_name_help": {
+    "message": "Maak namen duidelijker"
+  },
+  "library_group_help": {
+    "message": "Breng verwante mappen samen"
+  },
+  "library_topic_help": {
+    "message": "Stel onderwerpen en aliassen in"
   }
 }
