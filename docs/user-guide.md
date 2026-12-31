@@ -374,20 +374,27 @@ why Foldsby requests each Chrome permission.
 
 ## Watch the walkthrough
 
-[Download the Foldsby 1.3.0 demo (MP4, 54 seconds)](https://github.com/santoshshinde2012/foldsby/raw/main/store/demo/foldsby-demo.mp4) · [English captions](../store/demo/foldsby-demo.srt)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="readme/foldsby-dark.webp">
+    <img src="readme/foldsby.webp" width="100%" alt="Foldsby — Organize bookmarks. Search in Chrome.">
+  </picture>
+</p>
+
+[Watch on YouTube (54s)](https://youtu.be/I6vfYjrCNis) · [Download MP4](https://github.com/santoshshinde2012/foldsby/raw/main/store/demo/foldsby-demo.mp4) · [English captions](../store/demo/foldsby-demo.srt)
 
 The recording uses six sample bookmarks in a disposable Chrome profile.
 You can try the address-bar searches without accepting any folder changes.
 
-| Time  | What to look for                                                                                                                                |
-| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| 00:03 | [Review folder names](folders.md#review-folder-suggestions) suggests **System Design** for **New folder** and **Design Patterns** for **Misc**. |
-| 00:16 | Compare the paths and choose which names and keywords to apply.                                                                                 |
-| 00:24 | Check the two renamed folders in Chrome’s Bookmark Manager.                                                                                     |
-| 00:28 | Type `fb` and press **Tab** in Chrome’s address bar.                                                                                            |
-| 00:34 | Search for `system design`. The folder helps surface a guide to load balancing.                                                                 |
-| 00:40 | Search for `design patterns` to find Decorator and Observer.                                                                                    |
-| 00:44 | Choose **Review results in the side panel** to compare all three matches beside the page.                                                       |
+| Time                                       | What to look for                                                                                                                                |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| [00:03](https://youtu.be/I6vfYjrCNis?t=3)  | [Review folder names](folders.md#review-folder-suggestions) suggests **System Design** for **New folder** and **Design Patterns** for **Misc**. |
+| [00:16](https://youtu.be/I6vfYjrCNis?t=16) | Compare the paths and choose which names and keywords to apply.                                                                                 |
+| [00:24](https://youtu.be/I6vfYjrCNis?t=24) | Check the two renamed folders in Chrome’s Bookmark Manager.                                                                                     |
+| [00:28](https://youtu.be/I6vfYjrCNis?t=28) | Type `fb` and press **Tab** in Chrome’s address bar.                                                                                            |
+| [00:34](https://youtu.be/I6vfYjrCNis?t=34) | Search for `system design`. The folder helps surface a guide to load balancing.                                                                 |
+| [00:40](https://youtu.be/I6vfYjrCNis?t=40) | Search for `design patterns` to find Decorator and Observer.                                                                                    |
+| [00:44](https://youtu.be/I6vfYjrCNis?t=44) | Choose **Review results in the side panel** to compare all three matches beside the page.                                                       |
 
 <details>
 <summary>See the folder preview and the side panel</summary>
