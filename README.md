@@ -75,6 +75,25 @@ stands out, Foldsby [suggests it](docs/user-guide.md#save-another-page) and lear
 [Linux keyboard tips](docs/user-guide.md#start-another-search-on-linux) ·
 [Themes](docs/user-guide.md#appearance)
 
+## How Foldsby works
+
+Foldsby reads Chrome’s bookmark tree to suggest folder names and groups.
+Only the edits you approve change the tree. Address bar searches use your
+bookmarks and the context you’ve added on this device.
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 760px)" srcset="docs/diagrams/system-narrow.svg">
+    <img src="docs/diagrams/system.svg" alt="Chrome shares the bookmark tree with Foldsby for review. Approved edits return to Chrome. In Foldsby mode, address bar queries return local bookmark matches.">
+  </picture>
+</p>
+
+[All 10 diagrams](docs/diagrams/README.md) ·
+[Architecture](docs/architecture.md) ·
+[Save and Undo](docs/architecture.md#how-foldsby-handles-a-save) ·
+[Search flow](docs/architecture.md#native-search) ·
+[Local benchmark](docs/offline-engine.md#read-the-local-benchmark)
+
 ## What stays local
 
 Foldsby indexes titles, URLs and folder paths on your device without opening
@@ -99,5 +118,5 @@ with Node.js and pnpm. Run `pnpm check` for type checking, linting, unit tests,
 formatting and a production build. [Browser tests](docs/development.md#browser-tests)
 use disposable profiles.
 
-[Architecture](docs/architecture.md) · [Benchmarks](docs/development.md#run-the-benchmarks) ·
+[Development guide](docs/development.md) · [Benchmarks](docs/development.md#run-the-benchmarks) ·
 [Release notes](CHANGELOG.md#130) · [Report an issue](https://github.com/santoshshinde2012/foldsby/issues)

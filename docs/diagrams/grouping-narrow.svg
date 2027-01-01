@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="165" viewBox="0 0 360 165" role="img" aria-labelledby="title">
+<title id="title">Read-only grouping review and approved Chrome writes</title>
+<style>
+  svg { color: #5061df; background: #fff }
+  @media (prefers-color-scheme: dark) { svg { color: #9caaff; background: #0d1117 } }
+  text { font: 16px ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; fill: currentColor }
+</style>
+<defs>
+  <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path fill="currentColor" d="M0 0h1.5v1.5H0ZM2 2h1.5v1.5H2Z"/>
+  </pattern>
+</defs>
+<g stroke-width="1.5">
+<text x="9" y="20" dy=".33em" text-anchor="start">Read only</text>
+<path d="M9 36v16m0 -8H179m0 -8v16" fill="none" stroke="currentColor"/>
+<path d="M9 58h170v20h-170Z" fill="currentColor" stroke="none"/>
+<path d="M15 85l6 11h-12Z" fill="currentColor" stroke="none"/>
+<text x="28" y="92" dy=".33em" text-anchor="start">Analysis</text>
+<text x="28" y="117" dy=".33em" text-anchor="start">Choose groups</text>
+<text x="28" y="142" dy=".33em" text-anchor="start">Review changes</text>
+<text x="183" y="20" dy=".33em" text-anchor="start">Move selected</text>
+<path d="M183 36v16m0 -8H351m0 -8v16" fill="none" stroke="currentColor"/>
+<path d="M183 58h168v20h-168Z" fill="url(#dots)" stroke="none"/>
+<path d="M189 85l6 11h-12Z" fill="currentColor" stroke="none"/>
+<text x="202" y="92" dy=".33em" text-anchor="start">Recheck plan</text>
+<text x="202" y="117" dy=".33em" text-anchor="start">Create parent</text>
+<text x="202" y="142" dy=".33em" text-anchor="start">Move folders</text>
+</g>
+</svg>

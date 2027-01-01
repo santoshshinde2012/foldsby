@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="230" viewBox="0 0 800 230" role="img" aria-labelledby="title">
+<title id="title">Where bookmark data lives in the browser</title>
+<style>
+  svg { color: #5061df; background: #fff }
+  @media (prefers-color-scheme: dark) { svg { color: #9caaff; background: #0d1117 } }
+  text { font: 18px ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; fill: currentColor }
+</style>
+<defs>
+  <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path fill="currentColor" d="M0 0h1.5v1.5H0ZM2 2h1.5v1.5H2Z"/>
+  </pattern>
+</defs>
+<g stroke-width="1.75">
+<path d="M10 15h25v20h-25Z" fill="none" stroke="currentColor"/>
+<text x="50" y="25" dy=".33em" text-anchor="start">Chrome bookmarks</text>
+<path d="M308 25H346" fill="none" stroke="currentColor"/>
+<path d="M354 25l-11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<text x="377" y="25" dy=".33em" text-anchor="start">Folders, titles and URLs</text>
+<path d="M10 61h25v20h-25Z" fill="none" stroke="currentColor"/>
+<path d="M14 65h17v12h-17Z" fill="currentColor" stroke="none"/>
+<text x="50" y="71" dy=".33em" text-anchor="start">chrome.storage.local</text>
+<path d="M308 71H346" fill="none" stroke="currentColor"/>
+<path d="M354 71l-11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<text x="377" y="71" dy=".33em" text-anchor="start">Rules, topics and folder keywords</text>
+<path d="M10 107h25v20h-25Z" fill="none" stroke="currentColor"/>
+<path d="M14 111h17v12h-17Z" fill="currentColor" stroke="none"/>
+<text x="50" y="117" dy=".33em" text-anchor="start">IndexedDB</text>
+<path d="M308 117H346" fill="none" stroke="currentColor"/>
+<path d="M354 117l-11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<text x="377" y="117" dy=".33em" text-anchor="start">Notes, tags and page metadata</text>
+<path d="M10 153h25v20h-25Z" fill="none" stroke="currentColor"/>
+<path d="M14 157h17v12h-17Z" fill="url(#dots)" stroke="none"/>
+<text x="50" y="163" dy=".33em" text-anchor="start">chrome.storage.session</text>
+<path d="M308 163H346" fill="none" stroke="currentColor"/>
+<path d="M354 163l-11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<text x="377" y="163" dy=".33em" text-anchor="start">Latest save and Undo journals</text>
+<path d="M10 199h25v20h-25Z" fill="none" stroke="currentColor"/>
+<path d="M14 203h17v12h-17Z" fill="url(#dots)" stroke="none"/>
+<text x="50" y="209" dy=".33em" text-anchor="start">Memory</text>
+<path d="M308 209H346" fill="none" stroke="currentColor"/>
+<path d="M354 209l-11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<text x="377" y="209" dy=".33em" text-anchor="start">Search index and analysis graphs</text>
+</g>
+</svg>

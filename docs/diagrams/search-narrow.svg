@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="322" viewBox="0 0 360 322" role="img" aria-labelledby="title">
+<title id="title">Opening a result or reviewing more matches</title>
+<style>
+  svg { color: #5061df; background: #fff }
+  @media (prefers-color-scheme: dark) { svg { color: #9caaff; background: #0d1117 } }
+  text { font: 16px ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; fill: currentColor }
+</style>
+<defs>
+  <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path fill="currentColor" d="M0 0h1.5v1.5H0ZM2 2h1.5v1.5H2Z"/>
+  </pattern>
+</defs>
+<g stroke-width="1.5">
+<text x="49" y="21" dy=".33em" text-anchor="start">fb</text>
+<path d="M84 6h53v30h-53Z" fill="none" stroke="currentColor"/>
+<text x="111" y="21" dy=".33em" text-anchor="middle">Tab</text>
+<text x="153" y="21" dy=".33em" text-anchor="start">system design</text>
+<path d="M180 41V63" fill="none" stroke="currentColor"/>
+<path d="M180 69l-5.5 -11h11Z" fill="currentColor" stroke="none"/>
+<path d="M13 70h334v66h-334Z" fill="none" stroke="currentColor"/>
+<text x="180" y="90" dy=".33em" text-anchor="middle">Match terms locally</text>
+<text x="180" y="116" dy=".33em" text-anchor="middle">Rank matches, skip repeats</text>
+<path d="M180 136v24M92 160h176" fill="none" stroke="currentColor"/>
+<path d="M92 160V182" fill="none" stroke="currentColor"/>
+<path d="M92 188l-5.5 -11h11Z" fill="currentColor" stroke="none"/>
+<path d="M268 160V182" fill="none" stroke="currentColor"/>
+<path d="M268 188l-5.5 -11h11Z" fill="currentColor" stroke="none"/>
+<text x="92" y="208" dy=".33em" text-anchor="middle">Pick a page</text>
+<text x="268" y="208" dy=".33em" text-anchor="middle">Review more</text>
+<path d="M92 226V248" fill="none" stroke="currentColor"/>
+<path d="M92 254l-5.5 -11h11Z" fill="currentColor" stroke="none"/>
+<path d="M268 226V248" fill="none" stroke="currentColor"/>
+<path d="M268 254l-5.5 -11h11Z" fill="currentColor" stroke="none"/>
+<text x="92" y="273" dy=".33em" text-anchor="middle">Check ID + URL</text>
+<text x="92" y="300" dy=".33em" text-anchor="middle">Open if current</text>
+<text x="268" y="273" dy=".33em" text-anchor="middle">Show results</text>
+<text x="268" y="300" dy=".33em" text-anchor="middle">in side panel</text>
+</g>
+</svg>

@@ -53,10 +53,24 @@ enter this ranking. The graph orders them for review and is discarded
 after analysis. The [local benchmark](#read-the-local-benchmark) separately
 tests how well Foldsby can predict existing placements.
 
+### When a folder name has enough support
+
 To replace a generic name, a topic needs at least two distinct pages and
 support from at least two thirds of the eligible pages in that folder.
 A generic parent such as **Links** keeps its name when it has subfolders.
 Foldsby suggests a move only when there’s a clear destination.
+
+Suppose two articles in **New folder** clearly describe System Design.
+Each solid block represents one distinct supporting page. Dotted blocks
+represent other eligible pages. With three pages the topic qualifies.
+With four, those same two votes fall short.
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 760px)" srcset="diagrams/evidence-narrow.svg">
+    <img src="diagrams/evidence.svg" alt="Two System Design matches out of three eligible pages meet the naming threshold. Two out of four fall short.">
+  </picture>
+</p>
 
 | What you already have                                      | What Foldsby can suggest                                                                       |
 | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
@@ -113,10 +127,18 @@ so overlapping clues do not accumulate extra votes.
 
 In a separate [reproducible synthetic example](../src/bookmarks-local/folders/collection-analysis.test.ts)
 several subjects share one site. The graph recovered **7 of 8** placements
-(87.5%) and site matching recovered **3 of 8** (37.5%). Actual scores depend on how you
-file pages. The result measures prediction of existing placements. It
-cannot tell you whether you’ll like a proposed group or predict the
-accuracy of the save card.
+(87.5%) and site matching recovered **3 of 8** (37.5%).
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 760px)" srcset="diagrams/benchmark-narrow.svg">
+    <img src="diagrams/benchmark.svg" alt="On the same eight hidden pages in the synthetic test, site alone predicts three folders correctly and the site and topic graph predicts seven. Solid segments show correct predictions and dotted ones show misses.">
+  </picture>
+</p>
+
+Your score depends on how you file pages. The benchmark measures how often
+the engine predicts existing placements. It cannot tell you whether you’ll
+like a proposed group or predict the accuracy of the save card.
 
 The benchmark needs at least two eligible folders in one sync scope with
 three distinct eligible pages directly in each. Ties and missing evidence

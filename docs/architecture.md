@@ -1,23 +1,22 @@
-# How Foldsby handles a save
+# Foldsby architecture
 
-Chrome owns the bookmark and its native editor. Foldsby listens for
-`bookmarks.onCreated`. That event can come from the keyboard shortcut,
-the star, or another writer. Pressing the shortcut on an existing bookmark
-normally edits it without creating another review.
+[All diagrams](diagrams/README.md) · [Storage](#setup-and-storage) · [Topics](#personal-topics-and-search-context) · [Folders](#folder-organization) · [Save](#how-foldsby-handles-a-save) · [Search](#native-search) · [Recovery](#recovery-and-limits)
 
-```mermaid
-flowchart LR
-    Chrome[Chrome bookmarks] -->|created| Worker[Service worker]
-    Worker -->|tree and preferences| Rank[Folder ranking]
-    Rank -->|one clear match| Session[Latest review]
-    Session --> Card[In-page card]
-    Session --> Library[Toolbar and library]
-    Card -->|user decision| Check[Validate review]
-    Library -->|user decision| Check
-    Check -->|approved move| Journal[Recovery journal]
-    Journal -->|recheck and move| Chrome
-    Journal --> Rules[Local filing rules]
-```
+Foldsby runs inside one Chrome profile. The service worker handles browser
+events. The library and side panel let you search, review proposals and
+approve changes. Each can build a local view of the same bookmark tree
+without a server or a background process that has to stay awake.
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 760px)" srcset="diagrams/runtime-narrow.svg">
+    <img src="diagrams/runtime.svg" alt="Chrome’s bookmark tree and private data feed loadLibrary(). The worker uses the resulting snapshot for save ranking and address bar search. React views use it for review and search.">
+  </picture>
+</p>
+
+The arrows show data flow. Both entry points call the same loader, and
+each owns its in-memory snapshot. The loader joins records by bookmark
+and folder ID, checks saved URLs and adds inherited keywords before search.
 
 ## Source boundaries
 
@@ -50,6 +49,18 @@ The worker installs its listeners synchronously. On first install it opens
 the bundled [welcome view](../src/bookmarks-local/Welcome.tsx). Both the library
 and worker require an explicit local agreement. Clearing that value closes any
 active suggestion. A user who defers setup can return through the toolbar.
+
+Chrome owns the native tree. The solid blocks below mark the two stores
+that hold encrypted collections. Dotted blocks mark temporary data.
+A session record can survive a worker restart, while a search index can
+be rebuilt from the next snapshot.
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 760px)" srcset="diagrams/storage-narrow.svg">
+    <img src="diagrams/storage.svg" alt="Chrome stores the bookmark tree. Local storage holds rules, topics and folder keywords. IndexedDB holds notes, tags and metadata. Session storage holds recent saves and Undo records. Search indexes and graphs live in memory.">
+  </picture>
+</p>
 
 The [collection adapter](../src/lib/bookmarks/private-collections.ts) encrypts
 each collection with AES-GCM, a fresh IV and the collection name as
@@ -123,6 +134,19 @@ A [phrase index](../src/lib/bookmarks/topic-index.ts) uses three evidence sets.
   to ancestors and their aliases. A parent match never expands down to sibling
   branches. Generated aliases are never used as input to a second match.
 
+For example, suppose a folder has the keyword **System Design** and your
+catalog includes the software design topics. **A guide to load balancing**
+inherits that keyword. You can also find it by the alias **System architecture**
+and the parent **Software design**. The dotted sibling **Design Patterns**
+needs evidence of its own.
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 760px)" srcset="diagrams/topics-narrow.svg">
+    <img src="diagrams/topics.svg" alt="The folder keyword System Design adds its own name, its alias System architecture and its parent Software design to the search terms for A guide to load balancing. Design Patterns is a sibling and stays separate.">
+  </picture>
+</p>
+
 [Built-in subject matching](../src/bookmarks-local/link-context.ts) adds a small
 set of known keywords when an eligible bookmark has reliable title or host
 evidence and no direct personal match. [Search hints](../src/bookmarks-local/search-hints.ts)
@@ -142,6 +166,8 @@ do not populate the typo dictionary, change BM25 frequencies or broaden
 `collection:` filters.
 
 ## Folder organization
+
+[Folder names](offline-engine.md#when-a-folder-name-has-enough-support) · [Group preview](folders.md#group-folders-in-chrome) · [Approval steps](#analysis-and-review) · [Benchmark](#local-prediction-benchmark) · [Cleanup](#cleanup-and-recovery)
 
 ### From bookmarks to proposals
 
@@ -355,6 +381,13 @@ must reveal all members before choosing a group. **Review changes** shows
 the selected paths and totals. Only **Move selected** submits the batch.
 **Done** offers **Undo** or **Keep changes**.
 
+<p align="center">
+  <picture>
+    <source media="(max-width: 760px)" srcset="diagrams/grouping-narrow.svg">
+    <img src="diagrams/grouping.svg" alt="Analysis, group selection and preview leave Chrome unchanged. Move selected triggers validation before Foldsby creates a parent and moves the approved folders.">
+  </picture>
+</p>
+
 A native batch contains only marked parent creations and moves of the
 listed folders. The apply coordinator revalidates the plan under the
 existing locks, then checks live membership, path and page evidence
@@ -524,11 +557,44 @@ account-backed save is eligible. Eight page creations in a one-second
 window clear the pending suggestion once and suppress further cards
 until the burst ends.
 
+### How Foldsby handles a save
+
+Chrome owns the native editor. The star, the keyboard shortcut or another
+writer can trigger `bookmarks.onCreated`. Editing an existing bookmark
+usually produces no new save event.
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 760px)" srcset="diagrams/save-narrow.svg">
+    <img src="diagrams/save.svg" alt="After Chrome creates the bookmark, weak evidence produces no prompt. A clear alternative produces a suggestion. Approval starts validation. Foldsby records the original position, moves the bookmark through Chrome and offers Undo.">
+  </picture>
+</p>
+
+Foldsby stays quiet if the evidence is weak, the top folders tie or the
+best folder already contains the page.
+
+The toolbar, library and optional in-page card share one review. Dismissing
+it leaves the bookmark in place. After approval, Foldsby rechecks the
+destination and saves a [recovery record](#recovery-and-limits) before
+moving the bookmark. A successful move can teach a [filing rule](#approval-and-learning).
+
 ### Native search
 
 Chrome routes queries to the [omnibox adapter](../src/bookmarks-local/omnibox.ts)
 when the user types `fb` and presses **Tab**. Foldsby leaves ordinary
 address-bar input and Chrome’s Bookmark Manager search alone.
+
+For a text query, the worker [ranks local matches](../src/lib/bookmarks/search.ts)
+and keeps up to six distinct, safe bookmark URLs. Selecting a result
+and asking to review more matches take different paths.
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 760px)" srcset="diagrams/search-narrow.svg">
+    <img src="diagrams/search.svg" alt="In fb mode, system design searches local bookmarks. Selecting a page checks its current ID and URL before opening. Selecting review shows matches in the side panel.">
+  </picture>
+</p>
+
 [Address-bar lookups](../src/bookmarks-local/library-query.ts) share one
 snapshot for up to 1.5 seconds. Native edits, changes to private collections
 and consent changes invalidate both the cached snapshot and any in-flight

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="254" viewBox="0 0 800 254" role="img" aria-labelledby="title">
+<title id="title">Site matching compared with the site and topic graph</title>
+<style>
+  svg { color: #5061df; background: #fff }
+  @media (prefers-color-scheme: dark) { svg { color: #9caaff; background: #0d1117 } }
+  text { font: 18px ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; fill: currentColor }
+</style>
+<defs>
+  <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path fill="currentColor" d="M0 0h1.5v1.5H0ZM2 2h1.5v1.5H2Z"/>
+  </pattern>
+</defs>
+<g stroke-width="1.75">
+<text x="20" y="16" dy=".33em" text-anchor="start">Same 8 hidden pages</text>
+<path d="M20 44h760M20 36v16M780 36v16" fill="none" stroke="currentColor"/>
+<text x="20" y="70" dy=".33em" text-anchor="start">Site alone</text>
+<text x="780" y="70" dy=".33em" text-anchor="end">3/8 (37.5%)</text>
+<path d="M20 87h93v23h-93Z" fill="currentColor" stroke="none"/>
+<path d="M115 87h93v23h-93Z" fill="currentColor" stroke="none"/>
+<path d="M210 87h93v23h-93Z" fill="currentColor" stroke="none"/>
+<path d="M305 87h93v23h-93Z" fill="url(#dots)" stroke="none"/>
+<path d="M400 87h93v23h-93Z" fill="url(#dots)" stroke="none"/>
+<path d="M495 87h93v23h-93Z" fill="url(#dots)" stroke="none"/>
+<path d="M590 87h93v23h-93Z" fill="url(#dots)" stroke="none"/>
+<path d="M685 87h93v23h-93Z" fill="url(#dots)" stroke="none"/>
+<text x="20" y="155" dy=".33em" text-anchor="start">Site and topic graph</text>
+<text x="780" y="155" dy=".33em" text-anchor="end">7/8 (87.5%)</text>
+<path d="M20 172h93v23h-93Z" fill="currentColor" stroke="none"/>
+<path d="M115 172h93v23h-93Z" fill="currentColor" stroke="none"/>
+<path d="M210 172h93v23h-93Z" fill="currentColor" stroke="none"/>
+<path d="M305 172h93v23h-93Z" fill="currentColor" stroke="none"/>
+<path d="M400 172h93v23h-93Z" fill="currentColor" stroke="none"/>
+<path d="M495 172h93v23h-93Z" fill="currentColor" stroke="none"/>
+<path d="M590 172h93v23h-93Z" fill="currentColor" stroke="none"/>
+<path d="M685 172h93v23h-93Z" fill="url(#dots)" stroke="none"/>
+<path d="M20 222h20v16h-20Z" fill="currentColor" stroke="none"/>
+<text x="50" y="230" dy=".33em" text-anchor="start">Correct</text>
+<path d="M180 222h20v16h-20Z" fill="url(#dots)" stroke="none"/>
+<text x="210" y="230" dy=".33em" text-anchor="start">Missed</text>
+</g>
+</svg>

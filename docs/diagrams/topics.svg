@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200" role="img" aria-labelledby="title">
+<title id="title">Search terms inherited from a folder keyword</title>
+<style>
+  svg { color: #5061df; background: #fff }
+  @media (prefers-color-scheme: dark) { svg { color: #9caaff; background: #0d1117 } }
+  text { font: 18px ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; fill: currentColor }
+</style>
+<defs>
+  <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path fill="currentColor" d="M0 0h1.5v1.5H0ZM2 2h1.5v1.5H2Z"/>
+  </pattern>
+</defs>
+<g stroke-width="1.75">
+<text x="10" y="28" dy=".33em" text-anchor="start">A guide to load balancing</text>
+<text x="10" y="62" dy=".33em" text-anchor="start">Folder keyword</text>
+<text x="10" y="90" dy=".33em" text-anchor="start">System Design</text>
+<path d="M178 90H333M333 31v94" fill="none" stroke="currentColor"/>
+<path d="M333 31H357" fill="none" stroke="currentColor"/>
+<path d="M365 31l-11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<path d="M370 24h14v14h-14Z" fill="currentColor" stroke="none"/>
+<text x="394" y="31" dy=".33em" text-anchor="start">System Design</text>
+<text x="785" y="31" dy=".33em" text-anchor="end">keyword</text>
+<path d="M333 78H357" fill="none" stroke="currentColor"/>
+<path d="M365 78l-11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<path d="M370 71h14v14h-14Z" fill="currentColor" stroke="none"/>
+<text x="394" y="78" dy=".33em" text-anchor="start">System architecture</text>
+<text x="785" y="78" dy=".33em" text-anchor="end">alias</text>
+<path d="M333 125H357" fill="none" stroke="currentColor"/>
+<path d="M365 125l-11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<path d="M370 118h14v14h-14Z" fill="currentColor" stroke="none"/>
+<text x="394" y="125" dy=".33em" text-anchor="start">Software design</text>
+<text x="785" y="125" dy=".33em" text-anchor="end">parent</text>
+<path d="M370 165h14v14h-14Z" fill="url(#dots)" stroke="none"/>
+<text x="394" y="172" dy=".33em" text-anchor="start">Design Patterns</text>
+<text x="785" y="172" dy=".33em" text-anchor="end">sibling</text>
+</g>
+</svg>

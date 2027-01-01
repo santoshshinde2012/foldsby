@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="442" viewBox="0 0 360 442" role="img" aria-labelledby="title">
+<title id="title">Two existing folders grouped under Visual arts</title>
+<style>
+  svg { color: #5061df; background: #fff }
+  @media (prefers-color-scheme: dark) { svg { color: #9caaff; background: #0d1117 } }
+  text { font: 16px ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; fill: currentColor }
+</style>
+<defs>
+  <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path fill="currentColor" d="M0 0h1.5v1.5H0ZM2 2h1.5v1.5H2Z"/>
+  </pattern>
+</defs>
+<g stroke-width="1.5">
+<text x="46" y="20" dy=".33em" text-anchor="start">BEFORE</text>
+<path d="M46 50h9l3 3h10v13h-22Z" fill="none" stroke="currentColor"/>
+<text x="80" y="58" dy=".33em" text-anchor="start">Bookmarks bar</text>
+<path d="M56 67v81" fill="none" stroke="currentColor"/>
+<path d="M56 88h20" fill="none" stroke="currentColor"/>
+<path d="M80 80h9l3 3h10v13h-22Z" fill="none" stroke="currentColor"/>
+<text x="112" y="88" dy=".33em" text-anchor="start">Design</text>
+<path d="M90 97V118" fill="none" stroke="currentColor"/>
+<path d="M90 118h20" fill="none" stroke="currentColor"/>
+<path d="M114 110h9l3 3h10v13h-22Z" fill="currentColor" stroke="currentColor"/>
+<text x="146" y="118" dy=".33em" text-anchor="start">Links</text>
+<path d="M56 148h20" fill="none" stroke="currentColor"/>
+<path d="M80 140h9l3 3h10v13h-22Z" fill="none" stroke="currentColor"/>
+<text x="112" y="148" dy=".33em" text-anchor="start">Photography</text>
+<path d="M90 157V178" fill="none" stroke="currentColor"/>
+<path d="M90 178h20" fill="none" stroke="currentColor"/>
+<path d="M114 170h9l3 3h10v13h-22Z" fill="currentColor" stroke="currentColor"/>
+<text x="146" y="178" dy=".33em" text-anchor="start">Saved</text>
+<text x="46" y="232" dy=".33em" text-anchor="start">AFTER APPROVAL</text>
+<path d="M46 262h9l3 3h10v13h-22Z" fill="none" stroke="currentColor"/>
+<text x="80" y="270" dy=".33em" text-anchor="start">Bookmarks bar</text>
+<path d="M56 279v81" fill="none" stroke="currentColor"/>
+<path d="M56 300h20" fill="none" stroke="currentColor"/>
+<path d="M80 292h9l3 3h10v13h-22Z" fill="none" stroke="currentColor"/>
+<text x="112" y="300" dy=".33em" text-anchor="start">Design</text>
+<path d="M56 330h20" fill="none" stroke="currentColor"/>
+<path d="M80 322h9l3 3h10v13h-22Z" fill="none" stroke="currentColor"/>
+<text x="112" y="330" dy=".33em" text-anchor="start">Photography</text>
+<path d="M56 360h20" fill="none" stroke="currentColor"/>
+<path d="M80 352h9l3 3h10v13h-22Z" fill="url(#dots)" stroke="currentColor"/>
+<text x="112" y="360" dy=".33em" text-anchor="start">Visual arts</text>
+<path d="M90 369V420" fill="none" stroke="currentColor"/>
+<path d="M90 390h20" fill="none" stroke="currentColor"/>
+<path d="M114 382h9l3 3h10v13h-22Z" fill="currentColor" stroke="currentColor"/>
+<text x="146" y="390" dy=".33em" text-anchor="start">Links</text>
+<path d="M90 420h20" fill="none" stroke="currentColor"/>
+<path d="M114 412h9l3 3h10v13h-22Z" fill="currentColor" stroke="currentColor"/>
+<text x="146" y="420" dy=".33em" text-anchor="start">Saved</text>
+</g>
+</svg>

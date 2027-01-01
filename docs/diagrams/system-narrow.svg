@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="292" viewBox="0 0 360 292" role="img" aria-labelledby="title">
+<title id="title">How Chrome and Foldsby exchange bookmarks and search results</title>
+<style>
+  svg { color: #5061df; background: #fff }
+  @media (prefers-color-scheme: dark) { svg { color: #9caaff; background: #0d1117 } }
+  text { font: 16px ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; fill: currentColor }
+</style>
+<defs>
+  <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path fill="currentColor" d="M0 0h1.5v1.5H0ZM2 2h1.5v1.5H2Z"/>
+  </pattern>
+</defs>
+<g stroke-width="1.5">
+<text x="6" y="21" dy=".33em" text-anchor="start">CHROME</text>
+<text x="233" y="21" dy=".33em" text-anchor="start">FOLDSBY</text>
+<text x="6" y="81" dy=".33em" text-anchor="start">Bookmarks</text>
+<text x="6" y="109" dy=".33em" text-anchor="start">and folders</text>
+<text x="233" y="81" dy=".33em" text-anchor="start">Review names</text>
+<text x="233" y="109" dy=".33em" text-anchor="start">and groups</text>
+<path d="M123 83H215" fill="none" stroke="currentColor"/>
+<path d="M223 83l-11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<text x="173" y="68" dy=".33em" text-anchor="middle">tree</text>
+<path d="M223 128H131" fill="none" stroke="currentColor"/>
+<path d="M123 128l11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<text x="173" y="113" dy=".33em" text-anchor="middle">edits</text>
+<text x="6" y="191" dy=".33em" text-anchor="start">Address bar</text>
+<text x="6" y="219" dy=".33em" text-anchor="start">fb + Tab</text>
+<text x="233" y="191" dy=".33em" text-anchor="start">Search saved</text>
+<text x="233" y="219" dy=".33em" text-anchor="start">pages</text>
+<path d="M123 193H215" fill="none" stroke="currentColor"/>
+<path d="M223 193l-11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<text x="173" y="178" dy=".33em" text-anchor="middle">query</text>
+<path d="M223 238H131" fill="none" stroke="currentColor"/>
+<path d="M123 238l11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<text x="173" y="223" dy=".33em" text-anchor="middle">matches</text>
+<text x="6" y="269" dy=".33em" text-anchor="start">Only approved edits reach Chrome.</text>
+</g>
+</svg>

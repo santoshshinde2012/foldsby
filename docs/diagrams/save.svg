@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="404" viewBox="0 0 800 404" role="img" aria-labelledby="title">
+<title id="title">A native Chrome save with and without a clear folder match</title>
+<style>
+  svg { color: #5061df; background: #fff }
+  @media (prefers-color-scheme: dark) { svg { color: #9caaff; background: #0d1117 } }
+  text { font: 18px ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; fill: currentColor }
+</style>
+<defs>
+  <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path fill="currentColor" d="M0 0h1.5v1.5H0ZM2 2h1.5v1.5H2Z"/>
+  </pattern>
+</defs>
+<g stroke-width="1.75">
+<text x="55" y="17" dy=".33em" text-anchor="middle">CHROME</text>
+<path d="M55 37V386" fill="none" stroke="currentColor"/>
+<path d="M51 382h8v8h-8Z" fill="currentColor" stroke="none"/>
+<text x="400" y="17" dy=".33em" text-anchor="middle">FOLDSBY</text>
+<path d="M400 72V386" fill="none" stroke="currentColor"/>
+<path d="M396 382h8v8h-8Z" fill="currentColor" stroke="none"/>
+<text x="745" y="17" dy=".33em" text-anchor="middle">YOU</text>
+<path d="M745 37V386" fill="none" stroke="currentColor"/>
+<path d="M741 382h8v8h-8Z" fill="currentColor" stroke="none"/>
+<path d="M745 72H63" fill="none" stroke="currentColor"/>
+<path d="M55 72l11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<text x="400" y="57" dy=".33em" text-anchor="middle">Save a new page</text>
+<path d="M55 116H392" fill="none" stroke="currentColor"/>
+<path d="M400 116l-11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<text x="227.5" y="101" dy=".33em" text-anchor="middle">onCreated</text>
+<path d="M393 144h14v14h-14Z" fill="url(#dots)" stroke="none"/>
+<text x="227.5" y="151" dy=".33em" text-anchor="middle">Weak or tied</text>
+<text x="572.5" y="151" dy=".33em" text-anchor="middle">No prompt</text>
+<text x="227.5" y="187" dy=".33em" text-anchor="middle">Clear match</text>
+<path d="M400 202H737" fill="none" stroke="currentColor"/>
+<path d="M745 202l-11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<text x="572.5" y="187" dy=".33em" text-anchor="middle">Suggest a folder</text>
+<path d="M745 246H408" fill="none" stroke="currentColor"/>
+<path d="M400 246l11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<text x="572.5" y="231" dy=".33em" text-anchor="middle">Approve the move</text>
+<path d="M394 274h12v12h-12Z" fill="currentColor" stroke="none"/>
+<text x="227.5" y="280" dy=".33em" text-anchor="middle">Recheck and record position</text>
+<path d="M400 326H63" fill="none" stroke="currentColor"/>
+<path d="M55 326l11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<text x="227.5" y="311" dy=".33em" text-anchor="middle">Move the bookmark</text>
+<path d="M400 370H737" fill="none" stroke="currentColor"/>
+<path d="M745 370l-11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<text x="572.5" y="355" dy=".33em" text-anchor="middle">Offer Undo</text>
+</g>
+</svg>

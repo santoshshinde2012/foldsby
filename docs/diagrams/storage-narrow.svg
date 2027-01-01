@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="375" viewBox="0 0 360 375" role="img" aria-labelledby="title">
+<title id="title">Where bookmark data lives in the browser</title>
+<style>
+  svg { color: #5061df; background: #fff }
+  @media (prefers-color-scheme: dark) { svg { color: #9caaff; background: #0d1117 } }
+  text { font: 16px ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; fill: currentColor }
+</style>
+<defs>
+  <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path fill="currentColor" d="M0 0h1.5v1.5H0ZM2 2h1.5v1.5H2Z"/>
+  </pattern>
+</defs>
+<g stroke-width="1.5">
+<path d="M10 9h25v20h-25Z" fill="none" stroke="currentColor"/>
+<text x="50" y="19" dy=".33em" text-anchor="start">Chrome bookmarks</text>
+<text x="10" y="47" dy=".33em" text-anchor="start">Folders, titles and URLs</text>
+<path d="M10 84h25v20h-25Z" fill="none" stroke="currentColor"/>
+<path d="M14 88h17v12h-17Z" fill="currentColor" stroke="none"/>
+<text x="50" y="94" dy=".33em" text-anchor="start">chrome.storage.local</text>
+<text x="10" y="122" dy=".33em" text-anchor="start">Rules, topics and folder keywords</text>
+<path d="M10 159h25v20h-25Z" fill="none" stroke="currentColor"/>
+<path d="M14 163h17v12h-17Z" fill="currentColor" stroke="none"/>
+<text x="50" y="169" dy=".33em" text-anchor="start">IndexedDB</text>
+<text x="10" y="197" dy=".33em" text-anchor="start">Notes, tags and page metadata</text>
+<path d="M10 234h25v20h-25Z" fill="none" stroke="currentColor"/>
+<path d="M14 238h17v12h-17Z" fill="url(#dots)" stroke="none"/>
+<text x="50" y="244" dy=".33em" text-anchor="start">chrome.storage.session</text>
+<text x="10" y="272" dy=".33em" text-anchor="start">Latest save and Undo journals</text>
+<path d="M10 309h25v20h-25Z" fill="none" stroke="currentColor"/>
+<path d="M14 313h17v12h-17Z" fill="url(#dots)" stroke="none"/>
+<text x="50" y="319" dy=".33em" text-anchor="start">Memory</text>
+<text x="10" y="347" dy=".33em" text-anchor="start">Search index and analysis graphs</text>
+</g>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="263" viewBox="0 0 800 263" role="img" aria-labelledby="title">
+<title id="title">How Chrome and Foldsby exchange bookmarks and search results</title>
+<style>
+  svg { color: #5061df; background: #fff }
+  @media (prefers-color-scheme: dark) { svg { color: #9caaff; background: #0d1117 } }
+  text { font: 18px ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; fill: currentColor }
+</style>
+<defs>
+  <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path fill="currentColor" d="M0 0h1.5v1.5H0ZM2 2h1.5v1.5H2Z"/>
+  </pattern>
+</defs>
+<g stroke-width="1.75">
+<text x="14" y="21" dy=".33em" text-anchor="start">CHROME</text>
+<text x="498" y="21" dy=".33em" text-anchor="start">FOLDSBY (on device)</text>
+<path d="M14 64h9l3 3h10v13h-22Z" fill="currentColor" stroke="currentColor"/>
+<path d="M24 84v30h12m-12 -15h12" fill="none" stroke="currentColor"/>
+<path d="M39 94h16v10h-16Z" fill="url(#dots)" stroke="none"/>
+<path d="M39 109h16v10h-16Z" fill="currentColor" stroke="none"/>
+<path d="M14 188h43v32h-43Z" fill="none" stroke="currentColor"/>
+<path d="M14 199h43m-37 -5h4m4 0h4m-11 15h20" fill="none" stroke="currentColor"/>
+<path d="M696 65h30v30h-30Z" fill="none" stroke="currentColor"/>
+<path d="M702 72h18v16h-18Z" fill="currentColor" stroke="none"/>
+<path d="M726 65h30v30h-30Z" fill="none" stroke="currentColor"/>
+<path d="M732 72h18v16h-18Z" fill="currentColor" stroke="none"/>
+<path d="M756 65h30v30h-30Z" fill="none" stroke="currentColor"/>
+<path d="M762 72h18v16h-18Z" fill="url(#dots)" stroke="none"/>
+<path d="M696 95h30v30h-30Z" fill="none" stroke="currentColor"/>
+<path d="M702 102h18v16h-18Z" fill="currentColor" stroke="none"/>
+<path d="M726 95h30v30h-30Z" fill="none" stroke="currentColor"/>
+<path d="M732 102h18v16h-18Z" fill="currentColor" stroke="none"/>
+<path d="M756 95h30v30h-30Z" fill="none" stroke="currentColor"/>
+<path d="M762 102h18v16h-18Z" fill="url(#dots)" stroke="none"/>
+<path d="M696 181h12v12h-12Z" fill="currentColor" stroke="none"/>
+<path d="M715 181h70v12h-70Z" fill="currentColor" stroke="none"/>
+<path d="M696 200h12v12h-12Z" fill="url(#dots)" stroke="none"/>
+<path d="M715 200h53v12h-53Z" fill="url(#dots)" stroke="none"/>
+<path d="M696 219h12v12h-12Z" fill="url(#dots)" stroke="none"/>
+<path d="M715 219h36v12h-36Z" fill="url(#dots)" stroke="none"/>
+<text x="79" y="81" dy=".33em" text-anchor="start">Bookmarks</text>
+<text x="79" y="109" dy=".33em" text-anchor="start">and folders</text>
+<text x="498" y="81" dy=".33em" text-anchor="start">Review folder</text>
+<text x="498" y="109" dy=".33em" text-anchor="start">names and groups</text>
+<path d="M240 83H466" fill="none" stroke="currentColor"/>
+<path d="M474 83l-11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<text x="357" y="68" dy=".33em" text-anchor="middle">tree</text>
+<path d="M474 128H248" fill="none" stroke="currentColor"/>
+<path d="M240 128l11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<text x="357" y="113" dy=".33em" text-anchor="middle">approved edits</text>
+<text x="79" y="191" dy=".33em" text-anchor="start">Address bar</text>
+<text x="79" y="219" dy=".33em" text-anchor="start">fb + Tab</text>
+<text x="498" y="191" dy=".33em" text-anchor="start">Search by title,</text>
+<text x="498" y="219" dy=".33em" text-anchor="start">path and topic</text>
+<path d="M240 193H466" fill="none" stroke="currentColor"/>
+<path d="M474 193l-11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<text x="357" y="178" dy=".33em" text-anchor="middle">query</text>
+<path d="M474 238H248" fill="none" stroke="currentColor"/>
+<path d="M240 238l11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<text x="357" y="223" dy=".33em" text-anchor="middle">matches</text>
+</g>
+</svg>

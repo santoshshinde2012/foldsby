@@ -44,14 +44,17 @@ topics from at least two independent sites in the same Chrome sync scope.
 For example, a photography guide and a diagramming tool saved on different
 sites could bring these two folders together under **Visual arts**.
 
-| Before                              | After approval                      |
-| ----------------------------------- | ----------------------------------- |
-| Bookmarks bar / Design / Links      | Bookmarks bar / Visual arts / Links |
-| Bookmarks bar / Photography / Saved | Bookmarks bar / Visual arts / Saved |
+<p align="center">
+  <picture>
+    <source media="(max-width: 760px)" srcset="diagrams/folders-narrow.svg">
+    <img src="diagrams/folders.svg" alt="Before approval Links is under Design and Saved is under Photography. After approval the two folders share a new parent named Visual arts on the bookmarks bar.">
+  </picture>
+</p>
 
-In this example, **Design** and **Photography** both keep other bookmarks.
-Both original folders keep their names and bookmarks. This action creates
-one parent and moves two folders. It adds no keywords and deletes nothing.
+The solid folders move together under the new dotted parent. **Design**
+and **Photography** both keep other bookmarks. **Links** and **Saved**
+keep their names and contents. This action creates one parent, moves
+two folders and leaves search keywords alone.
 
 1. **Analysis** shows bookmarks, folders, empty folders, one-bookmark
    folders and elapsed time. Check the [local benchmark](offline-engine.md#read-the-local-benchmark), then choose **Next**.

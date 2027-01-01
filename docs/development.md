@@ -91,6 +91,22 @@ pnpm exec playwright test e2e/cleanup.spec.ts --grep "benchmark analysis"
 | [`src/lib/bookmarks/`](../src/lib/bookmarks/)                             | Search, duplicate detection, bookmark moves and recovery           |
 | [`src/shared/bookmarks.ts`](../src/shared/bookmarks.ts)                   | Topic matching and filing preferences                              |
 
+## Update the architecture diagrams
+
+Edit the layouts in [diagrams.mjs](../scripts/diagrams.mjs). The shared
+[drawing helpers](../scripts/diagram-ink.mjs) set type, line weights and
+colors. Run these commands from the repository root with Node.js.
+
+```sh
+node scripts/diagrams.mjs
+node scripts/diagrams.mjs --check
+```
+
+Commit the [generated SVG files](diagrams/) alongside their source. Each
+figure has a wide layout and a narrow layout for small screens. The SVG
+selects its own light or dark colors. Keep the alt text and nearby example
+in the guide consistent with both layouts.
+
 ## Package Foldsby for the Chrome Web Store
 
 To reproduce the original 1.2.0 archives, use

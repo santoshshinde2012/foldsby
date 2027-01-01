@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="406" viewBox="0 0 360 406" role="img" aria-labelledby="title">
+<title id="title">Shared snapshot loader and its two consumers</title>
+<style>
+  svg { color: #5061df; background: #fff }
+  @media (prefers-color-scheme: dark) { svg { color: #9caaff; background: #0d1117 } }
+  text { font: 16px ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; fill: currentColor }
+</style>
+<defs>
+  <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path fill="currentColor" d="M0 0h1.5v1.5H0ZM2 2h1.5v1.5H2Z"/>
+  </pattern>
+</defs>
+<g stroke-width="1.5">
+<path d="M6 8h168v102h-168Z" fill="none" stroke="currentColor"/>
+<text x="90" y="30" dy=".33em" text-anchor="middle">CHROME</text>
+<text x="90" y="63" dy=".33em" text-anchor="middle">Bookmark tree</text>
+<text x="90" y="88" dy=".33em" text-anchor="middle">getTree()</text>
+<path d="M186 8h168v102h-168Z" fill="none" stroke="currentColor"/>
+<text x="270" y="30" dy=".33em" text-anchor="middle">LOCAL DATA</text>
+<text x="270" y="63" dy=".33em" text-anchor="middle">Topics and tags</text>
+<text x="270" y="88" dy=".33em" text-anchor="middle">Notes, keywords</text>
+<path d="M90 110v25h180v-25" fill="none" stroke="currentColor"/>
+<path d="M180 135V156" fill="none" stroke="currentColor"/>
+<path d="M180 162l-5.5 -11h11Z" fill="currentColor" stroke="none"/>
+<path d="M6 163h348v77h-348Z" fill="none" stroke="currentColor"/>
+<text x="180" y="186" dy=".33em" text-anchor="middle">loadLibrary()</text>
+<text x="180" y="215" dy=".33em" text-anchor="middle">Build a snapshot in memory</text>
+<path d="M180 240v25M90 265h180" fill="none" stroke="currentColor"/>
+<path d="M90 265V286" fill="none" stroke="currentColor"/>
+<path d="M90 292l-5.5 -11h11Z" fill="currentColor" stroke="none"/>
+<path d="M270 265V286" fill="none" stroke="currentColor"/>
+<path d="M270 292l-5.5 -11h11Z" fill="currentColor" stroke="none"/>
+<path d="M6 293h168v102h-168Z" fill="none" stroke="currentColor"/>
+<text x="90" y="315" dy=".33em" text-anchor="middle">SERVICE WORKER</text>
+<text x="90" y="348" dy=".33em" text-anchor="middle">Rank folders</text>
+<text x="90" y="373" dy=".33em" text-anchor="middle">Omnibox search</text>
+<path d="M186 293h168v102h-168Z" fill="none" stroke="currentColor"/>
+<text x="270" y="315" dy=".33em" text-anchor="middle">REACT VIEWS</text>
+<text x="270" y="348" dy=".33em" text-anchor="middle">Folder review</text>
+<text x="270" y="373" dy=".33em" text-anchor="middle">Library search</text>
+</g>
+</svg>

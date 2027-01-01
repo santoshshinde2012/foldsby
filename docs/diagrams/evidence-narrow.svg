@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="298" viewBox="0 0 360 298" role="img" aria-labelledby="title">
+<title id="title">Two matching pages in folders of different sizes</title>
+<style>
+  svg { color: #5061df; background: #fff }
+  @media (prefers-color-scheme: dark) { svg { color: #9caaff; background: #0d1117 } }
+  text { font: 16px ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; fill: currentColor }
+</style>
+<defs>
+  <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path fill="currentColor" d="M0 0h1.5v1.5H0ZM2 2h1.5v1.5H2Z"/>
+  </pattern>
+</defs>
+<g stroke-width="1.5">
+<text x="12" y="21" dy=".33em" text-anchor="start">2 OF 3 PAGES MATCH</text>
+<path d="M12 46h52v48h-52Z" fill="none" stroke="currentColor"/>
+<path d="M19 53h38v34h-38Z" fill="currentColor" stroke="none"/>
+<path d="M64 46h52v48h-52Z" fill="none" stroke="currentColor"/>
+<path d="M71 53h38v34h-38Z" fill="currentColor" stroke="none"/>
+<path d="M116 46h52v48h-52Z" fill="none" stroke="currentColor"/>
+<path d="M123 53h38v34h-38Z" fill="url(#dots)" stroke="none"/>
+<text x="12" y="125" dy=".33em" text-anchor="start">Suggest System Design</text>
+<text x="12" y="171" dy=".33em" text-anchor="start">2 OF 4 PAGES MATCH</text>
+<path d="M12 196h52v48h-52Z" fill="none" stroke="currentColor"/>
+<path d="M19 203h38v34h-38Z" fill="currentColor" stroke="none"/>
+<path d="M64 196h52v48h-52Z" fill="none" stroke="currentColor"/>
+<path d="M71 203h38v34h-38Z" fill="currentColor" stroke="none"/>
+<path d="M116 196h52v48h-52Z" fill="none" stroke="currentColor"/>
+<path d="M123 203h38v34h-38Z" fill="url(#dots)" stroke="none"/>
+<path d="M168 196h52v48h-52Z" fill="none" stroke="currentColor"/>
+<path d="M175 203h38v34h-38Z" fill="url(#dots)" stroke="none"/>
+<text x="12" y="275" dy=".33em" text-anchor="start">Too little support</text>
+</g>
+</svg>
