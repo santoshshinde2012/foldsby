@@ -616,7 +616,7 @@
               controls
               playsinline
               preload="metadata"
-              aria-label="Foldsby demo with English captions"
+              aria-label="Foldsby 1.4.0 demo with English captions"
               poster="store/demo/foldsby-poster.png"
               src="store/demo/foldsby-demo.mp4"
             ></video>
@@ -627,16 +627,23 @@
             </div>
           </div>
           <div class="panel">
-            <h2>Video for the listing</h2>
+            <h2>Global promo video</h2>
             <p>
-              Watch two folder renames and five bookmark moves, then search from the address bar and
-              side panel. The silent demo uses English captions and sample bookmarks in disposable
-              profiles.
+              <a
+                id="public-demo"
+                href="https://www.youtube.com/watch?v=wdq4XzgEp0c"
+                target="_blank"
+                rel="noreferrer"
+                >Watch the public demo on YouTube</a
+              >
+              with English captions. See two folder renames and five bookmark moves, then search by
+              topic from the address bar and side panel.
             </p>
             <p>
-              After approval, upload the MP4 to YouTube as unlisted. Verify playback while signed
-              out, then use the watch link in the optional video field.
+              Wait until Foldsby 1.4.0 is published. Keep the current review intact, then update the
+              global promo video in a separate listing change. Check localized overrides.
             </p>
+            <div id="promo-video"></div>
             <details id="youtube"><summary>Copy YouTube title and description</summary></details>
           </div>
         </div>
@@ -744,8 +751,7 @@
             >
             <label
               ><input type="checkbox" />Approve the localized descriptions, screenshots, promotional
-              artwork and support links. Review the video and choose whether to include a YouTube
-              link.</label
+              artwork and support links. Check the public video and English captions.</label
             >
             <label
               ><input type="checkbox" />Choose pricing, visibility, regions and publication timing.
@@ -781,6 +787,13 @@
       el("zip").href = data.installer;
       el("policy-version").textContent = data.version;
       const video = document.querySelector("video");
+      // A separate file:// subtitle track can be blocked when the kit is opened offline.
+      const english = video.addTextTrack("captions", "English", "en");
+      for (const [start, end, text] of data.videoCues) {
+        english.addCue(new VTTCue(start, end, text));
+      }
+      english.mode = "showing";
+
       function showRuntime() {
         if (!Number.isFinite(video.duration)) return;
         const seconds = Math.round(video.duration);
@@ -882,6 +895,7 @@
       displayField("review", "Optional testing instructions", data.review, 10);
 
       const captions = data.captions;
+      displayField("promo-video", "Global promo video URL", el("public-demo").href, 2);
       displayField("youtube", "YouTube title", data.videoTitle, 3);
       displayField("youtube", "YouTube description", data.videoCopy, 9);
       function picture(parent, src, label) {

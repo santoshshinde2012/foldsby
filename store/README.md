@@ -19,6 +19,7 @@ contains that same ZIP plus the review materials.
 | Language             | English default · [16 localized descriptions](descriptions/)                                                                     |
 | Detailed description | [English listing](descriptions/en.txt)                                                                                           |
 | Release notes        | [Changes since 1.3.0](whats-new.txt)                                                                                             |
+| Global promo video   | <https://www.youtube.com/watch?v=wdq4XzgEp0c> · After publication of 1.4.0                                                       |
 | Homepage             | <https://github.com/santoshshinde2012/foldsby>                                                                                   |
 | Support              | <https://github.com/santoshshinde2012/foldsby/issues>                                                                            |
 | Privacy policy       | <https://github.com/santoshshinde2012/foldsby/blob/main/docs/privacy.md>                                                         |
@@ -52,19 +53,22 @@ text-free [small tile](promos/small.png) (440 × 280) and
 
 ## Video
 
-[Watch the demo](demo/foldsby-demo.mp4) · [Captions](demo/foldsby-demo.srt) ·
-[Thumbnail](demo/foldsby-poster.png) · [YouTube title and description](demo/youtube.txt)
+[Watch on YouTube (1:45)](https://www.youtube.com/watch?v=wdq4XzgEp0c) · [Download MP4](demo/foldsby-demo.mp4) ·
+[English captions](demo/foldsby-demo.srt) · [Thumbnail](demo/foldsby-poster.png) ·
+[YouTube title and description](demo/youtube.txt)
 
-The 76-second light-theme demo follows two folder renames and five bookmark
-moves through approval. It then shows Chrome’s Bookmark Manager, two address
-bar searches and selected-text search in the side panel. All edits use
-sample data in disposable profiles. The video has English on-screen captions
-and no audio.
+The public recording shows two folder renames and five bookmark moves in
+a separate profile with 16 sample bookmarks. It then shows topic searches
+in the address bar and side panel. The demo is silent. Enable English captions
+on YouTube or load the SRT alongside the MP4.
 
-The optional video field accepts a YouTube URL. After approval, upload the
-MP4 as **unlisted**, add the thumbnail and English captions, and verify the
-watch link while signed out. Replace the older video link in the store draft
-only after checking playback.
+**Listing update after 1.4.0 is published**
+
+1. Leave any pending review or approved release intact. Wait for 1.4.0 to be public.
+2. In **Store listing**, set **Global promo video** to the public URL above.
+   Check the preview for any localized videos that override it.
+3. Review the listing changes and submit the video update separately. Keep
+   the existing extension package, screenshots and privacy answers.
 
 ## Final review before submission
 

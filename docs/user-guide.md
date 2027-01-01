@@ -383,27 +383,20 @@ why Foldsby requests each Chrome permission.
 
 ## Watch the walkthrough
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="readme/foldsby-dark.webp">
-    <img src="readme/foldsby.webp" width="100%" alt="Foldsby — Organize bookmarks. Search in Chrome.">
-  </picture>
-</p>
+**[Watch Foldsby 1.4.0 on YouTube (1:45)](https://www.youtube.com/watch?v=wdq4XzgEp0c)** · [Download MP4](https://github.com/santoshshinde2012/foldsby/raw/main/store/demo/foldsby-demo.mp4) · [English captions](../store/demo/foldsby-demo.srt)
 
-[Download the 1.4.0 demo (MP4, 1 min 16 sec)](https://github.com/santoshshinde2012/foldsby/raw/main/store/demo/foldsby-demo.mp4) · [English captions](../store/demo/foldsby-demo.srt)
+Turn on English captions for step-by-step instructions. This silent recording
+uses 16 sample bookmarks in a separate browser profile. The pages were loaded
+before going offline. You can try the searches without changing any folders.
 
-The silent demo uses sample bookmarks in disposable browser profiles.
-You can try the address-bar searches without accepting any folder changes.
-
-| Time  | What to look for                                                                                                                                |
-| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| 00:03 | [Review folder names](folders.md#review-folder-suggestions) suggests **System Design** for **New folder** and **Design Patterns** for **Misc**. |
-| 00:14 | Compare both paths and review names and keywords separately before applying the changes.                                                        |
-| 00:21 | In [Mixed folders](folders.md#organize-mixed-folders), choose two groups for five bookmarks inside **Developer**.                               |
-| 00:32 | Check each destination, approve the moves and see the two new subfolders in Chrome’s Bookmark Manager.                                          |
-| 00:44 | Type `fb` and press **Tab** in the address bar. Search for `system design` to find a guide to load balancing.                                   |
-| 00:51 | Search for `design patterns` and choose **Review results in the side panel**.                                                                   |
-| 01:03 | Select words on the page and right-click to search your bookmarks.                                                                              |
+| Time                                                       | What to look for                                                                                                                                       |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [00:00](https://www.youtube.com/watch?v=wdq4XzgEp0c&t=0s)  | Start in Chrome’s Bookmark Manager with **New folder**, **Misc** and **Developer**.                                                                    |
+| [00:13](https://www.youtube.com/watch?v=wdq4XzgEp0c&t=13s) | [Review folder names](folders.md#review-folder-suggestions) suggests **System Design** and **Design Patterns**. Compare the paths and search keywords. |
+| [00:32](https://www.youtube.com/watch?v=wdq4XzgEp0c&t=32s) | [Split a mixed folder](folders.md#organize-mixed-folders). Review five moves, then check both new subfolders in Chrome.                                |
+| [01:02](https://www.youtube.com/watch?v=wdq4XzgEp0c&t=62s) | Type `fb`, press **Tab** and search for `system design`. The folder helps identify a saved guide to load balancing.                                    |
+| [01:14](https://www.youtube.com/watch?v=wdq4XzgEp0c&t=74s) | Search for `design patterns` and compare three matches in the side panel.                                                                              |
+| [01:29](https://www.youtube.com/watch?v=wdq4XzgEp0c&t=89s) | In Foldsby mode, enter `? Santosh Shinde` to open results alongside the page you’re reading.                                                           |
 
 Using the earlier release? [Watch the 1.3.0 walkthrough on YouTube (54 sec)](https://youtu.be/I6vfYjrCNis).
 

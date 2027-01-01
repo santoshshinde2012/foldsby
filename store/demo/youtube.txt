@@ -1,24 +1,32 @@
-Foldsby 1.4.0 for Chrome | Organize bookmarks and find them by topic
+How to Organize and Search Chrome Bookmarks Offline | Foldsby 1.4.0
 
-What’s inside “New folder”? Watch Foldsby suggest System Design and Design Patterns, then compare the original and proposed folder paths before approving the changes.
+What did you save in “Misc”? Watch Foldsby turn two vague folder names into System Design and Design Patterns, then find a bookmark by topic even when the words aren’t in its title.
 
-Next, split five bookmarks in Developer into two groups and check the result in Chrome’s Bookmark Manager. To find a page again, type fb in the address bar and press Tab. Once Foldsby appears, search by topic. You can compare matches in the side panel without leaving your current page.
-
-00:00 Review folder names and search keywords
-00:21 Split a mixed folder into two groups
-00:44 Find System Design and Design Patterns in Chrome
-00:58 Compare results and search selected text
-
-Recorded with sample bookmarks in disposable browser profiles. The demo has English on-screen captions and no audio. Foldsby analyzes and searches bookmarks on your device without an account or a model download. Chrome may sync approved edits. Opening a saved link visits the destination.
-
-Install Foldsby
+Get Foldsby for Chrome
 https://chromewebstore.google.com/detail/foldsby-%C2%B7-smart-bookmarks/admlmeijmfpacbgdilicekeaeiaebool
 
-Source and user guide
+To search from Chrome’s address bar, type fb and press Tab. When Foldsby appears, enter a topic. Use the arrow keys to choose a bookmark or review the results in the side panel. To go straight to the panel, start your query with a question mark and a space.
+
+00:00 The original folders in Bookmark Manager
+00:13 Preview new folder names and search keywords
+00:32 Group five bookmarks and check the results in Chrome
+01:02 Find System Design bookmarks in the address bar
+01:14 Compare Design Patterns in the side panel
+01:29 Search by name while browsing
+
+This uninterrupted, automated recording uses Foldsby 1.4.0 and 16 sample bookmarks in a separate browser profile. The websites were loaded before going offline. Foldsby analyzes and searches bookmarks on your device. Chrome may sync the changes you approve.
+
+This demo is silent. Turn on English captions for step-by-step instructions.
+
+Source code and user guide
 https://github.com/santoshshinde2012/foldsby
 
-Privacy
+Privacy policy
 https://github.com/santoshshinde2012/foldsby/blob/main/docs/privacy.md
 
-Support
-https://github.com/santoshshinde2012/foldsby/issues
+Pages featured in the demo
+https://www.santoshshinde.com/
+https://santoshshinde2012.github.io/dataset-atlas/
+https://santoshshinde2012.github.io/holdmap/
+https://medium.com/@santosh-shinde
+https://www.youtube.com/@AIThatShipsLab

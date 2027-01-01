@@ -1,97 +1,96 @@
 1
-00:00:00,000 --> 00:00:03,000
-Foldsby for Chrome. Organize
-bookmarks. Search in Chrome.
+00:00:00,000 --> 00:00:03,054
+Foldsby 1.4.0 with 16 sample bookmarks.
 
 2
-00:00:03,000 --> 00:00:07,000
-Start in the library with Review
-folder names.
+00:00:03,054 --> 00:00:07,506
+The original folders are
+New folder and Misc.
 
 3
-00:00:07,000 --> 00:00:10,600
-Foldsby analyzes your saved
-bookmarks on your device.
+00:00:07,506 --> 00:00:12,506
+Developer mixes code and documentation.
 
 4
-00:00:10,600 --> 00:00:14,000
-Choose folder names and search
-keywords separately.
+00:00:13,340 --> 00:00:16,834
+In Foldsby, choose Review folder names.
 
 5
-00:00:14,000 --> 00:00:19,000
-Compare both paths before you apply
-the changes.
+00:00:16,834 --> 00:00:21,834
+Foldsby suggests clearer
+names and keywords.
 
 6
-00:00:19,000 --> 00:00:21,500
-Keep the changes or choose Undo.
+00:00:22,232 --> 00:00:27,048
+Compare both folder paths before applying.
 
 7
-00:00:21,500 --> 00:00:25,000
-For a folder with several topics,
-open Group folders.
+00:00:27,048 --> 00:00:32,048
+Keep the changes or undo them.
 
 8
-00:00:25,000 --> 00:00:28,400
-Here, Developer holds five
-different bookmarks.
+00:00:32,074 --> 00:00:37,074
+Split Developer into two groups.
 
 9
-00:00:28,400 --> 00:00:32,000
-Choose the groups you want to keep.
+00:00:37,627 --> 00:00:41,864
+Check the repositories
+and developer sites.
 
 10
-00:00:32,000 --> 00:00:35,600
-Check each bookmark and its new location.
+00:00:41,864 --> 00:00:46,864
+Review five moves before you approve.
 
 11
-00:00:35,600 --> 00:00:39,000
-Approve two new subfolders and five moves.
+00:00:47,834 --> 00:00:52,834
+Keep both new folders.
 
 12
-00:00:39,000 --> 00:00:41,200
-You can still undo this batch.
+00:00:54,305 --> 00:00:58,214
+New folder and Misc now have topic names.
 
 13
-00:00:41,200 --> 00:00:44,000
-Both groups now appear in Chrome’s
-Bookmark Manager.
+00:00:58,214 --> 00:01:02,123
+Developer now has two subfolders.
 
 14
-00:00:44,000 --> 00:00:47,900
-In Chrome’s address bar, type fb
-and press Tab.
+00:01:03,579 --> 00:01:08,579
+Type fb, press Tab and
+search for System Design.
 
 15
-00:00:47,900 --> 00:00:51,400
-Search for System Design, even if
-the title is different.
+00:01:09,093 --> 00:01:13,357
+Load balancing matches through its folder.
 
 16
-00:00:51,400 --> 00:00:55,300
-Try a second topic, Design Patterns.
+00:01:14,660 --> 00:01:19,660
+Type fb, press Tab and
+search for Design Patterns.
 
 17
-00:00:55,300 --> 00:00:58,500
-Choose Review results in the side panel.
+00:01:20,261 --> 00:01:25,261
+Use the arrow keys to
+choose the side panel.
 
 18
-00:00:58,500 --> 00:01:03,300
-Compare saved pages without leaving
-the article.
+00:01:25,385 --> 00:01:28,825
+Compare the three matches beside the page.
 
 19
-00:01:03,300 --> 00:01:07,700
-Or select text and right-click to
-search your bookmarks.
+00:01:28,825 --> 00:01:30,727
+Search while reading a Medium profile.
 
 20
-00:01:07,700 --> 00:01:12,000
-Foldsby finds matches locally,
-without opening saved links.
+00:01:30,727 --> 00:01:35,727
+After fb and Tab, start
+with a question mark.
 
 21
-00:01:12,000 --> 00:01:16,000
-Foldsby for Chrome. Organize and
-search bookmarks offline.
+00:01:38,569 --> 00:01:41,325
+Find seven matches
+for Santosh Shinde.
+
+22
+00:01:41,325 --> 00:01:45,240
+Keep browsing with your
+bookmarks in reach.

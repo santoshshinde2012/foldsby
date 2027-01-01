@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/user-guide.md#watch-the-walkthrough"><strong>Walkthrough</strong></a> ·
+  <a href="https://www.youtube.com/watch?v=wdq4XzgEp0c"><strong>Watch demo (1:45)</strong></a> ·
   <a href="#organize-existing-bookmarks">Organize</a> ·
   <a href="#search-directly-in-chrome">Search</a> ·
   <a href="#install">Setup</a> ·
@@ -29,9 +29,16 @@ runs on your device without an account, import or model download.
 > to try mixed folders and right-click shortcuts. The install button opens the
 > current Chrome Web Store release. [What’s new](CHANGELOG.md#140-release-candidate)
 
-[1.4.0 demo (MP4, 1 min 16 sec)](https://github.com/santoshshinde2012/foldsby/raw/main/store/demo/foldsby-demo.mp4) ·
-[English captions](store/demo/foldsby-demo.srt) ·
-[1.3.0 walkthrough on YouTube](https://youtu.be/I6vfYjrCNis)
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=wdq4XzgEp0c">
+    <img src="store/demo/foldsby-poster.png" width="560" alt="Watch Foldsby 1.4.0 organize and search Chrome bookmarks offline on YouTube">
+  </a>
+  <br>
+  <a href="https://www.youtube.com/watch?v=wdq4XzgEp0c"><strong>Watch the 1.4.0 demo on YouTube</strong></a> · 1:45 · English CC<br>
+  <a href="docs/user-guide.md#watch-the-walkthrough">Chapters</a> ·
+  <a href="https://github.com/santoshshinde2012/foldsby/raw/main/store/demo/foldsby-demo.mp4">Download MP4</a> ·
+  <a href="store/demo/foldsby-demo.srt">English captions</a>
+</p>
 
 ## Organize existing bookmarks
 

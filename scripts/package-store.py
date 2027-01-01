@@ -87,6 +87,21 @@ def media_files() -> dict[str, bytes]:
     return files
 
 
+def caption_cues(source: bytes) -> list[tuple[float, float, str]]:
+    """Read the demo's numbered SRT cues so the guide works directly from disk."""
+    def seconds(stamp: str) -> float:
+        hours, minutes, rest = stamp.split(":")
+        return int(hours) * 3600 + int(minutes) * 60 + float(rest.replace(",", "."))
+
+    cues = []
+    for block in source.decode("utf-8-sig").replace("\r\n", "\n").strip().split("\n\n"):
+        _, times, text = block.split("\n", 2)
+        start, end = map(seconds, times.split(" --> "))
+        require(0 <= start < end and bool(text.strip()), f"Invalid English caption at {times}")
+        cues.append((start, end, text))
+    return cues
+
+
 def review_guide(kit: dict[str, bytes], version: str, installer: str,
                  listing: dict[str, dict[str, str]], shots: list[Path]) -> bytes:
     """Use the same localized metadata and answers that will be handed to the reviewer."""
@@ -112,6 +127,7 @@ def review_guide(kit: dict[str, bytes], version: str, installer: str,
             "apiCount": len(REQUIRED_APIS), "listing": listing, "fields": fields,
             "shots": list(captions), "captions": list(captions.values()),
             "videoTitle": video_title, "videoCopy": video_copy,
+            "videoCues": caption_cues(kit["store/demo/foldsby-demo.srt"]),
             "changes": kit["store/whats-new.txt"].decode().strip(), "review": review}
     template = (ROOT / "scripts/store-guide.html").read_text(encoding="utf8")
     require(template.count("FOLDSBY_LISTING_DATA") == 1 and template.count("FOLDSBY_FONT") == 1,
