@@ -1,0 +1,7 @@
+🧩 Install Foldsby from the Chrome Web Store
+https://chromewebstore.google.com/detail/admlmeijmfpacbgdilicekeaeiaebool
+
+💻 Explore the source code on GitHub (MIT License)
+https://github.com/santoshshinde2012/foldsby
+
+I’d love to hear how you organize your bookmarks and what would make Foldsby more useful for you.
