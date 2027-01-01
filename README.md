@@ -1,7 +1,7 @@
 <h1 align="center"><img src="icons/icon-128.png" width="44" height="44" align="absmiddle" alt="">Foldsby</h1>
 
 <p align="center">
-  <strong>Offline bookmark manager for Chrome</strong><br>
+  <strong>Offline, open-source bookmark manager for Chrome</strong><br>
   Organize the bookmarks you already have. Find them by topic in Chrome’s address bar.
 </p>
 
@@ -17,7 +17,8 @@
   <a href="#search-directly-in-chrome">Search</a> ·
   <a href="#install">Setup</a> ·
   <a href="docs/user-guide.md">Guide</a> ·
-  <a href="docs/privacy.md">Privacy</a>
+  <a href="docs/privacy.md">Privacy</a> ·
+  <a href="LICENSE">MIT License</a>
 </p>
 
 Foldsby suggests clearer names for existing folders and groups related
@@ -185,3 +186,8 @@ use disposable profiles.
 
 [Development guide](docs/development.md) · [Benchmarks](docs/development.md#run-the-benchmarks) ·
 [Release notes](CHANGELOG.md) · [Report an issue](https://github.com/santoshshinde2012/foldsby/issues)
+
+## License
+
+Foldsby is open source under the [MIT License](LICENSE).
+The bundled Geist fonts use the [SIL Open Font License 1.1](src/ui/fonts/OFL.txt).

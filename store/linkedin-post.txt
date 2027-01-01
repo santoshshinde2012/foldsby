@@ -1,0 +1,27 @@
+I’d Google an article, open it, and notice the blue star in Chrome.
+
+I’d already bookmarked it. 😅
+
+I have a habit of saving useful articles, tutorials and tools for later. Over the years, I’ve collected hundreds of links. I could usually remember what a page was about, but rarely its title or where I’d saved it.
+
+That’s why I built Foldsby, an open-source Chrome extension that helps me find saved pages by what I remember about them.
+
+• Search by topic, even when the words aren’t in the page title.
+• Get clearer folder names based on the bookmarks inside.
+• Preview suggested changes and apply only the ones you want.
+• Organize and search offline, with no account or import required.
+
+My favorite example is in the demo. Type fb in Chrome’s address bar, press Tab and search for “system design”. A saved guide to load balancing comes up because Foldsby uses the folder name as context.
+
+🧩 Try Foldsby in Chrome
+https://chromewebstore.google.com/detail/admlmeijmfpacbgdilicekeaeiaebool
+
+🎬 Watch the 1.4.0 demo (1:45)
+https://www.youtube.com/watch?v=wdq4XzgEp0c
+
+💻 Explore the source code (MIT License)
+https://github.com/santoshshinde2012/foldsby
+
+When you need a link you’ve saved, where do you look first — your bookmarks or Google?
+
+#OpenSource #ChromeExtension #Productivity #BuildInPublic

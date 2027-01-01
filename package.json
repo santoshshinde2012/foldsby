@@ -3,6 +3,7 @@
   "description": "Smart bookmark suggestions and search for Chrome, entirely on device.",
   "version": "1.4.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "repository": "github:santoshshinde2012/foldsby",
   "engines": {
