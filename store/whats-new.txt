@@ -1,8 +1,8 @@
-What’s new in Foldsby 1.3.0
+What’s new in Foldsby 1.4.0
 
-• Review folder names and groups directly from the library. Compare paths before applying changes.
-• Preview suggested topics and aliases, then choose which ones to save for local search.
-• Type fb in Chrome’s address bar and press Tab. Try “System Design” or “Design Patterns”. Start with a question mark to compare matches in the side panel.
-• Select text on a page, right-click and choose “Search bookmarks with Foldsby”.
+• Right-click the Foldsby toolbar icon to open Review folder names or Group folders.
+• See clearer names for existing folders based on their bookmarks and subfolders. Rename a folder in Chrome or keep its name and add local search keywords.
+• Split a mixed folder into smaller groups. Compare titles and destinations in Review changes, move only the groups you select, then use Undo if needed.
+• Open Search tips in the side panel to see how to search by topic from Chrome’s address bar.
 
-The new contextMenus permission adds that right-click command. Selected text is used only when you choose the command. The search works offline without site access, and Foldsby keeps no search history.
+No new permissions. The toolbar shortcuts use the existing contextMenus permission. Folder analysis and search work offline without site access.

@@ -664,7 +664,7 @@ request, including `? system design`, and an unmatched search use the
 same transient delivery path as a right-click search. If Chrome declines
 to open the panel, the normal library entry remains available.
 
-In Foldsby 1.3.0, the `contextMenus` permission adds
+Since Foldsby 1.3.0, the `contextMenus` permission has enabled
 **Search bookmarks with Foldsby** for selected text. After consent, using
 this command opens the Chrome side panel in the originating window.
 The [menu handler](../src/bookmarks-local/context-menus.ts) passes the
@@ -681,8 +681,8 @@ page script or site access. The text stays in the panel’s search field
 until edited or cleared. Foldsby keeps it out of URLs, persistent storage
 and search history.
 
-The development build also uses `contextMenus` for two commands on
-Foldsby’s toolbar icon after consent. **Review folder names** opens the
+In 1.4.0, the same permission enables two commands on the toolbar icon
+after consent. **Review folder names** opens the
 name review. **Group folders** opens the grouping review. The worker
 opens the library with a fixed URL fragment that identifies the requested
 view. No bookmark data or selected text goes into that URL. Both commands

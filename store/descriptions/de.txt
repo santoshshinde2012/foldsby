@@ -2,9 +2,11 @@ Aus „Neuer Ordner“ wird „System Design“. Mit Foldsby ordnen Sie Ihre Chr
 
 Ihre Lesezeichen ordnen
 
-• Unter „Ordnernamen prüfen“ sehen Sie Vorschläge für Namen, Zielordner und Suchbegriffe. Vergleichen Sie die bisherigen und die vorgeschlagenen Pfade und übernehmen Sie nur die gewünschten Änderungen.
-• Mit „Ordner gruppieren“ fassen Sie verwandte Ordner unter einem gemeinsamen Oberordner zusammen. Prüfen Sie vor dem Aufräumen ähnliche und leere Ordner sowie doppelte Lesezeichen.
-• Wenn Sie Ihre Ordnerstruktur behalten möchten, ergänzen Sie einfach Suchbegriffe. Diese gelten auch für Unterordner.
+Klicken Sie mit der rechten Maustaste auf das Foldsby-Symbol in der Chrome-Symbolleiste.
+
+• Wählen Sie „Ordnernamen prüfen“. Anhand der Lesezeichen in einem Ordner und seinen Unterordnern schlägt Foldsby aussagekräftige Namen vor. Benennen Sie den vorhandenen Ordner direkt in Chrome um oder wählen Sie nur „Suchbegriffe hinzufügen“, um die bisherige Struktur beizubehalten.
+• Liegen Artikel, Werkzeuge und Code-Repositories im selben Ordner? Wählen Sie „Ordner gruppieren“. Unter „Gemischte Ordner“ schlägt Foldsby anhand der Seitentitel, Adressen und des Ordnerinhalts passende Unterordner vor.
+• Mit „Änderungen prüfen“ vergleichen Sie die bisherigen und die vorgeschlagenen Pfade. Sie entscheiden, welche Änderungen Sie übernehmen. Nur die Lesezeichen der bestätigten Gruppen werden verschoben. Mit „Rückgängig“ im Bestätigungsfenster bringen Sie sie an ihren ursprünglichen Platz zurück.
 
 Direkt in Chrome suchen
 

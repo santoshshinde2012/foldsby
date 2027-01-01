@@ -2,9 +2,11 @@ Remplacez « Nouveau dossier » par « System Design » et retrouvez un guide m�
 
 Classez vos favoris
 
-• Sélectionnez « Vérifier les noms des dossiers » pour voir les noms, emplacements et mots-clés proposés. Comparez les chemins actuels et proposés, puis appliquez uniquement les changements souhaités.
-• Avec « Regrouper les dossiers », rassemblez des dossiers apparentés dans un même dossier parent. Avant de faire le tri, examinez les dossiers similaires ou vides et les favoris en double.
-• Pour conserver votre classement, ajoutez simplement des mots-clés. Ils permettent aussi de retrouver les pages des sous-dossiers.
+Faites un clic droit sur l’icône de Foldsby dans la barre d’outils de Chrome.
+
+• Choisissez « Vérifier les noms des dossiers ». Foldsby examine les favoris de chaque dossier et de ses sous-dossiers pour proposer des noms plus précis. Vous pouvez renommer le dossier existant dans Chrome ou sélectionner uniquement « Ajouter des mots-clés » pour garder votre classement.
+• Vous avez réuni des articles, des outils et des dépôts de code dans un même dossier ? Choisissez « Regrouper les dossiers ». Dans « Dossiers mixtes », Foldsby s’appuie sur les titres, les adresses et le contenu du dossier pour suggérer des sous-dossiers.
+• Sélectionnez « Vérifier les modifications » pour comparer les emplacements actuels et proposés. Vous décidez des changements à appliquer. Seuls les favoris des groupes que vous approuvez sont déplacés. Sur l’écran de confirmation, « Annuler » les remet à leur place.
 
 Lancez une recherche dans Chrome
 

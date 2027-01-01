@@ -2,9 +2,11 @@ Geef ‘Nieuwe map’ de naam ‘System Design’ en vind die ene handleiding te
 
 Orden je bestaande bladwijzers
 
-• Kies ‘Mapnamen controleren’ om voorgestelde namen, verplaatsingen en zoekwoorden te bekijken. Vergelijk de huidige en voorgestelde locaties en pas alleen de gewenste wijzigingen toe.
-• Breng verwante mappen samen in één bovenliggende map met ‘Mappen groeperen’. Bekijk vergelijkbare mappen, lege mappen en dubbele bladwijzers voordat je opruimt.
-• Wil je de bestaande indeling behouden? Voeg dan zoekwoorden toe. Daarmee vind je ook pagina’s in submappen.
+Klik met de rechtermuisknop op het Foldsby-pictogram in de werkbalk van Chrome.
+
+• Kies ‘Mapnamen controleren’. Foldsby bekijkt de bladwijzers in elke map en de bijbehorende submappen en stelt duidelijkere namen voor. Geef een bestaande map in Chrome een andere naam of kies alleen ‘Zoekwoorden toevoegen’ om je huidige indeling te behouden.
+• Staan artikelen, hulpmiddelen en coderepository’s in dezelfde map? Kies ‘Mappen groeperen’. Onder ‘Gemengde mappen’ stelt Foldsby submappen voor op basis van de paginatitels, adressen en inhoud van de map.
+• Kies ‘Wijzigingen controleren’ om de huidige en voorgestelde locaties te vergelijken. Je bepaalt zelf welke wijzigingen je toepast. Alleen de bladwijzers in de goedgekeurde groepen worden verplaatst. Met ‘Ongedaan maken’ op het bevestigingsscherm zet je ze weer terug.
 
 Zoek rechtstreeks in Chrome
 

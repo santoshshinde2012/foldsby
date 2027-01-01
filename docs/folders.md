@@ -2,7 +2,7 @@
 
 [User guide](user-guide.md) · [Rename](#review-folder-suggestions) · [Group](#group-folders-in-chrome) · [Clean up](#review-folder-cleanup) · [Edit manually](#edit-folders-yourself)
 
-In the [source build](development.md#install-from-source), right-click the
+In the [1.4.0 source build](development.md#install-from-source), right-click the
 Foldsby toolbar icon to jump to **Review folder names** or **Group folders**.
 You can also open both tools from the library. Opening a review
 leaves your Chrome bookmarks untouched and never loads the saved pages.

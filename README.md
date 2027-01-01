@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://youtu.be/I6vfYjrCNis"><strong>Watch demo</strong></a> ·
+  <a href="docs/user-guide.md#watch-the-walkthrough"><strong>Walkthrough</strong></a> ·
   <a href="#organize-existing-bookmarks">Organize</a> ·
   <a href="#search-directly-in-chrome">Search</a> ·
   <a href="#install">Setup</a> ·
@@ -20,13 +20,18 @@
   <a href="docs/privacy.md">Privacy</a>
 </p>
 
-Foldsby reads Chrome’s bookmark tree on your device. It suggests clearer folder
-names, groups related pages and uses your own keywords to find them again.
-No import, account or model download is required.
+Foldsby suggests clearer names for existing folders and groups related
+bookmarks into subfolders. Review every change before it reaches Chrome,
+or keep your folders as they are and add keywords for search. All analysis
+runs on your device without an account, import or model download.
 
-> **On main** · The [latest source build](docs/development.md#install-from-source)
-> includes mixed-folder previews and toolbar shortcuts. The Chrome Web Store
-> button installs the published release. See [what changed](CHANGELOG.md#unreleased).
+> **Foldsby 1.4.0 preview** · [Build from source](docs/development.md#install-from-source)
+> to try mixed folders and right-click shortcuts. The install button opens the
+> current Chrome Web Store release. [What’s new](CHANGELOG.md#140-release-candidate)
+
+[1.4.0 demo (MP4, 1 min 16 sec)](https://github.com/santoshshinde2012/foldsby/raw/main/store/demo/foldsby-demo.mp4) ·
+[English captions](store/demo/foldsby-demo.srt) ·
+[1.3.0 walkthrough on YouTube](https://youtu.be/I6vfYjrCNis)
 
 ## Organize existing bookmarks
 
@@ -44,10 +49,11 @@ support the name **System Design**.
   </picture>
 </p>
 
-Select **Folder name** to rename an existing Chrome folder in place.
-Select only **Add keywords** to improve local search while keeping its name.
-**Review changes** shows the [before and after paths](docs/folders.md#review-folder-suggestions)
-for every affected folder. **Apply selected** saves the changes you reviewed.
+Choose **Folder name** for a rename or **Add keywords** for search.
+You can select either or both. **Review changes** shows the
+[before and after paths](docs/folders.md#review-folder-suggestions) for every
+affected folder. Only **Apply selected** saves your choices. Renames update
+existing Chrome folders in place. Keywords stay local.
 
 ### Split a folder that covers several topics
 
@@ -64,9 +70,10 @@ a project belongs with the code.
   </picture>
 </p>
 
-Choose **Group folders** from the same menu or the library. In **Mixed folders**,
-select the groups that make sense to you. Choose **Review changes** to check
-each title and destination.
+Right-click the Foldsby icon and choose **Group folders**, or open it from
+the library. In **Mixed folders**, all groups start unchecked. Select the
+groups you want, then choose **Review changes** to check each bookmark
+and its proposed destination.
 
 <details>
 <summary><strong>Preview the five proposed moves</strong></summary>
@@ -81,8 +88,8 @@ each title and destination.
 </details>
 
 **Move selected** creates the approved subfolders in Chrome. Unselected
-bookmarks stay put. Choose **Undo** to return moved bookmarks to their
-original positions.
+bookmarks stay put. On the confirmation screen, choose **Undo** to return
+moved bookmarks to their original positions.
 [See how grouping works](docs/folders.md#organize-mixed-folders) or
 [compare the evidence behind each group](docs/offline-engine.md#how-mixed-folders-are-grouped).
 
@@ -148,12 +155,14 @@ sends queries to Foldsby when you activate `fb`. Chrome handles other searches a
 
 Foldsby indexes titles, URLs and folder paths on your device without opening
 saved pages. It never uploads your bookmarks or keeps a search history.
+Version 1.4.0 adds no new permissions. Its toolbar shortcuts use the same
+Chrome permission as selected-text search.
 
 - **Site access is optional.** Enable it for in-page folder suggestions. Capturing a page’s own description requires a separate opt-in.
 - **Chrome controls sync.** Chrome may sync approved bookmark edits across devices. Opening a result visits the saved site.
 - **Keep backups private.** Foldsby encrypts notes, tags, topics and folder keywords in your profile. [Exported backups](docs/user-guide.md#back-up-private-data) are unencrypted.
 
-[Privacy policy](docs/privacy.md) · [Permissions](store/permissions.md)
+[1.4.0 privacy policy](docs/privacy.md) · [Permissions and data use](store/permissions.md)
 
 ## Development
 

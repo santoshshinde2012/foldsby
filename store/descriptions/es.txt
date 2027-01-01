@@ -2,9 +2,11 @@ Convierte «Nueva carpeta» en «System Design» y recupera esa guía aunque hay
 
 Organiza los marcadores que ya tienes
 
-• En «Revisar nombres de carpetas» verás sugerencias de nombres, ubicaciones y palabras clave. Compara las rutas actuales con las propuestas y aplica solo los cambios que quieras.
-• Usa «Agrupar carpetas» para reunir carpetas relacionadas dentro de una misma carpeta. Revisa las carpetas similares o vacías y los marcadores duplicados antes de hacer cambios.
-• Si prefieres conservar la estructura actual, añade palabras clave. También te servirán para encontrar páginas en las subcarpetas.
+Haz clic con el botón derecho en el icono de Foldsby en la barra de herramientas de Chrome.
+
+• Elige «Revisar nombres de carpetas». Foldsby analiza los marcadores de cada carpeta y sus subcarpetas para sugerir nombres más claros. Puedes cambiar el nombre de una carpeta en Chrome o seleccionar solo «Añadir palabras clave» para mantener la estructura actual.
+• ¿Tienes artículos, herramientas y repositorios de código en la misma carpeta? Elige «Agrupar carpetas». En «Carpetas mixtas», Foldsby te propone subcarpetas según los títulos, las direcciones y el contenido de la carpeta.
+• Selecciona «Revisar cambios» para comparar las rutas actuales con las propuestas. Tú decides qué cambios aplicar. Al agrupar, solo se mueven los marcadores de los grupos que apruebes. Puedes volver a colocarlos donde estaban con «Deshacer» en la pantalla de confirmación.
 
 Busca directamente en Chrome
 

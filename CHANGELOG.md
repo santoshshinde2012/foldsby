@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### 1.4.0 release candidate
+
+[Watch the walkthrough](docs/user-guide.md#watch-the-walkthrough) ·
+[View the screenshots](store/screenshots/) ·
+[Read the privacy policy](docs/privacy.md)
+
+The toolbar shortcuts reuse the existing Chrome menu permission. Required
+permissions and optional site access are unchanged from 1.3.0.
+
 - Right-click the Foldsby toolbar icon to review folder names or group
   folders. Both commands open a preview and keep the current search.
 - Open a populated section in Group folders when Chrome folders has no
@@ -20,9 +29,9 @@
 
 [Foldsby 1.3.0](https://chromewebstore.google.com/detail/foldsby-%C2%B7-smart-bookmarks/admlmeijmfpacbgdilicekeaeiaebool)
 launched on the Chrome Web Store on December 31, 2026. This release includes
-listings in 16 languages, [new screenshots](store/screenshots/), a
-[captioned walkthrough](docs/user-guide.md#watch-the-walkthrough) and an
-[updated privacy policy](docs/privacy.md).
+listings in 16 languages, [screenshots](https://github.com/santoshshinde2012/foldsby/tree/8ae35ebcfd4d666ed52bbb39acd57bc808b59a03/store/screenshots), a
+[captioned walkthrough](https://youtu.be/I6vfYjrCNis) and an
+[updated privacy policy](https://github.com/santoshshinde2012/foldsby/blob/8ae35ebcfd4d666ed52bbb39acd57bc808b59a03/docs/privacy.md).
 
 ### Added
 

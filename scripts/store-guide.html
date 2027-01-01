@@ -534,7 +534,8 @@
           <p id="caption" aria-live="polite"></p>
           <div id="thumbs" aria-label="Choose a screenshot"></div>
           <div class="demo-link">
-            <a href="#media">Watch the demo →</a><small>54 sec · 1080p · Captioned</small>
+            <a href="#media">Watch the demo →</a
+            ><small><span data-runtime></span>1080p · Captioned</small>
           </div>
         </div>
         <div class="panel">
@@ -609,7 +610,7 @@
           <div class="panel">
             <div class="row">
               <h2>Organize, then search</h2>
-              <span class="stamp">54 sec · 1080p</span>
+              <span class="stamp"><span data-runtime></span>1080p</span>
             </div>
             <video
               controls
@@ -628,12 +629,13 @@
           <div class="panel">
             <h2>Video for the listing</h2>
             <p>
-              The video is silent with English captions. It uses a disposable Chrome profile and six
-              sample bookmarks.
+              Watch two folder renames and five bookmark moves, then search from the address bar and
+              side panel. The silent demo uses English captions and sample bookmarks in disposable
+              profiles.
             </p>
             <p>
-              Chrome accepts a YouTube link. Once approved, upload the MP4 to your channel and paste
-              its watch URL in the video field. You can also leave that field blank.
+              After approval, upload the MP4 to YouTube as unlisted. Verify playback while signed
+              out, then use the watch link in the optional video field.
             </p>
             <details id="youtube"><summary>Copy YouTube title and description</summary></details>
           </div>
@@ -666,7 +668,8 @@
             Compare the
             <a href="docs/privacy.html" target="_blank" rel="noreferrer">prepared policy</a> with
             the <a id="public" target="_blank" rel="noreferrer">public page</a> while signed out.
-            Both should show the same 1.3.0 policy. The
+            After approval, publish the updated policy and check that the public page shows version
+            <strong id="policy-version"></strong>. The
             <a href="docs/privacy.md">Markdown source</a> is included.
           </p>
         </div>
@@ -674,8 +677,8 @@
           <h2>Permission justifications</h2>
           <p>
             Use the same optional site explanation for HTTP and HTTPS. Select
-            <strong>No</strong> for remote code. This version adds <code>contextMenus</code> for
-            selected text search. Site access stays optional.
+            <strong>No</strong> for remote code. The existing <code>contextMenus</code> permission
+            covers toolbar shortcuts and selected-text search. Site access stays optional.
           </p>
         </div>
         <div class="panel">
@@ -699,9 +702,12 @@
             </li>
           </ul>
           <p>
-            Review the <a href="store/permissions.md">complete data use notes</a>, including local
-            notes, tags, Chrome Sync and user-exported files. The publisher must check the Limited
-            Use commitments.
+            Check <strong>Personally identifiable information</strong> against the dashboard
+            definition. Foldsby can match a public username in a saved title to the profile URL
+            locally to identify a community bookmark. Review the
+            <a href="store/permissions.md">complete data use notes</a>, including local notes, tags,
+            Chrome Sync and user-exported files. The publisher must check the Limited Use
+            commitments.
           </p>
         </div>
       </section>
@@ -773,6 +779,18 @@
       el("version").textContent =
         "Foldsby " + data.version + " · Manifest V3 · Ready for publisher review";
       el("zip").href = data.installer;
+      el("policy-version").textContent = data.version;
+      const video = document.querySelector("video");
+      function showRuntime() {
+        if (!Number.isFinite(video.duration)) return;
+        const seconds = Math.round(video.duration);
+        const duration = Math.floor(seconds / 60) + " min " + (seconds % 60) + " sec";
+        document.querySelectorAll("[data-runtime]").forEach((node) => {
+          node.textContent = duration + " · ";
+        });
+      }
+      video.addEventListener("loadedmetadata", showRuntime);
+      showRuntime();
       el("name").textContent = data.listing.en.title;
       el("filename").textContent = data.installer;
       el("digest").textContent = data.digest;

@@ -112,15 +112,15 @@ in the guide consistent with both layouts.
 To reproduce the original 1.2.0 archives, use
 the [1.2.0 source](https://github.com/santoshshinde2012/foldsby/tree/0cd6cd02300cf0710d7d7e058f7ef3e86a49fac1).
 
-For the 1.3.0 candidate, run `pnpm check` and then
+For the 1.4.0 candidate, run `pnpm check` and then
 `python3 scripts/package-store.py` with Python 3.10 or later. The script
 validates the manifest, localized metadata, disclosure fields and artwork.
 The demo, poster and captions in `store/demo/` ship only in the review kit.
 
 | Archive                       | Purpose                                                                                                              |
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `foldsby-1.3.0.zip`           | Extract for local testing. Upload the original ZIP after publisher approval.                                         |
-| `foldsby-1.3.0-store-kit.zip` | Extract and open `start.html` offline to review listings, screenshots, video, privacy policy and permission answers. |
+| `foldsby-1.4.0.zip`           | Extract for local testing. Upload the original ZIP after publisher approval.                                         |
+| `foldsby-1.4.0-store-kit.zip` | Extract and open `start.html` offline to review listings, screenshots, video, privacy policy and permission answers. |
 
 From the extracted kit, run `shasum -a 256 -c SHA256SUMS.txt` to verify
 the files. Before submission, check that the [public privacy policy](https://github.com/santoshshinde2012/foldsby/blob/main/docs/privacy.md)

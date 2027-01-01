@@ -6,7 +6,7 @@ Open Foldsby from Chrome’s toolbar. Choose **Agree and open library** to let
 Foldsby read your bookmarks. If you chose **Not now**, the toolbar icon
 brings you back to setup. No import is necessary.
 
-**Toolbar shortcuts in the [source build](development.md#install-from-source).**
+**Toolbar shortcuts in the [1.4.0 source build](development.md#install-from-source).**
 After setup, pin Foldsby from Chrome’s Extensions menu. Right-click its icon
 to choose **Review folder names** or **Group folders** from any tab. The
 shortcut opens the library and keeps an existing review or editor intact.
@@ -57,7 +57,7 @@ sparkles button to edit **Bookmark context**. In a narrow panel, open
 **More actions** for notes, related bookmarks and moving a page.
 
 Open **Filters** to show tags and date options. Choose the keyboard icon beside
-search for **Search tips**. The source build also shows this button in the
+search for **Search tips**. Version 1.4.0 also shows this button in the
 side panel, so you can check the address bar shortcut without clearing a search.
 
 ## Search directly in Chrome
@@ -390,27 +390,31 @@ why Foldsby requests each Chrome permission.
   </picture>
 </p>
 
-[Watch on YouTube (54s)](https://youtu.be/I6vfYjrCNis) · [Download MP4](https://github.com/santoshshinde2012/foldsby/raw/main/store/demo/foldsby-demo.mp4) · [English captions](../store/demo/foldsby-demo.srt)
+[Download the 1.4.0 demo (MP4, 1 min 16 sec)](https://github.com/santoshshinde2012/foldsby/raw/main/store/demo/foldsby-demo.mp4) · [English captions](../store/demo/foldsby-demo.srt)
 
-The recording uses six sample bookmarks in a disposable Chrome profile.
+The silent demo uses sample bookmarks in disposable browser profiles.
 You can try the address-bar searches without accepting any folder changes.
 
-| Time                                       | What to look for                                                                                                                                |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| [00:03](https://youtu.be/I6vfYjrCNis?t=3)  | [Review folder names](folders.md#review-folder-suggestions) suggests **System Design** for **New folder** and **Design Patterns** for **Misc**. |
-| [00:16](https://youtu.be/I6vfYjrCNis?t=16) | Compare the paths and choose which names and keywords to apply.                                                                                 |
-| [00:24](https://youtu.be/I6vfYjrCNis?t=24) | Check the two renamed folders in Chrome’s Bookmark Manager.                                                                                     |
-| [00:28](https://youtu.be/I6vfYjrCNis?t=28) | Type `fb` and press **Tab** in Chrome’s address bar.                                                                                            |
-| [00:34](https://youtu.be/I6vfYjrCNis?t=34) | Search for `system design`. The folder helps surface a guide to load balancing.                                                                 |
-| [00:40](https://youtu.be/I6vfYjrCNis?t=40) | Search for `design patterns` to find Decorator and Observer.                                                                                    |
-| [00:44](https://youtu.be/I6vfYjrCNis?t=44) | Choose **Review results in the side panel** to compare all three matches beside the page.                                                       |
+| Time  | What to look for                                                                                                                                |
+| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| 00:03 | [Review folder names](folders.md#review-folder-suggestions) suggests **System Design** for **New folder** and **Design Patterns** for **Misc**. |
+| 00:14 | Compare both paths and review names and keywords separately before applying the changes.                                                        |
+| 00:21 | In [Mixed folders](folders.md#organize-mixed-folders), choose two groups for five bookmarks inside **Developer**.                               |
+| 00:32 | Check each destination, approve the moves and see the two new subfolders in Chrome’s Bookmark Manager.                                          |
+| 00:44 | Type `fb` and press **Tab** in the address bar. Search for `system design` to find a guide to load balancing.                                   |
+| 00:51 | Search for `design patterns` and choose **Review results in the side panel**.                                                                   |
+| 01:03 | Select words on the page and right-click to search your bookmarks.                                                                              |
+
+Using the earlier release? [Watch the 1.3.0 walkthrough on YouTube (54 sec)](https://youtu.be/I6vfYjrCNis).
 
 <details>
 <summary>See the folder preview and the side panel</summary>
 
 ![Review new folder names, keywords and both proposed paths](../store/screenshots/02-folder-names.png)
 
-![The side panel shows a result for selected text beside a sample article](../store/screenshots/05-side-panel.png)
+![Five bookmarks in Developer are ready to move into two proposed subfolders](../store/screenshots/03-group-folders.png)
+
+![The side panel shows three matches for selected text beside a sample article](../store/screenshots/05-side-panel.png)
 
 </details>
 

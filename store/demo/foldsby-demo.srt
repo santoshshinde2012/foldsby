@@ -1,57 +1,97 @@
 1
-00:00:00,000 --> 00:00:03,160
-Foldsby. Organize bookmarks. Search in Chrome.
-A walkthrough with six sample bookmarks.
+00:00:00,000 --> 00:00:03,000
+Foldsby for Chrome. Organize
+bookmarks. Search in Chrome.
 
 2
-00:00:03,200 --> 00:00:07,560
-Open Review folder names to see what your bookmarks have in common.
+00:00:03,000 --> 00:00:07,000
+Start in the library with Review
+folder names.
 
 3
-00:00:07,600 --> 00:00:11,960
-Two of three pages suggest a clearer name for “New folder” — System Design.
+00:00:07,000 --> 00:00:10,600
+Foldsby analyzes your saved
+bookmarks on your device.
 
 4
-00:00:12,000 --> 00:00:15,760
-For Misc, the suggestion is Design Patterns. You can keep just the keywords.
+00:00:10,600 --> 00:00:14,000
+Choose folder names and search
+keywords separately.
 
 5
-00:00:15,800 --> 00:00:20,360
-Check the before and after paths, then apply only the changes you want.
+00:00:14,000 --> 00:00:19,000
+Compare both paths before you apply
+the changes.
 
 6
-00:00:20,400 --> 00:00:24,360
-Compare both changes. You can still choose Undo.
+00:00:19,000 --> 00:00:21,500
+Keep the changes or choose Undo.
 
 7
-00:00:24,400 --> 00:00:27,760
-Both names now appear in Chrome’s Bookmark Manager.
+00:00:21,500 --> 00:00:25,000
+For a folder with several topics,
+open Group folders.
 
 8
-00:00:27,800 --> 00:00:30,360
-To find a bookmark, focus Chrome’s address bar.
+00:00:25,000 --> 00:00:28,400
+Here, Developer holds five
+different bookmarks.
 
 9
-00:00:30,400 --> 00:00:34,360
-Type fb and press Tab. Wait for Foldsby to appear.
+00:00:28,400 --> 00:00:32,000
+Choose the groups you want to keep.
 
 10
-00:00:34,400 --> 00:00:39,560
-Search for system design. The folder helps you find the load balancing guide.
+00:00:32,000 --> 00:00:35,600
+Check each bookmark and its new location.
 
 11
-00:00:39,600 --> 00:00:43,560
-Try design patterns to find Decorator and Observer.
+00:00:35,600 --> 00:00:39,000
+Approve two new subfolders and five moves.
 
 12
-00:00:43,600 --> 00:00:46,760
-Choose Review results in the side panel and press Enter.
+00:00:39,000 --> 00:00:41,200
+You can still undo this batch.
 
 13
-00:00:46,800 --> 00:00:50,760
-Compare all three matches without leaving the page.
+00:00:41,200 --> 00:00:44,000
+Both groups now appear in Chrome’s
+Bookmark Manager.
 
 14
-00:00:50,800 --> 00:00:53,960
-Your bookmarks. Your search terms.
-Works offline in Chrome. No account needed.
+00:00:44,000 --> 00:00:47,900
+In Chrome’s address bar, type fb
+and press Tab.
+
+15
+00:00:47,900 --> 00:00:51,400
+Search for System Design, even if
+the title is different.
+
+16
+00:00:51,400 --> 00:00:55,300
+Try a second topic, Design Patterns.
+
+17
+00:00:55,300 --> 00:00:58,500
+Choose Review results in the side panel.
+
+18
+00:00:58,500 --> 00:01:03,300
+Compare saved pages without leaving
+the article.
+
+19
+00:01:03,300 --> 00:01:07,700
+Or select text and right-click to
+search your bookmarks.
+
+20
+00:01:07,700 --> 00:01:12,000
+Foldsby finds matches locally,
+without opening saved links.
+
+21
+00:01:12,000 --> 00:01:16,000
+Foldsby for Chrome. Organize and
+search bookmarks offline.

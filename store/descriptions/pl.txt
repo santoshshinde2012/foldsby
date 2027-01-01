@@ -2,9 +2,11 @@ Zmień nazwę „Nowy folder” na „System Design” i znajdź zapisany poradn
 
 Uporządkuj zapisane zakładki
 
-• Wybierz „Sprawdź nazwy folderów”, aby zobaczyć proponowane nazwy, lokalizacje i słowa kluczowe. Porównaj obecne i proponowane ścieżki, a następnie zatwierdź tylko wybrane zmiany.
-• Użyj opcji „Grupuj foldery”, aby umieścić powiązane foldery w jednym folderze nadrzędnym. Przed porządkowaniem przejrzyj podobne i puste foldery oraz powtarzające się zakładki.
-• Możesz też zachować obecny układ i dodać słowa kluczowe. Pozwolą Ci znaleźć również strony zapisane w podfolderach.
+Kliknij prawym przyciskiem myszy ikonę Foldsby na pasku narzędzi Chrome.
+
+• Wybierz „Sprawdź nazwy folderów”. Foldsby analizuje zakładki w folderze i jego podfolderach, aby zaproponować trafniejsze nazwy. Możesz zmienić nazwę istniejącego folderu w Chrome lub zaznaczyć tylko „Dodaj słowa kluczowe”, aby zachować obecny układ.
+• Artykuły, narzędzia i repozytoria kodu w jednym folderze? Wybierz „Grupuj foldery”. W sekcji „Foldery mieszane” Foldsby proponuje podfoldery na podstawie tytułów stron, ich adresów i zawartości folderu.
+• Wybierz „Sprawdź zmiany”, aby porównać obecne i proponowane ścieżki. Ty decydujesz, które zmiany zastosować. Foldsby przeniesie tylko zakładki z zatwierdzonych grup. Opcja „Cofnij” na ekranie potwierdzenia przywraca ich poprzednie położenie.
 
 Szukaj bezpośrednio w Chrome
 

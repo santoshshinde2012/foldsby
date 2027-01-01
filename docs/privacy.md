@@ -1,6 +1,6 @@
 # Foldsby privacy policy
 
-**Updated December 30, 2026** · Foldsby for Chrome 1.3.0
+**Updated January 1, 2027** · Foldsby for Chrome 1.4.0
 
 Foldsby helps you organize and find the bookmarks in your Chrome profile.
 It analyzes your library and answers searches on your device. Foldsby never
@@ -14,6 +14,8 @@ You can review folder suggestions without changing Chrome. If you approve
 edits, Chrome may sync them to other devices. If you open a saved site,
 Chrome visits it. Your private Foldsby data stays in this profile unless
 you choose to export a backup.
+
+Using the earlier version? Read the [Foldsby 1.3.0 privacy policy](https://github.com/santoshshinde2012/foldsby/blob/8ae35ebcfd4d666ed52bbb39acd57bc808b59a03/docs/privacy.md).
 
 ## Your choice at setup
 
@@ -33,14 +35,42 @@ find related pages and identify duplicates. Foldsby changes bookmarks or
 folders only when you choose to make an edit, apply changes or undo them.
 You can close a preview without applying anything.
 
-- **Folder suggestions.** When you open **Review folder names** or Settings, Foldsby checks
-  the bookmark library on this device for recurring topics, title words and
-  hostnames. It uses URLs to avoid counting common tracking copies twice.
-  If you define topics, matching tags, titles and sites can support a proposed
-  folder name or parent. These proposals start unchecked. Foldsby excludes
-  private notes, page descriptions and URL paths from personal naming evidence.
-  It never opens saved links for analysis or saves an analysis history.
-  You choose which names, moves and keywords to apply.
+- **Toolbar shortcuts.** After setup, the `contextMenus` permission adds
+  **Review folder names** and **Group folders** to the right-click menu on
+  Foldsby’s toolbar icon. Each opens a review in the library. Only a fixed
+  command name goes into the library address. These shortcuts do not use
+  the current page’s text or address, require site access or approve edits.
+- **Folder suggestions.** Foldsby looks for recurring subjects in a folder
+  and its subfolders. It compares saved titles and sites, uses URLs to
+  avoid counting tracking copies twice and checks how many different
+  branches support a broader name. If you define personal topics, matching
+  tags, titles and sites can support a proposed name or parent. Foldsby
+  excludes private notes, page descriptions and URL paths from personal
+  naming evidence. Personal and mixed-topic name suggestions start
+  unchecked. Foldsby never opens saved links for analysis or saves an
+  analysis history.
+- **Approving changes.** Selecting a suggestion only updates the preview.
+  Choose **Review changes** to compare the current and proposed paths.
+  **Apply selected** saves the edits you approved. A folder rename updates
+  the existing folder in Chrome. If you apply only **Add keywords**, the
+  search keywords stay on this device and the folder keeps its name and
+  location. You decide separately whether to group the bookmarks inside it.
+- **Mixed folders.** In **Group folders**, Foldsby checks the titles and
+  sites of bookmarks saved directly in the same folder. When subjects
+  repeat, it can suggest subfolders. For remaining links in a developer
+  folder, it also checks the folder name and recognized address patterns.
+  For example, it can compare a public X or Twitter username in a saved
+  title with the profile address, or recognize an image export from its
+  title and URL path. It can also recognize Chrome’s inspector and its devices tab
+  from a saved address and title. These checks run in memory and use fixed
+  group names. They do not copy usernames or URL details into group names.
+  Private notes, tags and saved page descriptions do not supply the groups.
+- **Moving selected groups.** No mixed group starts selected. The preview
+  lists the affected bookmarks and their proposed destinations. Only
+  **Move selected** creates the chosen subfolders and moves their listed
+  bookmarks. Foldsby rechecks the live tree and group membership before
+  applying changes. If the evidence has changed, the review may need to be
+  repeated. If a move fails, Foldsby attempts to reverse completed steps.
 - **Folder cleanup.** When you choose **Group folders** or **Review cleanup**, Foldsby checks
   a local snapshot of your library for similar folders, empty folders and
   folders with one bookmark. To suggest a destination, it compares title words, hostnames,
@@ -86,10 +116,6 @@ and its subfolders. Foldsby keeps no search history.
   option, typing a query such as `? system design` in Foldsby mode or
   pressing Enter on a search with no matches. Chrome handles ordinary
   address-bar input and its own history according to your browser settings.
-- **Toolbar shortcuts in the development build.** The same `contextMenus`
-  permission adds folder review commands to Foldsby’s icon. These commands
-  open a library preview using a fixed destination. They use no text or
-  address from the current page and make no automatic bookmark edits.
 - **Selected text.** After setup, highlight words on a page and choose
   **Search bookmarks with Foldsby** from Chrome’s right-click menu.
   The `contextMenus` permission lets Chrome pass the selection to Foldsby
@@ -243,14 +269,22 @@ session, unless you finish or replace it. Foldsby removes expired recovery
 records when it next checks them. Chrome clears session storage on browser
 restart and when the extension is disabled, reloaded, updated or removed.
 
-**Folder edits**, including keywords approved through **Suggested topics**
-or **Smart collections**, can be undone while their confirmation is open
-in Settings.
+**Folder name, location and keyword edits** can be undone while their
+confirmation is open. This includes keywords approved through **Suggested
+topics** or **Smart collections**.
 
-**Chrome folder cleanup** keeps one session record with folder names, IDs,
-positions and identity checks for moved items. Reopen **Review cleanup**
-in the same session to undo the batch, including newly created parent
-folders. **Keep changes** clears its recovery record.
+**Folder cleanup and mixed groups** share one recovery record in Chrome’s
+session storage. It contains a batch identifier, folder names, IDs, original
+positions, destination IDs and checks used to detect later edits. For moved
+bookmarks, these checks use a digest of the bookmark ID, title, URL, date
+added and sync status. Only the digest is saved for this check. The recovery record
+contains no separate copy of a page title, URL or note.
+
+Reopen **Group folders** or **Review cleanup** during the same session to
+undo the batch. Foldsby checks for intervening edits before returning items
+to their prior locations and removing newly created folders. Later changes
+or an interrupted operation can prevent full recovery. A completed **Undo**
+or **Keep changes** clears the record.
 
 **Deletion recovery** keeps the latest single deletion and the latest batch
 in session storage. They can include original titles, URLs, folder positions,

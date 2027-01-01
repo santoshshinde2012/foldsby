@@ -1,9 +1,10 @@
 # Foldsby privacy and permission answers
 
-These draft answers match Foldsby **1.3.0** for Chrome (Manifest V3).
-Each quoted paragraph fits one dashboard field. The manifest requests five
-APIs, including `contextMenus` for selection search, and optional HTTP and
-HTTPS site access. It registers `fb` as an address-bar keyword. This keyword
+These draft answers match Foldsby **1.4.0** for Chrome (Manifest V3).
+Each quoted paragraph fits one dashboard field. Version 1.4.0 keeps the
+same five required APIs and optional HTTP and HTTPS site access as the previous release.
+The existing `contextMenus` permission now covers two toolbar review
+commands as well as selected-text search. The `fb` address bar keyword
 requires no separate host or search-provider permission.
 
 ## Single purpose
@@ -12,11 +13,11 @@ requires no separate host or search-provider permission.
 
 ## bookmarks
 
-> After setup consent, Foldsby reads bookmark titles, URLs, folder paths, dates and IDs to search existing bookmarks and suggest folder names, groups and destinations. It listens for new bookmarks and changes to keep results current and learn from filing corrections. The bookmarks API lets Foldsby preview changes against the real folder tree, apply edits the user approves, remove selected duplicates and undo supported changes. Reviewing a proposal leaves the tree untouched.
+> After consent, Foldsby reads bookmark titles, URLs, folder paths, dates, IDs and editing restrictions to search bookmarks and suggest names, groups and destinations. It listens for saves and changes to refresh the library and learn from filing corrections. Reviews compare existing and proposed paths without changing Chrome. Foldsby rechecks the tree before it applies approved edits, including renaming existing folders, creating subfolders and moving selected bookmarks. The API also supports user-requested edits, duplicate removal and Undo.
 
 ## storage
 
-> Foldsby uses chrome.storage.local for consent, preferences, encrypted personal topics, folder keywords and filing rules. It uses chrome.storage.session to reopen the library tab, track recent saves and recover approved moves or deletions. Recovery records can include URLs, titles and annotations. Notes, tags and optional page descriptions are encrypted in the extension’s IndexedDB. Foldsby uses no sync storage or external storage service. Users can export an unencrypted JSON backup.
+> Foldsby uses chrome.storage.local for consent, settings, encrypted topics, folder keywords and filing preferences. Notes, tags and optional page descriptions are encrypted in the extension’s IndexedDB. Chrome session storage holds the library tab ID, recent save suggestions and recovery records for approved changes. Cleanup recovery uses folder names, IDs, positions and checks for subsequent edits. Other recovery records can include URLs, titles and annotations. Foldsby does not use Chrome sync storage or external storage services. Users may export an unencrypted JSON backup.
 
 ## scripting
 
@@ -28,12 +29,7 @@ requires no separate host or search-provider permission.
 
 ## contextMenus
 
-The development build also uses this permission for **Review folder names**
-and **Group folders** on the Foldsby toolbar icon. Each opens the appropriate
-preview using a fixed destination, without reading the active page. Include
-these uses when updating the declaration for that build.
-
-> After setup, Foldsby adds “Search bookmarks with Foldsby” to Chrome’s selection menu. Only choosing the command passes the selection to Foldsby. It uses up to 200 characters to search local bookmarks in that window’s side panel. The pending query is held in memory until delivery or a 15-second timeout. Foldsby does not save a search history, add the selection to a URL or send it to a server. No clipboard, site access or injected script is needed for this command.
+> After consent, right-clicking the Foldsby toolbar icon offers “Review folder names” and “Group folders”. Both open a local preview using a fixed destination without using text or addresses from the current page. Separately, “Search bookmarks with Foldsby” lets users search from selected text. Foldsby uses up to 200 characters to search bookmarks in the same window’s side panel. The pending query stays in memory until delivery or a 15-second timeout. Foldsby does not save search history, add selections to URLs or send them to a server. These commands need no site access, page script or clipboard access.
 
 ## Optional host permissions
 
@@ -61,6 +57,13 @@ dashboard definitions against this build before certifying.
 | Website content | Saved titles and text users explicitly choose to search from the right-click menu. Capturing page descriptions and keywords requires site access and separate consent.                  |
 | User activity   | Deliberate filing decisions and corrections, card actions and search input used to provide bookmark features. No general website click, scroll or keystroke logging. No search history. |
 
+Review **Personally identifiable information** against the dashboard’s
+definition as well. In a supported developer folder, Foldsby can compare a
+public X or Twitter username in a bookmark title with the profile URL to
+recognize a community link. This comparison takes place on the device.
+It creates no account or separate username record. The username is never
+copied into a suggested group name.
+
 Notes, tags, personal topics, folder keywords and selected text can contain
 private information. Foldsby does not separately request identity, payment,
 health, authentication, location or communication details. Review those
@@ -81,8 +84,8 @@ these commitments before checking any certification boxes.
 
 Before submission, open the
 [public privacy policy](https://github.com/santoshshinde2012/foldsby/blob/main/docs/privacy.md)
-while signed out. Verify that it matches the [1.3.0 policy](../docs/privacy.md)
-and the build you plan to submit.
+while signed out. Check that the page shows January 1, 2027, matches the
+[1.4.0 policy](../docs/privacy.md) and describes the build you plan to submit.
 
 See Google’s [privacy form guide](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy),
 [permission policy](https://developer.chrome.com/docs/webstore/program-policies/permissions),

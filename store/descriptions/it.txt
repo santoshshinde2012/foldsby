@@ -2,9 +2,11 @@ Rinomina “Nuova cartella” in “System Design” e ritrova la guida che hai 
 
 Metti in ordine i tuoi preferiti
 
-• Scegli “Controlla i nomi delle cartelle” per vedere i nomi, gli spostamenti e le parole chiave suggeriti. Confronta i percorsi attuali con quelli proposti e applica solo le modifiche che desideri.
-• Usa “Raggruppa cartelle” per riunire cartelle affini in una cartella comune. Prima di fare pulizia, controlla le cartelle simili o vuote e i preferiti duplicati.
-• Per mantenere la struttura attuale, aggiungi parole chiave. Ti aiuteranno a trovare anche le pagine nelle sottocartelle.
+Fai clic con il pulsante destro del mouse sull’icona di Foldsby nella barra degli strumenti di Chrome.
+
+• Scegli “Controlla i nomi delle cartelle”. Foldsby esamina i preferiti di ogni cartella e delle relative sottocartelle per suggerire nomi più chiari. Puoi rinominare la cartella esistente in Chrome oppure selezionare solo “Aggiungi parole chiave” per mantenere la struttura attuale.
+• Hai salvato articoli, strumenti e repository di codice nella stessa cartella? Scegli “Raggruppa cartelle”. In “Cartelle miste”, Foldsby suggerisce sottocartelle in base ai titoli, agli indirizzi e al contenuto della cartella.
+• Scegli “Verifica le modifiche” per confrontare i percorsi attuali con quelli proposti. Decidi tu quali modifiche applicare. Vengono spostati solo i preferiti dei gruppi che approvi. Per riportarli al loro posto, scegli “Annulla” nella schermata di conferma.
 
 Cerca direttamente in Chrome
 

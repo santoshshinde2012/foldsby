@@ -2,9 +2,11 @@ Mude o nome de «Nova pasta» para «System Design» e volte a encontrar aquele 
 
 Organize os seus marcadores
 
-• Em «Rever nomes das pastas», consulte as sugestões de nomes, localizações e palavras-chave. Compare os caminhos atuais com os propostos e aplique apenas as alterações que pretender.
-• Utilize «Agrupar pastas» para reunir pastas relacionadas numa pasta comum. Verifique as pastas semelhantes ou vazias e os marcadores duplicados antes de fazer a limpeza.
-• Se preferir manter a estrutura atual, adicione palavras-chave. Estas também ajudam a encontrar páginas nas subpastas.
+Clique com o botão direito do rato no ícone do Foldsby na barra de ferramentas do Chrome.
+
+• Escolha «Rever nomes das pastas». O Foldsby analisa os marcadores de cada pasta e das respetivas subpastas para sugerir nomes mais claros. Pode mudar o nome da pasta existente no Chrome ou selecionar apenas «Adicionar palavras-chave» para manter a organização atual.
+• Guardou artigos, ferramentas e repositórios de código na mesma pasta? Escolha «Agrupar pastas». Em «Pastas mistas», o Foldsby sugere subpastas com base nos títulos, nos endereços das páginas e no conteúdo da pasta.
+• Selecione «Rever alterações» para comparar os caminhos atuais com os propostos. Decida quais as alterações a aplicar. Só são movidos os marcadores dos grupos que aprovar. Para os repor no local de origem, escolha «Anular» no ecrã de confirmação.
 
 Pesquise diretamente no Chrome
 

@@ -2,9 +2,11 @@ Troque “Nova pasta” por “System Design” e encontre aquele guia mesmo que
 
 Organize os favoritos que você já tem
 
-• Em “Revisar nomes das pastas”, confira as sugestões de nomes, locais e palavras-chave. Compare os caminhos atuais com os propostos e aplique só as mudanças que quiser.
-• Use “Agrupar pastas” para reunir pastas relacionadas em uma pasta maior. Confira as pastas semelhantes ou vazias e os favoritos duplicados antes de fazer a limpeza.
-• Para manter a estrutura atual, adicione palavras-chave. Elas também ajudam a encontrar páginas nas subpastas.
+Clique com o botão direito no ícone do Foldsby na barra de ferramentas do Chrome.
+
+• Escolha “Revisar nomes das pastas”. O Foldsby analisa os favoritos de cada pasta e de suas subpastas para sugerir nomes mais claros. Você pode renomear a pasta existente no Chrome ou marcar apenas “Adicionar palavras-chave” para manter a organização atual.
+• Salvou artigos, ferramentas e repositórios de código na mesma pasta? Escolha “Agrupar pastas”. Em “Pastas mistas”, o Foldsby sugere subpastas com base nos títulos, nos endereços das páginas e no conteúdo da pasta.
+• Selecione “Revisar alterações” para comparar os caminhos atuais com os propostos. Você decide quais alterações aplicar. Só os favoritos dos grupos aprovados serão movidos. Para colocá-los de volta no lugar, escolha “Desfazer” na tela de confirmação.
 
 Pesquise direto no Chrome
 

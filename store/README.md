@@ -1,11 +1,11 @@
-# Foldsby 1.3.0 · Chrome Web Store review
+# Foldsby 1.4.0 · Chrome Web Store review
 
 Open **start.html** in the extracted review kit. The five steps let you check
 the package, switch between 16 listings, play the demo, compare screenshots
 and review privacy answers. No step uploads files or signs declarations.
 
-**Upload only `foldsby-1.3.0.zip` after approval.** It contains the extension
-with its manifest at the root. The separate `foldsby-1.3.0-store-kit.zip`
+**Upload only `foldsby-1.4.0.zip` after approval.** It contains the extension
+with its manifest at the root. The separate `foldsby-1.4.0-store-kit.zip`
 contains that same ZIP plus the review materials.
 
 ## Listing fields
@@ -14,11 +14,11 @@ contains that same ZIP plus the review materials.
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | Name                 | Foldsby · Smart Bookmarks                                                                                                        |
 | Summary              | Organize bookmarks with folder suggestions. Search by topic from Chrome’s address bar. Foldsby works offline without an account. |
-| Version              | 1.3.0 · Manifest V3 · Chrome 116+                                                                                                |
+| Version              | 1.4.0 · Manifest V3 · Chrome 116+                                                                                                |
 | Category             | Workflow & Planning                                                                                                              |
 | Language             | English default · [16 localized descriptions](descriptions/)                                                                     |
 | Detailed description | [English listing](descriptions/en.txt)                                                                                           |
-| Release notes        | [Changes since 1.2.0](whats-new.txt)                                                                                             |
+| Release notes        | [Changes since 1.3.0](whats-new.txt)                                                                                             |
 | Homepage             | <https://github.com/santoshshinde2012/foldsby>                                                                                   |
 | Support              | <https://github.com/santoshshinde2012/foldsby/issues>                                                                            |
 | Privacy policy       | <https://github.com/santoshshinde2012/foldsby/blob/main/docs/privacy.md>                                                         |
@@ -37,9 +37,9 @@ content rating.
 | ------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
 | [01 · Library](screenshots/01-library.png)             | Review folder names, group folders and explore topics in one library.                        |
 | [02 · Folder names](screenshots/02-folder-names.png)   | Compare the proposed names System Design and Design Patterns with the original folder paths. |
-| [03 · Group folders](screenshots/03-group-folders.png) | Review two folder moves under Visual arts before changing Chrome.                            |
-| [04 · Address bar](screenshots/04-address-bar.png)     | Search for system design in Chrome with fb and Tab.                                          |
-| [05 · Side panel](screenshots/05-side-panel.png)       | Search selected text beside the article without leaving the page.                            |
+| [03 · Group folders](screenshots/03-group-folders.png) | Preview two new subfolders and five bookmark moves inside Developer.                         |
+| [04 · Address bar](screenshots/04-address-bar.png)     | Find System Design bookmarks in Chrome’s address bar with fb and Tab.                        |
+| [05 · Side panel](screenshots/05-side-panel.png)       | Compare three Design Patterns matches beside the article.                                    |
 
 These are full-bleed 1280 × 800 RGB PNGs from disposable profiles with
 networking disabled. The bookmarks and article are examples. To emphasize
@@ -55,26 +55,34 @@ text-free [small tile](promos/small.png) (440 × 280) and
 [Watch the demo](demo/foldsby-demo.mp4) · [Captions](demo/foldsby-demo.srt) ·
 [Thumbnail](demo/foldsby-poster.png) · [YouTube title and description](demo/youtube.txt)
 
-The 54-second light-theme recording shows folder previews, approved sample
-changes in Chrome’s Bookmark Manager, two address-bar queries and side-panel
-review. It uses six sample bookmarks, English on-screen captions and no
-audio. The video field is optional and takes a YouTube URL. After approval,
-publish the MP4 to the intended channel and paste the watch URL into the
-dashboard, or omit the field. Check the thumbnail and captions on playback.
+The 76-second light-theme demo follows two folder renames and five bookmark
+moves through approval. It then shows Chrome’s Bookmark Manager, two address
+bar searches and selected-text search in the side panel. All edits use
+sample data in disposable profiles. The video has English on-screen captions
+and no audio.
+
+The optional video field accepts a YouTube URL. After approval, upload the
+MP4 as **unlisted**, add the thumbnail and English captions, and verify the
+watch link while signed out. Replace the older video link in the store draft
+only after checking playback.
 
 ## Final review before submission
 
-1. Confirm this version exceeds the last dashboard upload. Use the existing
-   Foldsby item if one exists. Check the developer account and verification.
-2. Check that the [public policy](https://github.com/santoshshinde2012/foldsby/blob/main/docs/privacy.md)
-   opens while signed out and matches the [1.3.0 policy in the kit](../docs/privacy.md).
-3. Review [permission answers and data use](permissions.md). The new
-   `contextMenus` permission enables search from selected text. HTTP and HTTPS
-   site access remain optional. Confirm the dashboard declarations yourself.
-4. Review the [short testing instructions](reviewer-notes.txt) and
-   [extended test plan](test-plan.txt). Neither login nor payment is required.
-5. After approval, upload the extension ZIP and check the store preview.
-   Choose deferred publishing if you want to approve publication separately.
+1. Check the publisher account and the [existing Foldsby listing](https://chromewebstore.google.com/detail/foldsby-%C2%B7-smart-bookmarks/admlmeijmfpacbgdilicekeaeiaebool).
+   Confirm the new version exceeds the last dashboard upload.
+2. After approval, publish the [prepared policy](../docs/privacy.md) and
+   check that the [public page](https://github.com/santoshshinde2012/foldsby/blob/main/docs/privacy.md)
+   shows 1.4.0 while signed out.
+3. Review [permission answers and data use](permissions.md), including the
+   local comparison of public profile usernames. The toolbar shortcuts use
+   the existing contextMenus permission. HTTP and HTTPS access stays optional.
+   Verify all data categories and certifications in the publisher account.
+4. Try the [reviewer instructions](reviewer-notes.txt) and
+   [extended test plan](test-plan.txt) in a clean profile. No login or payment
+   is required.
+5. After approval, upload the extension ZIP, update the listing and inspect
+   the preview. Use deferred publishing to review the release again after
+   Google accepts it.
 
 ## Rebuild
 
