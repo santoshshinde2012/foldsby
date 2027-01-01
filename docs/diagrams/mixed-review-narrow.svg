@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="498" viewBox="0 0 360 498" role="img" aria-labelledby="title">
+<title id="title">Mixed folder review, validation and approved bookmark moves</title>
+<style>
+  svg { color: #5061df; background: #fff }
+  @media (prefers-color-scheme: dark) { svg { color: #9caaff; background: #0d1117 } }
+  text { font: 16px ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; fill: currentColor }
+</style>
+<defs>
+  <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path fill="currentColor" d="M0 0h1.5v1.5H0ZM2 2h1.5v1.5H2Z"/>
+  </pattern>
+</defs>
+<g stroke-width="1.5">
+<text x="180" y="17" dy=".33em" text-anchor="middle">Right-click Foldsby → Group folders</text>
+<path d="M180 34V69" fill="none" stroke="currentColor"/>
+<path d="M180 75l-5.5 -11h11Z" fill="currentColor" stroke="none"/>
+<text x="192" y="53" dy=".33em" text-anchor="start">Mixed folders</text>
+<path d="M8 76h344v78h-344Z" fill="none" stroke="currentColor"/>
+<text x="180" y="99" dy=".33em" text-anchor="middle">PREVIEW  /  READ ONLY</text>
+<text x="180" y="128" dy=".33em" text-anchor="middle">Check each group and its pages</text>
+<path d="M180 154V195" fill="none" stroke="currentColor"/>
+<path d="M180 201l-5.5 -11h11Z" fill="currentColor" stroke="none"/>
+<text x="192" y="176" dy=".33em" text-anchor="start">Move selected</text>
+<path d="M8 202h344v76h-344Z" fill="none" stroke="currentColor"/>
+<text x="180" y="225" dy=".33em" text-anchor="middle">Rebuild from Chrome</text>
+<text x="180" y="253" dy=".33em" text-anchor="middle">Check names, parents and page IDs</text>
+<path d="M180 278v25M90 303H270" fill="none" stroke="currentColor"/>
+<path d="M90 303V325" fill="none" stroke="currentColor"/>
+<path d="M90 331l-5.5 -11h11Z" fill="currentColor" stroke="none"/>
+<path d="M270 303V325" fill="none" stroke="currentColor"/>
+<path d="M270 331l-5.5 -11h11Z" fill="currentColor" stroke="none"/>
+<text x="90" y="352" dy=".33em" text-anchor="middle">PLAN CHANGED</text>
+<text x="270" y="352" dy=".33em" text-anchor="middle">PLAN MATCHES</text>
+<text x="90" y="386" dy=".33em" text-anchor="middle">Stop and review</text>
+<text x="90" y="413" dy=".33em" text-anchor="middle">No changes</text>
+<text x="270" y="386" dy=".33em" text-anchor="middle">Create folders</text>
+<text x="270" y="413" dy=".33em" text-anchor="middle">Move and verify</text>
+<path d="M270 430V449" fill="none" stroke="currentColor"/>
+<path d="M270 455l-5.5 -11h11Z" fill="currentColor" stroke="none"/>
+<text x="270" y="474" dy=".33em" text-anchor="middle">Keep or Undo</text>
+</g>
+</svg>

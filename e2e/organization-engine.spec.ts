@@ -67,6 +67,9 @@ test("preview a versioned sibling and move its whole subtree without renaming or
   await expect(movedPath).toBeVisible();
   expect(await read()).toEqual(original);
 
+  await modal.getByRole("button", { name: "Review changes · 1", exact: true }).click();
+  await expect(movedPath).toBeVisible();
+  expect(await read()).toEqual(original);
   await modal.getByRole("button", { name: "Apply selected · 1", exact: true }).click();
   const undo = modal.getByRole("button", { name: "Undo", exact: true });
   await expect(undo).toBeVisible();
@@ -112,6 +115,7 @@ test("direct React pages do not rename a mixed Links branch or tag its Travel bo
   ).toBeChecked();
   const links = modal.getByRole("group", { name: "Other bookmarks / Links", exact: true });
   await expect(links.getByRole("checkbox", { name: /Folder name|Add keywords/ })).toHaveCount(0);
+  await modal.getByRole("button", { name: /^Review changes/ }).click();
   await modal.getByRole("button", { name: /^Apply selected/ }).click();
   await modal.getByRole("button", { name: "Keep changes" }).click();
 
@@ -154,5 +158,5 @@ test("skipping a move cannot leave a shortened label outside its subject", async
   await rename.check();
   await modal.getByRole("button", { name: "Deselect all" }).click();
   await expect(rename).toBeDisabled();
-  await expect(modal.getByRole("button", { name: /Apply selected/ })).toBeDisabled();
+  await expect(modal.getByRole("button", { name: "Review changes · 0" })).toBeDisabled();
 });

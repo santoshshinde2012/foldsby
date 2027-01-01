@@ -701,6 +701,27 @@
   "organize_title": {
     "message": "Sugestões para pastas"
   },
+  "organize_renames": {
+    "message": "Alterações de nome"
+  },
+  "organize_moves": {
+    "message": "Mudanças de localização"
+  },
+  "organize_contexts": {
+    "message": "Atualizações de palavras-chave"
+  },
+  "organize_local_only": {
+    "message": "Apenas para pesquisa"
+  },
+  "organize_no_native": {
+    "message": "Apenas as palavras-chave de pesquisa serão alteradas. Os nomes e as localizações das pastas no Chrome mantêm-se."
+  },
+  "organize_back": {
+    "message": "Voltar às sugestões"
+  },
+  "organize_names_all": {
+    "message": "Selecionar todos os nomes"
+  },
   "organize_action": {
     "message": "Rever sugestões"
   },
@@ -708,7 +729,7 @@
     "message": "A analisar os marcadores neste dispositivo…"
   },
   "organize_intro": {
-    "message": "As sugestões baseiam-se em temas, sites e palavras recorrentes nos títulos. Se o domínio confirmar o nome abreviado de uma marca, o Foldsby pode sugerir um nome mais completo e termos de pesquisa. As sugestões baseadas num único marcador não vêm pré-selecionadas."
+    "message": "Reveja separadamente os nomes, as mudanças de localização e as palavras-chave de pesquisa. Verifique os caminhos das pastas antes de aplicar as alterações no Chrome."
   },
   "organize_analyzed": {
     "message": "Marcadores analisados"
@@ -955,6 +976,15 @@
   },
   "smart_collections_intro": {
     "message": "Escolha uma coleção para pré-visualizar as palavras-chave de pesquisa em comum. Pesquise pelo nome da coleção para encontrar todos os seus marcadores de uma só vez. As pastas mantêm-se no mesmo lugar."
+  },
+  "mixed_title": {
+    "message": "Pastas mistas"
+  },
+  "mixed_intro": {
+    "message": "Escolha marcadores relacionados para agrupar numa nova subpasta. Os restantes ficam onde estão."
+  },
+  "mixed_notice": {
+    "message": "O Chrome vai criar as subpastas apresentadas e mover apenas os marcadores da lista. Estas alterações podem ser sincronizadas com os seus outros dispositivos."
   },
   "native_collections_title": {
     "message": "Pastas do Chrome"

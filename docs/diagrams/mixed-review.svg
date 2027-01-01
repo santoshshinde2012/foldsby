@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="498" viewBox="0 0 800 498" role="img" aria-labelledby="title">
+<title id="title">Mixed folder review, validation and approved bookmark moves</title>
+<style>
+  svg { color: #5061df; background: #fff }
+  @media (prefers-color-scheme: dark) { svg { color: #9caaff; background: #0d1117 } }
+  text { font: 18px ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; fill: currentColor }
+</style>
+<defs>
+  <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path fill="currentColor" d="M0 0h1.5v1.5H0ZM2 2h1.5v1.5H2Z"/>
+  </pattern>
+</defs>
+<g stroke-width="1.75">
+<text x="400" y="17" dy=".33em" text-anchor="middle">Right-click Foldsby → Group folders</text>
+<path d="M400 34V69" fill="none" stroke="currentColor"/>
+<path d="M400 75l-5.5 -11h11Z" fill="currentColor" stroke="none"/>
+<text x="412" y="53" dy=".33em" text-anchor="start">Mixed folders</text>
+<path d="M105 76h590v78h-590Z" fill="none" stroke="currentColor"/>
+<text x="400" y="99" dy=".33em" text-anchor="middle">PREVIEW  /  READ ONLY</text>
+<text x="400" y="128" dy=".33em" text-anchor="middle">Choose groups and review page titles and paths</text>
+<path d="M400 154V195" fill="none" stroke="currentColor"/>
+<path d="M400 201l-5.5 -11h11Z" fill="currentColor" stroke="none"/>
+<text x="412" y="176" dy=".33em" text-anchor="start">Move selected</text>
+<path d="M105 202h590v76h-590Z" fill="none" stroke="currentColor"/>
+<text x="400" y="225" dy=".33em" text-anchor="middle">Rebuild groups from the live Chrome tree</text>
+<text x="400" y="253" dy=".33em" text-anchor="middle">Compare folder names, parent IDs and exact page IDs</text>
+<path d="M400 278v25M216 303H584" fill="none" stroke="currentColor"/>
+<path d="M216 303V325" fill="none" stroke="currentColor"/>
+<path d="M216 331l-5.5 -11h11Z" fill="currentColor" stroke="none"/>
+<path d="M584 303V325" fill="none" stroke="currentColor"/>
+<path d="M584 331l-5.5 -11h11Z" fill="currentColor" stroke="none"/>
+<text x="216" y="352" dy=".33em" text-anchor="middle">PLAN CHANGED</text>
+<text x="584" y="352" dy=".33em" text-anchor="middle">PLAN MATCHES</text>
+<text x="216" y="386" dy=".33em" text-anchor="middle">Stop before the first write</text>
+<text x="216" y="413" dy=".33em" text-anchor="middle">Refresh the preview</text>
+<text x="584" y="386" dy=".33em" text-anchor="middle">Create approved subfolders</text>
+<text x="584" y="413" dy=".33em" text-anchor="middle">Move bookmarks and check both folders</text>
+<path d="M584 430V449" fill="none" stroke="currentColor"/>
+<path d="M584 455l-5.5 -11h11Z" fill="currentColor" stroke="none"/>
+<text x="584" y="474" dy=".33em" text-anchor="middle">Keep changes or Undo</text>
+</g>
+</svg>

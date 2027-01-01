@@ -3,6 +3,7 @@ import type { CollectionTitle } from "./cleanup-groups";
 import type { CleanupLibrary } from "./cleanup-signals";
 import { rankCollections, type GroupEvidence } from "./collection-graph";
 import { benchmarkPredictions } from "./folder-prediction";
+import { mixedGroups } from "./mixed-groups";
 import { nativeCollections } from "./native-collections";
 import { smartCollections } from "./smart-collections";
 import { topicKeywords } from "./topic-keywords";
@@ -36,6 +37,8 @@ export async function analyzeCollections(
     return keyword ? { ...row, keyword } : row;
   });
   const smart = await smartCollections(data, rows, learnedNames, checkpoint);
+  const mixed = mixedGroups(data, learnedNames);
+  await checkpoint?.();
   const candidates = await nativeCollections(data, smart, learnedNames, checkpoint);
   const { ranked, evidence } = await rankCollections(data, candidates, checkpoint);
   const benchmark = await benchmarkPredictions(data, checkpoint, learnedNames);
@@ -59,5 +62,5 @@ export async function analyzeCollections(
     evidence,
     benchmark,
   };
-  return { items, native: ranked, smart, analysis };
+  return { items, native: ranked, smart, mixed, analysis };
 }

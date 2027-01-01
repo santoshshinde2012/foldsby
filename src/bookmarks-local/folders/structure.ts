@@ -82,7 +82,7 @@ broader.set("Taxes", "Finance");
 broader.set("Notion", "Productivity");
 broader.set("Obsidian", "Productivity");
 
-function lineage(topic: string): string[] {
+export function lineage(topic: string): string[] {
   const chain = nodeChain(topic);
   const category = chain.map((node) => broader.get(node)).find(Boolean);
   if (category) chain.push(category);

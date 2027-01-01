@@ -43,6 +43,7 @@ import {
 } from "./bulk-triage";
 import { isOlderThanSixMonths, sortBookmarks, type LibrarySort } from "./library-sort";
 
+import { folderShortcut } from "./folder-shortcuts";
 import { OrganizeBar, type LibraryTool } from "./OrganizeBar";
 
 const TopicEditor = lazy(() =>
@@ -168,6 +169,30 @@ function Workspace({
       setBulkBusy(false);
     }
   }
+  // A fixed fragment works on first load and on a reused library tab.
+  // Consume it once, preserving any editor, review or in-flight operation.
+  useEffect(() => {
+    function openShortcut() {
+      const shortcut = folderShortcut(window.location.hash.slice(1));
+      if (!shortcut) return;
+      window.history.replaceState(
+        window.history.state,
+        "",
+        window.location.pathname + window.location.search,
+      );
+      if (
+        bulkBusy ||
+        target ||
+        preview ||
+        document.querySelector('dialog[open], [aria-modal="true"]')
+      )
+        return;
+      setTool((current) => current ?? shortcut.tool);
+    }
+    openShortcut();
+    window.addEventListener("hashchange", openShortcut);
+    return () => window.removeEventListener("hashchange", openShortcut);
+  }, [bulkBusy, target, preview]);
   const [selected, setSelected] = useState<ReadonlySet<string>>(() => new Set());
   const [focusedId, setFocusedId] = useState<string | null>(null);
   const [sort, setSort] = useState<LibrarySort>("relevance");

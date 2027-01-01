@@ -26,10 +26,12 @@ test("one-page brand suggestions start unchecked and apply only after approval",
   const keywords = dialog.getByRole("checkbox", { name: /Add keywords.*coverage/ });
   await expect(name).not.toBeChecked();
   await expect(keywords).not.toBeChecked();
-  await expect(dialog.getByRole("button", { name: "Apply selected · 0" })).toBeDisabled();
+  await expect(dialog.getByRole("button", { name: "Review changes · 0" })).toBeDisabled();
   await name.check();
   await expect(keywords).not.toBeChecked();
   await keywords.check();
+  await dialog.getByRole("button", { name: "Review changes · 2" }).click();
+  await expect(dialog.getByText("Other bookmarks / ACME Insurance", { exact: true })).toBeVisible();
   expect(await snapshot()).toEqual(before);
   await dialog.getByRole("button", { name: "Apply selected · 2" }).click();
   await expect(dialog.getByRole("button", { name: "Undo", exact: true })).toBeVisible();

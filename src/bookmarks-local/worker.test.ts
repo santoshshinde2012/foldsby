@@ -169,7 +169,7 @@ async function start(consented = true) {
       onInputEntered: event(),
     },
     contextMenus: {
-      onClicked: event(),
+      onClicked: event<[{ menuItemId: string; selectionText?: string }]>(),
       removeAll: vi.fn((done: () => void) => done()),
       create: vi.fn((_options: chrome.contextMenus.CreateProperties, done: () => void) => done()),
     },
@@ -225,6 +225,7 @@ async function start(consented = true) {
     onConnect,
     onRemoved,
     menu: browser.contextMenus,
+    tabsUpdate,
     executeScript,
     options,
     connect,
@@ -827,20 +828,39 @@ it("clears a burst once and resumes normal saves after the burst window", async 
   expect(session.data.get(SAVE_KEY)).toMatchObject({ id: next.id });
 });
 
-it("refreshes Chrome's selection command on install, consent, withdrawal and re-grant", async () => {
+it("refreshes Chrome's toolbar and selection commands on install, consent, withdrawal and re-grant", async () => {
   const { menu, local, onInstalled, settle } = await start(false);
   onInstalled.fire({ reason: "update" });
   await settle();
   expect(menu.create).not.toHaveBeenCalled();
   await local.set({ "foldsby.consent.v1": true });
   await settle();
-  expect(menu.create).toHaveBeenCalledOnce();
+  expect(menu.create).toHaveBeenCalledTimes(3);
   await local.remove("foldsby.consent.v1");
   await settle();
   expect(menu.removeAll).toHaveBeenCalledTimes(3);
-  expect(menu.create).toHaveBeenCalledOnce();
+  expect(menu.create).toHaveBeenCalledTimes(3);
   await local.set({ "foldsby.consent.v1": true });
   await settle();
-  expect(menu.create).toHaveBeenCalledTimes(2);
+  expect(menu.create).toHaveBeenCalledTimes(6);
   expect(menu.onClicked.addListener).toHaveBeenCalledOnce();
+});
+
+it("launches folder previews from Chrome without sharing page text or reading bookmarks in the worker", async () => {
+  const { menu, local, create, tabsUpdate, bookmarks, settle } = await start();
+  menu.onClicked.fire({ menuItemId: "review-names", selectionText: "private" });
+  await settle();
+  expect(create).toHaveBeenCalledExactlyOnceWith({ url: base + LIBRARY_PATH + "#review-names" });
+  menu.onClicked.fire({ menuItemId: "group-folders" });
+  await settle();
+  expect(tabsUpdate).toHaveBeenCalledExactlyOnceWith(11, {
+    active: true,
+    url: base + LIBRARY_PATH + "#group-folders",
+  });
+  await local.remove("foldsby.consent.v1");
+  menu.onClicked.fire({ menuItemId: "review-names" });
+  await settle();
+  expect(tabsUpdate).toHaveBeenCalledOnce();
+  expect(create).toHaveBeenCalledOnce();
+  expect(bookmarks.getTree).not.toHaveBeenCalled();
 });

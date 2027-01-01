@@ -52,3 +52,19 @@ it("opens a new tab when the remembered library tab is gone", async () => {
   await showLibrary(api);
   expect(api.createTab).toHaveBeenCalledOnce();
 });
+
+it.each(["?review", ".backup", "/other"])(
+  "never replaces a different document sharing the library prefix %s",
+  async (suffix) => {
+    const api = host({
+      readTabId: async () => 4,
+      getTab: async () => ({
+        id: 4,
+        url: "chrome-extension://local/src/bookmarks-local/index.html" + suffix,
+      }),
+    });
+    await showLibrary(api);
+    expect(api.focusTab).not.toHaveBeenCalled();
+    expect(api.createTab).toHaveBeenCalledOnce();
+  },
+);

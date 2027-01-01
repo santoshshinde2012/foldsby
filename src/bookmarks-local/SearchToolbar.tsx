@@ -54,7 +54,7 @@ export function SearchToolbar({
           title={t("library_search_tips")}
           aria-expanded={tips}
           aria-controls="search-tips"
-          className="hidden shrink-0 md:inline-flex"
+          className="shrink-0"
           onClick={() => setTips((v) => !v)}
         >
           <Icon name="keyboard" size={21} />
@@ -63,7 +63,7 @@ export function SearchToolbar({
       <div
         id="search-tips"
         hidden={!tips && !showTip}
-        className="mt-3 space-y-1 rounded-xl bg-raised px-4 py-3 text-caption text-muted"
+        className="mt-3 space-y-1 break-words rounded-xl bg-raised px-4 py-3 text-caption text-muted"
       >
         {tips && (
           <>

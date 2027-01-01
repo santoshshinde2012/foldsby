@@ -1,4 +1,6 @@
+import { mixedNames } from "./mixed-names";
 import { topicKey, type Topic } from "../../lib/bookmarks/topic-catalog";
+import { branchEvidence, broadName, existingName } from "./content-names";
 import { brandExpansions } from "./brand-folders";
 import { suggestionsForContext } from "./context-suggestions";
 import { apiReference, proposedName, recognize, isPlaceholder } from "./naming";
@@ -16,6 +18,7 @@ export interface Recommendation {
   pages: number;
   subject?: string;
   personal?: true;
+  confirmName?: true;
   support?: number;
   name?: string;
   parentId?: string;
@@ -45,22 +48,39 @@ function availableNames(folders: ManagerFolder[], rows: Recommendation[]) {
       if (row.parentId) reserve(row.id, row.name, row.parentId);
     }
   }
+  // A proposed parent must not swallow a more specific child rename.
+  // Reserve child proposals before checking the parent, in either tree order.
+  const proposed = new Map<string, string>();
+  for (const row of rows) {
+    if (!row.name) continue;
+    if (
+      row.branch &&
+      row.confirmName &&
+      occupied.has(siblingKey({ id: row.id, name: row.name, parentId: row.id }))
+    ) {
+      delete row.name;
+      delete row.confirmName;
+    } else proposed.set(row.id, row.name);
+  }
   for (const row of rows) {
     if (!row.name) continue;
     const folder = byId.get(row.id)!;
     const name = row.name;
     const parents = row.parentId ? [row.parentId, folder.parentId] : [folder.parentId];
-    if (
-      parents.some(
-        (parentId) =>
-          occupied.get(siblingKey({ id: row.id, name, parentId })) !== row.id ||
-          siblingKey({ id: row.id, name: byId.get(parentId)?.name ?? "", parentId }) ===
-            siblingKey({ id: row.id, name, parentId }),
-      )
-    ) {
+    const conflicts = parents.some((parentId) => {
+      const key = (value: string) => siblingKey({ id: row.id, name: value, parentId });
+      const candidate = key(name);
+      return (
+        occupied.get(candidate) !== row.id ||
+        key(proposed.get(parentId) ?? "") === candidate ||
+        key(byId.get(parentId)?.name ?? "") === candidate
+      );
+    });
+    if (conflicts) {
       if (row.pages === 1) delete row.context;
       delete row.name;
       delete row.requiresMove;
+      delete row.confirmName;
     }
   }
 }
@@ -72,10 +92,12 @@ export async function analyzeLibrary(
   learnedNames: readonly string[] = [],
 ): Promise<Recommendation[]> {
   const folders = data.folders.filter(editable);
+  const evidenceTree = branchEvidence(data.folders);
   const patterns = await collectPatterns(
     data.bookmarks,
     new Set(folders.map((f) => f.id)),
     checkpoint,
+    evidenceTree.observe,
   );
   const byId = new Map(data.folders.map((f) => [f.id, f]));
   const branches = new Set(data.folders.map((f) => f.parentId));
@@ -91,6 +113,7 @@ export async function analyzeLibrary(
       custom &&
       !branches.has(id) &&
       (isPlaceholder(f) ||
+        broadName(f.name) ||
         [custom.name, ...custom.aliases].some((name) => topicKey(name) === topicKey(f.name)))
     ) {
       const parent = custom.parent && catalog.get(custom.parent);
@@ -110,6 +133,8 @@ export async function analyzeLibrary(
   }
   const parents = suggestParents(data.folders, signals);
   const receiving = new Set(parents.values());
+  const subtreeNames = await evidenceTree.infer(parents, checkpoint);
+  const mixed = await mixedNames(data, parents, learnedNames, checkpoint);
   const brands = await brandExpansions(
     byId,
     data.bookmarks,
@@ -137,7 +162,17 @@ export async function analyzeLibrary(
       destination: parentId ? byId.get(parentId)?.name : undefined,
       language,
     });
-    const name = proposed?.name;
+    const personalName =
+      p?.personal && signals.get(f.id)?.personalParents && !receiving.has(f.id)
+        ? p.personal.label
+        : undefined;
+    const primary = branch
+      ? subtreeNames.get(f.id)
+      : p && !p.personal && !receiving.has(f.id)
+        ? existingName(f, p, language)
+        : undefined;
+    const inferred = primary ?? (!p?.personal ? mixed.get(f.id) : undefined);
+    const name = proposed?.name ?? personalName ?? inferred?.name;
     if (
       name &&
       name !== f.name &&
@@ -145,12 +180,17 @@ export async function analyzeLibrary(
       !/[\p{Cc}\p{Cs}\p{Zl}\p{Zp}]/u.test(name)
     ) {
       row.name = name;
+      if (!proposed && inferred) row.confirmName = true;
       if (proposed?.requiresMove) row.requiresMove = true;
     }
     if (branch) row.branch = true;
     if (parentId) row.parentId = parentId;
     const evidence = p?.topic ?? p?.word ?? p?.category ?? p?.terms[0];
-    if (p?.personal && !branch && !receiving.has(f.id)) {
+    if (inferred && row.confirmName) {
+      row.subject = inferred.name;
+      row.pages = inferred.pages;
+      row.support = inferred.support;
+    } else if (p?.personal && !branch && !receiving.has(f.id)) {
       row.personal = true;
       row.subject = p.personal.label;
       row.support = p.personal.count;
@@ -175,11 +215,12 @@ export async function analyzeLibrary(
   return rows.filter((row) => fields.some((field) => row[field] !== undefined));
 }
 
-// Expansions based on one homepage need explicit opt-in, even when
-// repeated-evidence suggestions in the same review start selected.
+// A new interpretation of an existing name needs a deliberate choice.
+// Preserve independent opt-in for one-page matches and private topics.
 export function initiallySkipped(rows: readonly Recommendation[]) {
   const skipped = new Set<string>();
   for (const row of rows) {
+    if (row.name && row.confirmName) skipped.add(selectionKey(row.id, "name"));
     // Personal labels might contain private information. Keep every field
     // sourced from them optional until the user explicitly selects it.
     if (row.pages !== 1 && !row.personal) continue;
@@ -187,6 +228,15 @@ export function initiallySkipped(rows: readonly Recommendation[]) {
       if (row[field] !== undefined) skipped.add(selectionKey(row.id, field));
   }
   return skipped;
+}
+
+export function selectNames(rows: readonly Recommendation[], skipped: ReadonlySet<string>) {
+  const next = new Set(skipped);
+  for (const row of rows) {
+    if (!row.name || (row.requiresMove && skipped.has(selectionKey(row.id, "parentId")))) continue;
+    next.delete(selectionKey(row.id, "name"));
+  }
+  return next;
 }
 
 export function selectedDrafts(

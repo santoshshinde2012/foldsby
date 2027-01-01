@@ -95,7 +95,7 @@ afterEach(() => {
 });
 const settle = () => vi.advanceTimersByTimeAsync(0);
 
-it("only installs the localized selection action after consent and removes it on withdrawal", async () => {
+it("only installs localized selection and toolbar actions after consent and removes it on withdrawal", async () => {
   const s = start();
   expect(s.create).not.toHaveBeenCalled();
   s.refresh();
@@ -105,12 +105,16 @@ it("only installs the localized selection action after consent and removes it on
     contexts: ["selection"],
     title: t("selection_search"),
   });
+  expect(s.create.mock.calls.slice(1).map(([entry]) => entry)).toEqual([
+    { id: "review-names", title: t("organize_names"), contexts: ["action"] },
+    { id: "group-folders", title: t("organize_groups"), contexts: ["action"] },
+  ]);
   s.click("Decorator");
   s.deny();
   s.refresh();
   await settle();
   expect(s.removeAll).toHaveBeenCalledTimes(2);
-  expect(s.create).toHaveBeenCalledOnce();
+  expect(s.create).toHaveBeenCalledTimes(3);
   expect(s.sendMessage).not.toHaveBeenCalled();
   expect(await s.take()).toBeNull();
 });
@@ -278,7 +282,7 @@ it.each(["create", "removeAll"] as const)(
     s.refresh();
     await settle();
     expect(s.removeAll).toHaveBeenCalledTimes(2);
-    expect(s.create).toHaveBeenCalledTimes(method === "create" ? 2 : 1);
+    expect(s.create).toHaveBeenCalledTimes(method === "create" ? 4 : 3);
     expect(s.errors).toHaveBeenCalledOnce();
   },
 );

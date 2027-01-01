@@ -701,6 +701,27 @@
   "organize_title": {
     "message": "Suggerimenti per le cartelle"
   },
+  "organize_renames": {
+    "message": "Cambi di nome"
+  },
+  "organize_moves": {
+    "message": "Spostamenti di cartelle"
+  },
+  "organize_contexts": {
+    "message": "Modifiche alle parole chiave"
+  },
+  "organize_local_only": {
+    "message": "Solo per la ricerca"
+  },
+  "organize_no_native": {
+    "message": "Cambieranno solo le parole chiave di ricerca. I nomi e le posizioni delle cartelle in Chrome resteranno invariati."
+  },
+  "organize_back": {
+    "message": "Torna ai suggerimenti"
+  },
+  "organize_names_all": {
+    "message": "Seleziona tutti i nomi"
+  },
   "organize_action": {
     "message": "Esamina suggerimenti"
   },
@@ -708,7 +729,7 @@
     "message": "Analisi dei preferiti su questo dispositivo…"
   },
   "organize_intro": {
-    "message": "I suggerimenti si basano su temi, siti e parole ricorrenti nei titoli. Se il dominio conferma il nome abbreviato di un marchio, Foldsby può proporre un nome più completo e termini di ricerca. I suggerimenti basati su un solo preferito non sono preselezionati."
+    "message": "Esamina separatamente i nomi, gli spostamenti e le parole chiave di ricerca. Controlla i percorsi delle cartelle prima di applicare le modifiche in Chrome."
   },
   "organize_analyzed": {
     "message": "Preferiti analizzati"
@@ -955,6 +976,15 @@
   },
   "smart_collections_intro": {
     "message": "Scegli una raccolta per vedere in anteprima le parole chiave di ricerca comuni. Cerca il nome della raccolta per trovare tutti i suoi preferiti insieme. Le cartelle restano al loro posto."
+  },
+  "mixed_title": {
+    "message": "Cartelle miste"
+  },
+  "mixed_intro": {
+    "message": "Scegli i preferiti correlati da raggruppare in una nuova sottocartella. Gli altri rimarranno dove sono."
+  },
+  "mixed_notice": {
+    "message": "Chrome creerà le sottocartelle mostrate e sposterà solo i preferiti elencati. Le modifiche potrebbero essere sincronizzate con gli altri tuoi dispositivi."
   },
   "native_collections_title": {
     "message": "Cartelle di Chrome"

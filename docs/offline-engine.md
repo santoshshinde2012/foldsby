@@ -57,8 +57,26 @@ tests how well Foldsby can predict existing placements.
 
 To replace a generic name, a topic needs at least two distinct pages and
 support from at least two thirds of the eligible pages in that folder.
-A generic parent such as **Links** keeps its name when it has subfolders.
-Foldsby suggests a move only when there’s a clear destination.
+Foldsby also checks broad existing labels such as **Developer** and **Learn**.
+A folder already named for a known subject needs stronger evidence before
+Foldsby proposes a different subject. At least three distinct pages must
+unanimously support the unrelated replacement.
+
+For a parent folder, Foldsby compares the topics in each populated branch
+with the pages saved directly in the parent. For example, React and Vue
+share **Front End**. The first pass looks for agreement across all groups.
+
+When that fails, a mixed parent needs at least eight distinct eligible pages.
+A broader subject must cover at least two thirds of those pages. It must
+also match at least half the pages in each of three or more groups, and
+those groups must represent a majority of the populated groups. Direct
+pages count together as one group. Empty children supply no votes.
+
+A broad folder with only direct bookmarks can instead take a two-part
+name when two independent topics each have at least two matches and
+together cover two thirds of eligible pages. A third repeated subject
+blocks this suggestion. Mixed names start unchecked.
+[Grouping pages](folders.md#organize-mixed-folders) requires separate approval.
 
 Suppose two articles in **New folder** clearly describe System Design.
 Each solid block represents one distinct supporting page. Dotted blocks
@@ -86,6 +104,40 @@ homepage, Foldsby can suggest **ACME Insurance** and terms such as `coverage`, `
 `claims`. Both fields start unchecked. Choosing just the keywords helps
 you find the page without renaming or moving the folder. Existing keywords
 and learned destinations are protected.
+
+### How mixed folders are grouped
+
+A folder can have a useful name and still be hard to browse. Take a
+**Developer** folder with 13 bookmarks. Foldsby first looks for repeated
+subjects among the pages saved directly inside it. Six developer portals
+and two code repositories form two groups. The other five pages get a
+second look.
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 760px)" srcset="diagrams/mixed-narrow.svg">
+    <img src="diagrams/mixed.svg" alt="The preview groups 13 bookmarks in Developer into Developer platforms (6), Code repositories (2), Developer tools &amp; exports (2) and Articles &amp; community (3).">
+  </picture>
+</p>
+
+Solid blocks show the eight pages grouped by repeated subject. Dotted
+blocks show how context can help with the other five. This second pass
+runs in **Dev**, **Developer** and **Developer platforms & repositories**.
+
+- **Articles & community** needs technical articles at two distinct
+  addresses. A profile can join when the handle in its title matches
+  its profile address.
+- **Developer tools & exports** pairs a recognized development tool
+  with an image export. The title and sandbox address must agree on
+  the image format. A Chrome inspector bookmark qualifies only for the
+  inspector itself or its devices view, with a matching title.
+
+Foldsby checks saved addresses without opening pages. It uses fixed
+group names and keeps profile handles and address details out of them.
+It needs two groups of at least two pages each before checking for
+protected names and collisions. Unmatched pages stay in place. You can
+[review the groups](folders.md#organize-mixed-folders) and accept just
+one, independently of any parent rename.
 
 ## Read the local benchmark
 

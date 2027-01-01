@@ -234,7 +234,12 @@ it.each([true, false])(
   },
 );
 
-function nativeCollection({ nested = false, crossRoot = false, mixed = false } = {}) {
+function nativeCollection({
+  nested = false,
+  crossRoot = false,
+  mixed = false,
+  pages = false,
+} = {}) {
   type Node = chrome.bookmarks.BookmarkTreeNode;
   const nodes = new Map<string, Node>();
   const children = (id: string) => nodes.get(id)!.children!;
@@ -271,7 +276,14 @@ function nativeCollection({ nested = false, crossRoot = false, mixed = false } =
     : crossRoot
       ? [south]
       : [north, south];
-  const other = add("other", "Other bookmarks", items);
+  const direct = () =>
+    add("dev", "Developer", [
+      add("components", "React components", "https://sample.test/a"),
+      add("flask", "Python flask", "https://sample.test/c"),
+      add("hooks", "React hooks", "https://sample.test/b"),
+      add("packages", "Python packages", "https://sample.test/d"),
+    ]);
+  const other = add("other", "Other bookmarks", pages ? [direct()] : items);
   other.folderType = "other";
   const roots = [other];
   if (crossRoot) {
@@ -281,20 +293,38 @@ function nativeCollection({ nested = false, crossRoot = false, mixed = false } =
   }
   const tree = [add("0", "", roots)];
   const review = { ...projectTree(tree), contexts: new Map<string, string>() };
-  const operations: CleanupOperation[] = mixed
-    ? planCleanup(
-        review,
-        [
-          { kind: "merge", source: "docs", target: "reference", reason: "names" },
-          { kind: "single", source: "a", companions: ["b"], name: "Visual arts", reason: "family" },
-        ],
-        new Set(["docs", "a"]),
-      ).operations
-    : [
-        { type: "create", key: "native:a", title: "Visual arts", parentId: "other", native: true },
-        { type: "move", id: "a", parentId: "native:a" },
-        { type: "move", id: "b", parentId: "native:a" },
-      ];
+  const operations: CleanupOperation[] = pages
+    ? [
+        { type: "create", key: "mixed:components", title: "React", parentId: "dev", mixed: true },
+        { type: "move", id: "components", parentId: "mixed:components" },
+        { type: "move", id: "hooks", parentId: "mixed:components" },
+      ]
+    : mixed
+      ? planCleanup(
+          review,
+          [
+            { kind: "merge", source: "docs", target: "reference", reason: "names" },
+            {
+              kind: "single",
+              source: "a",
+              companions: ["b"],
+              name: "Visual arts",
+              reason: "family",
+            },
+          ],
+          new Set(["docs", "a"]),
+        ).operations
+      : [
+          {
+            type: "create",
+            key: "native:a",
+            title: "Visual arts",
+            parentId: "other",
+            native: true,
+          },
+          { type: "move", id: "a", parentId: "native:a" },
+          { type: "move", id: "b", parentId: "native:a" },
+        ];
   const ids = (parentId: string) => children(parentId).map((child) => child.id);
   const detach = (id: string) => {
     const node = nodes.get(id)!;
@@ -303,7 +333,11 @@ function nativeCollection({ nested = false, crossRoot = false, mixed = false } =
     return node;
   };
   const create = vi.fn(async ({ title, parentId, index }: chrome.bookmarks.CreateDetails) => {
-    const created = add(title === "Docs" ? "restored" : "wrapper", title!, []);
+    const created = add(
+      title === "Docs" ? "restored" : nodes.has("wrapper") ? "wrapper2" : "wrapper",
+      title!,
+      [],
+    );
     children(parentId!).splice(index ?? children(parentId!).length, 0, created);
     positions(parentId!);
     return structuredClone(created);
@@ -345,6 +379,7 @@ function nativeCollection({ nested = false, crossRoot = false, mixed = false } =
     run: () => applyCleanup(operations, review),
     operations,
     storage,
+    rules,
     create,
     move,
     remove,
@@ -353,6 +388,108 @@ function nativeCollection({ nested = false, crossRoot = false, mixed = false } =
     nodes,
   };
 }
+
+it("groups direct pages without moving their parent and restores exact order across multiple groups", async () => {
+  const { run, ids, operations, storage } = nativeCollection({ pages: true });
+  const before = ids("dev");
+  operations.push(
+    { type: "create", key: "mixed:flask", title: "Python", parentId: "dev", mixed: true },
+    { type: "move", id: "flask", parentId: "mixed:flask" },
+    { type: "move", id: "packages", parentId: "mixed:flask" },
+  );
+  const receipt = await run();
+  expect(ids("other")).toEqual(["dev"]);
+  expect(ids("dev")).toEqual(["wrapper", "wrapper2"]);
+  expect(ids("wrapper")).toEqual(["components", "hooks"]);
+  expect(ids("wrapper2")).toEqual(["flask", "packages"]);
+  expect(receipt.removed).toEqual([]);
+  await finishCleanup(receipt, true);
+  expect(ids("dev")).toEqual(before);
+  expect(storage).toEqual({});
+});
+
+it.each([
+  "partial",
+  "duplicate",
+  "unrelated",
+  "folder",
+  "remove",
+  "learned",
+  "protected",
+  "pending",
+] as const)("rejects a %s page group before creating anything", async (change) => {
+  const { run, operations, nodes, rules, storage, create, move, remove } = nativeCollection({
+    pages: true,
+  });
+  if (change === "partial") operations.pop();
+  if (change === "duplicate") operations.push(operations[1]!);
+  if (change === "unrelated")
+    operations[2] = { type: "move", id: "flask", parentId: "mixed:components" };
+  if (change === "folder")
+    operations[2] = { type: "move", id: "dev", parentId: "mixed:components" };
+  if (change === "remove") operations.push({ type: "remove", id: "dev" });
+  if (change === "protected") nodes.get("hooks")!.unmodifiable = "managed";
+  if (change === "learned")
+    rules[BOOKMARK_DATA_KEYS.rules] = [
+      {
+        scope: "host",
+        key: "sample.test",
+        folderName: "Developer",
+        hits: 1,
+        misses: 0,
+        lastUsed: 5,
+        taught: true,
+      },
+    ];
+  if (change === "pending")
+    storage[DUPLICATE_UNDO_KEY] = {
+      parentId: "dev",
+      title: "Earlier page",
+      url: "https://example.test/path",
+      index: 0,
+    };
+  await expect(run()).rejects.toThrow(change === "pending" ? "pending" : "stale");
+  expect(create).not.toHaveBeenCalled();
+  expect(move).not.toHaveBeenCalled();
+  expect(remove).not.toHaveBeenCalled();
+});
+
+it.each(["source", "sibling", "last move", "failed move"] as const)(
+  "rolls back direct page groups after a changed %s",
+  async (change) => {
+    const { run, ids, nodes, move, remove, storage } = nativeCollection({ pages: true });
+    const before = ids("dev");
+    const original = move.getMockImplementation()!;
+    move.mockImplementationOnce(async (id, destination) => {
+      const result = await original(id, destination);
+      if (change === "source") nodes.get("dev")!.title = "Another folder";
+      if (change === "sibling") nodes.get("flask")!.title = "Edited while moving";
+      return result;
+    });
+    move.mockImplementationOnce(async (id, destination) => {
+      if (change === "failed move") throw new Error("Chrome rejected the move");
+      const result = await original(id, destination);
+      if (change === "last move") nodes.get("dev")!.title = "Edited at completion";
+      return result;
+    });
+    await expect(run()).rejects.toThrow(
+      change === "failed move" ? "Chrome rejected the move" : "stale",
+    );
+    expect(ids("dev")).toEqual(before);
+    expect(remove).toHaveBeenCalledWith("wrapper");
+    expect(storage).toEqual({});
+  },
+);
+
+it("preserves a manually changed bookmark and the mixed group receipt on Undo", async () => {
+  const { run, nodes, move, ids, storage } = nativeCollection({ pages: true });
+  const receipt = await run();
+  nodes.get("components")!.title = "Edited manually";
+  await expect(finishCleanup(receipt, true)).rejects.toThrow("stale");
+  expect(ids("wrapper")).toEqual(["components", "hooks"]);
+  expect(move).toHaveBeenCalledTimes(2);
+  expect(Object.keys(storage)).toHaveLength(1);
+});
 
 it("restores sibling order when a merge removed an earlier folder before a group move", async () => {
   const { run, ids } = nativeCollection({ mixed: true });

@@ -142,6 +142,11 @@ test("a selected personal rename and parent move preserve native IDs and support
       return [f!.title, f!.parentId, f!.children!.map((link) => link.id)];
     }, folder.id);
   const ids = folder.children!.map((link) => link.id);
+  await dialog.getByRole("button", { name: /^Review changes/ }).click();
+  await expect(
+    dialog.getByText("Other bookmarks / Design / Lettering", { exact: true }),
+  ).toBeVisible();
+  expect(await read()).toEqual(["Misc", before!.id, ids]);
   await dialog.getByRole("button", { name: /Apply selected/ }).click();
   await expect(dialog.getByRole("button", { name: "Undo" })).toBeVisible();
   expect(await read()).toEqual(["Lettering", design.id, ids]);
@@ -156,6 +161,8 @@ test("a topic change in another tab invalidates an older personal proposal", asy
   await library.getByRole("button", { name: "Review folder names" }).click();
   const dialog = library.getByRole("dialog");
   await dialog.getByRole("checkbox", { name: /Folder name.*Lettering/ }).check();
+  await dialog.getByRole("button", { name: /^Review changes/ }).click();
+  await expect(dialog.getByRole("button", { name: /^Apply selected/ })).toBeVisible();
   const other = await library.context().newPage();
   await other.goto(library.url());
   await other.getByRole("button", { name: "My topics" }).click();

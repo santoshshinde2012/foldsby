@@ -10,6 +10,7 @@ import { withSaveLock } from "../suggestions/session";
 import type { CleanupOperation } from "./cleanup-plan";
 import type { CleanupLibrary } from "./cleanup-signals";
 import { validateNativeOperations } from "./native-collections";
+import { validateMixedOperations } from "./mixed-groups";
 import { checkReviewedTree } from "./refactor";
 import { singletonPathAllowed } from "./singleton-path";
 import { checkUndo, currentNode, invertCleanup } from "./cleanup-undo";
@@ -25,6 +26,7 @@ function exclusive<T>(action: () => Promise<T>) {
 }
 
 type Node = chrome.bookmarks.BookmarkTreeNode;
+type Collection = Extract<CleanupOperation, { type: "create" }>;
 
 function sameChildren(nodes: readonly Node[], expected?: ReadonlySet<string>) {
   return nodes.length === expected?.size && nodes.every((node) => expected.has(node.id));
@@ -66,18 +68,22 @@ async function prepare(review: CleanupLibrary, operations: readonly CleanupOpera
   )
     throw new Error("stale");
   const native = operations.some((step) => step.type === "create" && step.native);
+  const mixed = operations.some((step) => step.type === "create" && step.mixed);
+  if (native && mixed) throw new Error("stale");
   if (native) validateNativeOperations({ ...live, contexts }, operations, names);
+  if (mixed) validateMixedOperations({ ...live, contexts }, operations, names);
   const learned = new Set(names.map(normalizeFolderName));
   // A new rule can protect a proposed collection or any ancestor without
   // changing the native tree. Validate the entire plan before creating it.
   const pathAllowed = singletonPathAllowed(folders, contexts, names);
-  const collections = new Map<string, Extract<CleanupOperation, { type: "create" }>>();
+  const collections = new Map<string, Collection>();
   const memberships = new Map<string, Set<string>>();
   const groupSizes = new Map<string, number>();
-  const movedFolders = new Set<string>();
+  const moved = new Set<string>();
   for (const step of operations) {
     if (step.type === "create") {
       if (collections.has(step.key) || !step.title.trim()) throw new Error("stale");
+      if (step.mixed && parents.has(step.parentId)) throw new Error("pending");
       collections.set(step.key, step);
       groupSizes.set(step.key, 0);
       memberships.set(step.parentId, new Set());
@@ -87,16 +93,22 @@ async function prepare(review: CleanupLibrary, operations: readonly CleanupOpera
     if (folder && parents.has(step.id)) throw new Error("pending");
     const collection = step.type === "move" && collections.get(step.parentId);
     if (collection) {
+      if (moved.has(step.id)) throw new Error("stale");
+      moved.add(step.id);
+      groupSizes.set(collection.key, groupSizes.get(collection.key)! + 1);
+      if (collection.mixed) {
+        const page = pages.get(step.id);
+        if (!page || page.unmodifiable || page.parentId !== collection.parentId)
+          throw new Error("stale");
+        continue;
+      }
       if (
         !folder ||
         !folder.count ||
-        movedFolders.has(step.id) ||
         (!collection.native &&
           (folder.parentId !== collection.parentId || !pathAllowed(step.id, collection.title)))
       )
         throw new Error("stale");
-      movedFolders.add(step.id);
-      groupSizes.set(collection.key, groupSizes.get(collection.key)! + 1);
       memberships.set(folder.parentId, new Set());
       memberships.set(folder.id, new Set());
     } else if (folder && step.type === "move") {
@@ -130,14 +142,15 @@ async function prepare(review: CleanupLibrary, operations: readonly CleanupOpera
     groups.set(key, peers);
   }
 
-  const verifyPage = (node: Node) => {
+  const verifyPage = (node: Node, destination?: string) => {
     const page = pages.get(node.id);
     if (
       !page ||
       node.unmodifiable ||
+      (mixed && node.syncing !== folders.get(page.parentId)?.syncing) ||
       page.url !== node.url ||
       page.title !== node.title ||
-      page.parentId !== node.parentId ||
+      (destination ?? page.parentId) !== node.parentId ||
       page.dateAdded !== (node.dateAdded ?? 0)
     )
       throw new Error("stale");
@@ -151,7 +164,7 @@ async function prepare(review: CleanupLibrary, operations: readonly CleanupOpera
         node.parentId !== folder.parentId ||
         node.title !== (folder.untitled ? "" : folder.name) ||
         node.syncing !== folder.syncing ||
-        (native && node.folderType !== folder.folderType)
+        ((native || mixed) && node.folderType !== folder.folderType)
       )
         throw new Error("stale");
     } else verifyPage(node);
@@ -161,7 +174,50 @@ async function prepare(review: CleanupLibrary, operations: readonly CleanupOpera
       peers: peers && peers.length > 1 ? peers.filter((peer) => peer !== node.id) : undefined,
     };
   };
+  const checkWrapper = (
+    collection: Collection,
+    wrapper: Node,
+    siblings: readonly Node[],
+    members: readonly Node[],
+    syncing: boolean | undefined,
+  ) => {
+    if (
+      wrapper.parentId !== collection.parentId ||
+      wrapper.title !== collection.title ||
+      wrapper.url !== undefined ||
+      wrapper.folderType ||
+      wrapper.syncing !== syncing ||
+      !sameChildren(siblings, memberships.get(collection.parentId)) ||
+      hasCollection(siblings, collection.title, wrapper.id) ||
+      !sameChildren(members, memberships.get(wrapper.id))
+    )
+      throw new Error("stale");
+  };
+  // A page group has no leaf subtree. Re-read its source siblings and
+  // destination members, including the final state after the last write.
+  const checkPageGroup = async (key: string, destination: string, page?: Node) => {
+    const collection = collections.get(key);
+    if (!collection?.mixed) throw new Error("stale");
+    const parent = folders.get(collection.parentId)!;
+    const path: string[] = [];
+    for (let f = folders.get(parent.id); f; f = folders.get(f.parentId)) path.push(f.id);
+    const [wrapper, siblings, members] = await Promise.all([
+      currentNode(destination),
+      chrome.bookmarks.getChildren(parent.id),
+      chrome.bookmarks.getChildren(destination),
+      ...path.map(checked),
+    ]);
+    checkWrapper(collection, wrapper, siblings, members, parent.syncing);
+    if (page && siblings[page.index ?? 0]?.id !== page.id) throw new Error("stale");
+    for (const node of siblings) if (pages.has(node.id)) verifyPage(node);
+    for (const member of members) verifyPage(member, destination);
+  };
   const checkGroup = async (node: Node, key: string, destination: string) => {
+    if (mixed) {
+      await checkPageGroup(key, destination, node);
+      // Page receipts use a single bookmark fingerprint, never a leaf's.
+      return undefined;
+    }
     const collection = collections.get(key);
     if (!collection || !node.parentId) throw new Error("stale");
     const parent = folders.get(node.parentId)!;
@@ -184,17 +240,8 @@ async function prepare(review: CleanupLibrary, operations: readonly CleanupOpera
         : chrome.bookmarks.getChildren(collection.parentId),
       ...Array.from(path, checked),
     ]);
-    if (
-      wrapper.parentId !== collection.parentId ||
-      wrapper.title !== collection.title ||
-      wrapper.url !== undefined ||
-      wrapper.folderType ||
-      wrapper.syncing !== node.syncing ||
-      !sameChildren(targets, memberships.get(collection.parentId)) ||
-      hasCollection(targets, collection.title, destination) ||
-      !sameChildren(members, memberships.get(destination)) ||
-      members.some((member) => member.title !== folders.get(member.id)?.name)
-    )
+    checkWrapper(collection, wrapper, targets, members, node.syncing);
+    if (members.some((member) => member.title !== folders.get(member.id)?.name))
       throw new Error("stale");
 
     // Validate the entire leaf and the branch it is about to leave.
@@ -211,7 +258,13 @@ async function prepare(review: CleanupLibrary, operations: readonly CleanupOpera
     for (const child of children) verifyPage(child);
     return children;
   };
-  return { checked, memberships, checkGroup, native };
+  return {
+    checked,
+    memberships,
+    checkGroup,
+    native,
+    verifyPages: mixed ? checkPageGroup : undefined,
+  };
 }
 
 async function execute(
@@ -283,6 +336,8 @@ export function applyCleanup(
     const created = new Map<string, string>();
     try {
       for (const step of steps) await execute(step, receipt, created, prepared);
+      if (prepared.verifyPages)
+        for (const [key, destination] of created) await prepared.verifyPages(key, destination);
       const completed = prepared.native ? { ...receipt, native: true as const } : receipt;
       await saveReceipt(completed);
       return completed;

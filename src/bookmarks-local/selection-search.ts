@@ -1,36 +1,10 @@
-import { t } from "../i18n";
+import { registerContextMenus } from "./context-menus";
 import { QUERY_LIMITS } from "../lib/bookmarks/search-limits";
 import { hasConsent } from "./consent";
 import { LIBRARY_PATH } from "./library-tab";
 import { isWindowId, SELECTION_READY, TAKE_SELECTION } from "./selection-channel";
 
-const MENU = "foldsby-search-selection";
 const DELIVERY_MS = 15_000;
-
-function updateMenu(): Promise<void> {
-  // Use callbacks for Chrome 116–122. Foldsby owns a single context menu.
-  return new Promise<void>((resolve, reject) => {
-    chrome.contextMenus.removeAll(() => {
-      if (chrome.runtime.lastError) return reject(new Error("remove menu"));
-      void hasConsent()
-        .then((allowed) => {
-          if (!allowed) return resolve();
-          chrome.contextMenus.create(
-            {
-              id: MENU,
-              title: t("selection_search"),
-              contexts: ["selection"],
-            },
-            () => {
-              if (chrome.runtime.lastError) reject(new Error("create menu"));
-              else resolve();
-            },
-          );
-        })
-        .catch(reject);
-    });
-  });
-}
 
 // Keep the input's UTF-16 limit, without splitting a grapheme or processing
 // the tail of a large selection. Never let bidi overrides reorder the query.
@@ -59,7 +33,7 @@ interface Delivery {
 
 export function registerSelectionSearch() {
   const pending = new Map<number, Delivery>();
-  let updating = Promise.resolve();
+  const refreshMenus = registerContextMenus(openSearch);
   function forget(windowId: number) {
     const entry = pending.get(windowId);
     if (!entry) return;
@@ -69,7 +43,7 @@ export function registerSelectionSearch() {
   }
   function refresh() {
     for (const id of pending.keys()) forget(id);
-    updating = updating.then(updateMenu).catch(() => console.error("[SELECTION_MENU_FAILED]"));
+    refreshMenus();
   }
 
   async function openSearch(query: string, windowId: number): Promise<boolean> {
@@ -104,11 +78,6 @@ export function registerSelectionSearch() {
       return false;
     }
   }
-
-  chrome.contextMenus.onClicked.addListener((info, tab) => {
-    if (info.menuItemId === MENU && tab && info.selectionText)
-      void openSearch(info.selectionText, tab.windowId);
-  });
 
   async function take(
     sender: chrome.runtime.MessageSender,

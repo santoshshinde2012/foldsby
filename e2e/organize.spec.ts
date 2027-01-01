@@ -45,7 +45,7 @@ async function prepare(page: Page) {
   return { modal, review, read, original, development };
 }
 
-test("review and apply all three suggestions in one click, then undo the entire batch", async ({
+test("preview all three suggestions before applying and undoing the entire batch", async ({
   library,
 }) => {
   const { modal, read, original, development } = await prepare(library);
@@ -58,12 +58,21 @@ test("review and apply all three suggestions in one click, then undo the entire 
 
   await modal.getByRole("button", { name: "Deselect all" }).click();
   await expect(modal.getByRole("checkbox", { checked: true })).toHaveCount(0);
-  await expect(modal.getByRole("button", { name: "Apply selected · 0" })).toBeDisabled();
+  await expect(modal.getByRole("button", { name: "Review changes · 0" })).toBeDisabled();
   await expect(modal.getByRole("button", { name: "Edit first" })).toBeDisabled();
   await modal.getByRole("button", { name: "Select all", exact: true }).click();
   await expect(modal.getByRole("checkbox", { checked: true })).toHaveCount(3);
   expect(await read()).toEqual(original);
 
+  await expect(modal.getByRole("button", { name: /^Apply selected/ })).toHaveCount(0);
+  await modal.getByRole("button", { name: "Review changes · 3" }).click();
+  await expect(modal.getByRole("heading", { name: "Review changes" })).toBeVisible();
+  await expect(modal.getByText("Other bookmarks / New folder", { exact: true })).toBeVisible();
+  await expect(
+    modal.getByText("Other bookmarks / Development / React", { exact: true }),
+  ).toBeVisible();
+  await expect(modal.getByText(/Front End/)).toBeVisible();
+  expect(await read()).toEqual(original);
   await modal.getByRole("button", { name: "Apply selected · 3" }).click();
   await expect(modal.getByRole("button", { name: "Undo" })).toBeVisible();
   expect(await read()).toEqual({ ...original, title: "React", parentId: development });
@@ -86,6 +95,21 @@ test("approve only keywords in a narrow window and find the pages by their new c
   expect(await modal.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
   await modal.getByRole("checkbox", { name: /Folder name/ }).uncheck();
   await modal.getByRole("checkbox", { name: /Move under/ }).uncheck();
+  const preview = modal.getByRole("button", { name: "Review changes · 1" });
+  await preview.click();
+  await expect(
+    modal.getByText(
+      "Only search keywords will change. Chrome folder names and locations will stay the same.",
+    ),
+  ).toBeVisible();
+  expect(await modal.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  expect(await read()).toEqual(original);
+  await modal.getByRole("button", { name: "Back to suggestions" }).click();
+  await expect(modal.getByRole("checkbox", { name: /Folder name/ })).not.toBeChecked();
+  await expect(modal.getByRole("checkbox", { name: /Move under/ })).not.toBeChecked();
+  await expect(modal.getByRole("checkbox", { name: /Add keywords/ })).toBeChecked();
+  await preview.click();
+  expect(await read()).toEqual(original);
   await modal.getByRole("button", { name: "Apply selected · 1" }).click();
   await modal.getByRole("button", { name: "Keep changes" }).click();
   expect(await read()).toEqual(original);
@@ -130,6 +154,8 @@ test("a changed bookmark invalidates the suggestions even when folder counts sta
   library,
 }) => {
   const { modal, original, read } = await prepare(library);
+  await modal.getByRole("button", { name: "Review changes · 3" }).click();
+  await expect(modal.getByRole("button", { name: "Apply selected · 3" })).toBeVisible();
   await library.evaluate(
     (id) => chrome.bookmarks.update(id, { title: "New evidence in Chrome" }),
     original.children[0]!,
@@ -151,5 +177,6 @@ test("an empty library explains why there are no suggestions and offers no apply
   await modal.getByRole("button", { name: "Review suggestions", exact: true }).click();
   await expect(modal.getByRole("heading", { name: "No clear suggestions yet" })).toBeVisible();
   await expect(modal.getByRole("checkbox")).toHaveCount(0);
+  await expect(modal.getByRole("button", { name: /^Review changes/ })).toHaveCount(0);
   await expect(modal.getByRole("button", { name: /^Apply selected/ })).toHaveCount(0);
 });

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="263" viewBox="0 0 800 263" role="img" aria-labelledby="title">
-<title id="title">How Chrome and Foldsby exchange bookmarks and search results</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="369" viewBox="0 0 800 369" role="img" aria-labelledby="title">
+<title id="title">Folder review, address bar search and native saves in Chrome</title>
 <style>
   svg { color: #5061df; background: #fff }
   @media (prefers-color-scheme: dark) { svg { color: #9caaff; background: #0d1117 } }
@@ -19,6 +19,8 @@
 <path d="M39 109h16v10h-16Z" fill="currentColor" stroke="none"/>
 <path d="M14 188h43v32h-43Z" fill="none" stroke="currentColor"/>
 <path d="M14 199h43m-37 -5h4m4 0h4m-11 15h20" fill="none" stroke="currentColor"/>
+<path d="M22 289h27v40l-13.5 -9-13.5 9Z" fill="none" stroke="currentColor"/>
+<path d="M28 303h15m-7.5 -7.5v15" fill="none" stroke="currentColor"/>
 <path d="M696 65h30v30h-30Z" fill="none" stroke="currentColor"/>
 <path d="M702 72h18v16h-18Z" fill="currentColor" stroke="none"/>
 <path d="M726 65h30v30h-30Z" fill="none" stroke="currentColor"/>
@@ -37,9 +39,15 @@
 <path d="M715 200h53v12h-53Z" fill="url(#dots)" stroke="none"/>
 <path d="M696 219h12v12h-12Z" fill="url(#dots)" stroke="none"/>
 <path d="M715 219h36v12h-36Z" fill="url(#dots)" stroke="none"/>
+<path d="M696 281h9l3 3h10v13h-22Z" fill="currentColor" stroke="currentColor"/>
+<path d="M727 282h59v12h-59Z" fill="currentColor" stroke="none"/>
+<path d="M696 305h9l3 3h10v13h-22Z" fill="none" stroke="currentColor"/>
+<path d="M727 306h37v12h-37Z" fill="url(#dots)" stroke="none"/>
+<path d="M696 329h9l3 3h10v13h-22Z" fill="none" stroke="currentColor"/>
+<path d="M727 330h15v12h-15Z" fill="url(#dots)" stroke="none"/>
 <text x="79" y="81" dy=".33em" text-anchor="start">Bookmarks</text>
 <text x="79" y="109" dy=".33em" text-anchor="start">and folders</text>
-<text x="498" y="81" dy=".33em" text-anchor="start">Review folder</text>
+<text x="498" y="81" dy=".33em" text-anchor="start">Preview folder</text>
 <text x="498" y="109" dy=".33em" text-anchor="start">names and groups</text>
 <path d="M240 83H466" fill="none" stroke="currentColor"/>
 <path d="M474 83l-11 -5.5v11Z" fill="currentColor" stroke="none"/>
@@ -57,5 +65,15 @@
 <path d="M474 238H248" fill="none" stroke="currentColor"/>
 <path d="M240 238l11 -5.5v11Z" fill="currentColor" stroke="none"/>
 <text x="357" y="223" dy=".33em" text-anchor="middle">matches</text>
+<text x="79" y="301" dy=".33em" text-anchor="start">New bookmark</text>
+<text x="79" y="329" dy=".33em" text-anchor="start">Ctrl+D or ⌘D</text>
+<text x="498" y="301" dy=".33em" text-anchor="start">Suggest a folder</text>
+<text x="498" y="329" dy=".33em" text-anchor="start">if one stands out</text>
+<path d="M240 303H466" fill="none" stroke="currentColor"/>
+<path d="M474 303l-11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<text x="357" y="288" dy=".33em" text-anchor="middle">onCreated</text>
+<path d="M474 348H248" fill="none" stroke="currentColor"/>
+<path d="M240 348l11 -5.5v11Z" fill="currentColor" stroke="none"/>
+<text x="357" y="333" dy=".33em" text-anchor="middle">approved move</text>
 </g>
 </svg>

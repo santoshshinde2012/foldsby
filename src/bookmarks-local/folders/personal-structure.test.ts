@@ -123,3 +123,12 @@ it("counts distinct catalog labels independently even when their compatibility f
   const rows = await analyzeLibrary({ ...data, topics: catalog, bookmarks }, "en");
   expect(rows.some((row) => row.personal)).toBe(false);
 });
+
+it.each(["Developer", "Calligraphy"])(
+  "uses a reviewed personal subject for the broad name or alias %s",
+  async (name) => {
+    const rows = await analyzeLibrary(library(examples, ["Design"], name), "en");
+    expect(rows[0]).toMatchObject({ name: "Lettering", personal: true, support: 2 });
+    expect(initiallySkipped(rows)).toContain("f:name");
+  },
+);

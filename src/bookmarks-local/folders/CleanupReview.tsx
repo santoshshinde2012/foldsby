@@ -5,6 +5,8 @@ import { Button } from "../../components/ui/Button";
 import { formatNumber, t } from "../../i18n";
 import type { LibraryData } from "../library-data";
 import type { ReviewRow } from "./cleanup";
+import type { MixedGroup } from "./mixed-groups";
+import { MixedReview } from "./MixedReview";
 import type { NativeCollection } from "./native-collections";
 import { NativeCollections, NativeSteps } from "./NativeCollections";
 import type { CollectionScan } from "./collection-analysis";
@@ -12,19 +14,21 @@ import { SmartCollections } from "./SmartCollections";
 import { useCleanupReview } from "./useCleanupReview";
 import { cleanupBuckets, cleanupSelection } from "./cleanup-buckets";
 
-const groups = ["merge", "single", "native", "semantic", "empty", "smart"] as const;
+const groups = ["merge", "single", "native", "semantic", "empty", "smart", "mixed"] as const;
 const labels = {
   merge: "cleanup_merge",
   single: "cleanup_single",
   semantic: "semantic_tab",
   empty: "cleanup_empty",
   native: "native_collections_title",
+  mixed: "mixed_title",
   smart: "smart_collections_title",
 } as const;
 const groupIcons = {
   merge: "copy",
   single: "bookmark",
   native: "folder-move",
+  mixed: "folder",
   semantic: "sparkles",
   empty: "folder",
   smart: "link",
@@ -34,6 +38,9 @@ const introductions = {
   semantic: "semantic_intro",
 } as const;
 type Group = (typeof groups)[number];
+// The library’s Group folders shortcut should start with actionable groups.
+// Keep empty-folder removal available only as an explicit choice there.
+const groupingOrder: readonly Group[] = ["native", "mixed", "merge", "single", "smart", "semantic"];
 const pageSize = 24;
 
 type PreviewTopics = (keywords: ReadonlyMap<string, string>) => void;
@@ -49,13 +56,11 @@ export function CleanupReview({
   onChange: () => void;
   previewTopics: PreviewTopics;
 }) {
-  const { result, receipt, busy, error, clearError, finish, applyNative, apply } = useCleanupReview(
-    snapshot,
-    onChange,
-  );
+  const { result, receipt, busy, error, clearError, finish, applyNative, applyMixed, apply } =
+    useCleanupReview(snapshot, onChange);
   // The library can refresh more than once after a native batch. Preserve
   // the user's tab across rescans, but never carry approvals into new rows.
-  const [tab, setTab] = useState<Group | undefined>(preferNative ? "native" : undefined);
+  const [tab, setTab] = useState<Group>();
   if (receipt)
     return (
       <section className="min-h-0 space-y-5 overflow-y-auto p-4 sm:p-6">
@@ -112,6 +117,7 @@ export function CleanupReview({
     <Review
       data={snapshot}
       scanResult={result}
+      preferNative={preferNative}
       tab={tab}
       setActive={(next) => {
         clearError();
@@ -121,6 +127,7 @@ export function CleanupReview({
       error={error}
       previewTopics={previewTopics}
       applyNative={applyNative}
+      applyMixed={applyMixed}
       apply={apply}
     />
   );
@@ -129,21 +136,25 @@ export function CleanupReview({
 function Review({
   data,
   scanResult,
+  preferNative,
   tab,
   setActive,
   busy,
   error,
   previewTopics,
   applyNative,
+  applyMixed,
   apply,
 }: {
   data: LibraryData;
   scanResult: CollectionScan;
+  preferNative: boolean;
   tab: Group | undefined;
   setActive: (tab: Group) => void;
   busy: boolean;
   error: string;
   previewTopics: PreviewTopics;
+  applyMixed: (chosen: readonly MixedGroup[]) => void;
   applyNative: (chosen: readonly NativeCollection[]) => void;
   apply: (chosen: ReviewRow[]) => void;
 }) {
@@ -159,13 +170,17 @@ function Review({
     () => cleanupBuckets(data.folders, scanResult, t("semantic_wait")),
     [data.folders, scanResult],
   );
-  const suggestionCount = (k: Group) => (k === "semantic" ? buckets.classified : buckets[k].length);
-  const tabs = groups.filter((k) => k !== "smart" || suggestionCount(k) > 0);
-  // Show uncertain topics first only when no group has a suggestion.
+  const suggestionCount = (k: Group) => {
+    if (k === "mixed") return scanResult.mixed.length;
+    return k === "semantic" ? buckets.classified : buckets[k].length;
+  };
+  const tabs = groups.filter((k) => (k !== "smart" && k !== "mixed") || suggestionCount(k) > 0);
+  // An explicit tab always wins, including the empty Chrome analysis.
+  const order = preferNative ? groupingOrder : tabs;
   const active =
     (tab && tabs.includes(tab) ? tab : undefined) ??
-    tabs.find((k) => suggestionCount(k) > 0) ??
-    (buckets.semantic.length ? "semantic" : "merge");
+    order.find((k) => suggestionCount(k) > 0) ??
+    (preferNative ? "native" : buckets.semantic.length ? "semantic" : "merge");
   // A stable rail keeps the different kinds of cleanup separate from the
   // approval steps. Every category is still reachable in a narrow panel.
   const layout = (children: ReactNode) => (
@@ -219,7 +234,7 @@ function Review({
         id="cleanup-proposals"
         className="flex min-h-0 min-w-0 flex-auto flex-col overflow-y-auto px-4 pt-4 sm:px-6 sm:pt-5 md:min-h-[min(23rem,60vh)]"
       >
-        {active !== "native" && (
+        {active !== "native" && active !== "mixed" && (
           <div className="mb-4 flex flex-wrap items-center gap-3">
             <p className="min-w-0 flex-1 basis-64 text-muted">
               {t(
@@ -252,7 +267,18 @@ function Review({
     </section>
   );
   // Switching panels unmounts their approvals. A keyword selection
-  // can never enter either Chrome cleanup planner.
+  // can never enter a Chrome cleanup planner.
+  if (active === "mixed")
+    return layout(
+      <MixedReview
+        groups={scanResult.mixed}
+        folders={buckets.folders}
+        bookmarks={data.bookmarks}
+        busy={busy}
+        error={error}
+        apply={applyMixed}
+      />,
+    );
   if (active === "native")
     return layout(
       <NativeCollections

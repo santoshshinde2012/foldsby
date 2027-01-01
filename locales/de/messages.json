@@ -685,6 +685,27 @@
   "organize_title": {
     "message": "Ordnervorschläge"
   },
+  "organize_renames": {
+    "message": "Umbenennungen"
+  },
+  "organize_moves": {
+    "message": "Ordnerverschiebungen"
+  },
+  "organize_contexts": {
+    "message": "Suchbegriffänderungen"
+  },
+  "organize_local_only": {
+    "message": "Nur für die Suche"
+  },
+  "organize_no_native": {
+    "message": "Nur die Suchbegriffe ändern sich. Namen und Speicherorte der Ordner in Chrome bleiben gleich."
+  },
+  "organize_back": {
+    "message": "Zurück zu den Vorschlägen"
+  },
+  "organize_names_all": {
+    "message": "Alle Namen auswählen"
+  },
   "organize_action": {
     "message": "Vorschläge prüfen"
   },
@@ -692,7 +713,7 @@
     "message": "Lesezeichen werden auf diesem Gerät analysiert…"
   },
   "organize_intro": {
-    "message": "Grundlage sind wiederkehrende Themen, Websites und Wörter in Titeln. Passt die Domain zum Markenkürzel, kann Foldsby einen ausführlicheren Namen und Suchbegriffe vorschlagen. Vorschläge auf Basis nur eines Lesezeichens sind nicht vorausgewählt."
+    "message": "Prüfen Sie Ordnernamen, Verschiebungen und Suchbegriffe getrennt. Kontrollieren Sie die Ordnerpfade, bevor Sie die Änderungen in Chrome übernehmen."
   },
   "organize_analyzed": {
     "message": "Analysierte Lesezeichen"
@@ -939,6 +960,15 @@
   },
   "smart_collections_intro": {
     "message": "Wählen Sie eine Sammlung aus, um die gemeinsamen Suchbegriffe in der Vorschau zu sehen. Suchen Sie nach dem Namen der Sammlung, um alle zugehörigen Lesezeichen auf einmal zu finden. Die Ordner bleiben an ihrem Platz."
+  },
+  "mixed_title": {
+    "message": "Gemischte Ordner"
+  },
+  "mixed_intro": {
+    "message": "Wählen Sie zusammengehörige Lesezeichen für einen neuen Unterordner aus. Alle anderen Lesezeichen bleiben an ihrem Platz."
+  },
+  "mixed_notice": {
+    "message": "Chrome erstellt die angezeigten Unterordner und verschiebt nur die aufgeführten Lesezeichen. Diese Änderungen werden möglicherweise mit Ihren anderen Geräten synchronisiert."
   },
   "native_collections_title": {
     "message": "Chrome-Ordner"

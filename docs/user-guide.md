@@ -6,10 +6,18 @@ Open Foldsby from Chrome’s toolbar. Choose **Agree and open library** to let
 Foldsby read your bookmarks. If you chose **Not now**, the toolbar icon
 brings you back to setup. No import is necessary.
 
+**Toolbar shortcuts in the [source build](development.md#install-from-source).**
+After setup, pin Foldsby from Chrome’s Extensions menu. Right-click its icon
+to choose **Review folder names** or **Group folders** from any tab. The
+shortcut opens the library and keeps an existing review or editor intact.
+Close that dialog first to start a different review. Neither shortcut
+changes a bookmark or requires site access.
+
 **Start with a preview.** In **All bookmarks**, select **Review folder names**
-to see suggestions or **Group folders** to compare possible new parents.
-You can close either review without changing Chrome. To make a page easier to
-find without moving it, use **My topics** or add a tag in **Bookmark context**.
+to rename existing folders or **Group folders** to compare new parents.
+Check the **Folder name** boxes, choose **Review changes** and verify the
+**Folder renames** count before choosing **Apply selected**. A keyword-only
+selection changes local search. You can close the preview without changing Chrome.
 
 <p align="center">
   <picture>
@@ -48,8 +56,9 @@ actions. Click the site initial to select pages for a bulk action. Use the
 sparkles button to edit **Bookmark context**. In a narrow panel, open
 **More actions** for notes, related bookmarks and moving a page.
 
-Open **Filters** to show tags and date options. The keyboard icon beside
-search opens a guide to shortcuts and Chrome’s address bar.
+Open **Filters** to show tags and date options. Choose the keyboard icon beside
+search for **Search tips**. The source build also shows this button in the
+side panel, so you can check the address bar shortcut without clearing a search.
 
 ## Search directly in Chrome
 

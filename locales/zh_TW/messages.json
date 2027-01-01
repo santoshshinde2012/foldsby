@@ -669,6 +669,27 @@
   "organize_title": {
     "message": "資料夾整理建議"
   },
+  "organize_renames": {
+    "message": "重新命名資料夾"
+  },
+  "organize_moves": {
+    "message": "移動資料夾"
+  },
+  "organize_contexts": {
+    "message": "更新關鍵字"
+  },
+  "organize_local_only": {
+    "message": "僅供搜尋"
+  },
+  "organize_no_native": {
+    "message": "只會變更搜尋關鍵字。Chrome 中的資料夾名稱和位置會維持不變。"
+  },
+  "organize_back": {
+    "message": "返回建議"
+  },
+  "organize_names_all": {
+    "message": "選取所有名稱"
+  },
   "organize_action": {
     "message": "查看建議"
   },
@@ -676,7 +697,7 @@
     "message": "正在這部裝置上分析書籤…"
   },
   "organize_intro": {
-    "message": "建議是根據常見主題、網站和標題中重複出現的詞彙產生的。如果網站網域能確認品牌簡稱，Foldsby 也可能建議更完整的名稱和搜尋關鍵字。只根據一個書籤提出的建議預設不勾選。"
+    "message": "請分別檢查資料夾名稱、移動目的地和搜尋關鍵字。在 Chrome 中套用變更前，請確認資料夾路徑。"
   },
   "organize_analyzed": {
     "message": "已分析的書籤數"
@@ -923,6 +944,15 @@
   },
   "smart_collections_intro": {
     "message": "選取一個收藏集，即可預覽共用的搜尋關鍵字。搜尋收藏集名稱，就能一次找到其中的所有書籤。資料夾會保留在原位。"
+  },
+  "mixed_title": {
+    "message": "多主題資料夾"
+  },
+  "mixed_intro": {
+    "message": "選取相關書籤，將它們歸入新的子資料夾。其他書籤會保留在原處。"
+  },
+  "mixed_notice": {
+    "message": "Chrome 將建立畫面上的子資料夾，並只移動清單中的書籤。這些變更可能會同步到您的其他裝置。"
   },
   "native_collections_title": {
     "message": "Chrome 資料夾"

@@ -669,6 +669,27 @@
   "organize_title": {
     "message": "폴더 정리 추천"
   },
+  "organize_renames": {
+    "message": "폴더 이름 변경"
+  },
+  "organize_moves": {
+    "message": "폴더 이동"
+  },
+  "organize_contexts": {
+    "message": "키워드 업데이트"
+  },
+  "organize_local_only": {
+    "message": "검색 전용"
+  },
+  "organize_no_native": {
+    "message": "검색 키워드만 변경됩니다. Chrome의 폴더 이름과 위치는 그대로 유지됩니다."
+  },
+  "organize_back": {
+    "message": "추천으로 돌아가기"
+  },
+  "organize_names_all": {
+    "message": "모든 이름 선택"
+  },
   "organize_action": {
     "message": "추천 검토"
   },
@@ -676,7 +697,7 @@
     "message": "이 기기에서 북마크 분석 중…"
   },
   "organize_intro": {
-    "message": "자주 나오는 주제, 사이트, 제목 속 단어를 바탕으로 추천합니다. 사이트 도메인으로 브랜드 약칭을 확인할 수 있으면 Foldsby가 더 구체적인 폴더 이름과 검색어를 제안할 수 있습니다. 북마크 하나만을 바탕으로 한 추천은 기본적으로 선택되지 않습니다."
+    "message": "폴더 이름, 이동할 위치, 검색 키워드를 각각 검토하세요. Chrome에 변경사항을 적용하기 전에 폴더 경로를 확인하세요."
   },
   "organize_analyzed": {
     "message": "분석한 북마크"
@@ -923,6 +944,15 @@
   },
   "smart_collections_intro": {
     "message": "컬렉션을 선택하면 공통 검색 키워드를 미리 볼 수 있습니다. 컬렉션 이름으로 검색하면 그 안의 북마크를 한 번에 찾을 수 있습니다. 폴더는 원래 위치에 그대로 유지됩니다."
+  },
+  "mixed_title": {
+    "message": "주제가 섞인 폴더"
+  },
+  "mixed_intro": {
+    "message": "새 하위 폴더에 모을 관련 북마크를 선택하세요. 나머지 북마크는 그대로 유지됩니다."
+  },
+  "mixed_notice": {
+    "message": "Chrome에서 표시된 하위 폴더를 만들고 목록에 있는 북마크만 이동합니다. 변경사항은 다른 기기와 동기화될 수 있습니다."
   },
   "native_collections_title": {
     "message": "Chrome 폴더"

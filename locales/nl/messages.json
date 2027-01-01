@@ -685,6 +685,27 @@
   "organize_title": {
     "message": "Suggesties voor mappen"
   },
+  "organize_renames": {
+    "message": "Naamswijzigingen"
+  },
+  "organize_moves": {
+    "message": "Mapverplaatsingen"
+  },
+  "organize_contexts": {
+    "message": "Zoekwoordwijzigingen"
+  },
+  "organize_local_only": {
+    "message": "Alleen voor zoeken"
+  },
+  "organize_no_native": {
+    "message": "Alleen de zoekwoorden veranderen. De namen en locaties van de mappen in Chrome blijven hetzelfde."
+  },
+  "organize_back": {
+    "message": "Terug naar suggesties"
+  },
+  "organize_names_all": {
+    "message": "Alle namen selecteren"
+  },
   "organize_action": {
     "message": "Suggesties bekijken"
   },
@@ -692,7 +713,7 @@
     "message": "Bladwijzers op dit apparaat analyseren…"
   },
   "organize_intro": {
-    "message": "Suggesties zijn gebaseerd op terugkerende onderwerpen, sites en woorden in titels. Past de domeinnaam bij een afgekorte merknaam, dan kan Foldsby een uitgebreidere naam en zoekwoorden voorstellen. Suggesties op basis van één bladwijzer staan standaard uitgevinkt."
+    "message": "Bekijk de namen, verplaatsingen en zoekwoorden afzonderlijk. Controleer de mappaden voordat je de wijzigingen in Chrome toepast."
   },
   "organize_analyzed": {
     "message": "Geanalyseerde bladwijzers"
@@ -939,6 +960,15 @@
   },
   "smart_collections_intro": {
     "message": "Kies een collectie om de gemeenschappelijke zoekwoorden vooraf te bekijken. Zoek op de naam van de collectie om alle bijbehorende bladwijzers in één keer te vinden. De mappen blijven op hun plek."
+  },
+  "mixed_title": {
+    "message": "Gemengde mappen"
+  },
+  "mixed_intro": {
+    "message": "Kies gerelateerde bladwijzers om in een nieuwe submap te groeperen. De andere bladwijzers blijven op hun plek."
+  },
+  "mixed_notice": {
+    "message": "Chrome maakt de getoonde submappen en verplaatst alleen de vermelde bladwijzers. Deze wijzigingen kunnen worden gesynchroniseerd met je andere apparaten."
   },
   "native_collections_title": {
     "message": "Chrome-mappen"

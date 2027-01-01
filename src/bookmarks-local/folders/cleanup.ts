@@ -6,6 +6,7 @@ import { cleanupProfiles, type CleanupLibrary } from "./cleanup-signals";
 import { contextualSingles, canReviewSingle, type ContextMove } from "./single-context";
 import { groupSubjects, type SubjectGroup } from "./single-groups";
 import { suggestMerges } from "./cleanup-merges";
+import { mixedBranches } from "./mixed-branches";
 import { suggestSingles } from "./cleanup-singles";
 
 // Cleanup suggestions stay separate from the folder editor. Applying them is
@@ -52,6 +53,7 @@ async function planCleanup(
   const families = suggestCollections(available, data.folders, title).filter((row) =>
     [row.source, ...row.companions].every((id) => allowed(id, row.name)),
   );
+  families.push(...(await mixedBranches(data, available, families, allowed, checkpoint)));
   for (const row of families) {
     for (const id of [row.source, ...row.companions]) reserved.add(id);
     rows.push(row);

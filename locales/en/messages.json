@@ -709,6 +709,27 @@
   "organize_title": {
     "message": "Folder suggestions"
   },
+  "organize_renames": {
+    "message": "Folder renames"
+  },
+  "organize_moves": {
+    "message": "Folder moves"
+  },
+  "organize_contexts": {
+    "message": "Keyword updates"
+  },
+  "organize_local_only": {
+    "message": "Search only"
+  },
+  "organize_no_native": {
+    "message": "Only search keywords will change. Chrome folder names and locations will stay the same."
+  },
+  "organize_back": {
+    "message": "Back to suggestions"
+  },
+  "organize_names_all": {
+    "message": "Select all names"
+  },
   "organize_action": {
     "message": "Review suggestions"
   },
@@ -716,7 +737,7 @@
     "message": "Analyzing bookmarks on this device…"
   },
   "organize_intro": {
-    "message": "Suggestions use recurring topics, sites and words in titles. If a domain confirms a short brand name, Foldsby may suggest a longer folder name and search terms. Suggestions based on one bookmark start unchecked."
+    "message": "Review names, moves and search keywords separately. Check the folder paths before applying changes in Chrome."
   },
   "organize_analyzed": {
     "message": "Bookmarks analyzed"
@@ -963,6 +984,15 @@
   },
   "smart_collections_intro": {
     "message": "Choose a collection to preview shared search keywords. Search for the collection name to find its bookmarks together. Folders stay in place."
+  },
+  "mixed_title": {
+    "message": "Mixed folders"
+  },
+  "mixed_intro": {
+    "message": "Choose related bookmarks to group in a new subfolder. Other bookmarks stay where they are."
+  },
+  "mixed_notice": {
+    "message": "Chrome will create the subfolders shown and move only the listed bookmarks. These changes may sync to your other devices."
   },
   "native_collections_title": {
     "message": "Chrome folders"

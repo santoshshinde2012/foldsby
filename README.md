@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Offline bookmark manager for Chrome</strong><br>
-  Organize your existing bookmarks and search by topic from the address bar.
+  Organize the bookmarks you already have. Find them by topic in Chrome’s address bar.
 </p>
 
 <p align="center">
@@ -13,37 +13,84 @@
 
 <p align="center">
   <a href="https://youtu.be/I6vfYjrCNis"><strong>Watch demo</strong></a> ·
+  <a href="#organize-existing-bookmarks">Organize</a> ·
+  <a href="#search-directly-in-chrome">Search</a> ·
   <a href="#install">Setup</a> ·
   <a href="docs/user-guide.md">Guide</a> ·
   <a href="docs/privacy.md">Privacy</a>
 </p>
 
+Foldsby reads Chrome’s bookmark tree on your device. It suggests clearer folder
+names, groups related pages and uses your own keywords to find them again.
+No import, account or model download is required.
+
+> **On main** · The [latest source build](docs/development.md#install-from-source)
+> includes mixed-folder previews and toolbar shortcuts. The Chrome Web Store
+> button installs the published release. See [what changed](CHANGELOG.md#unreleased).
+
 ## Organize existing bookmarks
 
-In the [54-second walkthrough](docs/user-guide.md#watch-the-walkthrough),
-**New folder** holds two system design articles and a guide to load balancing.
-Foldsby suggests **System Design** as a clearer name and a search keyword.
+### Give folders clearer names
+
+Right-click the Foldsby toolbar icon or open the library and choose
+**Review folder names**. Foldsby looks for subjects shared by pages in a
+folder and its subfolders. Here, two of the three pages in **New folder**
+support the name **System Design**.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/readme/preview-dark.png">
-    <img src="docs/readme/preview-light.png" width="100%" alt="Foldsby suggests System Design for New folder and Design Patterns for Misc, with separate checkboxes for each rename and keyword.">
+    <img src="docs/readme/preview-light.png" width="896" alt="Foldsby proposes System Design and Design Patterns for two folders. Each name and search keyword has its own checkbox.">
   </picture>
 </p>
 
-Open **Review folder names** in the library to choose each change separately.
-To keep your current folders, select only **Add keywords**. Pages in the
-folder and its subfolders inherit the keyword when you choose **Apply selected**.
+Select **Folder name** to rename an existing Chrome folder in place.
+Select only **Add keywords** to improve local search while keeping its name.
+**Review changes** shows the [before and after paths](docs/folders.md#review-folder-suggestions)
+for every affected folder. **Apply selected** saves the changes you reviewed.
 
-You can also [group related folders](docs/folders.md#group-folders-in-chrome)
-under a shared parent. Compare the paths before moving anything, or close
-the preview to leave Chrome unchanged.
+### Split a folder that covers several topics
+
+In this example, **Developer** holds 13 bookmarks. Six developer portals and
+two repositories have clear subjects. For the other five, Foldsby compares
+titles and saved addresses with the folder’s purpose. A JavaScript article
+about GitHub repositories belongs with the other articles, while a link to
+a project belongs with the code.
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 760px)" srcset="docs/diagrams/mixed-narrow.svg">
+    <img src="docs/diagrams/mixed.svg" alt="The Developer folder goes from 13 direct bookmarks to six developer platforms, two code repositories, two tools and exports, and three articles and community pages.">
+  </picture>
+</p>
+
+Choose **Group folders** from the same menu or the library. In **Mixed folders**,
+select the groups that make sense to you. Choose **Review changes** to check
+each title and destination.
+
+<details>
+<summary><strong>Preview the five proposed moves</strong></summary>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/mixed-dark.png">
+    <img src="docs/readme/mixed-light.png" width="896" alt="Review changes shows five sample bookmarks moving from Developer into Developer tools &amp; exports and Articles &amp; community.">
+  </picture>
+</p>
+
+</details>
+
+**Move selected** creates the approved subfolders in Chrome. Unselected
+bookmarks stay put. Choose **Undo** to return moved bookmarks to their
+original positions.
+[See how grouping works](docs/folders.md#organize-mixed-folders) or
+[compare the evidence behind each group](docs/offline-engine.md#how-mixed-folders-are-grouped).
 
 ## Search directly in Chrome
 
 Type `fb` in the address bar and press <kbd>Tab</kbd>. When **Foldsby** appears,
-enter `system design`. The keyword helps you find **A guide to load balancing**
-even though the title never mentions system design.
+enter `system design`. A folder keyword can find **A guide to load balancing**
+even when its title never mentions system design.
 
 <p align="center">
   <picture>
@@ -68,8 +115,11 @@ add an alias such as `system architecture` to find the same pages using your own
 Foldsby uses the bookmarks already in your Chrome profile. You can organize
 and search them without importing anything or granting site access.
 
-Save a page with <kbd>Ctrl+D</kbd> or <kbd>⌘D</kbd> as usual. When one folder
-stands out, Foldsby [suggests it](docs/user-guide.md#save-another-page) and learns from your choice.
+Save a page with <kbd>Ctrl+D</kbd> or <kbd>⌘D</kbd> as usual. Chrome keeps its
+save dialog. When one folder stands out, Foldsby shows a
+[toolbar suggestion](docs/user-guide.md#save-another-page) and learns from
+your choice. Open the side panel with <kbd>Ctrl+Shift+Y</kbd> or
+<kbd>⌘⇧Y</kbd> to search alongside the page.
 
 [Keyboard shortcuts](docs/user-guide.md#keyboard-shortcuts) ·
 [Linux keyboard tips](docs/user-guide.md#start-another-search-on-linux) ·
@@ -77,18 +127,18 @@ stands out, Foldsby [suggests it](docs/user-guide.md#save-another-page) and lear
 
 ## How Foldsby works
 
-Foldsby reads Chrome’s bookmark tree to suggest folder names and groups.
-Only the edits you approve change the tree. Address bar searches use your
-bookmarks and the context you’ve added on this device.
+Foldsby uses Chrome’s [Bookmarks API](https://developer.chrome.com/docs/extensions/reference/api/bookmarks)
+to read folders and apply the edits you approve. The [address bar](https://developer.chrome.com/docs/extensions/reference/api/omnibox)
+sends queries to Foldsby when you activate `fb`. Chrome handles other searches as usual.
 
 <p align="center">
   <picture>
     <source media="(max-width: 760px)" srcset="docs/diagrams/system-narrow.svg">
-    <img src="docs/diagrams/system.svg" alt="Chrome shares the bookmark tree with Foldsby for review. Approved edits return to Chrome. In Foldsby mode, address bar queries return local bookmark matches.">
+    <img src="docs/diagrams/system.svg" alt="Chrome supplies the bookmark tree, new saves and Foldsby address bar queries. Foldsby previews folder changes, suggests filing destinations and returns local matches.">
   </picture>
 </p>
 
-[All 10 diagrams](docs/diagrams/README.md) ·
+[All 12 diagrams](docs/diagrams/README.md) ·
 [Architecture](docs/architecture.md) ·
 [Save and Undo](docs/architecture.md#how-foldsby-handles-a-save) ·
 [Search flow](docs/architecture.md#native-search) ·
@@ -98,7 +148,6 @@ bookmarks and the context you’ve added on this device.
 
 Foldsby indexes titles, URLs and folder paths on your device without opening
 saved pages. It never uploads your bookmarks or keeps a search history.
-You don’t need an account or a model download.
 
 - **Site access is optional.** Enable it for in-page folder suggestions. Capturing a page’s own description requires a separate opt-in.
 - **Chrome controls sync.** Chrome may sync approved bookmark edits across devices. Opening a result visits the saved site.
@@ -119,4 +168,4 @@ formatting and a production build. [Browser tests](docs/development.md#browser-t
 use disposable profiles.
 
 [Development guide](docs/development.md) · [Benchmarks](docs/development.md#run-the-benchmarks) ·
-[Release notes](CHANGELOG.md#130) · [Report an issue](https://github.com/santoshshinde2012/foldsby/issues)
+[Release notes](CHANGELOG.md) · [Report an issue](https://github.com/santoshshinde2012/foldsby/issues)

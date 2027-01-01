@@ -669,6 +669,27 @@
   "organize_title": {
     "message": "文件夹整理建议"
   },
+  "organize_renames": {
+    "message": "文件夹重命名"
+  },
+  "organize_moves": {
+    "message": "文件夹移动"
+  },
+  "organize_contexts": {
+    "message": "关键词更新"
+  },
+  "organize_local_only": {
+    "message": "仅用于搜索"
+  },
+  "organize_no_native": {
+    "message": "只会更改搜索关键词。Chrome 中的文件夹名称和位置将保持不变。"
+  },
+  "organize_back": {
+    "message": "返回建议"
+  },
+  "organize_names_all": {
+    "message": "选择所有名称"
+  },
   "organize_action": {
     "message": "查看建议"
   },
@@ -676,7 +697,7 @@
     "message": "正在本机分析书签…"
   },
   "organize_intro": {
-    "message": "建议基于常见主题、网站和标题中反复出现的词语。如果网站域名能确认品牌简称，Foldsby 还可能建议更完整的名称和搜索关键词。仅依据一个书签生成的建议默认不勾选。"
+    "message": "请分别查看文件夹名称、移动位置和搜索关键词。在 Chrome 中应用更改前，请核对文件夹路径。"
   },
   "organize_analyzed": {
     "message": "已分析的书签数"
@@ -923,6 +944,15 @@
   },
   "smart_collections_intro": {
     "message": "选择一个合集，预览共用的搜索关键词。搜索合集名称，即可一次找到其中的所有书签。文件夹位置保持不变。"
+  },
+  "mixed_title": {
+    "message": "多主题文件夹"
+  },
+  "mixed_intro": {
+    "message": "选择相关书签，将其归入新的子文件夹。其他书签会保留在原处。"
+  },
+  "mixed_notice": {
+    "message": "Chrome 将创建所示的子文件夹，并只移动列表中的书签。这些更改可能会同步到您的其他设备。"
   },
   "native_collections_title": {
     "message": "Chrome 文件夹"

@@ -1,6 +1,6 @@
 # Foldsby in diagrams
 
-[System](#system-overview) · [Architecture](#runtime-architecture) · [Organize](#folder-names) · [Save](#saving-a-bookmark) · [Search](#search-context) · [Benchmark](#local-benchmark)
+[System](#system-overview) · [Architecture](#runtime-architecture) · [Organize](#folder-names) · [Mixed folders](#mixed-folders) · [Save](#saving-a-bookmark) · [Search](#search-context) · [Benchmark](#local-benchmark)
 
 Follow a bookmark from Chrome’s native tree through a folder review,
 then see how a folder keyword helps you find the page again.
@@ -10,7 +10,7 @@ then see how a folder keyword helps you find the page again.
 <p align="center">
   <picture>
     <source media="(max-width: 760px)" srcset="system-narrow.svg">
-    <img src="system.svg" alt="Foldsby reads the bookmark tree and returns search matches. Only approved edits change Chrome folders.">
+    <img src="system.svg" alt="Chrome supplies the bookmark tree, address bar queries in Foldsby mode and new saves. Foldsby previews folder changes, returns local matches and suggests where to file a new bookmark.">
   </picture>
 </p>
 
@@ -48,6 +48,32 @@ then see how a folder keyword helps you find the page again.
 </p>
 
 [Naming rules](../offline-engine.md#when-a-folder-name-has-enough-support)
+
+## Mixed folders
+
+Each block is one bookmark. Solid blocks belong to repeated topics.
+Dotted blocks show the remaining pages grouped by title and URL in this
+Developer folder.
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 760px)" srcset="mixed-narrow.svg">
+    <img src="mixed.svg" alt="The preview groups 13 bookmarks in Developer into Developer platforms (6), Code repositories (2), Developer tools &amp; exports (2) and Articles &amp; community (3).">
+  </picture>
+</p>
+
+[How the two passes work](../offline-engine.md#how-mixed-folders-are-grouped)
+
+## Approving a mixed group
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 760px)" srcset="mixed-review-narrow.svg">
+    <img src="mixed-review.svg" alt="Move selected compares the chosen groups against the live tree. A stale plan stops before any write. A valid plan creates subfolders, moves only the listed bookmarks and checks the result before offering Undo.">
+  </picture>
+</p>
+
+[Validation and recovery](../architecture.md#mixed-folder-review)
 
 ## Before and after grouping
 

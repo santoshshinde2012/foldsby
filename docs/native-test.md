@@ -36,6 +36,21 @@ native test exercises the browser shortcut and the editor outside the page.
 3. Type `fb` in the address bar, press **Tab** and enter a saved title.
    Verify the bookmark and its folder appear. Press **Escape** to cancel.
 
+## Open folder reviews from Chrome
+
+1. Pin Foldsby in the disposable profile. In the library, enter a search
+   term and leave that tab open. Switch to a different tab.
+2. Right-click Foldsby’s toolbar icon. Choose **Review folder names**.
+   Confirm the existing library opens with **Folder suggestions** and
+   that no new tab appears.
+3. Close the dialog. Check that your search remains, then choose **Group
+   folders** from the same menu. With only mixed groups available, verify
+   **Mixed folders** is active. Check **Review changes** without approving.
+4. Close and reload the library. Confirm no review reopens and the saved
+   titles, folders and positions are unchanged. The
+   [navigation tests](../e2e/toolbar-review.spec.ts) exercise the review
+   destinations and preserve active drafts during a second request.
+
 ## Repeat address-bar searches on Linux
 
 Run `pnpm e2e:native` with the [cached browser image](development.md#browser-tests)

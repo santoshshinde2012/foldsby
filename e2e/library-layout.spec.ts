@@ -56,10 +56,18 @@ test("search stays in place and highlights matching words safely from desktop to
     await search.fill("design pattern");
     await expect(link.locator("mark")).toHaveText(["Design", "Pattern"]);
     expect((await search.boundingBox())!.y).toEqual(y);
+    const tips = library.getByRole("button", { name: "Search tips" });
+    await tips.click();
+    await expect(tips).toHaveAttribute("aria-expanded", "true");
+    await expect(library.getByText(/In the address bar, type fb and press Tab/)).toBeVisible();
+    await expect(search).toHaveValue("design pattern");
     await expect(link.locator("img")).toHaveCount(0);
     expect(await library.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
+    await tips.click();
+    await expect(tips).toHaveAttribute("aria-expanded", "false");
+    await expect(link).toBeVisible();
   }
   const row = library.getByRole("article", { name: title });
   await row.getByRole("button", { name: "More actions" }).click();

@@ -78,6 +78,12 @@ test("reviewed Chrome folder renames and local topic searches keep both design s
       dialog.getByRole("checkbox", { name: new RegExp("Folder name.*" + name) }),
     ).toBeChecked();
   }
+  await dialog.getByRole("button", { name: /^Review changes/ }).click();
+  for (const name of ["System Design", "Design Patterns"]) {
+    await expect(
+      dialog.getByText("Other bookmarks / Software design / " + name, { exact: true }),
+    ).toBeVisible();
+  }
   expect(await tree()).toEqual(original);
   await dialog.getByRole("button", { name: /Apply selected/ }).click();
   await expect(dialog.getByRole("button", { name: "Undo", exact: true })).toBeVisible();

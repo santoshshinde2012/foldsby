@@ -86,6 +86,10 @@ and its subfolders. Foldsby keeps no search history.
   option, typing a query such as `? system design` in Foldsby mode or
   pressing Enter on a search with no matches. Chrome handles ordinary
   address-bar input and its own history according to your browser settings.
+- **Toolbar shortcuts in the development build.** The same `contextMenus`
+  permission adds folder review commands to Foldsby’s icon. These commands
+  open a library preview using a fixed destination. They use no text or
+  address from the current page and make no automatic bookmark edits.
 - **Selected text.** After setup, highlight words on a page and choose
   **Search bookmarks with Foldsby** from Chrome’s right-click menu.
   The `contextMenus` permission lets Chrome pass the selection to Foldsby

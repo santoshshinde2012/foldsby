@@ -701,6 +701,27 @@
   "organize_title": {
     "message": "Suggestions pour les dossiers"
   },
+  "organize_renames": {
+    "message": "Changements de nom"
+  },
+  "organize_moves": {
+    "message": "Déplacements de dossiers"
+  },
+  "organize_contexts": {
+    "message": "Mises à jour des mots-clés"
+  },
+  "organize_local_only": {
+    "message": "Recherche uniquement"
+  },
+  "organize_no_native": {
+    "message": "Seuls les mots-clés de recherche changeront. Les dossiers dans Chrome conserveront leur nom et leur emplacement."
+  },
+  "organize_back": {
+    "message": "Revenir aux suggestions"
+  },
+  "organize_names_all": {
+    "message": "Sélectionner tous les noms"
+  },
   "organize_action": {
     "message": "Vérifier les suggestions"
   },
@@ -708,7 +729,7 @@
     "message": "Analyse des favoris sur cet appareil…"
   },
   "organize_intro": {
-    "message": "Les suggestions reposent sur les thèmes, sites et mots des titres les plus fréquents. Si le domaine confirme un nom de marque abrégé, Foldsby peut proposer un nom plus complet et des mots-clés de recherche. Les suggestions fondées sur un seul favori sont décochées par défaut."
+    "message": "Examinez séparément les noms, les déplacements et les mots-clés de recherche. Vérifiez les chemins des dossiers avant d’appliquer les modifications dans Chrome."
   },
   "organize_analyzed": {
     "message": "Favoris analysés"
@@ -955,6 +976,15 @@
   },
   "smart_collections_intro": {
     "message": "Choisissez une collection pour voir un aperçu des mots-clés de recherche communs. Recherchez le nom de la collection pour retrouver tous ses favoris en une seule fois. Les dossiers restent à leur place."
+  },
+  "mixed_title": {
+    "message": "Dossiers mixtes"
+  },
+  "mixed_intro": {
+    "message": "Choisissez les favoris à regrouper par thème dans un nouveau sous-dossier. Les autres resteront à leur place."
+  },
+  "mixed_notice": {
+    "message": "Chrome créera les sous-dossiers affichés et déplacera uniquement les favoris de la liste. Ces modifications pourront être synchronisées avec vos autres appareils."
   },
   "native_collections_title": {
     "message": "Dossiers Chrome"

@@ -36,7 +36,7 @@
 <text x="200" y="373" dy=".33em" text-anchor="middle">Omnibox search</text>
 <path d="M412 293h376v102h-376Z" fill="none" stroke="currentColor"/>
 <text x="600" y="315" dy=".33em" text-anchor="middle">REACT VIEWS</text>
-<text x="600" y="348" dy=".33em" text-anchor="middle">Folder review</text>
+<text x="600" y="348" dy=".33em" text-anchor="middle">Preview names and groups</text>
 <text x="600" y="373" dy=".33em" text-anchor="middle">Library search</text>
 </g>
 </svg>

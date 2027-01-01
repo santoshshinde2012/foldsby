@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+- Right-click the Foldsby toolbar icon to review folder names or group
+  folders. Both commands open a preview and keep the current search.
+- Open a populated section in Group folders when Chrome folders has no
+  proposals. Show search tips in the compact side panel.
+- Group technical articles, community profiles, developer tools and exports
+  using local titles and addresses. Existing topic groups take priority.
+- Suggest broader names for mixed collections and group related subfolders.
+  The new Mixed folders review lists each bookmark before moving it into
+  a new child folder. Selections start empty and support Undo.
+- Suggest names for existing folders and shared subjects for nested collections
+  using local bookmark evidence. These additional names start unchecked.
+- Preview folder renames, moves and keyword updates separately before applying.
+  The preview includes every affected subfolder and identifies keyword-only changes.
+
 ## [1.3.0]
 
 [Foldsby 1.3.0](https://chromewebstore.google.com/detail/foldsby-%C2%B7-smart-bookmarks/admlmeijmfpacbgdilicekeaeiaebool)

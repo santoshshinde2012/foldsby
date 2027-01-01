@@ -717,6 +717,27 @@
   "organize_title": {
     "message": "Sugestie dotyczące folderów"
   },
+  "organize_renames": {
+    "message": "Zmiany nazw folderów"
+  },
+  "organize_moves": {
+    "message": "Przeniesienia folderów"
+  },
+  "organize_contexts": {
+    "message": "Zmiany słów kluczowych"
+  },
+  "organize_local_only": {
+    "message": "Tylko wyszukiwanie"
+  },
+  "organize_no_native": {
+    "message": "Zmienią się tylko słowa kluczowe wyszukiwania. Nazwy i położenie folderów w Chrome pozostaną bez zmian."
+  },
+  "organize_back": {
+    "message": "Wróć do sugestii"
+  },
+  "organize_names_all": {
+    "message": "Zaznacz wszystkie nazwy"
+  },
   "organize_action": {
     "message": "Sprawdź sugestie"
   },
@@ -724,7 +745,7 @@
     "message": "Analizowanie zakładek na tym urządzeniu…"
   },
   "organize_intro": {
-    "message": "Podstawą sugestii są powtarzające się tematy, witryny i słowa w tytułach. Jeśli domena potwierdza skrót nazwy marki, Foldsby może zaproponować pełniejszą nazwę i słowa kluczowe. Sugestie oparte na jednej zakładce są domyślnie odznaczone."
+    "message": "Przejrzyj osobno nazwy, planowane przeniesienia i słowa kluczowe. Sprawdź ścieżki folderów przed zastosowaniem zmian w Chrome."
   },
   "organize_analyzed": {
     "message": "Przeanalizowane zakładki"
@@ -971,6 +992,15 @@
   },
   "smart_collections_intro": {
     "message": "Wybierz kolekcję, aby zobaczyć podgląd wspólnych słów kluczowych. Wyszukaj nazwę kolekcji, aby znaleźć wszystkie jej zakładki naraz. Foldery pozostają na swoim miejscu."
+  },
+  "mixed_title": {
+    "message": "Foldery mieszane"
+  },
+  "mixed_intro": {
+    "message": "Wybierz powiązane zakładki, aby zgrupować je w nowym podfolderze. Pozostałe zakładki zostaną na miejscu."
+  },
+  "mixed_notice": {
+    "message": "Chrome utworzy widoczne podfoldery i przeniesie tylko zakładki z listy. Te zmiany mogą zostać zsynchronizowane z innymi urządzeniami."
   },
   "native_collections_title": {
     "message": "Foldery Chrome"

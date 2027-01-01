@@ -701,6 +701,27 @@
   "organize_title": {
     "message": "Sugerencias para carpetas"
   },
+  "organize_renames": {
+    "message": "Cambios de nombre"
+  },
+  "organize_moves": {
+    "message": "Cambios de ubicación"
+  },
+  "organize_contexts": {
+    "message": "Cambios de palabras clave"
+  },
+  "organize_local_only": {
+    "message": "Solo para la búsqueda"
+  },
+  "organize_no_native": {
+    "message": "Solo cambiarán las palabras clave de búsqueda. Las carpetas de Chrome conservarán su nombre y ubicación."
+  },
+  "organize_back": {
+    "message": "Volver a las sugerencias"
+  },
+  "organize_names_all": {
+    "message": "Seleccionar todos los nombres"
+  },
   "organize_action": {
     "message": "Revisar sugerencias"
   },
@@ -708,7 +729,7 @@
     "message": "Analizando los marcadores en este dispositivo…"
   },
   "organize_intro": {
-    "message": "Las sugerencias se basan en temas y sitios frecuentes y palabras que se repiten en los títulos. Si el dominio confirma el nombre abreviado de una marca, Foldsby puede proponer un nombre más completo y términos de búsqueda. Las sugerencias basadas en un solo marcador aparecen sin marcar."
+    "message": "Revisa por separado los nombres, los cambios de ubicación y las palabras clave de búsqueda. Comprueba las rutas de las carpetas antes de aplicar los cambios en Chrome."
   },
   "organize_analyzed": {
     "message": "Marcadores analizados"
@@ -955,6 +976,15 @@
   },
   "smart_collections_intro": {
     "message": "Elige una colección para previsualizar las palabras clave que tienen en común sus marcadores. Busca el nombre de la colección para encontrarlos todos juntos. Las carpetas se quedan donde están."
+  },
+  "mixed_title": {
+    "message": "Carpetas mixtas"
+  },
+  "mixed_intro": {
+    "message": "Elige marcadores relacionados para agruparlos en una subcarpeta nueva. Los demás se quedarán donde están."
+  },
+  "mixed_notice": {
+    "message": "Chrome creará las subcarpetas que se muestran y moverá solo los marcadores de la lista. Estos cambios podrían sincronizarse con tus otros dispositivos."
   },
   "native_collections_title": {
     "message": "Carpetas de Chrome"

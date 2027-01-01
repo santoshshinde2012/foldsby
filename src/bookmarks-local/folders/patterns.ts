@@ -177,11 +177,12 @@ export async function collectPatterns(
   bookmarks: readonly ManagerBookmark[],
   eligible: ReadonlySet<string>,
   checkpoint?: () => Promise<void>,
+  onPage?: (folderId: string, url: string, topic?: string, category?: string) => void,
 ): Promise<Map<string, Pattern>> {
   const buckets = new Map<string, Bucket>();
   for (const [i, bm] of bookmarks.entries()) {
     if (checkpoint && i % 128 === 0) await checkpoint();
-    if (!eligible.has(bm.parentId) || !eligibleSaveUrl(bm.url)) continue;
+    if (bm.unmodifiable || !eligible.has(bm.parentId) || !eligibleSaveUrl(bm.url)) continue;
     let bucket = buckets.get(bm.parentId);
     if (!bucket) {
       bucket = {
@@ -203,6 +204,7 @@ export async function collectPatterns(
     if (bm.namingTopicNames)
       for (const name of new Set(bm.namingTopicNames)) count(bucket.personal, name, name);
     const { host, topic, category, words, phrases } = pageSignals(bm);
+    onPage?.(bm.parentId, unique, topic, category);
     if (topic) count(bucket.topic, topic);
     if (category) count(bucket.category, category);
     for (const label of words.values()) count(bucket.words, label);

@@ -669,6 +669,27 @@
   "organize_title": {
     "message": "フォルダの整理案"
   },
+  "organize_renames": {
+    "message": "フォルダ名の変更"
+  },
+  "organize_moves": {
+    "message": "フォルダの移動"
+  },
+  "organize_contexts": {
+    "message": "キーワードの更新"
+  },
+  "organize_local_only": {
+    "message": "検索のみ"
+  },
+  "organize_no_native": {
+    "message": "検索キーワードのみが変わります。Chrome のフォルダ名と場所はそのままです。"
+  },
+  "organize_back": {
+    "message": "提案に戻る"
+  },
+  "organize_names_all": {
+    "message": "すべての名前を選択"
+  },
   "organize_action": {
     "message": "提案を確認"
   },
@@ -676,7 +697,7 @@
     "message": "このデバイスでブックマークを分析しています…"
   },
   "organize_intro": {
-    "message": "よく出てくるトピックやサイト、タイトルの単語をもとに提案します。サイトのドメインからブランドの略称を確認できる場合は、Foldsby がより具体的なフォルダ名や検索キーワードを提案することもあります。ブックマーク 1 件に基づく提案は、初期状態では未選択です。"
+    "message": "フォルダ名、移動先、検索キーワードをそれぞれ確認してください。Chrome に変更を適用する前に、フォルダのパスも確認してください。"
   },
   "organize_analyzed": {
     "message": "分析したブックマーク数"
@@ -923,6 +944,15 @@
   },
   "smart_collections_intro": {
     "message": "コレクションを選ぶと、共通の検索キーワードをプレビューできます。コレクション名で検索すると、含まれるブックマークをまとめて見つけられます。フォルダは移動しません。"
+  },
+  "mixed_title": {
+    "message": "複数の話題を含むフォルダ"
+  },
+  "mixed_intro": {
+    "message": "新しいサブフォルダにまとめる関連ブックマークを選択してください。ほかのブックマークは移動しません。"
+  },
+  "mixed_notice": {
+    "message": "Chrome に表示されたサブフォルダを作成し、一覧にあるブックマークだけを移動します。変更がほかのデバイスにも同期されることがあります。"
   },
   "native_collections_title": {
     "message": "Chrome のフォルダ"

@@ -24,6 +24,8 @@ function system({ narrow, width, path, box, label, arrow, folder }) {
     box(left + 25, 109, 16, 10, solid);
     box(left, 188, 43, 32);
     path(`M${left} 199h43m-37 -5h4m4 0h4m-11 15h20`);
+    path(`M${left + 8} 289h27v40l-13.5 -9-13.5 9Z`);
+    path(`M${left + 14} 303h15m-7.5 -7.5v15`);
     const grid = width - 104;
     for (let i = 0; i < 6; i++) {
       const cellX = grid + (i % 3) * 30,
@@ -35,10 +37,15 @@ function system({ narrow, width, path, box, label, arrow, folder }) {
       box(grid, 181 + i * 19, 12, 12, i === 0 ? solid : dots);
       box(grid + 19, 181 + i * 19, 70 - 17 * i, 12, i === 0 ? solid : dots);
     }
+    for (let i = 0; i < 3; i++) {
+      const y = 289 + i * 24;
+      folder(grid, y, i === 0 ? solid : "none");
+      box(grid + 31, y - 7, 59 - i * 22, 12, i === 0 ? solid : dots);
+    }
   }
   label(x, 81, "Bookmarks");
   label(x, 109, "and folders");
-  label(right, 81, narrow ? "Review names" : "Review folder");
+  label(right, 81, narrow ? "Review names" : "Preview folder");
   label(right, 109, narrow ? "and groups" : "names and groups");
   row(91, "tree", narrow ? "edits" : "approved edits");
   label(x, 191, "Address bar");
@@ -46,8 +53,13 @@ function system({ narrow, width, path, box, label, arrow, folder }) {
   label(right, 191, narrow ? "Search saved" : "Search by title,");
   label(right, 219, narrow ? "pages" : "path and topic");
   row(201, "query", "matches");
-  if (narrow) label(left, 269, "Only approved edits reach Chrome.");
-  return narrow ? 292 : 263;
+  label(x, 301, narrow ? "Save a page" : "New bookmark");
+  label(x, 329, narrow ? "Ctrl+D / ⌘D" : "Ctrl+D or ⌘D");
+  label(right, 301, narrow ? "Suggest a" : "Suggest a folder");
+  label(right, 329, narrow ? "clear match" : "if one stands out");
+  row(311, narrow ? "save" : "onCreated", narrow ? "move" : "approved move");
+  if (narrow) label(left, 379, "Only approved edits reach Chrome.");
+  return narrow ? 402 : 369;
 }
 
 function runtime({ narrow, width, path, box, center, down }) {
@@ -74,7 +86,13 @@ function runtime({ narrow, width, path, box, center, down }) {
   path(`M${middle} 240v25M${column} 265h${middle}`);
   for (const x of [column, 3 * column]) down(x, 265, 292);
   panel(column, 293, "SERVICE WORKER", "Rank folders", "Omnibox search");
-  panel(3 * column, 293, "REACT VIEWS", "Folder review", "Library search");
+  panel(
+    3 * column,
+    293,
+    "REACT VIEWS",
+    narrow ? "Names and groups" : "Preview names and groups",
+    "Library search",
+  );
   return 406;
 }
 
@@ -166,6 +184,96 @@ function folders({ narrow, path, folder, label, arrow }) {
   if (!narrow) arrow(315, 465, 114, "group");
   tree(narrow ? 46 : 512, narrow ? 232 : 20, true);
   return narrow ? 442 : 231;
+}
+
+function mixed({ narrow, width, label, folder, path, arrow, box }) {
+  // One block per bookmark. Use the same fill for its proposed folder.
+  const groups = [
+    ["Developer platforms", 6, solid],
+    ["Code repositories", 2, solid],
+    ["Developer tools & exports", 2, dots],
+    ["Articles & community", 3, dots],
+  ];
+  const countBy = (fill) =>
+    groups.reduce((n, [, count, style]) => (style === fill ? n + count : n), 0);
+  const total = countBy(solid) + countBy(dots);
+  const x = narrow ? 10 : 15;
+  const branch = narrow ? x : 415;
+  const top = narrow ? 246 : 22;
+  label(x, 22, "BEFORE");
+  folder(x, 60);
+  label(x + 34, 60, "Developer");
+  label(x + 34, 92, `${total} bookmarks`);
+  path(`M${x + 10} 69V92h17`);
+  let pos = x;
+  for (const [, count, fill] of groups) {
+    for (let i = 0; i < count; i++) {
+      box(pos, 115, 18, 23, fill);
+      pos += 20;
+    }
+  }
+  for (const [y, fill, text] of [
+    [171, solid, `${countBy(solid)} by repeated topic`],
+    [203, dots, `${countBy(dots)} by title and URL`],
+  ]) {
+    box(x, y - 9, 18, 18, fill);
+    label(x + 31, y, text);
+  }
+  if (!narrow) arrow(300, 391, 126, "review");
+  label(branch, top, "PROPOSED");
+  label(width - x, top, "PAGES", "end");
+  folder(branch, top + 38);
+  label(branch + 34, top + 38, "Developer");
+  label(width - x, top + 38, `${total} total`, "end");
+  path(`M${branch + 10} ${top + 47}V${top + 182}`);
+  for (const [i, [name, count, fill]] of groups.entries()) {
+    const y = top + 74 + i * 36;
+    path(`M${branch + 10} ${y}h17`);
+    folder(branch + 32, y, fill);
+    label(branch + 64, y, name);
+    label(width - x, y, String(count), "end");
+  }
+  return top + 209;
+}
+
+function mixedReview({ narrow, width, center, label, box, path, down }) {
+  const mid = width / 2;
+  const half = narrow ? 172 : 295;
+  const side = narrow ? 90 : 184;
+  const left = mid - side,
+    right = mid + side;
+  center(mid, 17, "Right-click Foldsby → Group folders");
+  down(mid, 34, 75);
+  label(mid + 12, 53, "Mixed folders");
+  box(mid - half, 76, 2 * half, 78);
+  center(mid, 99, "PREVIEW  /  READ ONLY");
+  center(
+    mid,
+    128,
+    narrow ? "Check each group and its pages" : "Choose groups and review page titles and paths",
+  );
+  down(mid, 154, 201);
+  label(mid + 12, 176, "Move selected");
+  box(mid - half, 202, 2 * half, 76);
+  center(mid, 225, narrow ? "Rebuild from Chrome" : "Rebuild groups from the live Chrome tree");
+  center(
+    mid,
+    253,
+    narrow
+      ? "Check names, parents and page IDs"
+      : "Compare folder names, parent IDs and exact page IDs",
+  );
+  path(`M${mid} 278v25M${left} 303H${right}`);
+  for (const x of [left, right]) down(x, 303, 331);
+  center(left, 352, "PLAN CHANGED");
+  center(right, 352, "PLAN MATCHES");
+  center(left, 386, narrow ? "Stop and review" : "Stop before the first write");
+  center(left, 413, narrow ? "No changes" : "Refresh the preview");
+  center(right, 386, narrow ? "Create folders" : "Create approved subfolders");
+  center(right, 413, narrow ? "Move and verify" : "Move bookmarks and check both folders");
+  down(right, 430, 455);
+  center(right, 474, narrow ? "Keep or Undo" : "Keep changes or Undo");
+  return 498;
 }
 
 function topics({ narrow, label, box, path, arrow }) {
@@ -280,12 +388,14 @@ function benchmark({ narrow, width, box, path, label }) {
 }
 
 const figures = {
-  system: ["How Chrome and Foldsby exchange bookmarks and search results", system],
+  system: ["Folder review, address bar search and native saves in Chrome", system],
   runtime: ["Shared snapshot loader and its two consumers", runtime],
   storage: ["Where bookmark data lives in the browser", storage],
   save: ["A native Chrome save with and without a clear folder match", save],
   grouping: ["Read-only grouping review and approved Chrome writes", grouping],
   folders: ["Two existing folders grouped under Visual arts", folders],
+  mixed: ["Preview of 13 Developer bookmarks grouped into four subfolders", mixed],
+  "mixed-review": ["Mixed folder review, validation and approved bookmark moves", mixedReview],
   topics: ["Search terms inherited from a folder keyword", topics],
   search: ["Opening a result or reviewing more matches", search],
   evidence: ["Two matching pages in folders of different sizes", evidence],

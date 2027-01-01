@@ -3,7 +3,7 @@ import { Icon } from "../../components/icons";
 import { Button } from "../../components/ui/Button";
 import { formatNumber, t } from "../../i18n";
 import type { LibraryData } from "../library-data";
-import { fields, selectionKey, type Recommendation } from "./analysis";
+import { fields, selectNames, selectionKey, type Recommendation } from "./analysis";
 
 interface Props {
   snapshot: LibraryData;
@@ -17,8 +17,14 @@ interface Props {
 
 export function SuggestionReview({ snapshot, rows, keys, skipped, change, paths, busy }: Props) {
   const folders = useMemo(() => new Map(snapshot.folders.map((f) => [f.id, f])), [snapshot]);
+  const afterPaths = useMemo(() => new Map(paths.map((path) => [path.id, path.after])), [paths]);
   const [limit, setLimit] = useState(40);
   const selected = keys.length - skipped.size;
+  const ordered = useMemo(
+    () => [...rows].sort((a, b) => Number(!!b.name) - Number(!!a.name)),
+    [rows],
+  );
+  const allNames = useMemo(() => selectNames(rows, skipped), [rows, skipped]);
   const labels = {
     name: t("folders_name"),
     parentId: t("organize_location"),
@@ -50,14 +56,37 @@ export function SuggestionReview({ snapshot, rows, keys, skipped, change, paths,
                 {formatNumber(selected)} / {formatNumber(keys.length)}
               </strong>
             </span>
-            <Button
-              size="sm"
-              className="ms-auto !h-auto min-h-8 max-w-full !whitespace-normal py-1.5"
-              disabled={busy}
-              onClick={() => change(new Set(selected ? keys : []))}
-            >
-              {t(selected ? "organize_clear" : "organize_all")}
-            </Button>
+            <div className="ms-auto flex max-w-full flex-wrap gap-2">
+              {allNames.size < skipped.size && (
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  className="!h-auto min-h-8 max-w-full !whitespace-normal py-1.5"
+                  disabled={busy}
+                  onClick={() => change(allNames)}
+                >
+                  {t("organize_names_all")}
+                </Button>
+              )}
+              {selected > 0 && allNames.size > 0 && (
+                <Button
+                  size="sm"
+                  className="!h-auto min-h-8 max-w-full !whitespace-normal py-1.5"
+                  disabled={busy}
+                  onClick={() => change(new Set())}
+                >
+                  {t("organize_all")}
+                </Button>
+              )}
+              <Button
+                size="sm"
+                className="!h-auto min-h-8 max-w-full !whitespace-normal py-1.5"
+                disabled={busy}
+                onClick={() => change(new Set(selected ? keys : []))}
+              >
+                {t(selected ? "organize_clear" : "organize_all")}
+              </Button>
+            </div>
           </>
         )}
       </div>
@@ -69,7 +98,7 @@ export function SuggestionReview({ snapshot, rows, keys, skipped, change, paths,
         </div>
       ) : (
         <ul className="space-y-3">
-          {rows.slice(0, limit).map((row) => {
+          {ordered.slice(0, limit).map((row) => {
             const folder = folders.get(row.id)!;
             const existing = snapshot.contexts.get(row.id);
             return (
@@ -89,6 +118,11 @@ export function SuggestionReview({ snapshot, rows, keys, skipped, change, paths,
                     }
                     className="min-w-0 break-words text-caption text-muted"
                   >
+                    {!row.name && !row.parentId && (
+                      <span className="me-2 inline-block rounded-md border border-line bg-surface px-2 py-0.5 font-medium text-ink">
+                        {t("organize_local_only")}
+                      </span>
+                    )}
                     {row.personal && <>{t("topics_title")} · </>}
                     {row.branch && <>{t("organize_branch")} · </>}
                     {row.subject ? (
@@ -116,7 +150,10 @@ export function SuggestionReview({ snapshot, rows, keys, skipped, change, paths,
                         : field === "parentId"
                           ? folders.get(folder.parentId)?.path
                           : existing;
-                    const after = field === "parentId" ? folders.get(value)!.path : value;
+                    const after =
+                      field === "parentId"
+                        ? (afterPaths.get(value) ?? folders.get(value)!.path)
+                        : value;
                     return (
                       <label
                         key={key}

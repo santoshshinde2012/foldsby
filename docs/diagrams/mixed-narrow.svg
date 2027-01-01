@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="455" viewBox="0 0 360 455" role="img" aria-labelledby="title">
+<title id="title">Preview of 13 Developer bookmarks grouped into four subfolders</title>
+<style>
+  svg { color: #5061df; background: #fff }
+  @media (prefers-color-scheme: dark) { svg { color: #9caaff; background: #0d1117 } }
+  text { font: 16px ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; fill: currentColor }
+</style>
+<defs>
+  <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path fill="currentColor" d="M0 0h1.5v1.5H0ZM2 2h1.5v1.5H2Z"/>
+  </pattern>
+</defs>
+<g stroke-width="1.5">
+<text x="10" y="22" dy=".33em" text-anchor="start">BEFORE</text>
+<path d="M10 52h9l3 3h10v13h-22Z" fill="none" stroke="currentColor"/>
+<text x="44" y="60" dy=".33em" text-anchor="start">Developer</text>
+<text x="44" y="92" dy=".33em" text-anchor="start">13 bookmarks</text>
+<path d="M20 69V92h17" fill="none" stroke="currentColor"/>
+<path d="M10 115h18v23h-18Z" fill="currentColor" stroke="none"/>
+<path d="M30 115h18v23h-18Z" fill="currentColor" stroke="none"/>
+<path d="M50 115h18v23h-18Z" fill="currentColor" stroke="none"/>
+<path d="M70 115h18v23h-18Z" fill="currentColor" stroke="none"/>
+<path d="M90 115h18v23h-18Z" fill="currentColor" stroke="none"/>
+<path d="M110 115h18v23h-18Z" fill="currentColor" stroke="none"/>
+<path d="M130 115h18v23h-18Z" fill="currentColor" stroke="none"/>
+<path d="M150 115h18v23h-18Z" fill="currentColor" stroke="none"/>
+<path d="M170 115h18v23h-18Z" fill="url(#dots)" stroke="none"/>
+<path d="M190 115h18v23h-18Z" fill="url(#dots)" stroke="none"/>
+<path d="M210 115h18v23h-18Z" fill="url(#dots)" stroke="none"/>
+<path d="M230 115h18v23h-18Z" fill="url(#dots)" stroke="none"/>
+<path d="M250 115h18v23h-18Z" fill="url(#dots)" stroke="none"/>
+<path d="M10 162h18v18h-18Z" fill="currentColor" stroke="none"/>
+<text x="41" y="171" dy=".33em" text-anchor="start">8 by repeated topic</text>
+<path d="M10 194h18v18h-18Z" fill="url(#dots)" stroke="none"/>
+<text x="41" y="203" dy=".33em" text-anchor="start">5 by title and URL</text>
+<text x="10" y="246" dy=".33em" text-anchor="start">PROPOSED</text>
+<text x="350" y="246" dy=".33em" text-anchor="end">PAGES</text>
+<path d="M10 276h9l3 3h10v13h-22Z" fill="none" stroke="currentColor"/>
+<text x="44" y="284" dy=".33em" text-anchor="start">Developer</text>
+<text x="350" y="284" dy=".33em" text-anchor="end">13 total</text>
+<path d="M20 293V428" fill="none" stroke="currentColor"/>
+<path d="M20 320h17" fill="none" stroke="currentColor"/>
+<path d="M42 312h9l3 3h10v13h-22Z" fill="currentColor" stroke="currentColor"/>
+<text x="74" y="320" dy=".33em" text-anchor="start">Developer platforms</text>
+<text x="350" y="320" dy=".33em" text-anchor="end">6</text>
+<path d="M20 356h17" fill="none" stroke="currentColor"/>
+<path d="M42 348h9l3 3h10v13h-22Z" fill="currentColor" stroke="currentColor"/>
+<text x="74" y="356" dy=".33em" text-anchor="start">Code repositories</text>
+<text x="350" y="356" dy=".33em" text-anchor="end">2</text>
+<path d="M20 392h17" fill="none" stroke="currentColor"/>
+<path d="M42 384h9l3 3h10v13h-22Z" fill="url(#dots)" stroke="currentColor"/>
+<text x="74" y="392" dy=".33em" text-anchor="start">Developer tools &amp; exports</text>
+<text x="350" y="392" dy=".33em" text-anchor="end">2</text>
+<path d="M20 428h17" fill="none" stroke="currentColor"/>
+<path d="M42 420h9l3 3h10v13h-22Z" fill="url(#dots)" stroke="currentColor"/>
+<text x="74" y="428" dy=".33em" text-anchor="start">Articles &amp; community</text>
+<text x="350" y="428" dy=".33em" text-anchor="end">3</text>
+</g>
+</svg>

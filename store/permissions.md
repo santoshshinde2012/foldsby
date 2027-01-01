@@ -28,6 +28,11 @@ requires no separate host or search-provider permission.
 
 ## contextMenus
 
+The development build also uses this permission for **Review folder names**
+and **Group folders** on the Foldsby toolbar icon. Each opens the appropriate
+preview using a fixed destination, without reading the active page. Include
+these uses when updating the declaration for that build.
+
 > After setup, Foldsby adds “Search bookmarks with Foldsby” to Chrome’s selection menu. Only choosing the command passes the selection to Foldsby. It uses up to 200 characters to search local bookmarks in that window’s side panel. The pending query is held in memory until delivery or a 15-second timeout. Foldsby does not save a search history, add the selection to a URL or send it to a server. No clipboard, site access or injected script is needed for this command.
 
 ## Optional host permissions

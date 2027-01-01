@@ -2,14 +2,16 @@
 
 [User guide](user-guide.md) · [Rename](#review-folder-suggestions) · [Group](#group-folders-in-chrome) · [Clean up](#review-folder-cleanup) · [Edit manually](#edit-folders-yourself)
 
-Choose a review based on what you want to organize. Opening a review
+In the [source build](development.md#install-from-source), right-click the
+Foldsby toolbar icon to jump to **Review folder names** or **Group folders**.
+You can also open both tools from the library. Opening a review
 leaves your Chrome bookmarks untouched and never loads the saved pages.
 
-| Where to start                   | What you can review                                         | What starts selected                                         |
-| -------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------ |
-| **Review folder names**          | Folder names, parent folders and search keywords            | Edits based on one page or a personal topic start unchecked. |
-| **Group folders**                | Similar folders, collections, topic ideas and empty folders | Nothing. Review each group before approval.                  |
-| **Review filing** in the library | A better existing folder for an older bookmark              | You review each move individually.                           |
+| Where to start                   | What you can review                                         | What starts selected                                                                             |
+| -------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| **Review folder names**          | Folder names, parent folders and search keywords            | New interpretations of existing names, personal topics and one-page suggestions start unchecked. |
+| **Group folders**                | Similar folders, collections, topic ideas and empty folders | Nothing. Review each group before approval.                                                      |
+| **Review filing** in the library | A better existing folder for an older bookmark              | You review each move individually.                                                               |
 
 If you only want better search results, you can keep the current folder
 names and paths. Select just the suggested keywords, or use
@@ -18,23 +20,90 @@ related folders with one search.
 
 ## Review folder suggestions
 
-Suppose **New folder** holds three React pages and you already have a
-**Development** folder. Foldsby can suggest the name **React**, move the
-folder under **Development** and add keywords such as `hooks` and `Front End`.
+A subject shown next to a folder explains the suggestion. Look for the
+**Folder name** checkbox to see whether Foldsby proposes a Chrome rename.
+A **Search only** row adds local keywords.
+
+1. Open **Review folder names** in the library or **Settings → Review suggestions**.
+   The scan covers the whole library, including bookmarks under nested folders.
+2. Check the names you want or choose **Select all names** to include the
+   available renames. This preserves your other selections. If a shortened
+   name depends on a move, select the move first. **Edit first** lets you
+   adjust names, parents and keywords manually.
+3. Choose **Review changes**. Compare the before and after paths. A renamed
+   parent changes every path underneath it, even if the child names stay the
+   same. **Back to suggestions** preserves the checkboxes.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="folder-suggestions-dark.png">
-    <img src="folder-suggestions.png" alt="Three matching pages support renaming New folder to React, moving it under Development and adding search terms">
+    <img src="folder-suggestions.png" alt="Two suggested renames start unchecked. A notice explains that the three selected keyword updates leave Chrome folder names unchanged.">
   </picture>
 </p>
 
-1. Open **Review folder names** or **Settings → Review suggestions**. Check the match count and
-   expand **Affected folder paths** to see where nested folders will end up.
-2. Select the changes you want. You can accept keywords while keeping a
-   folder’s name and location. Choose **Edit first** to adjust the proposal.
-3. Choose **Apply selected**. Review the result and choose **Undo** or
-   **Keep changes** before closing the confirmation.
+In this example, three System Design articles support changing **Developer**
+to **System Design**. The **React** and **Vue** subfolders both support
+renaming **Learn** to **Front End**. Selecting both names gives two renames,
+four affected paths and three keyword updates.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="folder-change-preview-dark.png">
+    <img src="folder-change-preview.png" alt="Review changes shows two folder renames, zero moves, three keyword updates and four before and after paths.">
+  </picture>
+</p>
+
+## Apply folder suggestions
+
+1. Choose **Apply selected** to update the original Chrome folders in place.
+   The number on this button counts all selected changes. Check **Folder
+   renames** for the number of native names that will change. If a bookmark
+   changed during review, reopen Settings to refresh the evidence.
+2. Check the result. Choose **Undo** to restore the previous names, locations
+   and keywords or **Keep changes** to finish. Undo is available until you
+   close this confirmation. Chrome may sync approved edits to other devices.
+
+## Organize mixed folders
+
+A single folder can contain several subjects. Foldsby separates naming the
+parent from grouping its contents. You can accept either change on its own.
+
+**Group folders** opens **Chrome folders** when there are suggested parents.
+If that list is empty, it prioritizes **Mixed folders** and then other
+available suggestions. You can switch sections at any time. If no groups
+qualify, **Chrome folders** still offers a local analysis.
+
+1. In **Review folder names**, look for an unchecked name supported by
+   several subjects. **Review changes** shows every affected path.
+2. In **Group folders**, use **Similar folders** or **One bookmark** to
+   compare proposed parents for existing folders. For example, **React**
+   and **CSS** can sit together under **Frontend** and keep their names.
+3. If several topics recur among pages saved directly in a folder,
+   **Mixed folders** lists proposed children. Select the groups you want.
+   For a long list, use **Show more** until every page has been revealed.
+4. Choose **Review changes**. Check both paths and the exact page titles.
+   **Back** preserves your selection. **Move selected** creates only the
+   chosen folders and moves their listed bookmarks. Unmatched pages stay
+   with their current parent. This action deletes no existing folders.
+5. Choose **Undo** or **Keep changes** before starting another group.
+   If the library changes during review, check the updated proposals again.
+
+For example, a **Developer** folder may hold repositories, technical posts,
+a public profile, a debugging tool and an exported image. After grouping
+the strongest subjects, Foldsby checks the remaining pages for **Articles
+& community** and **Developer tools & exports**. A profile can be personal
+and an export can be temporary. Check those titles before you choose
+either group. Leave a group unchecked to keep its pages in place.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="mixed-folders-dark.png">
+    <img src="mixed-folders.png" width="896" alt="Choose groups shows two selected subfolders in Developer. Each lists its current path, proposed path and sample bookmarks before review.">
+  </picture>
+</p>
+
+[How the engine groups mixed folders](offline-engine.md#how-mixed-folders-are-grouped) ·
+[What happens after approval](diagrams/README.md#mixed-folders)
 
 ## Group folders in Chrome
 

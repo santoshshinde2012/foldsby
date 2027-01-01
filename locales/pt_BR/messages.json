@@ -701,6 +701,27 @@
   "organize_title": {
     "message": "Sugestões para pastas"
   },
+  "organize_renames": {
+    "message": "Mudanças de nome"
+  },
+  "organize_moves": {
+    "message": "Mudanças de local"
+  },
+  "organize_contexts": {
+    "message": "Atualizações de palavras-chave"
+  },
+  "organize_local_only": {
+    "message": "Somente para pesquisa"
+  },
+  "organize_no_native": {
+    "message": "Apenas as palavras-chave de pesquisa mudarão. As pastas no Chrome manterão os mesmos nomes e locais."
+  },
+  "organize_back": {
+    "message": "Voltar às sugestões"
+  },
+  "organize_names_all": {
+    "message": "Selecionar todos os nomes"
+  },
   "organize_action": {
     "message": "Revisar sugestões"
   },
@@ -708,7 +729,7 @@
     "message": "Analisando os favoritos neste dispositivo…"
   },
   "organize_intro": {
-    "message": "As sugestões usam temas, sites e palavras recorrentes nos títulos. Se o domínio confirmar o nome abreviado de uma marca, o Foldsby pode sugerir um nome mais completo e termos de pesquisa. Sugestões baseadas em um único favorito vêm desmarcadas."
+    "message": "Revise separadamente os nomes, as mudanças de local e as palavras-chave de pesquisa. Confira os caminhos das pastas antes de aplicar as alterações no Chrome."
   },
   "organize_analyzed": {
     "message": "Favoritos analisados"
@@ -955,6 +976,15 @@
   },
   "smart_collections_intro": {
     "message": "Escolha uma coleção para ver uma prévia das palavras-chave de pesquisa em comum. Pesquise pelo nome da coleção para encontrar todos os favoritos dela de uma só vez. As pastas continuam no mesmo lugar."
+  },
+  "mixed_title": {
+    "message": "Pastas mistas"
+  },
+  "mixed_intro": {
+    "message": "Escolha favoritos relacionados para agrupar em uma nova subpasta. Os outros ficam onde estão."
+  },
+  "mixed_notice": {
+    "message": "O Chrome vai criar as subpastas exibidas e mover apenas os favoritos da lista. Essas mudanças podem ser sincronizadas com seus outros dispositivos."
   },
   "native_collections_title": {
     "message": "Pastas do Chrome"

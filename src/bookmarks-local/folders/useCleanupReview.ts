@@ -6,6 +6,7 @@ import type { ReviewRow } from "./cleanup";
 import { applyCleanup, finishCleanup } from "./cleanup-apply";
 import { readCleanupReceipt, type CleanupReceipt } from "./cleanup-receipt";
 import { planCleanup } from "./cleanup-plan";
+import { planMixedGroups, type MixedGroup } from "./mixed-groups";
 import { planNativeCollections, type NativeCollection } from "./native-collections";
 import { analyzeCollections } from "./collection-analysis";
 import { useFolderScan } from "./useFolderScan";
@@ -72,6 +73,9 @@ export function useCleanupReview(snapshot: LibraryData, onChange: () => void) {
     });
   }
 
+  function applyMixed(chosen: readonly MixedGroup[]) {
+    void run(() => applyCleanup(planMixedGroups(snapshot, chosen).operations, snapshot));
+  }
   function applyNative(chosen: readonly NativeCollection[]) {
     void run(() => applyCleanup(planNativeCollections(snapshot, chosen).operations, snapshot));
   }
@@ -89,6 +93,7 @@ export function useCleanupReview(snapshot: LibraryData, onChange: () => void) {
     clearError: () => setError(""),
     finish,
     applyNative,
+    applyMixed,
     apply,
   };
 }

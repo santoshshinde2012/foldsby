@@ -10,7 +10,7 @@ without a server or a background process that has to stay awake.
 <p align="center">
   <picture>
     <source media="(max-width: 760px)" srcset="diagrams/runtime-narrow.svg">
-    <img src="diagrams/runtime.svg" alt="Chrome’s bookmark tree and private data feed loadLibrary(). The worker uses the resulting snapshot for save ranking and address bar search. React views use it for review and search.">
+    <img src="diagrams/runtime.svg" alt="Chrome’s bookmark tree and private data feed loadLibrary(). The worker uses the resulting snapshot for save ranking and address bar search. React views use it for name and group previews and library search.">
   </picture>
 </p>
 
@@ -167,7 +167,7 @@ do not populate the typo dictionary, change BM25 frequencies or broaden
 
 ## Folder organization
 
-[Folder names](offline-engine.md#when-a-folder-name-has-enough-support) · [Group preview](folders.md#group-folders-in-chrome) · [Approval steps](#analysis-and-review) · [Benchmark](#local-prediction-benchmark) · [Cleanup](#cleanup-and-recovery)
+[Folder names](offline-engine.md#when-a-folder-name-has-enough-support) · [Mixed folders](#mixed-folder-review) · [Group preview](folders.md#group-folders-in-chrome) · [Approval steps](#analysis-and-review) · [Benchmark](#local-prediction-benchmark) · [Cleanup](#cleanup-and-recovery)
 
 ### From bookmarks to proposals
 
@@ -178,16 +178,29 @@ work in chunks and stops stale runs. The
 same local taxonomy and tokenizer as save suggestions. No network, page
 content, browsing history, remote model or persistent analysis cache is involved.
 
-- Only eligible web bookmarks directly in each editable folder count. The
-  canonical URL identifies duplicate pages within that folder. Titles and
-  hostnames supply the evidence. Personal topics can also use explicit tags.
-  Notes, inherited terms, metadata and URL paths do not vote for a name.
+- Each eligible page votes once in its direct folder. The canonical URL
+  identifies tracking copies. Titles and hostnames supply the evidence.
+  Personal topics can also use explicit tags. Notes, inherited terms, page
+  metadata and URL paths do not vote for a name.
+- [Content-based names](../src/bookmarks-local/folders/content-names.ts)
+  reuse these classifications to evaluate broad labels. The separate
+  parent pass works from the deepest folders up. It intersects subjects
+  supported by at least two thirds of each child and the direct pages,
+  counting a URL once across the subtree. A proposal needs two distinct
+  pages in at least two groups and a unique most specific subject.
+  Empty or unsupported children, managed nodes, sync boundaries and
+  pending moves can rule out the parent. This pass uses public title and
+  host signals only. It never supplies new keywords or moves.
+- [Mixed names](../src/bookmarks-local/folders/mixed-names.ts) evaluate a
+  fallback for broad folders using [the built-in topic graph](../src/bookmarks-local/folders/mixed-subjects.ts).
+  Only sanitized title and host matches count. Independent branch votes
+  guard against a large child dominating a parent. Two supported subjects
+  can also name a mixed leaf. Neither policy applies a move.
 - A unique personal topic with the same two-page, two-thirds majority can name
-  a generic leaf. Its parent must match a unique editable sibling by canonical
-  name or alias. Existing collision and sync checks still apply. The review
-  starts these edits unchecked. Each distinct URL supplies at most one vote
-  per canonical topic. Compatibility lookalikes in different catalog names
-  do not combine into a majority.
+  a generic leaf, refine a broad label or replace a matching topic alias.
+  A suggested move needs a unique editable sibling matching the broader
+  topic or its alias. The review starts these edits unchecked.
+  Compatibility lookalikes in different catalog names remain separate.
 - After reading the Chrome tree, [the batch writer](../src/bookmarks-local/folders/changes.ts)
   locks tags and then topics, checks the reviewed evidence again and retains
   the locks through the write. A keyword update takes the context lock first,
@@ -228,7 +241,11 @@ content, browsing history, remote model or persistent analysis cache is involved
 
 ### Review and approval
 
-The review uses the same planner as manual editing. A proposed batch passes
+The selection screen builds drafts without writing them. **Review changes**
+shows every selected path and keyword, even beyond the first 40 suggestion
+cards. Renames and moves count edited folder IDs. A descendant whose path
+changes through its parent contributes no extra edit. **Apply selected**
+uses the same planner as manual editing. A proposed batch passes
 the original bookmark evidence into the approval path, even after **Edit
 first**. The coordinator rechecks consent and compares the live tree,
 including bookmark IDs, titles, URLs, parents and creation dates. Reopen
@@ -245,13 +262,17 @@ through the cleanup planner. **Suggested topics** uses a separate opt-in
 keyword preview in the folder editor.
 
 - The [profiles](../src/bookmarks-local/folders/cleanup-signals.ts) reuse page
-  classification. One ineligible direct URL excludes the folder. A folder with
-  its own keywords is eligible as a destination only. Learned destinations,
-  protected folders and common queue labels are excluded.
+  classification. One ineligible direct URL excludes a folder from these
+  profiles. A folder with its own keywords is eligible as a destination only.
+  Learned destinations, protected folders and common queue labels are excluded.
   An explicit child index keeps a branch with zero bookmarks out of the empty list.
 - [Merge matching](../src/bookmarks-local/folders/cleanup-merges.ts) compares
   leaves within one parent and sync scope. It distinguishes versions, checks
   conflicting subjects and reserves both sides before considering singletons.
+- [Mixed branches](../src/bookmarks-local/folders/mixed-branches.ts) check
+  existing leaf names against their pages before suggesting a shared
+  parent. [Mixed folder review](#mixed-folder-review) separately handles
+  individual bookmarks saved directly in a broad folder.
 - [Site families](../src/bookmarks-local/folders/cleanup-groups.ts) reserve
   related product folders only when their labels and hosts agree.
 - [Signal extraction](../src/bookmarks-local/folders/single-signals.ts) keeps
@@ -336,6 +357,36 @@ keyword preview in the folder editor.
   and separate inherited lines retain their own interpretation. A single
   keyword alone cannot justify retiring a folder into another one-page
   folder with a different subject.
+
+#### Mixed folder review
+
+[Direct page groups](../src/bookmarks-local/folders/mixed-groups.ts) use
+the built-in vocabulary to reserve repeated subjects first. The
+[developer resource pass](../src/bookmarks-local/folders/developer-groups.ts)
+examines only unmatched pages in [eligible folders](offline-engine.md#how-mixed-folders-are-grouped).
+It returns fixed group names and page IDs. It has no vote in a parent
+rename and cannot expand eligibility for save suggestions.
+
+[MixedReview](../src/bookmarks-local/folders/MixedReview.tsx) starts with
+no groups selected. Users must reveal every bookmark in a group before
+selecting it. **Review changes** shows only the chosen groups. The plan
+can create child folders and move bookmarks inside the same parent.
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 760px)" srcset="diagrams/mixed-review-narrow.svg">
+    <img src="diagrams/mixed-review.svg" alt="Move selected compares the chosen groups against the live tree. A stale plan stops before any write. A valid plan creates subfolders, moves only the listed bookmarks and checks the result before offering Undo.">
+  </picture>
+</p>
+
+After **Move selected**, the [writer](../src/bookmarks-local/folders/cleanup-apply.ts)
+rereads Chrome, local context and learned names under the extension’s
+write lock. It rebuilds the groups and rejects stale, incomplete or
+duplicate selections before creating a folder. Chrome can still change
+during the batch. The writer checks both the source and destination
+before each move and after the last move. On failure it attempts to
+reverse completed work and keeps a recovery receipt if reversal fails.
+A successful receipt records the original positions for **Undo**.
 
 ### Native folder collections
 
@@ -616,8 +667,9 @@ to open the panel, the normal library entry remains available.
 In Foldsby 1.3.0, the `contextMenus` permission adds
 **Search bookmarks with Foldsby** for selected text. After consent, using
 this command opens the Chrome side panel in the originating window.
-The [selection handler](../src/bookmarks-local/selection-search.ts)
-calls `sidePanel.open` in the click gesture. It keeps at most one pending
+The [menu handler](../src/bookmarks-local/context-menus.ts) passes the
+selection to the [selection handler](../src/bookmarks-local/selection-search.ts),
+which calls `sidePanel.open` in the click gesture. It keeps at most one pending
 query per window for 15 seconds, capped at 200 characters. Only a readiness
 signal goes to other extension views. The [panel](../src/bookmarks-local/useSelectionSearch.ts)
 requests the query on mount or when it receives the signal. The worker
@@ -628,6 +680,13 @@ A normal library tab cannot consume the query. The command requires no
 page script or site access. The text stays in the panel’s search field
 until edited or cleared. Foldsby keeps it out of URLs, persistent storage
 and search history.
+
+The development build also uses `contextMenus` for two commands on
+Foldsby’s toolbar icon after consent. **Review folder names** opens the
+name review. **Group folders** opens the grouping review. The worker
+opens the library with a fixed URL fragment that identifies the requested
+view. No bookmark data or selected text goes into that URL. Both commands
+open a preview without changing the Chrome tree or requesting site access.
 
 On Linux, Chrome can consume the **Ctrl+L** key press while delivering its
 release to a focused panel input. The [keyboard handler](../src/bookmarks-local/panel-keyboard.ts)

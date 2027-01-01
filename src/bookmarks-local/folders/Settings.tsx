@@ -6,6 +6,7 @@ import type { LibraryData } from "../library-data";
 import { Preferences } from "../suggestions/Preferences";
 import { initiallySkipped, selectedDrafts } from "./analysis";
 import { useSuggestions } from "./useSuggestions";
+import { FolderChangeSummary } from "./FolderChangeSummary";
 import { FolderEditor } from "./FolderEditor";
 import { applyBatch, undoBatch, type AppliedBatch, type PersonalEvidence } from "./changes";
 import { editsFor, original, type Draft } from "./drafts";
@@ -38,7 +39,16 @@ function message(code: unknown) {
   }
 }
 
-type Page = "scanning" | "cleanup" | "suggest" | "edit" | "review" | "saved" | "undone" | "discard";
+type Page =
+  | "scanning"
+  | "cleanup"
+  | "suggest"
+  | "edit"
+  | "review"
+  | "confirm"
+  | "saved"
+  | "undone"
+  | "discard";
 
 function SettingsSections({
   preferences,
@@ -186,7 +196,7 @@ export function Settings({
   }
   function close() {
     if (busy) return;
-    if (!dirty || final || page === "suggest") onClose();
+    if (!dirty || final || page === "suggest" || page === "confirm") onClose();
     else if (page === "discard") setPage("edit");
     else {
       setPreferences(false);
@@ -194,7 +204,7 @@ export function Settings({
     }
   }
   async function perform() {
-    if (busy || plan.error || !dirty) return;
+    if (busy || plan.error || !dirty || !["confirm", "review", "saved"].includes(page)) return;
     setError("");
     setBusy(true);
     try {
@@ -237,7 +247,7 @@ export function Settings({
           ? t("organize_title")
           : page === "discard"
             ? t("folders_leave")
-            : page === "review"
+            : page === "review" || page === "confirm"
               ? t("folders_preview")
               : t("folders_title");
   return (
@@ -333,7 +343,14 @@ export function Settings({
             />
           </Suspense>
         ) : page === "discard" ? null : (
-          <div className="min-h-0 overflow-y-auto px-4 py-4 text-body sm:px-6">
+          <div key={page} className="min-h-0 overflow-y-auto px-4 py-4 text-body sm:px-6">
+            {page !== "undone" && (
+              <FolderChangeSummary
+                folders={snapshot.folders}
+                edits={edits}
+                keywords={keywords.size}
+              />
+            )}
             <p
               role="status"
               className="flex items-start gap-2.5 rounded-lg bg-canvas p-3 text-caption leading-relaxed text-muted"
@@ -349,7 +366,9 @@ export function Settings({
                     ? "folders_undone"
                     : edits.length
                       ? "folders_warning"
-                      : "folders_help",
+                      : page === "confirm"
+                        ? "organize_no_native"
+                        : "folders_help",
               )}
             </p>
             {page !== "undone" && (
@@ -406,7 +425,7 @@ export function Settings({
         {page === "suggest" && !!rows.length && (
           <p className="flex max-h-[18vh] shrink-0 items-start gap-2 overflow-y-auto border-t border-line px-4 py-3 text-caption leading-relaxed text-muted sm:px-6">
             <Icon name="info" className="mt-0.5 shrink-0" />
-            {t("folders_warning")}
+            {t(dirty && !edits.length ? "organize_no_native" : "folders_warning")}
           </p>
         )}
         {page !== "scanning" && page !== "cleanup" && (
@@ -482,11 +501,10 @@ export function Settings({
                     <Button
                       variant="primary"
                       disabled={busy || !dirty || !!plan.error}
-                      onClick={() => void perform()}
+                      trailingIcon={<Icon name="chevron-right" className="shrink-0" />}
+                      onClick={() => setPage("confirm")}
                     >
-                      {busy
-                        ? t("common_working")
-                        : t("organize_apply") + " · " + formatNumber(selected)}
+                      {t("folders_preview") + " · " + formatNumber(selected)}
                     </Button>
                   </>
                 )}
@@ -498,19 +516,27 @@ export function Settings({
                   {t("folders_discard")}
                 </Button>
               </>
-            ) : page === "review" ? (
+            ) : page === "review" || page === "confirm" ? (
               <>
                 <Button
                   disabled={busy}
                   onClick={() => {
                     setError("");
-                    setPage("edit");
+                    setPage(page === "confirm" ? "suggest" : "edit");
                   }}
                 >
-                  {t("folders_back")}
+                  {t(page === "confirm" ? "organize_back" : "folders_back")}
                 </Button>
-                <Button variant="primary" disabled={busy} onClick={() => void perform()}>
-                  {t(busy ? "common_working" : "folders_apply")}
+                <Button
+                  variant="primary"
+                  disabled={busy || !dirty || !!plan.error}
+                  onClick={() => void perform()}
+                >
+                  {busy
+                    ? t("common_working")
+                    : page === "confirm"
+                      ? t("organize_apply") + " · " + formatNumber(selected)
+                      : t("folders_apply")}
                 </Button>
               </>
             ) : (
