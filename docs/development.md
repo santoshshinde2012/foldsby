@@ -1,18 +1,26 @@
 # Develop and test Foldsby
 
-[Install from source](../README.md#install) · [Browser tests](#browser-tests) · [Benchmarks](#run-the-benchmarks) · [Packaging](#package-foldsby-for-the-chrome-web-store)
+[Install from source](#install-from-source) · [Browser tests](#browser-tests) · [Benchmarks](#run-the-benchmarks) · [Packaging](#package-foldsby-for-the-chrome-web-store)
 
-Use Node.js 22.12 or later and pnpm 9.12.0. The repository’s `.nvmrc`
-selects Node.js 24. Run these commands from the repository root.
+## Install from source
+
+Use Chrome 116 or later, Node.js 22.12 or later and pnpm 9.12.0.
+The repository’s `.nvmrc` selects Node.js 24.
 
 ```sh
+git clone https://github.com/santoshshinde2012/foldsby.git
+cd foldsby
 pnpm install --frozen-lockfile
-pnpm check
+pnpm build
 ```
 
-`pnpm check` runs TypeScript, ESLint, Vitest, Prettier and the production
-build. To build the extension alone, run `pnpm build`. After rebuilding,
-open `chrome://extensions` and select **Reload** on Foldsby’s card.
+1. Open `chrome://extensions` and enable **Developer mode**.
+2. Choose **Load unpacked** and select the generated `foldsby/dist/` folder.
+3. Choose **Agree and open library** on the welcome screen.
+
+After rebuilding, select **Reload** on Foldsby’s card in `chrome://extensions`.
+Run `pnpm check` from the repository root for TypeScript, ESLint, Vitest,
+Prettier and the production build.
 
 ## Browser tests
 

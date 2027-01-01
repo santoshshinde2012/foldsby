@@ -4,7 +4,7 @@ Use a disposable profile. The test adds and moves real Chrome bookmarks.
 The browser automation suite creates bookmarks with Chrome’s API. A separate
 native test exercises the browser shortcut and the editor outside the page.
 
-1. Load the [unpacked build](../README.md#install). Choose **Agree and open library**. Give it access to your test
+1. Load the [unpacked build](development.md#install-from-source). Choose **Agree and open library**. Give it access to your test
    site. Create **Research**, **Inbox** and a third folder, **Reading**, so the
    alternate folder picker is available.
 2. Save two different pages from one site in **Research**. Save an unrelated

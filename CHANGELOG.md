@@ -4,7 +4,8 @@
 
 ## [1.3.0]
 
-Chrome Web Store submission is pending. This version includes updated
+[Foldsby 1.3.0](https://chromewebstore.google.com/detail/foldsby-%C2%B7-smart-bookmarks/admlmeijmfpacbgdilicekeaeiaebool)
+launched on the Chrome Web Store on December 31, 2026. This release includes
 listings in 16 languages, [new screenshots](store/screenshots/), a
 [captioned walkthrough](docs/user-guide.md#watch-the-walkthrough) and an
 [updated privacy policy](docs/privacy.md).

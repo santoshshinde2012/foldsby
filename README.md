@@ -2,12 +2,18 @@
 
 <p align="center">
   <strong>Offline bookmark manager for Chrome</strong><br>
-  Review folder suggestions and search by topic from the address bar.
+  Organize your existing bookmarks and search by topic from the address bar.
+</p>
+
+<p align="center">
+  <a href="https://chromewebstore.google.com/detail/foldsby-%C2%B7-smart-bookmarks/admlmeijmfpacbgdilicekeaeiaebool">
+    <img src="docs/readme/chrome-web-store.png" width="170" height="48" alt="Install Foldsby from the Chrome Web Store">
+  </a>
 </p>
 
 <p align="center">
   <a href="https://youtu.be/I6vfYjrCNis"><strong>Watch demo</strong></a> ·
-  <a href="#install">Install</a> ·
+  <a href="#install">Setup</a> ·
   <a href="docs/user-guide.md">Guide</a> ·
   <a href="docs/privacy.md">Privacy</a>
 </p>
@@ -55,19 +61,12 @@ add an alias such as `system architecture` to find the same pages using your own
 
 ## Install
 
-Foldsby 1.3.0 is under review in the Chrome Web Store. To install from source,
-use **Chrome 116+**, **Node.js 22.12+** and **pnpm 9.12.0**.
+1. Open [Foldsby in the Chrome Web Store](https://chromewebstore.google.com/detail/foldsby-%C2%B7-smart-bookmarks/admlmeijmfpacbgdilicekeaeiaebool) in Chrome 116 or later.
+2. Select **Add to Chrome**, review the permissions and choose **Add extension**.
+3. On the welcome screen, choose **Agree and open library**.
 
-```sh
-git clone https://github.com/santoshshinde2012/foldsby.git
-cd foldsby
-pnpm install --frozen-lockfile
-pnpm build
-```
-
-1. Open `chrome://extensions` and enable **Developer mode**.
-2. Click **Load unpacked** and select the generated `foldsby/dist/` folder.
-3. Choose **Agree and open library** to use the bookmarks already in this Chrome profile.
+Foldsby uses the bookmarks already in your Chrome profile. You can organize
+and search them without importing anything or granting site access.
 
 Save a page with <kbd>Ctrl+D</kbd> or <kbd>⌘D</kbd> as usual. When one folder
 stands out, Foldsby [suggests it](docs/user-guide.md#save-another-page) and learns from your choice.
@@ -95,9 +94,10 @@ The [offline engine](docs/offline-engine.md) compares bookmark titles, sites
 and folder paths to rank suggestions. Run the [local benchmark](docs/offline-engine.md#read-the-local-benchmark)
 to see how often it predicts the folders you chose.
 
-Run `pnpm check` for type checking, linting, unit tests, formatting and a
-production build. The [development guide](docs/development.md) covers browser
-tests with disposable profiles.
+[Build and load Foldsby from source](docs/development.md#install-from-source)
+with Node.js and pnpm. Run `pnpm check` for type checking, linting, unit tests,
+formatting and a production build. [Browser tests](docs/development.md#browser-tests)
+use disposable profiles.
 
 [Architecture](docs/architecture.md) · [Benchmarks](docs/development.md#run-the-benchmarks) ·
 [Release notes](CHANGELOG.md#130) · [Report an issue](https://github.com/santoshshinde2012/foldsby/issues)
